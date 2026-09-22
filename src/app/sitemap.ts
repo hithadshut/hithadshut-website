@@ -367,6 +367,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${site.url}/madrichim/tosefet-mamad-binyan-kayam`,
+      lastModified: lastModifiedFor("src/app/madrichim/tosefet-mamad-binyan-kayam/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     // Services
     ...services.map((s) => ({
       url: `${site.url}/services/${s.slug}`,
