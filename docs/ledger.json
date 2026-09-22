@@ -1,0 +1,29 @@
+{
+  "site": "hithadshut.co.il",
+  "note": "Machine-readable experiment ledger. Started 2026-09-22; earlier experiments are recorded as tables inside docs/WEEKLY_SEO_LOG.md.",
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "type": "content+outbound_link",
+      "url": "https://hithadshut.co.il/madrichim/tosefet-mamad-binyan-kayam",
+      "target_query_cluster": "תוספת ממד לבניין קיים",
+      "start_date": "2026-09-22",
+      "verdict_window_days": 28,
+      "verdict_date": "2026-10-20",
+      "baseline": "new page, 0 impressions",
+      "kpi": ["impressions for the cluster", "average position for the cluster"],
+      "not_kpi": ["referral visibility of the iform.co.il link"],
+      "changes": [
+        { "commit": "43f8462", "desc": "new article page + Article/BreadcrumbList JSON-LD + sitemap entry", "risk": "medium" },
+        { "commit": "e2580f0", "desc": "inbound internal link from /guides/mamad-permit-exemption-2026", "risk": "low" }
+      ],
+      "outbound_links": [
+        "https://iform.co.il/mamad/tosefet-binyan/",
+        "https://iform.co.il/projects/givat-shmuel/"
+      ],
+      "deployment": "hithadshut-website-g99aml432-hithadshuts-projects.vercel.app (GitHub deployment 6597052849)",
+      "rollback": "git revert e2580f0 43f8462; Vercel: promote hithadshut-website-6wkyfcheo-hithadshuts-projects.vercel.app (tag pre-article-tosefet-2026-09-22 = 34ee93f)",
+      "verdict": null
+    }
+  ]
+}

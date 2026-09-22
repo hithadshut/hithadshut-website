@@ -4,6 +4,40 @@ Append-only. Each cycle gets one section, newest first.
 
 ---
 
+## 2026-09-22 - owner article: /madrichim/tosefet-mamad-binyan-kayam (EXP-001)
+
+Precondition: `.vercel/project.json` = `prj_1rOa8XSuwPLI47jovGS11kfICq8V`;
+last new page was 2026-07-22, so C6 (max 1 new page/week) holds. Both iform
+targets checked live before any edit: `/mamad/tosefet-binyan/` 200,
+`/projects/givat-shmuel/` 200, no redirect, no noindex, Hebrew H1.
+
+| # | Change | Commit | Risk |
+|---|---|---|---|
+| 1 | New article `/madrichim/tosefet-mamad-binyan-kayam`, verbatim from `docs/sources/tosefet-mamad-binyan-kayam.source.md`; Article (inLanguage he) + BreadcrumbList JSON-LD; one static sitemap entry; 2 outbound iform links (noopener, _blank, followed); 3 internal links (`/memad/binyan-meshutaf`, `/guides/mamad-permit-exemption-2026`, `/guides/home-front-command-approval`) | `43f8462` | Medium |
+| 2 | Inbound link from `/guides/mamad-permit-exemption-2026` ("לקריאה נוספת" list) | `e2580f0` | Low |
+
+Owner-approved deviations: dropped "לסיכום," (banned phrase); sitemap entry
+added manually (generator is a static list); accepted exceptions to CLAUDE.md
+checklist: ~777 body words, no FAQ, no gov.il link, 1 inbound link.
+Entity name read from `site.legalName` ("התחדשות בינוי ויזמות").
+
+Gates: typecheck, lint, content-lint, build (199 routes, clean worktree),
+noindex-audit (189 URLs), JSON-LD parse, canonical/sitemap, robots
+(Googlebot + OAI-SearchBot), secret scan, BIDI, REVIEWER 8/8: all pass.
+Post-deploy Playwright on production: 31/31 pass (desktop + mobile).
+IndexNow: 200 for both URLs.
+
+Deploy: GitHub deployment `6597052849`,
+`hithadshut-website-g99aml432-hithadshuts-projects.vercel.app`.
+Rollback: `git revert e2580f0 43f8462` + promote
+`hithadshut-website-6wkyfcheo-hithadshuts-projects.vercel.app`
+(tag `pre-article-tosefet-2026-09-22`).
+
+Ledger: EXP-001 in `docs/ledger.json`, cluster "תוספת ממד לבניין קיים",
+verdict 2026-10-20, KPI impressions + position (iform referral is not a KPI).
+
+---
+
 ## Cycle 2026-07-28 — pinui-binui pillar deep-rescue + /mechira/ depth, authority & named-entity AEO
 
 ### Precondition + scope guard
