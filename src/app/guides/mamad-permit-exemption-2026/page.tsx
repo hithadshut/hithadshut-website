@@ -350,7 +350,8 @@ export default function Page() {
             לקריאה נוספת:{" "}
             <Link href="/guides/mamad-process">תהליך בניית ממ״ד שלב אחר שלב</Link>,{" "}
             <Link href="/guides/home-front-command-approval">הוצאת היתר ואישור פיקוד העורף לממ״ד</Link>,{" "}
-            <Link href="/guides/mamad-cost">מחיר ממ״ד</Link>.
+            <Link href="/guides/mamad-cost">מחיר ממ״ד</Link>,{" "}
+            <Link href="/madrichim/tosefet-mamad-binyan-kayam">תוספת ממ״ד לבניין קיים בלי לפנות דיירים</Link>.
           </p>
         </Prose>
       </Section>
