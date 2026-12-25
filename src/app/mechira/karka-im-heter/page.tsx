@@ -447,7 +447,7 @@ export default function Page() {
 
       <RelatedLinks
         seed="mechira/karka-im-heter"
-        targets={["mechira-hub", "mechira-binyan-shalem", "mechira-nachla", "mechira-yerusha"]}
+        targets={["mechira-hub", "mechira-binyan-shalem", "mechira-nachla", "mechira-yerusha", "yazamim"]}
       />
 
       <FAQ

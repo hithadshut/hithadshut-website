@@ -118,11 +118,14 @@ export default function Page() {
               <p>
                 מתחילים בשתי דרכים. יזם דופק בדלת עם הסכם מוכן, או שהדיירים מתארגנים ומזמינים הצעות.
                 בדרך השנייה אתם קובעים את התנאים להשוואה, ולכן כדאי להתארגן גם אם יזם כבר פנה.
+                לפני הכול בדקו אם הרחוב שלכם כבר רשום ב
+                <TextLink href="/hithadshut-ironit/mapa">מפת מתחמי פינוי בינוי לפי עיר</TextLink>.
               </p>
               <p>
                 בניין בודד לא יכול להיכנס למסלול הזה לבד. בשבילו קיימת{" "}
                 <TextLink href="/chalufat-shaked">חלופת שקד לבניין אחד</TextLink>, אחרי ש
-                <TextLink href="/tama-38">תמ״א 38 פקעה</TextLink>.
+                <TextLink href="/tama-38">תמ״א 38 פקעה</TextLink>. כל המסלולים זה מול זה נמצאים
+                בעמוד <TextLink href="/hithadshut-ironit">התחדשות עירונית</TextLink>.
               </p>
             </>
           ),

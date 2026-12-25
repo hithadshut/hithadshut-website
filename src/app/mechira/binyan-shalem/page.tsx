@@ -20,7 +20,7 @@ const TITLE = "איך למכור בניין שלם: מי קונה ומה קוב�
 const DESCRIPTION =
   "מוכרים בניין שלם בבעלות אחת? מה צריך להכין (נסח, זכויות בנייה, היתרים), מה משפיע על השווי, ומי קונה בניינים שלמים בישראל במסלול ישיר. מדריך 2026.";
 const PUBLISHED_DATE = "2026-07-21";
-const MODIFIED_DATE = "2026-07-28";
+const MODIFIED_DATE = "2026-12-25";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -190,7 +190,15 @@ export default function Page() {
               פרטיים וקרנות נדל״ן מתמקדים בעיקר בבניינים מניבים, שבהם יש כבר הכנסה משכירות, ובודקים
               את הנכס גם לפי התשואה השנתית שלו, לא רק לפי מ״ר. יזמים מתעניינים בעיקר בזכויות
               הבנייה שנותרו לניצול, ולעיתים מוכנים לשלם יותר עבור בניין ישן עם פוטנציאל בנייה
-              גדול, גם אם מצבו הפיזי דורש השקעה.
+              גדול, גם אם מצבו הפיזי דורש השקעה. מה אנחנו מבקשים מיזם לפני שהוא מקבל פרטים על
+              הבניין כתוב{" "}
+              <Link
+                href="/yazamim"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+              >
+                בעמוד ליזמים
+              </Link>
+              .
             </p>
           </ContentSection>
         </Reveal>

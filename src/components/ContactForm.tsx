@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { pageKind } from "@/lib/page-kind";
+import { LEAD_TOPIC_EVENT, type LeadTopic } from "@/lib/urban-renewal";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -50,6 +51,14 @@ export default function ContactForm({
   );
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
+  // A compound the visitor picked on the map page, sent along with the lead.
+  const [topic, setTopic] = useState<LeadTopic | null>(null);
+
+  useEffect(() => {
+    const onTopic = (e: Event) => setTopic((e as CustomEvent<LeadTopic>).detail);
+    window.addEventListener(LEAD_TOPIC_EVENT, onTopic);
+    return () => window.removeEventListener(LEAD_TOPIC_EVENT, onTopic);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,9 +72,9 @@ export default function ContactForm({
     const payload = {
       name: String(fd.get("name") || "").trim(),
       phone: String(fd.get("phone") || "").trim(),
-      city: "",
+      city: topic?.city ?? "",
       service: defaultService || "",
-      notes: "",
+      notes: topic?.topic ?? "",
       page: pathname,
       audience: ALL_OPTIONS.find((o) => o.value === audience)?.label ?? "",
     };
@@ -139,6 +148,12 @@ export default function ContactForm({
   return (
     <form onSubmit={onSubmit} className="grid gap-3" noValidate aria-describedby={hasError ? "cf-error" : undefined}>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+
+      {topic && (
+        <p className="rounded-xl bg-[var(--color-soft-2)] px-4 py-3 text-base font-bold text-[var(--color-primary)]">
+          הפנייה על {topic.topic}
+        </p>
+      )}
 
       <div>
         <label htmlFor="cf-name" className="block text-sm font-bold mb-1.5">שם מלא *</label>

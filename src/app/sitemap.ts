@@ -85,6 +85,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    // Umbrella page for urban renewal, the compound map, and the developers page
+    {
+      url: `${site.url}/hithadshut-ironit`,
+      lastModified: lastModifiedFor("src/app/hithadshut-ironit/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${site.url}/hithadshut-ironit/mapa`,
+      lastModified: lastModifiedFor("src/app/hithadshut-ironit/mapa/page.tsx", "src/data/urban-renewal.json"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${site.url}/yazamim`,
+      lastModified: lastModifiedFor("src/app/yazamim/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     // Pillar pages - urban-renewal pillar (each pillar + sub-page
     // registered explicitly when it ships).
     {
@@ -192,6 +211,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastModifiedFor("src/app/mechira/yerusha/page.tsx"),
       changeFrequency: "monthly",
       priority: 0.7,
+    },
+    // Memad pillar
+    {
+      url: `${site.url}/memad`,
+      lastModified: lastModifiedFor("src/app/memad/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     // Memad depth sub-pages - authority cluster under /memad/*
     {

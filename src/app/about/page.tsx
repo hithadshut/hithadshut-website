@@ -108,7 +108,8 @@ export default function Page() {
           <ul>
             <li>
               <strong>יש לכם דירה בבניין ישן:</strong> נבדוק אם מתאים לו פינוי בינוי או{" "}
-              <Link href="/chalufat-shaked">חלופת שקד</Link>, ומה המצב התכנוני ברחוב.
+              <Link href="/chalufat-shaked">חלופת שקד</Link>, ואם הרחוב כבר רשום{" "}
+              <Link href="/hithadshut-ironit/mapa">במפת המתחמים</Link>.
             </li>
             <li>
               <strong>קיבלתם הצעה מיזם:</strong> נעבור עליה איתכם ונראה מה חסר בה. אפשר להתחיל לבד
@@ -120,8 +121,8 @@ export default function Page() {
               <Link href="/mechira">בניין, נחלה או קרקע</Link>.
             </li>
             <li>
-              <strong>אתם יזם או קבלן:</strong> ספרו לנו מה מסרתם ואיפה אתם מחפשים, דרך{" "}
-              <Link href="/contact">עמוד יצירת הקשר</Link>.
+              <strong>אתם יזם או קבלן:</strong> אילו מסמכים אנחנו מבקשים ואיך נקבעת העמלה כתוב{" "}
+              <Link href="/yazamim">בעמוד ליזמים ולקבלנים</Link>.
             </li>
           </ul>
 
@@ -132,7 +133,8 @@ export default function Page() {
               ע.ד.ר.כ בנייה
             </a>
             , עסק אחות של התחדשות. מדריכים על{" "}
-            <Link href="/guides/mamad-cost">מחיר ממ״ד</Link> ועל{" "}
+            <Link href="/memad">סוגי ממ״ד</Link>, על{" "}
+            <Link href="/guides/mamad-cost">המחיר</Link> ועל{" "}
             <Link href="/guides/home-front-command-approval">אישור פיקוד העורף</Link> נשארים כאן באתר.
             תמונות מעבודות בנייה שביצענו נמצאות ב<Link href="/projects">עמוד הפרויקטים</Link>.
           </p>

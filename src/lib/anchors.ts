@@ -27,6 +27,12 @@ export const PINUI_BINUI_HREFS = {
   // zechuyot, madrich, misui - add here as each ships.
 } as const;
 
+export const IRONIT_HREFS = {
+  pillar: "/hithadshut-ironit",
+  mapa: "/hithadshut-ironit/mapa",
+  yazamim: "/yazamim",
+} as const;
+
 export const ABOUT_HREFS = {
   hithadshutTeam: "/about",
   // Future: founders, partners - add here as each ships.
@@ -41,6 +47,7 @@ export const MECHIRA_HREFS = {
 } as const;
 
 export const MEMAD_HREFS = {
+  pillar: "/memad",
   bayitPrati: "/memad/bayit-prati",
   diraBekoma: "/memad/dira-bekoma",
   binyanMeshutaf: "/memad/binyan-meshutaf",
@@ -133,7 +140,11 @@ export type LinkTarget =
   | "mechira-binyan-shalem"
   | "mechira-nachla"
   | "mechira-karka-im-heter"
-  | "mechira-yerusha";
+  | "mechira-yerusha"
+  | "hithadshut-ironit"
+  | "hithadshut-ironit-mapa"
+  | "yazamim"
+  | "memad";
 
 export const ANCHOR_VARIANTS: Record<LinkTarget, string[]> = {
   "building-mamad": [
@@ -581,6 +592,37 @@ export const ANCHOR_VARIANTS: Record<LinkTarget, string[]> = {
     "מדריך ליורשים לפני מכירה",
     "פירוק שיתוף מול מכירה מוסכמת",
   ],
+  "hithadshut-ironit": [
+    "התחדשות עירונית: המסלולים והזכויות",
+    "איזה מסלול מתאים לבניין שלכם",
+    "מה זה התחדשות עירונית",
+    "מסלולי ההתחדשות העירונית היום",
+    "התחדשות עירונית אחרי תמ״א 38",
+    "כל המסלולים להתחדשות בניין",
+  ],
+  "hithadshut-ironit-mapa": [
+    "מפת התחדשות עירונית",
+    "מתחמי פינוי בינוי לפי עיר",
+    "בדקו אם הבניין שלכם במתחם",
+    "רשימת המתחמים בעיר שלכם",
+    "אילו מתחמים רשומים בעיר",
+    "מפת מתחמי פינוי בינוי",
+  ],
+  yazamim: [
+    "עבודה עם יזמים וקבלנים",
+    "ליזמים: בניינים ומתחמים",
+    "מה אנחנו מבקשים מיזם",
+    "שיתוף פעולה עם יזמים",
+    "מידע ליזמים ולקבלנים",
+  ],
+  memad: [
+    "ממ״ד: סוגים, מחירים ואישורים",
+    "איזה פתרון מיגון מתאים לבית",
+    "המדריך לממ״ד",
+    "השוואת סוגי ממ״ד",
+    "ממ״ד לבית פרטי ולבניין",
+    "כל מה שצריך לדעת על ממ״ד",
+  ],
 };
 
 // Deterministic rotation based on a seed (e.g. the source page slug) so anchors
@@ -661,6 +703,10 @@ export const HREF_MAP: Record<LinkTarget, string> = {
   "mechira-nachla": MECHIRA_HREFS.nachla,
   "mechira-karka-im-heter": MECHIRA_HREFS.karkaImHeter,
   "mechira-yerusha": MECHIRA_HREFS.yerusha,
+  "hithadshut-ironit": IRONIT_HREFS.pillar,
+  "hithadshut-ironit-mapa": IRONIT_HREFS.mapa,
+  yazamim: IRONIT_HREFS.yazamim,
+  memad: MEMAD_HREFS.pillar,
 };
 
 // Short one-line summaries shown on RelatedLinks cards.
@@ -775,6 +821,14 @@ export const TARGET_SUMMARY: Record<LinkTarget, string> = {
     "זכויות בנייה, ייעוד קרקע, ומה זה היתר בנייה בתוקף בעסקת מכירת קרקע.",
   "mechira-yerusha":
     "צו ירושה, מה קורה כשהיורשים לא מסכימים, ואיך מכירה משותפת ישירה חוסכת פירוק שיתוף.",
+  "hithadshut-ironit":
+    "פינוי בינוי, חלופת שקד ותוכניות עירוניות: למי כל מסלול מתאים, איזה רוב צריך ומה מקבלים.",
+  "hithadshut-ironit-mapa":
+    "המתחמים לפי עיר ממאגר משרד הבינוי והשיכון: שלב התכנון, הדירות הקיימות והתוספת.",
+  yazamim:
+    "אילו בניינים ומתחמים אנחנו מביאים, אילו מסמכים אנחנו מבקשים ואיך נקבעת העמלה.",
+  memad:
+    "ממ״ד תקני, שיפור מיגון וממ״ד יביל זה מול זה: מחיר, אישורים ולמי כל אחד מתאים.",
 };
 
 export const TARGET_LABEL: Record<LinkTarget, string> = {
@@ -833,4 +887,8 @@ export const TARGET_LABEL: Record<LinkTarget, string> = {
   "mechira-nachla": "מכירת נחלה",
   "mechira-karka-im-heter": "מכירת קרקע עם היתר בנייה",
   "mechira-yerusha": "ירשתי בניין או נחלה",
+  "hithadshut-ironit": "התחדשות עירונית",
+  "hithadshut-ironit-mapa": "מפת התחדשות עירונית",
+  yazamim: "ליזמים ולקבלנים",
+  memad: "ממ״ד",
 };

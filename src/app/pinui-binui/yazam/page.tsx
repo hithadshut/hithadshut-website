@@ -193,7 +193,15 @@ export default function Page() {
             <p>
               מומלץ שנציגות הדיירים תיעזר בעורך דין דיירים ולעיתים גם ביועץ הנדסי או
               שמאי מטעם הדיירים, בלתי תלויים ביזם, כדי לגבש עמדה מקצועית לפני שההחלטה
-              מובאת להצבעה או לחתימה של כלל הדיירים.
+              מובאת להצבעה או לחתימה של כלל הדיירים. אילו מסמכים אנחנו דורשים מיזם לפני שהוא
+              פוגש נציגות כתוב{" "}
+              <Link
+                href="/yazamim"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+              >
+                בעמוד ליזמים ולקבלנים
+              </Link>
+              .
             </p>
           </ContentSection>
         </Reveal>

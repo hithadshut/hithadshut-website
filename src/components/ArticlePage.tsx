@@ -35,7 +35,11 @@ type Props = {
   intro: ReactNode;
   sections: ArticleSection[];
   source: { label: string; url: string };
-  cta: { title: string; formTitle: string; formSubtitle: string; note?: ReactNode; audience?: string };
+  /** Disclosure and form. Mamad pages leave it out and pass `closing` instead. */
+  cta?: { title: string; formTitle: string; formSubtitle: string; note?: ReactNode; audience?: string };
+  /** Full-width call to action in place of the form. */
+  closing?: ReactNode;
+  heroAction?: { href: string; label: string };
   related: LinkTarget[];
   faqs: FaqItem[];
   faqTitle: string;
@@ -63,6 +67,7 @@ export default function ArticlePage(p: Props) {
         subtitle={p.answer}
         crumbs={p.crumbs}
         facts={p.facts}
+        action={p.heroAction}
       />
 
       <Section tone="white">
@@ -81,16 +86,22 @@ export default function ArticlePage(p: Props) {
         </Section>
       ))}
 
-      <Section tone={p.sections.length % 2 === 0 ? "soft" : "white"}>
-        <h2 className="max-w-[720px] text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-4">
-          {p.cta.title}
-        </h2>
-        <RevenueNote lead={p.cta.note} className="mb-8" />
-        <InlineLeadForm
-          title={p.cta.formTitle}
-          subtitle={p.cta.formSubtitle}
-          defaultService={p.cta.audience ?? "urban-renewal"}
-        />
+      {p.closing}
+
+      <Section tone={p.sections.length % 2 === 0 || p.closing ? "soft" : "white"}>
+        {p.cta && (
+          <>
+            <h2 className="max-w-[720px] text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-4">
+              {p.cta.title}
+            </h2>
+            <RevenueNote lead={p.cta.note} className="mb-8" />
+            <InlineLeadForm
+              title={p.cta.formTitle}
+              subtitle={p.cta.formSubtitle}
+              defaultService={p.cta.audience ?? "urban-renewal"}
+            />
+          </>
+        )}
         <TrustBlock publishedDate={p.published} modifiedDate={p.modified} source={p.source} />
       </Section>
 
