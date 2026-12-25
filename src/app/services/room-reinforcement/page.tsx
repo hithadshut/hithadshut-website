@@ -150,7 +150,7 @@ export default function Page() {
           המסלול מאושר על ידי פיקוד העורף <strong>רק כאשר אי אפשר לבנות ממ״ד תקני</strong>{" "}
           (מסיבות של גודל החלקה, מבנה הבניין או מגבלות עירוניות). עלות טיפוסית:{" "}
           <strong>120,000-150,000 ₪ + מע״מ</strong>, זמן ביצוע 2-4 שבועות. ההגנה נמוכה
-          מממ״ד תקני (תקן 4422), אך גבוהה משמעותית מחדר רגיל. נדרש{" "}
+          מממ״ד תקני, אך גבוהה משמעותית מחדר רגיל. נדרש{" "}
           <Link href="/guides/home-front-command-approval" className="font-bold underline underline-offset-4">
             אישור פיקוד העורף
           </Link>{" "}
@@ -198,7 +198,7 @@ export default function Page() {
                   <tr className="border-t border-[var(--color-border)]">
                     <td className="px-4 py-3 font-bold text-[var(--color-ink)]">רמת הגנה</td>
                     <td className="px-4 py-3">בינונית–גבוהה</td>
-                    <td className="px-4 py-3">מקסימלית (תקן 4422)</td>
+                    <td className="px-4 py-3">מקסימלית</td>
                   </tr>
                   <tr className="border-t border-[var(--color-border)] bg-[var(--color-soft)]/40">
                     <td className="px-4 py-3 font-bold text-[var(--color-ink)]">מתי מאושר</td>
@@ -213,7 +213,7 @@ export default function Page() {
                   <tr className="border-t border-[var(--color-border)] bg-[var(--color-soft)]/40">
                     <td className="px-4 py-3 font-bold text-[var(--color-ink)]">תקן</td>
                     <td className="px-4 py-3">אישור פקע״ר ספציפי</td>
-                    <td className="px-4 py-3">תקן 4422</td>
+                    <td className="px-4 py-3">דרישות פקע״ר לממ״ד, דלת וחלון לפי ת״י 4422</td>
                   </tr>
                 </tbody>
               </table>
@@ -248,7 +248,7 @@ export default function Page() {
                 <p className="text-sm text-[var(--color-ink)] leading-relaxed">
                   אם פיקוד העורף הסכים שאי אפשר לבנות ממ״ד תקני, שיפור מיגון יכול להיות
                   הפתרון הטוב ביותר. אבל הוא <strong>לא נותן את אותה רמת הגנה</strong>{" "}
-                  כמו ממ״ד לפי תקן 4422, ובעיקר אינו כולל מערכת סינון אב״כ תקנית. בכל
+                  כמו ממ״ד תקני, ובעיקר אינו כולל מערכת סינון אב״כ תקנית. בכל
                   מצב, זו החלטה שצריכה לקבל אישור הנדסי וביטחוני בכתב לפני התחלה.
                 </p>
               </article>

@@ -15,7 +15,7 @@ import { articleJsonLd } from "@/lib/schema";
 import { PRICING, formatPriceRange } from "@/lib/data/pricing";
 
 const PATH = "/guides/migun-solutions";
-const TITLE = "פתרונות מיגון 2026: ממ״ד, מיגונית, מקלט או שיפור מיגון";
+const TITLE = "פתרונות מיגון: ממ״ד, שיפור מיגון, מקלט או מיגונית";
 const DESCRIPTION =
   "ארבעה פתרונות מיגון קיימים בישראל: ממ״ד תקני, שיפור מיגון לחדר קיים, מיגונית ומקלט משותף. מי מאשר כל אחד, למי הוא מיועד, וטווח ההשקעה. מדריך החלטה 2026.";
 const DATE_PUBLISHED = "2026-07-13";

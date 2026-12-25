@@ -30,7 +30,7 @@ export type PriceRange = {
 };
 
 export const PRICING = {
-  /** Standard cast-in-place mamad per Pikud Haoref code 4422. */
+  /** Standard cast-in-place mamad per the Home Front Command requirements. */
   mamadStandard: {
     min: 160_000,
     max: 220_000,

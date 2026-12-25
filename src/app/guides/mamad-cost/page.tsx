@@ -13,6 +13,7 @@ import Byline from "@/components/Byline";
 import TableOfContents from "@/components/TableOfContents";
 import RelatedArticles from "@/components/RelatedArticles";
 import KeyStats from "@/components/KeyStats";
+import { PRICING } from "@/lib/data/pricing";
 import { buildMetadata } from "@/lib/metadata";
 import {
   articleJsonLd,
@@ -42,9 +43,9 @@ const TOC_ITEMS = [
 ];
 
 const PATH = "/guides/mamad-cost";
-const TITLE = "מחיר ממ״ד 2026: 120,000-200,000 ש״ח לפי 4 תרחישי בנייה";
-const DESCRIPTION =
-  "ממ״ד תקני בית פרטי: 160,000-220,000 ש״ח. ממ״ד יביל unit-only: 90,000-130,000. יביל all-in: 180,000-250,000. שיפור מיגון: 120,000-150,000. בצפון עד 132,000 ש״ח סבסוד מדינה. פירוט לפי תרחיש.";
+const MAMAD_PRICE = `${PRICING.mamadStandard.min.toLocaleString("en-US")} עד ${PRICING.mamadStandard.max.toLocaleString("en-US")} ₪`;
+const TITLE = `מחיר ממ״ד 2026: ${MAMAD_PRICE} לבית פרטי`;
+const DESCRIPTION = `מחיר ממ״ד תקני בבית פרטי: ${MAMAD_PRICE} לפני מע״מ. טווחים לממ״ד יביל ולשיפור מיגון, מה נכנס למחיר, ומה מייקר אותו לפי אזור וגישה.`;
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -190,7 +191,7 @@ export default function Page() {
                 הצעות מחיר זולות במיוחד (30,000-80,000 ₪) ל&ldquo;מיגונית&rdquo; כפתרון
                 לבית פרטי במרכז הארץ הן מצג שגוי מבחינה מקצועית. <strong>מיגונית</strong>{" "}
                 מאושרת על ידי פיקוד העורף בעיקר לאזורי גבול ולמרחב הציבורי, לא כפתרון
-                לבית פרטי. הפתרון הנכון: ממ״ד תקני (תקן 4422) או{" "}
+                לבית פרטי. הפתרון הנכון: ממ״ד תקני לפי דרישות פיקוד העורף, או{" "}
                 <Link
                   href="/services/room-reinforcement"
                   className="font-bold text-red-900 underline underline-offset-4"

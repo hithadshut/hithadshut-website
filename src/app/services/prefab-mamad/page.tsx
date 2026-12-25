@@ -160,7 +160,7 @@ export default function Page() {
                 ממ״ד יביל מול ממ״ד קונבנציונלי: השוואה ישירה
               </h2>
               <p className="text-[var(--color-muted)] leading-relaxed">
-                שני המסלולים תקניים לפי תקן 4422 ושניהם דורשים אישור פיקוד העורף
+                בשני המסלולים צריך לעמוד בדרישות פיקוד העורף ולקבל אישור
                 לכתובת. ההבדל הוא בעלויות, בלוחות הזמנים ובדרישות הנגישות לאתר.
               </p>
             </div>
@@ -198,9 +198,9 @@ export default function Page() {
                     <td className="px-4 py-3">גישה רגילה לרכב</td>
                   </tr>
                   <tr className="border-t border-[var(--color-border)]">
-                    <td className="px-4 py-3 font-bold text-[var(--color-ink)]">תקן</td>
-                    <td className="px-4 py-3">4422</td>
-                    <td className="px-4 py-3">4422</td>
+                    <td className="px-4 py-3 font-bold text-[var(--color-ink)]">תקן לדלת ולחלון</td>
+                    <td className="px-4 py-3">ת״י 4422</td>
+                    <td className="px-4 py-3">ת״י 4422</td>
                   </tr>
                   <tr className="border-t border-[var(--color-border)] bg-[var(--color-soft)]/40">
                     <td className="px-4 py-3 font-bold text-[var(--color-ink)]">אישור פקע״ר</td>
