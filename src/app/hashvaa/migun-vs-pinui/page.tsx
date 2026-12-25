@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
@@ -58,7 +59,7 @@ const faqs = [
   },
   {
     q: "מה עם בניין שאינו במתחם של 24 יחידות?",
-    a: "בניין יחיד או 2-3 בניינים שלא מהווים מתחם, אינו עומד בדרישת הסף לפינוי בינוי. הפתרונות במצב זה: שיפור מיגון לדירה הספציפית, חלופת שקד לבניין כולו (במידה ויש 80% הסכמה), או ממ״ד יביל. למידע על חלופת שקד ראו את המדריך על חלופת שקד. ההחלטה תלויה במורכבות הבניין ובתקציב הזמין.",
+    a: "מתחת ל-24 דירות קיימות אין פינוי בינוי. נשארות שלוש אפשרויות: שיפור מיגון לדירה אחת, ממ״ד יביל אם יש מקום ואישור פיקוד העורף, או חלופת שקד לבניין כולו. בחלופת שקד, תביעה נגד בעל דירה שמסרב דורשת בעלים של שני שלישים מהדירות ומהרכוש המשותף.",
   },
 ];
 
@@ -246,7 +247,7 @@ export default function Page() {
               לדיירים מבוגרים (70+) ההחלטה מורכבת יותר. אופק הזמן של פינוי בינוי הוא 7-12 שנים, מה שעלול להיות זמן רב מדי לדייר בן 75 ומעלה. שני שיקולים נוגדים:
             </p>
             <p>
-              <strong className="text-[var(--color-primary)]">שיקול לטובת פינוי בינוי לקשישים:</strong> זכויות גיל מבטיחות חלופות חובה (דיור מוגן, דירה חלופית, שתי דירות). דיירים בני 75+ זכאים לכל החלופות. דייר שבוחר בדיור מוגן או דירה חלופית מקבל את התמורה תוך כמה שנים, לא בסיום הפרויקט. למידע מקיף ראו את המדריך על{" "}
+              <strong className="text-[var(--color-primary)]">שיקול לטובת פינוי בינוי לקשישים:</strong> מגיל 70 היזם חייב להציע חלופה נוספת לדירת התמורה, ומגיל 75 בחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה. מי שבוחר בחלופה כזאת לא מחכה לסוף הבנייה. למידע מקיף ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/kshishim"
                 className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
@@ -335,9 +336,9 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               מתלבטים בין שיפור מיגון לפינוי בינוי? בדקו את המצב הספציפי.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו חברת בנייה שמבצעת שיפור מיגון, ומלווים דיירים בפרויקטי פינוי בינוי. כשאנחנו מלווים, אנחנו עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6"
+              lead="נבדוק אם הבניין מתאים לפינוי בינוי או שעדיף לשפר מיגון בדירה."
+            />
           </div>
           <InlineLeadForm
             title="שיפור מיגון או פינוי בינוי: בואו נדבר"

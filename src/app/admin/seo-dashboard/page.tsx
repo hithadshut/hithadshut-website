@@ -29,7 +29,7 @@ const TIER_1_PAGES = [
   { url: "/compare/katlan-rashum-vs-hafer", label: "קבלן רשום מול חאפר" },
   { url: "/pinui-binui", label: "פינוי בינוי" },
   { url: "/pinui-binui/kshishim", label: "זכויות קשישים בפינוי בינוי" },
-  { url: "/tama-38/pkia-2026", label: "תמ״א 38 פוקעת 2026" },
+  { url: "/tama-38/pkia-2026", label: "תמ״א 38 פקעה" },
   { url: "/chalufat-shaked", label: "חלופת שקד" },
 ];
 

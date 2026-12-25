@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
@@ -211,7 +212,7 @@ export default function Page() {
         <Reveal>
           <ContentSection id="zechuyot-gil-yorshim" title="זכויות גיל ויורשים: ההגנה הכפולה">
             <p>
-              דיירים בני 70+ זכאים להגנות מיוחדות בפינוי בינוי: דירת תמורה ולחלופה אחת מתוך שלוש (דיור מוגן, דירה חלופית, שתי דירות). דיירים בני 75+ זכאים לכל החלופות. הזכויות אינן ניתנות לוויתור.
+              מגיל 70 היזם חייב להציע חלופה אחת לפחות מלבד דירת התמורה. מגיל 75 הוא חייב להציע בחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה.
             </p>
             <p>
               השאלה: האם זכויות הגיל עוברות ליורשים אחרי פטירת המוריש? התשובה תלויה בהסכם. אם בהסכם יש סעיף יורשים שמפרט שזכויות הגיל עוברות, הן עוברות. אם הסעיף חסר, הזכויות פוקעות עם הפטירה, והיורשים מקבלים רק את דירת התמורה הסטנדרטית.
@@ -314,9 +315,9 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               ירשתם דירה במתחם פינוי בינוי? בדקו את הזכויות.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים משפחות ויורשים בהתחדשות עירונית. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6"
+              lead="אנחנו עוברים עם היורשים על ההסכם ועל מה שנרשם בטאבו."
+            />
           </div>
           <InlineLeadForm
             title="זכויות יורשים: בואו נדבר"

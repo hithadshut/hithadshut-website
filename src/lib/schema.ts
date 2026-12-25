@@ -47,9 +47,13 @@ export function organizationJsonLd() {
     priceRange: "₪₪₪",
     foundingDate: "2024",
     serviceType: [
+      "פינוי בינוי",
+      "התחדשות עירונית",
+      "חלופת שקד",
+      "תיווך בין נציגויות דיירים ליזמים",
+      "תיווך במכירת דירות ונכסים",
       "בניית ממ״ד",
       "מיגון חדר קיים",
-      "מיגונית",
       "ממ״ד מוכן",
       "בנייה פרטית",
       "שיפוצים",
@@ -61,13 +65,14 @@ export function organizationJsonLd() {
     areaServed: { "@type": "Country", name: "IL" },
     address: { "@type": "PostalAddress", addressCountry: "IL" },
     knowsAbout: [
+      "פינוי בינוי",
+      "התחדשות עירונית",
+      "חלופת שקד",
       "בניית ממ״ד",
       "מיגון חדר קיים",
-      "מיגונית",
       "ממ״ד מוכן",
       "אישורי פיקוד העורף",
       "תקן פיקוד העורף 4422",
-      "מסלול פטור מהיתר",
       "בדיקות אטימות",
       "בנייה פרטית",
       "שיפוצים",
@@ -89,11 +94,6 @@ export function websiteJsonLd() {
     url: site.url,
     inLanguage: "he-IL",
     publisher: { "@id": `${site.url}/#organization` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${site.url}/?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -125,43 +125,6 @@ export function localBusinessJsonLd() {
         closes: "13:00",
       },
     ],
-  };
-}
-
-/**
- * Person schema for /about/ofek-mazor. Mirrors only facts already visible
- * on that page: role, company, license number, direct phone. No claims
- * beyond what's rendered (see hard rule: schema must match visible content).
- */
-export function ofekPersonJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": ["Person", "RealEstateAgent"],
-    "@id": `${site.url}/about/ofek-mazor/#person`,
-    name: "אופק מזור",
-    jobTitle: "מנכ״ל ומייסד",
-    worksFor: { "@id": `${site.url}/#organization` },
-    url: `${site.url}/about/ofek-mazor`,
-    image: `${site.url}/ofek-mazor.jpg`,
-    telephone: "+972546712130",
-    email: site.email,
-    identifier: {
-      "@type": "PropertyValue",
-      name: "רישיון תיווך מקרקעין",
-      value: "3246290",
-    },
-    areaServed: { "@type": "Country", name: "IL" },
-  };
-}
-
-export function ofekImageJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ImageObject",
-    "@id": `${site.url}/about/ofek-mazor/#image`,
-    contentUrl: `${site.url}/ofek-mazor.jpg`,
-    url: `${site.url}/ofek-mazor.jpg`,
-    caption: "אופק מזור, מנכ״ל ומייסד התחדשות בינוי ויזמות",
   };
 }
 

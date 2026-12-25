@@ -12,6 +12,8 @@
   --color-accent: #C8A97E;
   --color-accent-dark: #A8874F;
   --color-accent-light: #E2CBA3;
+  /* Gold for text on light backgrounds: 6.06:1 on white. */
+  --color-accent-text: #7A5E2E;
 
   /* Neutrals */
   --color-ink: #111827;

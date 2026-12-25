@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RevenueNote from "@/components/RevenueNote";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
@@ -114,7 +115,7 @@ const CATEGORIES: {
         href: "/madrichim/sof-tama-38-ma-laasot",
         title: "סוף תמ״א 38: מה לעשות עכשיו",
         description:
-          "תמ״א 38 פוקעת במאי 2026. מה דייר בפרויקט פעיל צריך לעשות, ומה האלטרנטיבות לבניין שלא הספיק.",
+          "תמ״א 38 פקעה. מה עושים עם הסכם חתום בלי היתר, ומה פתוח היום לבניין שלא הספיק.",
       },
       {
         href: "/madrichim/matey-shipur-migun-adif",
@@ -216,9 +217,13 @@ export default function MadrichimHub() {
         </Section>
       ))}
 
+      <Section tone="white">
+        <RevenueNote />
+      </Section>
+
       {/* CTA */}
       <InlineLeadForm
-        title="רוצים ליווי אישי בתהליך?"
+        title="יש לכם שאלה על הבניין שלכם?"
         subtitle="השאירו פרטים ונחזור אליכם תוך שעות."
       />
 

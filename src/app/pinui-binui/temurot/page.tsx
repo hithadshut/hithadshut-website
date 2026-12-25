@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import AnswerBlock from "@/components/AnswerBlock";
@@ -139,8 +140,8 @@ export default function Page() {
           <>
             תמורה סטנדרטית בפינוי בינוי במרכז הארץ ב-2026: דירה חדשה גדולה ב-15 עד 35 מ״ר מהדירה
             הישנה (תוספת ממוצעת 25 מ״ר), חניה תת-קרקעית, מחסן, ולעיתים פיצוי כספי משלים. היזם משלם
-            שכר דירה לכל תקופת הביניים, והדייר אינו משלם על התמורה. בהתחדשות בינוי ויזמות מלווים
-            דיירים בהערכת ההצעה, בשבילם ולא בשביל היזם.
+            שכר דירה לכל תקופת הביניים, והדייר אינו משלם על התמורה. אלה הערכות שוק. מה שמחייב הוא
+            מה שכתוב בהסכם שלכם.
           </>
         }
         faqs={[
@@ -309,7 +310,7 @@ export default function Page() {
             <p className="text-sm text-[var(--color-muted)]">
               למידע משלים על תמורות לדיירים זמין גם ב
               <a
-                href="https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A0%D7%95%D7%99_%D7%91%D7%99%D7%A0%D7%95%D7%99"
+                href="https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A0%D7%95%D7%99-%D7%91%D7%99%D7%A0%D7%95%D7%99"
                 target="_blank"
                 rel="noopener nofollow"
                 className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
@@ -489,9 +490,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               קיבלתם הצעה ליזם פינוי בינוי? בדקו אם היא הוגנת.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים נציגויות דיירים ובוחנים הצעות יזמים מבחינה מקצועית: מ״ר בפועל, חניה, מחסן, פיצוי כספי, וסעיפים שמרבים להחליק. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6" />
           </div>
           <InlineLeadForm
             title="פינוי בינוי: בדקו אם ההצעה שלכם הוגנת"

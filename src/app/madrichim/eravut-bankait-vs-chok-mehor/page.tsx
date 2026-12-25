@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
@@ -320,9 +321,9 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               ההצעה כוללת ערבויות? בדקו את הנוסח לפני חתימה.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים דיירים בבחינת ערבויות. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6"
+              lead="אנחנו עוברים איתכם על הערבויות ומראים מה כתוב בהן ומה חסר."
+            />
           </div>
           <InlineLeadForm
             title="ערבויות בפינוי בינוי: בואו נדבר"

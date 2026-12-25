@@ -8,45 +8,40 @@ type Props = {
   id?: string;
 };
 
+const link =
+  "font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]";
+
 /**
- * Visible "who is the buyer" block, per the named-entity AEO decision
- * (2026-07-28): the entity name must appear in visible on-page content
- * before it appears in any schema. Reads site.legalName so the name is
- * never hardcoded per-page (avoids BIDI-corruption risk in RTL text).
+ * Who is on the other side of the deal: direct purchase or brokerage, told in
+ * advance per deal (owner decision 2026-12-25, text V1 on /about).
  */
 export default function AboutBuyer({ variant = "full", id = "al-haroche" }: Props) {
-  if (variant === "compact") {
-    return (
-      <ContentSection id={id} title="על הרוכש" level={3}>
-        <p>
-          הרכישה מבוצעת ישירות על ידי {site.legalName}, עם כיסוי רישיון תיווך מקרקעין כרקע
-          מקצועי בלבד, לא כשירות תיווך: אין רישום נכסים למכירה ואין ייצוג מוכרים מול קונים
-          אחרים. פרטים נוספים במדריך{" "}
-          <Link
-            href="/mechira"
-            className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
-          >
-            מכירת בניין, נחלה או קרקע
-          </Link>
-          .
-        </p>
-      </ContentSection>
-    );
-  }
-
+  const compact = variant === "compact";
   return (
-    <ContentSection id={id} title="על הרוכש: מי עומד מאחורי הרכישה הישירה">
+    <ContentSection
+      id={id}
+      title={compact ? "מי הצד השני בעסקה" : "מי קונה, ומי משלם לנו"}
+      level={compact ? 3 : undefined}
+    >
       <p>
-        {site.legalName} רוכשת בניינים שלמים, נחלות וקרקעות עם היתר בנייה במסלול ישיר מול
-        הבעלים, בפריסה ארצית. החברה עובדת עם כיסוי רישיון תיווך מקרקעין כרקע מקצועי, כמפורט ב
-        <Link
-          href="/about"
-          className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
-        >
-          אודות החברה
+        {site.legalName} עובדת בשתי דרכים. ברכישה ישירה אנחנו הקונים, אין עמלה, ואנחנו הצד השני
+        בעסקה. בתיווך הנכס נמכר דרכנו לקונה אחר, והעמלה נקבעת בהסכם כתוב לפני שמתחילים. בכל פנייה
+        נגיד מראש ובכתב איזו דרך חלה עליכם.
+      </p>
+      <p>
+        בשני המקרים כדאי שעורך דין ושמאי מטעמכם יבדקו את המחיר. הפירוט המלא:{" "}
+        <Link href="/about#eich-anachnu-marvichim" className={link}>
+          איך אנחנו מרוויחים
         </Link>
-        , אך אינה פועלת כמשרד תיווך: אין רישום נכסים למכירה ואין ייצוג מוכרים מול קונים אחרים.
-        הגישה היא רכישה ישירה מהבעלים אל הרוכש, בלי צד שלישי שמתווך בין הצדדים.
+        {compact && (
+          <>
+            , וכל המסלולים בעמוד{" "}
+            <Link href="/mechira" className={link}>
+              מכירת בניין, נחלה או קרקע
+            </Link>
+          </>
+        )}
+        .
       </p>
     </ContentSection>
   );

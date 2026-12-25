@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import AnswerBlock from "@/components/AnswerBlock";
@@ -138,8 +139,8 @@ export default function Page() {
           <>
             ערבויות בפינוי בינוי הן הביטחון הבנקאי של הדיירים מול היזם. הערבות המרכזית היא ערבות חוק
             מכר על דירת התמורה, לצד ערבויות בנקאיות לשלבי הבנייה, ערבות שכר דירה לתקופת הביניים וערבות
-            מסירה. הסכם בלי ערבויות תקניות חושף את הדיירים לאובדן הדירה בכשל יזם. בהתחדשות בינוי ויזמות
-            מלווים דיירים בבדיקת הערבויות, בשבילם ולא בשביל היזם.
+            מסירה. הסכם בלי ערבויות מתאימות חושף את הדיירים לאובדן הדירה אם היזם קורס, והחוק מכיר בזה
+            כסיבה סבירה לא לחתום.
           </>
         }
         faqs={[
@@ -413,13 +414,13 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               ההצעה של היזם הגיעה? בדקו את הערבויות לפני שאתם חותמים.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים נציגויות דיירים ובוחנים ערבויות מבחינה מקצועית, סעיף-סעיף. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6"
+              lead="אנחנו עוברים איתכם על הערבויות ומראים מה כתוב בהן ומה חסר."
+            />
           </div>
           <InlineLeadForm
             title="ערבויות בפינוי בינוי: בואו נדבר"
-            subtitle="השאירו שם וטלפון. נעבור על הערבויות בהסכם שלכם בליווי מקצועי."
+            subtitle="השאירו שם וטלפון. נחזור אליכם ונעבור על הערבויות שבהסכם."
             defaultService="urban-renewal"
           />
         </Reveal>

@@ -1,319 +1,172 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import PageHero from "@/components/PageHero";
-import Section from "@/components/Section";
-import ContentSection from "@/components/ContentSection";
-import ComparisonTable from "@/components/ComparisonTable";
-import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
-import RelatedLinks from "@/components/RelatedLinks";
-import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
-import TrustBlock from "@/components/TrustBlock";
-import Byline from "@/components/Byline";
-import Reveal from "@/components/Reveal";
+import ArticlePage from "@/components/ArticlePage";
+import Bullets from "@/components/Bullets";
+import SourceNote from "@/components/SourceNote";
+import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
+import { SOURCES } from "@/lib/sources";
 
 const PATH = "/madrichim/sof-tama-38-ma-laasot";
-const TITLE = "סוף תמ״א 38: מה דייר צריך לעשות עכשיו | התחדשות";
 const DESCRIPTION =
-  "תמ״א 38 פוקעת מאי 2026. מאמר מנחה לבעלי דירות בפרויקטים פעילים: לוח זמנים, מטריצת אלטרנטיבות, פעולות מומלצות לכל סטטוס פרויקט.";
-const PUBLISHED_DATE = "2026-05-04";
-const MODIFIED_DATE = "2026-05-04";
+  "תמ״א 38 פקעה והפרויקט שלכם לא התחיל? תוכנית עבודה לנציגות ל-60 יום: מה לבדוק בעירייה, מה לדרוש מהיזם, מתי לבטל הסכם ואיך בוחרים מסלול חדש.";
 
 export const metadata: Metadata = buildMetadata({
-  title: TITLE,
+  title: "תמ״א 38 נגמרה: תוכנית עבודה לנציגות ל-60 יום",
   description: DESCRIPTION,
   path: PATH,
 });
 
 const faqs = [
   {
-    q: "מה התאריך המדויק לפוקעת תמ״א 38?",
-    a: "מאי 2026 ברוב הארץ. תאריך מדויק תלוי במחוז ובוועדה המקומית. בחלק מהמחוזות הפוקעה הקדימה (קצת לפני מאי 2026), בחלק היא דחתה (קצת אחרי). הוועדה המקומית בעיר שלכם יודעת את התאריך המדויק. עיון נוסף זמין באתר משרד הפנים והרשות הממשלתית להתחדשות עירונית.",
+    q: "מי צריך לפעול עכשיו?",
+    a: "נציגות של בניין שחתם עם יזם ואין לו היתר. מי שיש לו היתר בתוקף ממשיך, ומי שלא חתם על כלום יכול להתחיל בדיקה בלי לחץ. ההסכמים בלי בקשה להיתר הם המקרה שבו חודשים של המתנה עולים לכם בזמן ובכוח מיקוח.",
   },
   {
-    q: "מה קורה לפרויקט שיש לו רק הסכם בלי היתר?",
-    a: "מצב סיכון. אם הוצאת היתר עד מאי 2026 לא ריאלית, יש שלוש אפשרויות: למהר ולקדם הליך רישוי בלוח זמנים אגרסיבי, לעבור למסלול חלופי כמו חלופת שקד או פינוי בינוי, או לבטל את ההסכם. ייעוץ עם עורך דין מקרקעין הוא הכרחי. בדיקת ההסכם מבחינת סעיפי שינוי רגולטורי וביטול תקבע את האפשרויות.",
+    q: "היזם לא עונה. מה עושים?",
+    a: "שולחים מכתב דרך עורך הדין עם רשימת מסמכים ומועד לתשובה, למשל 14 יום. שמרו אישור מסירה. אם אין תשובה, עורך הדין בודק לפי ההסכם אם זו הפרה ואיך מבטלים. אל תחתמו עם יזם אחר לפני שההסכם הקודם הסתיים כמו שצריך.",
   },
   {
-    q: "פרויקט עם היתר תקף ממשיך אחרי מאי 2026?",
-    a: "כן. היתר בנייה שהוצא לפני הפוקעה תקף לתקופה שמופיעה בו, בדרך כלל 3 שנים. ניתן להאריך את תוקף ההיתר. הפוקעה של תמ״א 38 לא משפיעה על פרויקטים שכבר קיבלו היתר. ההסכם, הערבויות, וזכויות הדיירים נשמרים לפי התנאים המקוריים.",
+    q: "חלק מהשכנים רוצים לוותר על כל העניין. זה בסדר?",
+    a: "כן. אין חובה להיכנס לפרויקט. כדאי להפריד בין שתי החלטות: אם מסיימים את ההסכם הישן, ואם מתחילים מסלול חדש. את הראשונה כדאי לקבל בכל מקרה, כי הסכם פתוח והערת אזהרה יכולים להקשות על מכירת דירה.",
   },
   {
-    q: "האם מומלץ לעבור לחלופת שקד עוד עכשיו?",
-    a: "תלוי במצב. אם יש סיכוי טוב להוציא היתר תמ״א 38 לפני מאי 2026 בתנאים הקיימים, כדאי להמשיך. אם הוצאת היתר אינה ריאלית, מעבר מוקדם לחלופת שקד מקטין את הסיכון של פוקעת ההסכם. המעבר דורש חתימה מחודשת על הסכם, אך התנאים החדשים בדרך כלל טובים יותר (זכויות בנייה גמישות יותר).",
+    q: "כמה עולה לבטל הסכם תמ״א 38?",
+    a: "תלוי בסיבה. אם היזם פספס את המועדים שקבועים בחוק החיזוק ורוב בעלי הדירות החליטו באסיפה לאפשר ביטול, היזם זכאי רק לתשלום שנקבע בתקנות. ביטול מסיבה אחרת תלוי בנוסח ההסכם, ויכול לכלול החזר הוצאות. בקשו מעורך הדין לסמן את הסעיף ולהסביר בעמוד אחד מה הסיכון, לפני האסיפה.",
   },
   {
-    q: "מה אם דייר אחד מתנגד למעבר לחלופת שקד?",
-    a: "המעבר מתמ״א 38/2 לחלופת שקד דורש את אותו רוב 80%. אם 80% הסכימו לתמ״א 38/2, סביר שהם יסכימו גם לחלופת שקד. דייר מסרב יחיד לא עוצר את הפרויקט אם הרוב קיים. יחד עם זאת, התדיינות עמו יקרה ומעכבת. שיחה ישירה עם הסרבן והבנת הסיבה לעיתים מסירה את ההתנגדות.",
-  },
-  {
-    q: "מה לבדוק בסעיף ההסכם לגבי שינוי רגולטורי?",
-    a: "חלק מההסכמים כוללים סעיף שמטפל בשינוי רגולטורי, כולל פוקעה. הסעיף עשוי לקבוע: האם הדיירים זכאים לפיצוי במקרה של פוקעה ללא היתר, מה הזכויות במעבר למסלול חלופי, ומי נושא בעלויות נוספות. עורך דין מקרקעין יבחן את הסעיף הספציפי בהסכם ויפרש את ההשלכות.",
-  },
-  {
-    q: "האם יש שירות לליווי בתקופת המעבר?",
-    a: "כן. חברות בנייה (כמו אנחנו) ומשרדי עורכי דין מתמחים בליווי דיירים בתקופת המעבר מתמ״א 38 לחלופת שקד או פינוי בינוי. השירות כולל בדיקת סטטוס הסכמים פעילים, ניתוח אפשרויות, וניהול מו&ldquo;מ עם היזם הנוכחי או יזמים חלופיים. ייעוץ ראשוני בדרך כלל ללא עלות.",
-  },
-  {
-    q: "כמה זמן נשאר עד הפוקעה?",
-    a: "הפוקעה במאי 2026. נכון ל-2026-05-04, נשארים פחות משבועיים בלבד עד הפוקעה הרשמית. למרבית הפרויקטים שלא קיבלו היתר עדיין, ההזדמנות עוברת. נדרשת התייחסות דחופה: בדיקת סטטוס מיידית, ייעוץ משפטי תוך ימים, והחלטה על מסלול חלופי.",
+    q: "אפשר למכור דירה כשיש הסכם תמ״א 38 ישן?",
+    a: "אפשר, אבל הקונה והבנק שלו ישאלו עליו. צריך להראות את ההסכם, את הסטטוס בעירייה ואת ההערות שבנסח הטאבו. אם ההסכם כבר לא רלוונטי, ביטול ומחיקה של ההערה לפני המכירה מקצרים את הדרך.",
   },
 ];
 
 export default function Page() {
   return (
-    <>
-      <SchemaArticle
-        headline="סוף תמ״א 38: מה דייר צריך לעשות עכשיו"
-        description={DESCRIPTION}
-        canonical={PATH}
-        datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
-        dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
-        lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "מדריכים", url: "/madrichim" },
-          { name: "סוף תמ״א 38", url: PATH },
-        ]}
-      />
-
-      <PageHero
-        eyebrow="מדריך · התחדשות עירונית"
-        title="סוף תמ״א 38: מה דייר צריך לעשות עכשיו"
-        subtitle="מאמר מנחה 2026: לוח זמנים מפורט של הפוקעה, מטריצת אלטרנטיבות לכל מצב פרויקט, ופעולות מומלצות לבעלי דירות."
-        crumbs={[
-          { name: "מדריכים", href: "/madrichim" },
-          { name: "סוף תמ״א 38", href: PATH },
-        ]}
-      />
-
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="mb-5">
-              <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
-            </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
-              תמ״א 38 פוקעת רשמית במאי 2026 ברוב הארץ. בעלי דירות בפרויקטים פעילים נמצאים בנקודת זמן קריטית. פרויקטים עם היתר ממשיכים לפי התוכנית המקורית. פרויקטים בלי היתר עומדים בפני מטריצת אלטרנטיבות מורכבת. מאמר זה מספק מפת דרכים מעשית לבעלי דירות: לוח זמנים מפורט, מטריצת אפשרויות לכל סטטוס פרויקט, ופעולות מומלצות. למידע מקיף על הפוקעה ראו את המדריך על{" "}
-              <Link
-                href="/tama-38/pkia-2026"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
-              >
-                תמ״א 38 פוקעת
-              </Link>
-              .
-            </p>
-          </div>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="luach-zmanim" title="לוח זמנים של הפוקעה">
-            <p>
-              שש נקודות זמן קריטיות שכדאי להכניס ליומן. כל נקודה דורשת פעולה ספציפית.
-            </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">עכשיו עד דצמבר 2025.</strong> חלון להגשת בקשות חדשות לתמ״א 38. מי שמתחיל עכשיו צריך לעבוד בלוח זמנים אגרסיבי.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">ינואר 2026.</strong> חלון אחרון להגשת בקשות חדשות. אחרי תאריך זה, רוב הוועדות לא יקבלו בקשות חדשות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">פברואר-אפריל 2026.</strong> תקופת מעבר. הוועדות מסיימות לטפל בבקשות פתוחות. בקשות חדשות לא מתקבלות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מאי 2026.</strong> פוקעה רשמית. אין יותר תמ״א 38 חדשה. רק פרויקטים עם היתר ממשיכים.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">יוני-דצמבר 2026.</strong> תקופת התאקלמות לחלופת שקד. עלייה משמעותית בפרויקטים חדשים תחת המסגרת העדכנית.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">2027 ואילך.</strong> חלופת שקד היא המסלול הסטנדרטי לבניין יחיד. פינוי בינוי למתחמים. תמ״א 38 רק בפרויקטים פעילים עם היתר תקף.
-              </li>
-            </ol>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="matritzat-status" title="מטריצת סטטוס פרויקט">
-            <p>
-              לכל סטטוס פרויקט יש מטריצת פעולות שונה. זיהוי הסטטוס המדויק הוא הצעד הראשון.
-            </p>
-          </ContentSection>
-
-          <div className="mt-8 max-w-5xl">
-            <ComparisonTable
-              caption="מטריצת פעולות לפי סטטוס פרויקט תמ״א 38"
-              columns={[
-                { key: "status", header: "סיכון" },
-                { key: "peulah", header: "פעולה מומלצת" },
+    <ArticlePage
+      path={PATH}
+      description={DESCRIPTION}
+      eyebrow="מדריך לנציגות"
+      h1="תמ״א 38 נגמרה: תוכנית עבודה לנציגות ל-60 יום"
+      answer="שבועיים לבדוק מה הוגש, שבועיים לדרוש תשובות מהיזם, וחודש להחליט על מסלול."
+      facts={[
+        { value: "ימים 1 עד 14", label: "בודקים בעירייה מה הוגש ומתי" },
+        { value: "ימים 15 עד 30", label: "דורשים מהיזם מסמכים בכתב" },
+        { value: "ימים 31 עד 60", label: "מחליטים: לעבור מסלול, לבטל או לחכות" },
+      ]}
+      crumbs={[
+        { name: "מדריכים", href: "/madrichim" },
+        { name: "סוף תמ״א 38", href: PATH },
+      ]}
+      published="2026-05-04"
+      modified="2026-12-25"
+      intro={
+        <>
+          <p>
+            המדריך הזה מיועד לנציגות של בניין שחתם על הסכם תמ״א 38 ואין לו היתר. התוכנית פקעה
+            ב-29.8.2024 ברוב הארץ, וב-18.5.2026 בערים שקיבלו ארכה. מי שהגיש בקשה בזמן ממשיך. מי
+            שלא, צריך לבחור מסלול חדש או לסיים את ההסכם. 60 יום מספיקים כדי לדעת באיזה צד אתם. את
+            הרקע ואת התאריכים תמצאו בעמוד{" "}
+            <TextLink href="/tama-38/pkia-2026">פקיעת תמ״א 38</TextLink>, וכאן נמצאת רשימת המשימות.
+          </p>
+          <SourceNote sources={[SOURCES.tamaExpiry]} />
+        </>
+      }
+      sections={[
+        {
+          id: "shvuaim-rishonim",
+          title: "ימים 1 עד 14: מבררים עובדות",
+          body: (
+            <>
+              <p>אדם אחד מהנציגות אחראי לכל משימה, ורושם תאריך ושם של מי שענה.</p>
+              <Bullets
+                ordered
+                items={[
+                  { title: "תיק בניין.", body: "מורידים מאתר הוועדה המקומית את ההיתר המקורי ואת כל הבקשות שהוגשו." },
+                  { title: "מועד הפקיעה בעיר.", body: "שואלים במחלקת ההנדסה, ומבקשים תשובה במייל." },
+                  { title: "נסח טאבו.", body: "מוציאים נסח מלא ובודקים אילו הערות אזהרה נרשמו לטובת היזם." },
+                  { title: "ההסכם.", body: "אוספים את כל התוספות והנספחים לקובץ אחד ושולחים לעורך הדין של הדיירים." },
+                ]}
+              />
+              <p>
+                אם מצאתם בקשה שהוגשה לפני המועד, הפרויקט עדיין חי. במקרה כזה עוברים לבדיקת ההיתר
+                והערבויות ולא לשלב הבא.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "yazam",
+          title: "ימים 15 עד 30: מכתב אחד ליזם",
+          body: (
+            <>
+              <p>
+                מכתב מסודר דרך עורך הדין עובד טוב יותר מעשר הודעות בקבוצת הדיירים. בקשו חמישה
+                דברים, ותנו 14 יום לתשובה:
+              </p>
+              <Bullets
+                items={[
+                  { body: "אישור קליטה של הבקשה להיתר, אם הוגשה." },
+                  { body: "המסלול שהוא מציע עכשיו, ואיזו פגישה כבר התקיימה בוועדה המקומית." },
+                  { body: "תחשיב מעודכן שכולל היטל השבחה." },
+                  { body: "מכתב מהגוף שמממן את הפרויקט." },
+                  { body: "לוח זמנים חדש שהוא מוכן להתחייב עליו בתוספת להסכם." },
+                ]}
+              />
+              <p>
+                התשובה עצמה היא מבחן. יזם שמחזיק תוכנית יודע לצרף אותה. מי שעונה ״אנחנו עובדים על
+                זה״ בלי מסמך, כנראה עוד לא התחיל. ההבדל בין יזמים מוסבר בעמוד{" "}
+                <TextLink href="/pinui-binui/yazam">איך בוחרים יזם</TextLink>.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "hachlata",
+          title: "ימים 31 עד 60: מביאים החלטה לאסיפה",
+          body: (
+            <>
+              <p>
+                באסיפה מציגים עמוד אחד עם שלוש אפשרויות, היתרון והסיכון של כל אחת. מצביעים על כיוון,
+                לא על נוסח של הסכם.
+              </p>
+              <Bullets
+                items={[
+                  { title: "עוברים לחלופת שקד.", body: <>אם הבניין עומד ב<TextLink href="/chalufat-shaked">תנאי הסף</TextLink> והעירייה מקדמת בניין בודד ברחוב שלכם.</> },
+                  { title: "מצטרפים למתחם.", body: <>אם יש 24 דירות יחד עם הבניינים הצמודים. קוראים קודם על <TextLink href="/pinui-binui">פינוי בינוי והסיכונים בו</TextLink>.</> },
+                  { title: "מסיימים את ההסכם.", body: "אם עברו שלוש שנים וחצי מהעסקה הראשונה ולא נקלטה בקשה להיתר, החוק מאפשר לרוב בעלי הדירות לאשר ביטול באסיפה כללית." },
+                ]}
+              />
+              <p>
+                מי שלא מסכים לכיוון שנבחר לא מחויב לחתום. תביעה נגד בעל דירה שמסרב דורשת שני שלישים
+                מהדירות ומהרכוש המשותף בבניין בודד, והחלטה של המפקח על המקרקעין או של בית המשפט.
+              </p>
+              <SourceNote sources={[SOURCES.strengtheningLaw]} />
+            </>
+          ),
+        },
+        {
+          id: "taut",
+          title: "שלוש טעויות שחוזרות על עצמן",
+          body: (
+            <Bullets
+              items={[
+                { title: "חותמים על תוספת בערב של אסיפה.", body: "תוספת שמשנה מסלול משנה גם ערבויות ומועדים. קחו שבוע וקריאה של עורך דין." },
+                { title: "מתחילים עם יזם חדש לפני שסיימו עם הקודם.", body: "שני הסכמים פתוחים על אותו בניין הם תביעה שמחכה לקרות." },
+                { title: "מחכים שהמדינה תאריך.", body: "המועצה הארצית קבעה מועד סופי, והוא עבר ב-18.5.2026. אין תוכנית ארצית לחזור אליה." },
               ]}
-              rows={[
-                {
-                  label: "פרויקט עם היתר תקף",
-                  cells: { status: "אין סיכון", peulah: "המשך לפי התוכנית; ודא שההיתר מוארך כשנדרש" },
-                },
-                {
-                  label: "תוכנית מאושרת, ממתינה להיתר",
-                  cells: { status: "סיכון בינוני", peulah: "מהר את תהליך ההיתר; שיתוף פעולה עם היזם" },
-                },
-                {
-                  label: "הסכם חתום, תוכנית בוועדה",
-                  cells: { status: "סיכון גבוה", peulah: "ייעוץ דחוף; שקול מעבר לחלופת שקד" },
-                },
-                {
-                  label: "הסכם חתום, ללא תוכנית",
-                  cells: { status: "סיכון גבוה מאוד", peulah: "מעבר לחלופת שקד או פינוי בינוי" },
-                },
-                {
-                  label: "דיון ראשוני בלבד",
-                  cells: { status: "אין מסלול", peulah: "התחל ישירות בחלופת שקד או פינוי בינוי" },
-                },
-              ]}
-              footnote="זיהוי הסטטוס המדויק מצריך בדיקה של תיק הפרויקט בוועדה המקומית."
             />
-          </div>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="alternativot" title="האלטרנטיבות הקיימות">
-            <p>
-              שלוש אלטרנטיבות עיקריות לבעלי דירות שלא יספיקו להוציא היתר במסגרת תמ״א 38:
-            </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">חלופת שקד.</strong> הממשיכה הישירה של תמ״א 38/2. רוב נדרש 80%. מאפשרת זכויות בנייה עד 400% משטח קיים. למידע מקיף ראו את המדריך על{" "}
-                <Link
-                  href="/chalufat-shaked"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
-                >
-                  חלופת שקד
-                </Link>
-                .
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">פינוי בינוי.</strong> למתחמים של 24+ יחידות. רוב נדרש 67% לתביעה, 100% לביצוע. תהליך ארוך 7-12 שנים. ראו את המדריך על{" "}
-                <Link
-                  href="/pinui-binui"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
-                >
-                  פינוי בינוי
-                </Link>
-                .
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">שמירה במצב קיים.</strong> אופציה לגיטימית. אם הבית בסטנדרט סביר ואין דחיפות, ניתן לחכות עד שמסלול עדכני יתאים יותר.
-              </li>
-            </ul>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="peulot" title="פעולות מומלצות בחודשים הקרובים">
-            <p>
-              שמונה פעולות מסודרות שכל בעל דירה בפרויקט פעיל צריך לבצע:
-            </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">בדיקת סטטוס בוועדה.</strong> הוועדה המקומית בעיר שלכם יודעת את סטטוס הפרויקט המדויק. בקשת מידע רשמי על הסטטוס.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">ייעוץ עם עורך דין מקרקעין.</strong> בתוך 30 יום. בדיקת ההסכם, סעיפי שינוי רגולטורי, ואפשרויות פעולה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בדיקת תוקף הערבויות.</strong> מול הבנק המנפיק. ערבויות תקפות מספקות הגנה גם בתרחיש פוקעה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">תיאום עם היזם.</strong> שיחה ישירה על תכנית הפעולה של היזם בתקופת המעבר.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">החלטת מסלול.</strong> בתוך 60 יום. בחירה בין המשך תמ״א 38 (אם ריאלי), מעבר לחלופת שקד, או ביטול.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">פנייה לאסיפת דיירים.</strong> אם מתקבלת החלטה על מעבר, אסיפה רשמית לאישור.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">חתימה על הסכם חדש.</strong> במידה ויש מעבר, חתימה על מסגרת חוקית עדכנית.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מעקב שוטף.</strong> בדיקת התקדמות בכל 30 יום עד הפוקעה.
-              </li>
-            </ol>
-            <p>
-              עיון נוסף על המסגרת הרגולטורית זמין ב
-              <a
-                href="https://www.gov.il/he/departments/topics/urban_renewal/"
-                target="_blank"
-                rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
-              >
-                הרשות הממשלתית להתחדשות עירונית
-              </a>
-              {" "}ובמאגרי החוק כמו{" "}
-              <a
-                href="https://www.nevo.co.il/"
-                target="_blank"
-                rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
-              >
-                תוכנית מתאר ארצית 38
-              </a>
-              .
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <TrustBlock
-        publishedDate={PUBLISHED_DATE}
-        modifiedDate={MODIFIED_DATE}
-        source={{
-          label: "הרשות הממשלתית להתחדשות עירונית",
-          url: "https://www.gov.il/he/departments/topics/urban_renewal/",
-        }}
-      />
-
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
-              פרויקט תמ״א 38 פעיל? בדקו את המצב לפני הפוקעה.
-            </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים דיירים בתקופת מעבר. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
-          </div>
-          <InlineLeadForm
-            title="סוף תמ״א 38: בואו נדבר"
-            subtitle="השאירו שם וטלפון. נבחן את המצב הספציפי של הפרויקט שלכם."
-            defaultService="urban-renewal"
-          />
-        </Reveal>
-      </Section>
-
-      <RelatedLinks
-        seed="madrichim/sof-tama-38"
-        targets={["tama-38", "chalufat-shaked", "pinui-binui"]}
-      />
-
-      <FAQ
-        items={faqs}
-        eyebrow="שאלות ותשובות"
-        title="שאלות נפוצות על סוף תמ״א 38"
-        tone="soft"
-        includeSchema
-      />
-    </>
+          ),
+        },
+      ]}
+      source={{ label: "מדריך לתהליך התחדשות עירונית, כל-זכות", url: SOURCES.renewalGuide.href }}
+      cta={{
+        title: "רוצים שנעבור איתכם על רשימת המשימות?",
+        note: "נבדוק מה הוגש לבניין שלכם ונסמן מה חסר לפני האסיפה.",
+        formTitle: "בדקו את הבניין שלכם",
+        formSubtitle: "שם וטלפון. שיחה ראשונה ללא עלות.",
+      }}
+      related={["tama-38", "chalufat-shaked", "pinui-binui", "madrichim-shealot-yazam"]}
+      faqs={faqs}
+      faqTitle="שאלות נפוצות על סוף תמ״א 38"
+    />
   );
 }

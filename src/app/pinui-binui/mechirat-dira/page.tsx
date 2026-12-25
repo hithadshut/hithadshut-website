@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RevenueNote from "@/components/RevenueNote";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
@@ -273,8 +274,8 @@ export default function Page() {
           <ContentSection id="kshishim" title="בני 70 ומעלה: הזכויות שלכם, וגם אפשרות המכירה">
             <p>
               דיירים בני 70 ומעלה בפרויקט פינוי בינוי זכאים להגנות מיוחדות: דירת תמורה ולפחות
-              חלופה אחת נוספת (דיור מוגן, דירה חלופית, או שתי דירות בשווי הדירה החדשה), ומגיל 75
-              ומעלה, זכאות לכל החלופות יחד. הפירוט המלא של זכויות אלה מופיע במדריך{" "}
+              חלופה אחת נוספת. מגיל 75 היזם חייב להציע בחירה בין בית הורים, דירה חלופית וכסף
+              לרכישת דירה. הפירוט המלא של זכויות אלה מופיע במדריך{" "}
               <Link
                 href="/pinui-binui/kshishim"
                 className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
@@ -343,6 +344,7 @@ export default function Page() {
               ראשונית ללא עלות, ללא התחייבות.
             </p>
           </div>
+          <RevenueNote seller className="mb-6" />
           <SellerLeadForm />
         </Reveal>
       </Section>

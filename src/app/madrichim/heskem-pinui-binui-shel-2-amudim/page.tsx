@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
@@ -45,7 +46,7 @@ const faqs = [
   },
   {
     q: "מהם הסעיפים המסוכנים ביותר בהסכם?",
-    a: "ארבעה סעיפים שדורשים תיקון או הסרה: (1) זכות פינוי מוקדמת ליזם בלי תמורה ראויה, (2) ערבויות שמתפקעות לפני המסירה, (3) פיצוי איחור סמלי בלבד (פחות מ-3,000 ש״ח לחודש), (4) סעיף שמחייב את הדיירים לחתום על תוכנית בנייה ספציפית בלי זכות התנגדות. עורך דין מנוסה זיהה את אלה במאות הסכמים.",
+    a: "ארבעה סעיפים שדורשים תיקון או הסרה: (1) זכות פינוי מוקדמת ליזם בלי תמורה ראויה, (2) ערבויות שתוקפן נגמר לפני המסירה, (3) פיצוי איחור סמלי בלבד (פחות מ-3,000 ש״ח לחודש), (4) סעיף שמחייב את הדיירים לחתום על תוכנית בנייה ספציפית בלי זכות התנגדות. עורך דין מנוסה זיהה את אלה במאות הסכמים.",
   },
   {
     q: "כמה זמן לוקח לעבור על ההסכם?",
@@ -121,7 +122,7 @@ export default function Page() {
         <Reveal>
           <ContentSection id="ma-zo" title="הסכם פינוי בינוי הוא חוזה מסחרי מורכב">
             <p>
-              הסכם פינוי בינוי הוא חוזה רב-צדדי בין יזם לבין כל בעלי הדירות במתחם. הוא נחתם תחת חוק החוזים 1973 (חוק כללי), חוק התכנון והבנייה (לעניין רוב נדרש ותביעת סרבן לפי תיקון 80), וחוק המכר 1973 (לעניין ערבויות לרוכשי דירות מקבלן). בנוסף, ההסכם כפוף לתקנות הרשות הממשלתית להתחדשות עירונית (gov.il/he/departments/topics/urban_renewal).
+              הסכם פינוי בינוי הוא חוזה רב-צדדי בין יזם לבין כל בעלי הדירות במתחם. הוא נחתם תחת חוק החוזים 1973 (חוק כללי), חוק פינוי ובינוי (לעניין הרוב הנדרש, תביעת סרבן וזכויות קשישים), וחוק המכר 1973 (לעניין ערבויות לרוכשי דירות מקבלן). בנוסף, ההסכם כפוף לתקנות הרשות הממשלתית להתחדשות עירונית (gov.il/he/departments/topics/urban_renewal).
             </p>
             <p>
               ההסכם מבחין בין שלוש שכבות: השכבה החוזית (כללי החוזה בין הצדדים), השכבה הקניינית (העברת זכויות במקרקעין), והשכבה הרגולטורית (תאימות להוראות החוק). פרק כלשהו שלא מטפל בכל השכבות הוא לקוי. עורך דין דיירים מנוסה זיהה את הכשלים האלה ב-90% מההסכמים שעוברים בפניו לבדיקה ראשונה, ואז מתקן.
@@ -270,7 +271,7 @@ export default function Page() {
             </p>
             <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
               <li>
-                <strong className="text-[var(--color-primary)]">קשישים.</strong> זכות לדירה חליפית בקומה נמוכה (1-3), זכות לאופציה במקום דירה חדשה. נדרש לפי תיקון 80. ראו את{" "}
+                <strong className="text-[var(--color-primary)]">קשישים.</strong> מגיל 70 חלופה אחת לפחות מלבד דירת התמורה, ומגיל 75 בחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה. כך קובע סעיף 2 לחוק פינוי ובינוי. ראו את{" "}
                 <Link
                   href="/pinui-binui/kshishim"
                   className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
@@ -386,9 +387,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               קיבלתם הסכם פינוי בינוי? לפני שחותמים, בואו נדבר.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים נציגויות דיירים בבדיקת הסכמים. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6" />
           </div>
           <InlineLeadForm
             title="הסכם פינוי בינוי: בדיקה ראשונית"

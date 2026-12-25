@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
@@ -253,7 +254,7 @@ export default function Page() {
                 .
               </li>
               <li>
-                <strong className="text-[var(--color-primary)]">מה התנאים לקשישים?</strong> תשובה רצויה: דירה חליפית מותאמת, אופציה לדירה ב-3 קומות נמוכות, פיצוי מוגדל, סיוע במעבר. נדרש לפי תיקון 80 לחוק התכנון והבנייה. ראו את המדריך על{" "}
+                <strong className="text-[var(--color-primary)]">מה התנאים לקשישים?</strong> תשובה רצויה: רשימה כתובה של החלופות לגיל 70 ולגיל 75 לפי חוק פינוי ובינוי, עם השווי של כל אחת, וגם עזרה במעבר. ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/kshishim"
                   className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
@@ -324,21 +325,23 @@ export default function Page() {
         </Reveal>
       </Section>
 
-      {/* UPGRADE 4: Case study */}
+      {/* How to verify the answers */}
       <Section tone="white">
         <Reveal>
-          <ContentSection id="dugma" title="דוגמה אמיתית: בדיקת נאותות שחסכה 40 מיליון ש״ח">
+          <ContentSection id="dugma" title="איך בודקים את התשובות: ארבעה צעדים">
             <p>
-              נציגות מתחם 84 יחידות בחולון קיבלה ב-2022 הצעות משלושה יזמים. שניים עברו את 10 השאלות הבסיסיות. הנציגות עברה לבדיקת 25 השאלות עם שניהם.
+              תשובה של יזם שווה משהו רק אם אפשר לבדוק אותה. אלה ארבע בדיקות שנציגות יכולה לעשות לבד,
+              לפני שמשלמים ליועץ:
             </p>
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+              <li><strong className="text-[var(--color-primary)]">נסח חברה מרשם החברות.</strong> שעבודים, בעלי מניות והתראות. בודקים את החברה שחותמת על ההסכם, לא את חברת האם.</li>
+              <li><strong className="text-[var(--color-primary)]">שיחה עם נציגות של פרויקט שנמסר.</strong> שואלים מתי הובטחה המסירה, מתי היא הייתה, ומי שילם את שכר הדירה בזמן האיחור.</li>
+              <li><strong className="text-[var(--color-primary)]">אישור מרואה חשבון.</strong> אם היזם לא מוסר מאזן, מבקשים אישור רואה חשבון על הון עצמי ועל היעדר הערת עסק חי.</li>
+              <li><strong className="text-[var(--color-primary)]">מכתב מהבנק המלווה.</strong> האם הבנק מכיר את הפרויקט, ומה התנאים שלו לליווי.</li>
+            </ul>
             <p>
-              <strong className="text-[var(--color-primary)]">יזם א&apos;:</strong> השלים שאלות 1-5 (רקע) טוב. בשאלות 6-10 (פיננסיים) סירב להציג מאזן מבוקר, טען שזה מסחרי. בעקבות הסירוב, נציגות פנתה לרשם החברות וגילתה שלחברה היה מאזן שלילי בהון העצמי, וחוב מצטבר של 28 מיליון ש״ח. הנציגות פסלה את היזם.
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">יזם ב&apos;:</strong> השלים את כל 25 השאלות עם מסמכים תומכים. הציג 7 פרויקטים מוגמרים, מאזן מבוקר עם הון עצמי 60 מיליון ש״ח, מסגרת אשראי 200 מיליון ש״ח מבנק הפועלים. הנציגות בחרה ביזם ב&apos;. הפרויקט נמצא כיום בשלב היתר בנייה, צפוי למסירה ב-2027.
-            </p>
-            <p>
-              העלות החסכונית: בערך 40 מיליון ש״ח (סך התמורה לדיירים שהיתה הולכת לאיבוד אם יזם א&apos; היה נכשל בפרויקט). העלות הישירה של הבדיקה: 18,000 ש״ח ליועץ דיירים שניהל את התהליך. החזר השקעה: 220,000%.
+              יזם שמסרב לשתיים מהבדיקות האלה לא בהכרח נוכל, אבל אין לכם איך לדעת. במצב כזה עדיף לעבור
+              להצעה הבאה.
             </p>
           </ContentSection>
         </Reveal>
@@ -348,7 +351,7 @@ export default function Page() {
         <Reveal>
           <ContentSection id="dgalim-adumim" title="ארבעת הדגלים האדומים הקריטיים">
             <p>
-              לסיכום הקריטי, ארבעה דגלים אדומים שמופעים בלמעלה מ-80% מתיקי בעיה.
+              אלה ארבע תשובות שאחריהן כדאי לעצור ולברר לפני שממשיכים.
             </p>
           </ContentSection>
 
@@ -399,9 +402,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               צריכים עזרה בבדיקת נאותות ליזם?
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים נציגויות דיירים בבדיקת יזמים. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6" />
           </div>
           <InlineLeadForm
             title="בדיקת נאותות ליזם פינוי בינוי"

@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
+import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
@@ -161,7 +162,7 @@ export default function Page() {
               הבעיה: רוב הדיירים נחשפים לפינוי בינוי פעם אחת בחיים. אין להם ניסיון בהשוואת יזמים, אין להם כלים לזהות דגלים אדומים, ואין להם רשת מקצועית לבדיקת רקע. היזם, לעומת זאת, מנהל פרויקטים דומים באופן מתמיד וברור לו איך להציג את עצמו.
             </p>
             <p>
-              פער הניסיון הזה הוא הסיבה שמדריך מובנה לבחירת יזם הוא חשוב כל כך. שאלות נכונות חושפות פערים בין יזם מקצועי ליזם בעייתי, גם אם השני יודע להציג את עצמו טוב יותר. נציגות דיירים שמלווה במקצוע מקצועי, או חברה ניטרלית כמו חברת בנייה ותיקה שמלווה דיירים, מעלה משמעותית את הסיכוי להגיע להחלטה נכונה.
+              פער הניסיון הזה הוא הסיבה שמדריך מובנה לבחירת יזם הוא חשוב כל כך. שאלות נכונות חושפות פערים בין יזם מקצועי ליזם בעייתי, גם אם השני יודע להציג את עצמו טוב יותר. נציגות עם עורך דין ושמאי משלה, שלא קשורים ליזם וגם לא אלינו, שואלת את השאלות האלה לפני שחותמים.
             </p>
           </ContentSection>
         </Reveal>
@@ -457,13 +458,11 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               יזם הציע לכם לפרויקט פינוי בינוי? בדקו אותו לפני שאתם חותמים.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו מלווים נציגויות דיירים בבחירת יזם, מבחינה אובייקטיבית. עובדים בשבילכם, לא בשביל היזם. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
+            <RevenueNote className="mb-6" />
           </div>
           <InlineLeadForm
             title="בחירת יזם פינוי בינוי: בואו נדבר"
-            subtitle="השאירו שם וטלפון. נעבור על ההצעות שקיבלתם בליווי מקצועי."
+            subtitle="השאירו שם וטלפון. נחזור אליכם ונעבור על ההצעות שקיבלתם."
             defaultService="urban-renewal"
           />
         </Reveal>

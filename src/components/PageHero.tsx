@@ -1,13 +1,17 @@
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
 
+/** A number or a short fact from the page, with its label. */
+export type HeroFact = { value: string; label: string };
+
 type Props = {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   crumbs: Crumb[];
+  facts?: HeroFact[];
 };
 
-export default function PageHero({ eyebrow, title, subtitle, crumbs }: Props) {
+export default function PageHero({ eyebrow, title, subtitle, crumbs, facts }: Props) {
   return (
     <section className="bg-hero text-white relative overflow-hidden">
       <div aria-hidden className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
@@ -28,6 +32,16 @@ export default function PageHero({ eyebrow, title, subtitle, crumbs }: Props) {
           <p className="hero-in hero-in-4 mt-5 text-base md:text-lg text-white/80 max-w-3xl leading-relaxed">
             {subtitle}
           </p>
+        )}
+        {facts && (
+          <dl className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-3">
+            {facts.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse justify-end border-s-2 border-[var(--color-accent)] ps-4">
+                <dt className="text-base leading-6 text-white/85">{f.label}</dt>
+                <dd className="text-xl font-black">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         )}
       </div>
     </section>

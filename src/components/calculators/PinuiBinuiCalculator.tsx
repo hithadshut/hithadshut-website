@@ -125,7 +125,7 @@ function calculateScore(inputs: CalcInputs): VerdictResult {
       issues.push("דייר בגיל 75+: סעיף חלופות החובה אינו ברור בהסכם");
       score = Math.max(0, score - 15);
     } else if (inputs.alternativesClause === "no") {
-      issues.push("דייר בגיל 75+: סעיף כל 3 החלופות חסר (קריטי, חובה לפי חוק)");
+      issues.push("דייר בגיל 75+: חסרה הבחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה (חובה לפי חוק)");
       score = Math.min(score, 40); // cap at max Tier 3
     }
   }
@@ -570,8 +570,8 @@ export default function PinuiBinuiCalculator() {
               required
               helper={
                 inputs.dwellerAge === "75+"
-                  ? "דייר בגיל 75+ זכאי לכל 3 החלופות (דיור מוגן, דירה חלופית, שתי דירות). חובה לפי חוק."
-                  : "דייר בגיל 70-74 זכאי לפחות לחלופה אחת מ-3. חובה לפי חוק."
+                  ? "מגיל 75 היזם חייב להציע בחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה."
+                  : "מגיל 70 היזם חייב להציע חלופה אחת לפחות מלבד דירת התמורה."
               }
             >
               <RadioGroup
@@ -678,7 +678,10 @@ export default function PinuiBinuiCalculator() {
           </ul>
 
           <p className="text-sm text-[var(--color-muted)]">
-            אנחנו מלווים דיירים בהתחדשות עירונית, עובדים בשבילכם ולא בשביל היזם.
+            אם תבחרו יזם שהגיע דרכנו, הוא משלם לנו עמלה.{" "}
+            <Link href="/about#eich-anachnu-marvichim" className="font-bold underline">
+              איך אנחנו מרוויחים
+            </Link>
           </p>
 
           {submitError && (
@@ -1017,7 +1020,7 @@ function Verdict({
                 <h4 className="text-xl font-extrabold text-[var(--color-primary)] mb-3">מעולה! צוות הייעוץ שלנו יחזור אליכם תוך 24 שעות עם:</h4>
                 <ul className="space-y-2 mb-5 text-[var(--color-ink)]">
                   <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>הניתוח המפורט של ההצעה (כל הפרמטרים, לא רק 3 העליונים)</span></li>
-                  <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>השוואה לפרויקטים דומים שליווינו</span></li>
+                  <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>השוואה לטווחים המקובלים באזור</span></li>
                   <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>המלצות פעולה ספציפיות לפרויקט שלכם</span></li>
                   <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>מענה לשאלות ספציפיות שיש לכם</span></li>
                 </ul>

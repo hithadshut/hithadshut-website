@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RevenueNote from "@/components/RevenueNote";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
@@ -28,7 +29,7 @@ const comparisons = [
     href: "/hashvaa/pinui-vs-tama",
     title: "פינוי בינוי מול תמ״א 38",
     description:
-      "מתחם מול בניין יחיד, רוב, זמן, תמורה, סיכון. 7 מימדי השוואה, ומצב המסלולים בפוקעת תמ״א 38.",
+      "מתחם מול בניין בודד: רוב, זמן, תמורה וסיכון, ומה נשאר לבניין אחד אחרי שתמ״א 38 פקעה.",
   },
   {
     href: "/hashvaa/shaked-vs-tama",
@@ -78,8 +79,8 @@ export default function HashvaaHubPage() {
             <p className="text-lg leading-relaxed text-[var(--color-ink)]">
               בעלי דירות בבניינים ישנים נדרשים לבחור בין מספר מסלולי התחדשות
               עירונית, וכל מסלול שונה מהותית ברוב הנדרש, בזמן, בתמורה ובסיכון.
-              פינוי בינוי מתאים למתחמים של 24 יחידות ומעלה. תמ״א 38 פוקעת
-              במאי 2026 ברוב הארץ. חלופת שקד מחליפה את תמ״א 38/2 לבניין יחיד.
+              פינוי בינוי מתאים למתחמים של 24 יחידות ומעלה. תמ״א 38 פקעה,
+              והאחרונות שבהן היא חלה סיימו במאי 2026. לבניין בודד נשארה חלופת שקד.
               ושיפור מיגון הוא פתרון נקודתי שלא מערב בנייה מחדש.
               בחרו את ההשוואה שרלוונטית לבניין שלכם.
             </p>
@@ -115,6 +116,10 @@ export default function HashvaaHubPage() {
             ))}
           </div>
         </div>
+      </Section>
+
+      <Section tone="white">
+        <RevenueNote />
       </Section>
 
       <InlineLeadForm

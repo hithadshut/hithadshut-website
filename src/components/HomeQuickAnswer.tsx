@@ -32,11 +32,11 @@ export default function HomeQuickAnswer() {
           </h2>
           <p className="text-base md:text-[17px] text-[var(--color-ink)] leading-relaxed mb-3">
             <strong>בנייה של ממ״ד תקני לבית פרטי בישראל ב-2026 עולה {PRICING.mamadStandard.min.toLocaleString("en-US")}–{PRICING.mamadStandard.max.toLocaleString("en-US")} ₪ + מע״מ ולוקחת 2–4 חודשים</strong>{" "}
-            מתכנון ועד מסירה. במסגרת{" "}
+            מתכנון ועד מסירה. {" "}
             <Link href="/guides/mamad-permit-exemption-2026" className="font-bold text-[var(--color-primary)] underline">
-              הוראת חרבות ברזל
+              הוראת השעה לפטור מהיתר
             </Link>{" "}
-            (תוקפה הצפוי עד נובמבר 2026), בתים פרטיים עד 2 קומות זכאים למסלול פטור מהיתר. אישור פיקוד העורף ניתן עד 14 ימי עבודה. דלת הדף, מערכת סינון, חישוב סטטי וקירות בעובי תקני: חובה.
+            נקבעה עד 26.10.2026, ולפני שמתחילים בודקים אם היא הוארכה. אישור פיקוד העורף ניתן עד 14 ימי עבודה. דלת הדף, מערכת סינון, חישוב סטטי וקירות בעובי תקני: חובה.
           </p>
           <p className="text-sm text-[var(--color-muted)] leading-relaxed">
             לקריאה מעמיקה:{" "}

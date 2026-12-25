@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RevenueNote from "@/components/RevenueNote";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
@@ -426,6 +427,7 @@ export default function Page() {
               ראשונית ללא עלות, ללא התחייבות.
             </p>
           </div>
+          <RevenueNote seller className="mb-6" />
           <SellerLeadForm defaultPropertyType="דירת ירושה" pageContext="madrichim-mechirat-dira-beyerusha" />
         </Reveal>
       </Section>

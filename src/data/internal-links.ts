@@ -559,7 +559,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/madrichim/sof-tama-38-ma-laasot",
     toUrl: "/tama-38/pkia-2026",
-    anchorText: "תמ״א 38 פוקעת",
+    anchorText: "פקיעת תמ״א 38",
     context: "inline",
     note: "Inline link in opening section.",
   },
@@ -610,7 +610,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/hashvaa/shaked-vs-tama",
     toUrl: "/tama-38/pkia-2026",
-    anchorText: "תמ״א 38 פוקעת",
+    anchorText: "פקיעת תמ״א 38",
     context: "inline",
     note: "Inline link in maavar section.",
   },
@@ -690,7 +690,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/tama-38/sug-2",
     toUrl: "/tama-38/pkia-2026",
-    anchorText: "תמ״א 38 פוקעת",
+    anchorText: "פקיעת תמ״א 38",
     context: "inline",
     note: "Inline link in 2026 section.",
   },
@@ -705,7 +705,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/tama-38/sug-1",
     toUrl: "/tama-38/pkia-2026",
-    anchorText: "תמ״א 38 פוקעת",
+    anchorText: "פקיעת תמ״א 38",
     context: "inline",
     note: "Inline link in 2026 section.",
   },
@@ -756,7 +756,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/tama-38",
     toUrl: "/tama-38/pkia-2026",
-    anchorText: "תמ״א 38 פוקעת",
+    anchorText: "פקיעת תמ״א 38",
     context: "inline",
     note: "Inline link in projektim-peilim section to expiration sub-page.",
   },
@@ -1826,7 +1826,7 @@ export const internalLinks: InternalLink[] = [
     toUrl: "/about",
     anchorText: "אודות החברה",
     context: "inline",
-    note: "AboutBuyer full block, cycle 2026-07-28 (Change 5). Links to the general (live, committed) /about hub rather than /about/ofek-mazor, which exists only as pre-existing uncommitted work from an earlier session outside this cycle's scope, and would 404 in production if linked.",
+    note: "AboutBuyer block: link to the revenue disclosure on /about.",
   },
   {
     fromUrl: "/mechira/binyan-shalem",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RevenueNote from "@/components/RevenueNote";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
@@ -228,9 +229,9 @@ export default function Page() {
 
       <Section tone="soft">
         <Reveal>
-          <ContentSection id="dugma" title="דוגמה אמיתית: בעל דירה ברמת גן ב-2024">
+          <ContentSection id="dugma" title="דוגמת חישוב: בעל דירה יחידה בגיל 62">
             <p>
-              דייר בן 62, רמת גן, דירת מגורים יחידה, 78 מ״ר נטו, נכנס לפרויקט פינוי בינוי. תמורה: דירה חדשה 105 מ״ר (תוספת 27 מ״ר), חניה צמודה, מחסן, פיצוי כספי 220,000 ש״ח, שכר דירה חלופי 4,500 ש״ח לחודש למשך 36 חודשים.
+              דוגמה להמחשה, לא פרויקט שבוצע. בעל דירה בן 62, דירת מגורים יחידה, 78 מ״ר נטו. תמורה: דירה חדשה 105 מ״ר (תוספת 27 מ״ר), חניה צמודה, מחסן, פיצוי כספי 220,000 ש״ח, שכר דירה חלופי 4,500 ש״ח לחודש למשך 36 חודשים.
             </p>
             <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
               <li><strong className="text-[var(--color-primary)]">מס שבח:</strong> 0 ש״ח. דירה יחידה, פטור מלא לפי סעיף 49ב&apos;.</li>
@@ -307,9 +308,10 @@ export default function Page() {
               שאלות מס בפרויקט שלכם? בואו נדבר.
             </h2>
             <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו לא יועצי מס. אבל אנחנו מכירים את התחום ויודעים להפנות. ייעוץ ראשוני ללא עלות, ללא התחייבות. <strong>חשוב:</strong> בדיקה ספציפית למצבכם דורשת רואה חשבון או עורך דין מקרקעין.
+              שיחה ראשונה ללא עלות וללא התחייבות. <strong>חשוב:</strong> בדיקה ספציפית למצבכם דורשת רואה חשבון או עורך דין מקרקעין.
             </p>
           </div>
+          <RevenueNote className="mb-6" lead="אנחנו לא נותנים ייעוץ מס. את החישוב עושה רואה חשבון או עורך דין מקרקעין." />
           <InlineLeadForm
             title="שאלות על מסים בפינוי בינוי"
             subtitle="השאירו שם וטלפון. נחזור אליכם עם הפניה למומחה מתאים."

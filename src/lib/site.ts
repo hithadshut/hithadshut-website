@@ -122,8 +122,8 @@ export const guides = [
   },
   {
     slug: "mamad-permit-exemption-2026",
-    title: "מסלול פטור מהיתר 2026",
-    short: "פטור מהיתר 2026",
+    title: "פטור מהיתר לממ״ד: מה בודקים היום",
+    short: "פטור מהיתר לממ״ד",
   },
   {
     slug: "mamad-vs-shelter",
