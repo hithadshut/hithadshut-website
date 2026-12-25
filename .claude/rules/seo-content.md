@@ -138,6 +138,8 @@ If any of these conflicts with what you find in source files or web search, flag
 | ממ"ד יביל / טרומי | Factory-built protected unit. Requires per-address Pikud Haoref approval. | Private homes where ground-up build is impractical | Pikud Haoref site-specific |
 | מיגונית | Small temporary structure | Border zones, public compounds | Pikud Haoref — NOT for central-region private homes |
 
+Standards, never mixed: ת״י 4422 = blast door, blast window and steel items. ת״י 4570 = ventilation and filtration. Wall thickness and room size = Home Front Command requirements, not a ת״י number.
+
 Never write that "any prefab is a tested ממ"ד" — it requires per-address approval.
 Never write that "מיגונית is a private-home solution" in Tel Aviv / Center.
 
@@ -172,6 +174,8 @@ Never write that "מיגונית is a private-home solution" in Tel Aviv / Cente
 
 A city page exists only if it has unique content: active compounds named, local committee policy, local active developers. Otherwise — do not build.
 
+For urban renewal the rule is measurable: a page `/pinui-binui/[city]` exists only for a city with 14 or more compounds in `src/data/urban-renewal.json`. See section 8.
+
 ---
 
 ## 8. Cannibalization avoidance
@@ -179,7 +183,9 @@ A city page exists only if it has unique content: active compounds named, local 
 | Topic | Single canonical URL | Other URLs do |
 |---|---|---|
 | התחדשות עירונית | `/hithadshut-ironit` | Umbrella term. H1, title and H2s lead with התחדשות עירונית, never compete with `/pinui-binui` |
-| מפת התחדשות עירונית, מתחמים | `/hithadshut-ironit/mapa` | One page only, no page per city |
+| מפת התחדשות עירונית, מתחמים | `/hithadshut-ironit/mapa` | National page. City pages `/pinui-binui/[city]` only for a city with 14 or more compounds in the dataset (owner decision, 2026-12-25) |
+| פינוי בינוי ב{עיר} | `/pinui-binui/[city]` | Text in `src/content/renewal-cities.ts`, numbers from `src/data/urban-renewal.json`. `/areas/[city]` stays about memad and links to it |
+| בדיקת זכאות לפינוי בינוי | `/hithadshut-ironit/bdikat-binyan` | The four-question check. Other pages link to it and do not repeat it |
 | חברת התחדשות עירונית | `/` | Homepage |
 | פינוי בינוי | `/pinui-binui` hub | Separate from TAMA 38 entirely |
 | תמ"א 38 | `/tama-38` hub | Sub-pages `/sug-1`, `/sug-2`, `/pkia-2026` |

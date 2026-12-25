@@ -79,8 +79,10 @@ If `build` fails, fix it before opening a PR. Never commit a broken build.
 ```
 /                                Homepage: urban renewal first, one memad strip
 ├── /hithadshut-ironit           PILLAR: umbrella term, routes to the tracks
-│   └── /hithadshut-ironit/mapa  Compounds by city, computed from data.gov.il
+│   ├── /hithadshut-ironit/mapa  Compounds by city, computed from data.gov.il
+│   └── /hithadshut-ironit/bdikat-binyan  Building check: 4 questions, answer, then the form
 ├── /pinui-binui                 Hub: pinui-binui
+│   ├── /pinui-binui/[city]      12 city pages, only for a city with 14+ compounds in the dataset
 │   └── temurot, chok-67, kshishim, eravut, sarvan, yazam, yorshim,
 │       yorshim-mechira, mechirat-dira, diur-mugan, machshvon-temurot
 ├── /chalufat-shaked             Single-building track
@@ -134,6 +136,7 @@ For any new or edited page, run this self-check and report results in your final
 - [ ] `npm run lint` passes
 - [ ] `npm run typecheck` passes
 - [ ] `npm run build` passes
+- [ ] `node scripts/urban-gate.mjs` and `node scripts/growth-gate.mjs` pass (they read the build output)
 - [ ] Page H1 contains primary keyword (per seo-content.md)
 - [ ] First paragraph answers the search intent in 50–100 words
 - [ ] At least one outbound link to an official source (gov.il / oref.org.il / kolzchut / nevo / Tax Authority)
