@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
 import MamadPartnerCTA from "@/components/MamadPartnerCTA";
+import { PRICING, formatPriceRange } from "@/lib/data/pricing";
 import JsonLd from "@/components/JsonLd";
 import TldrBlock from "@/components/TldrBlock";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -52,7 +53,7 @@ const faqs = [
   },
   {
     q: "כמה עולה ממ״ד דירתי לעומת השתתפות במקלט הקיים?",
-    a: "המקלט בבניין כבר קיים ולא דורש השקעה נוספת מעבר לדמי תחזוקה משותפים. ממ״ד דירתי חדש בדירה בקומה: 200,000-260,000 ₪ + מע״מ. מיגון חדר קיים בדירה כפתרון ביניים: 120,000-150,000 ₪ + מע״מ. ההחלטה בין השלושה תלויה באזור, בזמן ההתרעה, ובהרכב המשפחה.",
+    a: "המקלט בבניין כבר קיים ולא דורש השקעה נוספת מעבר לדמי תחזוקה משותפים. לממ״ד חדש בדירה בקומה אין טווח אחיד, והמחיר נקבע אחרי בדיקה של מהנדס. מיגון חדר קיים בדירה כפתרון ביניים: 120,000-150,000 ₪ + מע״מ. ההחלטה בין השלושה תלויה באזור, בזמן ההתרעה, ובהרכב המשפחה.",
   },
   {
     q: "בבית פרטי ללא מקלט: חייב לבנות ממ״ד?",
@@ -132,8 +133,9 @@ export default function Page() {
           </p>
           <h3>עלות</h3>
           <p>
-            מקלט בבניין כבר קיים, אין עלות בנייה נוספת. ממ״ד דירתי דורש בנייה: 200,000-260,000
-            ₪ + מע״מ בדירה בקומה, 160,000-200,000 ₪ + מע״מ בבית פרטי.
+            מקלט בבניין כבר קיים, אין עלות בנייה נוספת. ממ״ד דורש בנייה: בבית פרטי
+            {formatPriceRange(PRICING.mamadStandard)}. לדירה בקומה אין טווח אחיד, והמחיר נקבע אחרי
+            בדיקה של מהנדס.
           </p>
         </Prose>
 

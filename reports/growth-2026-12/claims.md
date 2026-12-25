@@ -473,3 +473,13 @@ Two reviewers who did not write the changes read every page against the law text
 | memad/dira-bekoma | For the owner to check. The iForm page linked from tosefet-mamad-binyan-kayam says, citing the Home Front Command, that the exemption now runs until 9.2.2027. I did not find official confirmation: the two gov.il pages I opened still show 26.10.2026, and the one oref.org.il address I tried returned 404. The current wording follows the site rule and stays correct either way, so I left it. If confirmed, many memad pages need an update. | left for the owner |
 | madrichim/tosefet-mamad-binyan-kayam | The page has 0 FAQ items, below the minimum of 5. It had none before the sweep either. It is an owner-supplied article marked as published verbatim, so I did not add content. Owner decision. | left for the owner |
 | madrichim/tosefet-mamad-binyan-kayam | Wrong word: ריצוד means flicker, probably רעידות was meant. It is in the owner's source text, which the file says not to rephrase, so I left it. Owner decision. | left for the owner |
+
+## Fixed after the release review
+
+| Page | Old text | What was done | Source |
+|---|---|---|---|
+| /guides/mamad-cost, /guides/mamad-vs-shelter | ממ״ד בדירה בקומה 200,000-260,000 ₪, בבית פרטי 160,000-200,000 ₪ | No range for a flat, the private house range comes from PRICING | src/lib/data/pricing.ts |
+| /madrichim/luach-zmanim-pinui-binui-2026 | היורשים חותמים רק אחרי הרישום | Rewritten: the heirs decide, after an inheritance order | /pinui-binui/yorshim |
+| /madrichim/luach-zmanim-pinui-binui-2026 | ביטול אחרי ארבע שנים וחצי בלי תוכנית, בכל מתחם | The exception for some declared compounds was added | Section 1ד(א)(2) of the law |
+| /madrichim/tax-meturgam-pinui-binui-2026 | תקרת השווי הוצמדה גם למס רכישה | The ceiling now applies to capital gains tax only | Sections 49כב and 49כד |
+| /services/building-mamad | התחדשות מבצעת את כל הפרויקט בחוזה אחד | Credited to ע.ד.ר.כ בנייה | Owner decision |
