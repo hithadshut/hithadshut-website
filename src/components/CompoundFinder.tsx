@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   LEAD_TOPIC_EVENT,
   STATUS_LABEL,
   fmt,
+  siteCityName,
   type Compound,
   type LeadTopic,
   type UrbanRenewalData,
@@ -18,7 +20,14 @@ function units(n: number | null) {
 }
 
 /** Finds the compounds of one city. The full list loads only when a city is chosen. */
-export default function CompoundFinder({ cities }: { cities: string[] }) {
+export default function CompoundFinder({
+  cities,
+  cityPages = {},
+}: {
+  cities: string[];
+  /** Dataset city name to the path of its own page, for cities that have one. */
+  cityPages?: Record<string, string>;
+}) {
   const [city, setCity] = useState("");
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE);
@@ -105,6 +114,14 @@ export default function CompoundFinder({ cities }: { cities: string[] }) {
         {!failed && city && !all && "טוען את הרשימה."}
         {!failed && city && all && `${city}: ${found.length === 1 ? "מתחם אחד" : `${fmt(found.length)} מתחמים`}`}
       </p>
+
+      {cityPages[city] && (
+        <p className="mt-2 text-base leading-7">
+          <Link href={cityPages[city]} className="inline-flex min-h-12 items-center font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]">
+            לעמוד המלא: פינוי בינוי ב{siteCityName(city)}
+          </Link>
+        </p>
+      )}
 
       {found.length > 0 && (
         <ul className="mt-4 grid gap-4 md:grid-cols-2">

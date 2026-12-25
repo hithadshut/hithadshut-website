@@ -13,9 +13,10 @@ import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import TrackTable from "@/components/TrackTable";
 import { localBusinessJsonLd } from "@/lib/schema";
+import { renewalCityPath } from "@/content/renewal-cities";
 import { site } from "@/lib/site";
 import { SOURCES } from "@/lib/sources";
-import { dateHe, fmt } from "@/lib/urban-renewal";
+import { dateHe, fmt, siteCityName } from "@/lib/urban-renewal";
 import { asOf, cities, sourceUrl, totals } from "@/lib/urban-renewal-stats";
 
 export const metadata: Metadata = {
@@ -135,7 +136,9 @@ export default function Home() {
               {cities.slice(0, 6).map((c) => (
                 <li key={c.city} className="py-3">
                   <div className="flex items-baseline justify-between gap-4">
-                    <span className="text-lg font-bold text-[var(--color-ink)]">{c.city}</span>
+                    <span className="text-lg">
+                      {renewalCityPath(c.city) ? <TextLink href={renewalCityPath(c.city)!}>{siteCityName(c.city)}</TextLink> : siteCityName(c.city)}
+                    </span>
                     <span className="text-base text-[var(--color-ink)]">
                       <strong className="tabular-nums">{c.compounds}</strong> מתחמים, {c.approved} מאושרים
                     </span>

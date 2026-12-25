@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ArticlePage from "@/components/ArticlePage";
 import Bullets from "@/components/Bullets";
+import CityLinks from "@/components/CityLinks";
 import ComparisonTable from "@/components/ComparisonTable";
 import JsonLd from "@/components/JsonLd";
 import ProcessTimeline from "@/components/ProcessTimeline";
@@ -136,6 +137,18 @@ export default function Page() {
           ),
         },
         {
+          id: "lefi-ir",
+          title: "פינוי בינוי לפי עיר",
+          body: (
+            <p>
+              באיזה שלב נמצא הרחוב שלכם? ב-12 הערים האלה ריכזנו את כל המתחמים שרשומים במאגר
+              הממשלתי, עם מספר הדירות, המפה והתוכנית של כל אחד. עיר אחרת מחפשים ב
+              <TextLink href="/hithadshut-ironit/mapa">מפה הארצית של המתחמים</TextLink>.
+            </p>
+          ),
+          wide: <CityLinks />,
+        },
+        {
           id: "kama-zman",
           title: "כמה זמן לוקח פינוי בינוי",
           body: (
@@ -151,7 +164,7 @@ export default function Page() {
                 דירה.
               </p>
               <p>
-                פירוט לפי גודל המתחם נמצא בעמוד{" "}
+                הפירוט של כל שלב נמצא בעמוד{" "}
                 <TextLink href="/madrichim/luach-zmanim-pinui-binui-2026">לוח זמנים של פינוי בינוי</TextLink>.
                 מי שלא יכול לחכות יכול לבדוק{" "}
                 <TextLink href="/pinui-binui/mechirat-dira">מכירת הדירה לפני הפרויקט</TextLink>.

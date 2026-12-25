@@ -4,6 +4,7 @@ import Bullets from "@/components/Bullets";
 import CityPicker from "@/components/CityPicker";
 import ComparisonTable from "@/components/ComparisonTable";
 import CompoundDiagram from "@/components/CompoundDiagram";
+import RenewalMap from "@/components/RenewalMap";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import TrackTable from "@/components/TrackTable";
@@ -201,6 +202,9 @@ export default function Page() {
           wide: (
             <>
               <CityPicker />
+              <div className="mt-8">
+                <RenewalMap compact />
+              </div>
               <div className="mt-8 max-w-[720px] space-y-4 text-base leading-8 text-[var(--color-ink)]">
                 <p>
                   הרשימה המלאה נמצאת בעמוד{" "}

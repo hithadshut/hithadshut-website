@@ -16,6 +16,7 @@ import {
 } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { areas, getArea } from "@/content/areas";
+import { renewalCity } from "@/content/renewal-cities";
 import { serviceMatrix } from "@/content/services";
 
 type Params = Promise<{ city: string }>;
@@ -74,6 +75,7 @@ export default async function AreaPage({ params }: { params: Params }) {
   const area = getArea(city);
   if (!area) notFound();
 
+  const renewal = renewalCity(area.slug);
   const areaUrl = `/areas/${area.slug}`;
   const faqs = baseFaqs(area.name, area.isFrontLine);
 
@@ -120,6 +122,16 @@ export default async function AreaPage({ params }: { params: Params }) {
               מתחילים בממ״ד תקני, כי הוא נותן הגנה מלאה. אם אי אפשר לבנות אותו, בודקים ממ״ד יביל
               ואחריו שיפור מיגון. את בדיקת ההיתכנות והבנייה מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
             </p>
+            {renewal && (
+              <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
+                גרים בבניין משותף ישן? לפני שמשקיעים בממ״ד בדקו אם הבניין נמצא באחד מ-{renewal.f.n}{" "}
+                המתחמים שרשומים בעיר. הרשימה המלאה בעמוד{" "}
+                <Link href={`/pinui-binui/${area.slug}`} className="font-bold text-[var(--color-primary)] underline underline-offset-4">
+                  פינוי בינוי ב{area.name}
+                </Link>
+                .
+              </p>
+            )}
           </div>
         </Reveal>
 

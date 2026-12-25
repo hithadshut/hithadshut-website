@@ -4,9 +4,12 @@ import Bullets from "@/components/Bullets";
 import ComparisonTable from "@/components/ComparisonTable";
 import CompoundFinder from "@/components/CompoundFinder";
 import JsonLd from "@/components/JsonLd";
+import RenewalMap from "@/components/RenewalMap";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
+import { renewalCities, renewalCityPath } from "@/content/renewal-cities";
 import { buildMetadata } from "@/lib/metadata";
+import { coordinatesSource } from "@/lib/renewal-map";
 import { site } from "@/lib/site";
 import { STATUS_LABEL, dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, byStatus, cities, cityNames, largest, sourceUrl, totals } from "@/lib/urban-renewal-stats";
@@ -23,6 +26,7 @@ export const metadata: Metadata = buildMetadata({
 
 const date = dateHe(asOf);
 const source = { name: "מתחמי התחדשות עירונית, משרד הבינוי והשיכון, data.gov.il", href: sourceUrl, date: `נתונים מיום ${date}` };
+const cityPages = Object.fromEntries(renewalCities.map((c) => [c.dataName, `/pinui-binui/${c.slug}`]));
 const top = cities[0];
 const topFive = cities.slice(0, 5);
 const topFiveCompounds = topFive.reduce((n, c) => n + c.compounds, 0);
@@ -103,6 +107,18 @@ export default function Page() {
         }
         sections={[
           {
+            id: "mapa",
+            title: "המפה: כמה מתחמים יש בכל עיר",
+            body: (
+              <p>
+                ב-{renewalCities.length} ערים יש 14 מתחמים או יותר, ולכל אחת מהן עמוד משלה עם הרשימה
+                המלאה. בשאר היישובים הלחיצה פותחת את הרשימה כאן למטה. מעדיפים לחפש לפי שם?{" "}
+                <TextLink href="#chipus">עברו ישר לחיפוש</TextLink>.
+              </p>
+            ),
+            wide: <RenewalMap />,
+          },
+          {
             id: "chipus",
             title: "מצאו את המתחם שלכם",
             body: (
@@ -113,7 +129,7 @@ export default function Page() {
             ),
             wide: (
               <>
-                <CompoundFinder cities={cityNames} />
+                <CompoundFinder cities={cityNames} cityPages={cityPages} />
                 <p className="mt-6 max-w-[720px] text-base leading-8 text-[var(--color-ink)]">
                   בניין שלא מופיע כאן יכול להיות בתחילת התארגנות או במסלול שלא נרשם במאגר. את המצב
                   הסופי בודקים במחלקת ההנדסה של הרשות המקומית.
@@ -206,7 +222,7 @@ export default function Page() {
                     {cities.map((c) => (
                       <tr key={c.city} className="border-b border-[var(--color-border)] even:bg-[var(--color-soft)]">
                         <th scope="row" className="px-2 py-3 text-start font-bold text-[var(--color-primary)] md:px-4">
-                          {c.city}
+                          {renewalCityPath(c.city) ? <TextLink href={renewalCityPath(c.city)!}>{c.city}</TextLink> : c.city}
                         </th>
                         <td className="px-2 py-3 tabular-nums md:px-4">{c.compounds}</td>
                         <td className="px-2 py-3 tabular-nums md:px-4">{c.approved}</td>
@@ -238,7 +254,11 @@ export default function Page() {
                   הם מופיעים ברשימה, אבל התוספת שלהם לא נכנסה לסיכום. לכן סכום התוספת בטבלה,{" "}
                   {fmt(totals.added)} דירות, הוא סדר גודל ולא תחזית.
                 </p>
-                <SourceNote sources={[source]} />
+                <p>
+                  המיקום של כל יישוב במפה מגיע מקובץ היישובים של הלשכה המרכזית לסטטיסטיקה. עיגולים
+                  שהיו מסתירים זה את זה הוזזו מעט, כדי שאפשר יהיה לראות את כולם וללחוץ עליהם.
+                </p>
+                <SourceNote sources={[source, coordinatesSource]} />
               </>
             ),
           },
