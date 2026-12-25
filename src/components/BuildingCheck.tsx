@@ -79,13 +79,17 @@ export default function BuildingCheck({ cities, children }: { cities: CheckCity[
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function onChange() {
+  function onChange(e: FormEvent<HTMLFormElement>) {
     if (!started.current) {
       started.current = true;
       track("building_check_start");
     }
-    // An old answer must not stay next to new choices.
+    const a = read(e.currentTarget);
+    setMissing((m) => m.filter((k) => !a[k]));
+    if (!answer) return;
+    // An old answer must not stay next to new choices, or travel with the lead.
     setAnswer(null);
+    window.dispatchEvent(new CustomEvent<LeadTopic | null>(LEAD_TOPIC_EVENT, { detail: null }));
   }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -115,12 +119,12 @@ export default function BuildingCheck({ cities, children }: { cities: CheckCity[
         onSubmit={onSubmit}
         className="scroll-mt-24 space-y-7 rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-card)] md:p-8"
       >
-        <CityField id="check-city" cities={cities.map((c) => c.city)} />
-        <ChoiceField name="dirot" />
-        <ChoiceField name="shchenim" options={NEIGHBOURS} />
-        <ChoiceField name="heter" options={PERMIT} columns="grid-cols-2 sm:grid-cols-4" />
+        <CityField id="check-city" cities={cities.map((c) => c.city)} errorId={missing.includes("ir") ? "check-missing" : undefined} />
+        <ChoiceField name="dirot" errorId={missing.includes("dirot") ? "check-missing" : undefined} />
+        <ChoiceField name="shchenim" options={NEIGHBOURS} errorId={missing.includes("shchenim") ? "check-missing" : undefined} />
+        <ChoiceField name="heter" options={PERMIT} columns="grid-cols-2 sm:grid-cols-4" errorId={missing.includes("heter") ? "check-missing" : undefined} />
         {missing.length > 0 && (
-          <p role="alert" className="rounded-xl border-2 border-red-700 bg-red-50 px-4 py-3 text-base font-bold text-red-800">
+          <p id="check-missing" role="alert" className="rounded-xl border-2 border-red-700 bg-red-50 px-4 py-3 text-base font-bold text-red-800">
             {missing.length === 1 ? "חסרה תשובה לשאלה: " : "חסרות תשובות לשאלות: "}
             {missing.map((k) => QUESTIONS[k]).join(" ")}
           </p>

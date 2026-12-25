@@ -4,7 +4,7 @@ import { siteCityName } from "@/lib/urban-renewal";
 const legend = "mb-2 block text-lg font-bold text-[var(--color-primary)]";
 
 /** City select of the building check. Uncontrolled, so it also works in a plain GET form. */
-export function CityField({ id, cities }: { id: string; cities: string[] }) {
+export function CityField({ id, cities, errorId }: { id: string; cities: string[]; errorId?: string }) {
   return (
     <div>
       <label htmlFor={id} className={legend}>{QUESTIONS.ir}</label>
@@ -12,6 +12,8 @@ export function CityField({ id, cities }: { id: string; cities: string[] }) {
         id={id}
         name="ir"
         defaultValue=""
+        aria-invalid={errorId ? true : undefined}
+        aria-describedby={errorId}
         className="h-14 w-full rounded-xl border-2 border-[var(--color-muted-2)] bg-white px-4 text-lg text-[var(--color-ink)]"
       >
         <option value="">בחרו עיר</option>
@@ -27,13 +29,16 @@ export function ChoiceField({
   name,
   options = UNITS,
   columns = "grid-cols-3",
+  errorId,
 }: {
   name: "dirot" | "shchenim" | "heter";
   options?: readonly { value: string; label: string }[];
   columns?: string;
+  /** Id of the message that names this question as unanswered. */
+  errorId?: string;
 }) {
   return (
-    <fieldset>
+    <fieldset aria-describedby={errorId}>
       <legend className={legend}>{QUESTIONS[name]}</legend>
       <div className={`grid gap-2 ${columns}`}>
         {options.map((o) => (

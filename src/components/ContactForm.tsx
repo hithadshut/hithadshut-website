@@ -57,7 +57,7 @@ export default function ContactForm({
   const [topic, setTopic] = useState<LeadTopic | null>(null);
 
   useEffect(() => {
-    const onTopic = (e: Event) => setTopic((e as CustomEvent<LeadTopic>).detail);
+    const onTopic = (e: Event) => setTopic((e as CustomEvent<LeadTopic | null>).detail);
     window.addEventListener(LEAD_TOPIC_EVENT, onTopic);
     return () => window.removeEventListener(LEAD_TOPIC_EVENT, onTopic);
   }, []);

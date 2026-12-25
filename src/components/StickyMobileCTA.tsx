@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ADRK_BUTTON_REL, ADRK_BUTTON_URL } from "@/lib/adrk";
 import { CHECK_PATH } from "@/lib/building-check";
-import { opensBuildingCheck, pageKind } from "@/lib/page-kind";
+import { hasFormFirst, opensBuildingCheck, pageKind } from "@/lib/page-kind";
 import { site } from "@/lib/site";
 
 const item =
@@ -45,8 +45,11 @@ export default function StickyMobileCTA() {
           <a href={ADRK_BUTTON_URL} rel={ADRK_BUTTON_REL} className={main}>
             בדיקת היתכנות
           </a>
+        ) : hasFormFirst(path) ? (
+          // A plain link: the answer that the check wrote into the address stays there.
+          <a href="#lead" className={main}>השאירו פרטים</a>
         ) : (
-          <Link href={check ? CHECK_PATH : path === CHECK_PATH ? "#lead" : "/contact"} className={main}>
+          <Link href={check ? CHECK_PATH : "/contact"} className={main}>
             {check ? "בדקו את הבניין" : "השאירו פרטים"}
           </Link>
         )}

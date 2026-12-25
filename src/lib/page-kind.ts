@@ -22,6 +22,9 @@ export function pageKind(path: string): PageKind {
  */
 const FORM_FIRST = /^\/(yazamim|mechira|hithadshut-ironit\/bdikat-binyan)(\/|$)/;
 
+/** Sellers, developers and the check itself: the button leads to the form on the page. */
+export const hasFormFirst = (path: string) => FORM_FIRST.test(path);
+
 export function opensBuildingCheck(path: string): boolean {
   return pageKind(path) === "urban" && !FORM_FIRST.test(path);
 }

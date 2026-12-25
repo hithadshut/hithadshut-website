@@ -162,6 +162,8 @@ async function checkDelivery(id: string, resendKey: string): Promise<DeliverySta
 }
 
 const WEBHOOK_TIMEOUT_MS = 3000;
+/** A mail service that hangs must end in the error with the phone and WhatsApp. */
+const EMAIL_TIMEOUT_MS = 8000;
 
 // --- Main handler -----------------------------------------------------------
 export async function POST(req: Request) {
@@ -229,9 +231,9 @@ export async function POST(req: Request) {
       if (resp.ok) {
         webhookDelivered = true;
       } else {
-        const txt = await resp.text().catch(() => "");
-        deliveryErrors.push(`webhook_${resp.status}: ${txt.slice(0, 200)}`);
-        console.error("[LEAD] webhook failed", resp.status, txt.slice(0, 200));
+        // The status only: a reply can repeat the name and the phone.
+        deliveryErrors.push(`webhook_${resp.status}`);
+        console.error("[LEAD] webhook failed", resp.status);
       }
     } catch (err) {
       deliveryErrors.push(`webhook_exception: ${(err as Error).message}`);
@@ -272,6 +274,7 @@ export async function POST(req: Request) {
               `הערות:\n${notes || "-"}\n\n` +
               `זמן: ${ts}\nIP: ${ip}`,
           }),
+          signal: AbortSignal.timeout(EMAIL_TIMEOUT_MS),
         });
         let resp = await send();
         if (resp.status === 429) {

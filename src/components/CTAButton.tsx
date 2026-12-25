@@ -41,6 +41,7 @@ export default function CTAButton({
   "aria-label": ariaLabel,
 }: Props) {
   const isExternal =
+    href.startsWith("#") ||
     href.startsWith("http") ||
     href.startsWith("tel:") ||
     href.startsWith("mailto:");

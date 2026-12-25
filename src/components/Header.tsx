@@ -1,10 +1,12 @@
 "use client";
 
-import { CHECK_PATH } from "@/lib/building-check";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import CTAButton from "./CTAButton";
+import { CHECK_PATH } from "@/lib/building-check";
+import { hasFormFirst } from "@/lib/page-kind";
 import { NAV } from "@/lib/nav";
 import { site } from "@/lib/site";
 
@@ -12,6 +14,9 @@ const top =
   "inline-flex min-h-12 items-center whitespace-nowrap text-base font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)]";
 
 export default function Header() {
+  const action = hasFormFirst(usePathname() || "/")
+    ? { href: "#lead", label: "השאירו פרטים" }
+    : { href: CHECK_PATH, label: "בדקו את הבניין שלכם" };
   const [open, setOpen] = useState(false);
   // Which desktop dropdown is open, by its label. null = none.
   const [menu, setMenu] = useState<string | null>(null);
@@ -93,8 +98,8 @@ export default function Header() {
             >
               {site.phone}
             </a>
-            <CTAButton href={CHECK_PATH} className="whitespace-nowrap max-md:hidden">
-              בדקו את הבניין שלכם
+            <CTAButton href={action.href} className="whitespace-nowrap max-md:hidden">
+              {action.label}
             </CTAButton>
             <button
               type="button"
@@ -142,9 +147,11 @@ export default function Header() {
                 </Link>
               ),
             )}
-            <CTAButton href={CHECK_PATH} size="lg" className="mt-4 w-full md:hidden">
-              בדקו את הבניין שלכם
-            </CTAButton>
+            <div onClick={() => setOpen(false)}>
+              <CTAButton href={action.href} size="lg" className="mt-4 w-full md:hidden">
+                {action.label}
+              </CTAButton>
+            </div>
           </div>
         </nav>
       )}
