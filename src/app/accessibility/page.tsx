@@ -86,14 +86,14 @@ export default function Page() {
               <strong>טלפון:</strong> {site.phone}
             </li>
             <li>
-              <strong>דוא״ל:</strong> info@hithadshut.co.il
+              <strong>דוא״ל:</strong> {site.email}
             </li>
           </ul>
 
           <h2>פרטי הצהרה</h2>
           <ul>
             <li>
-              <strong>תאריך עדכון ההצהרה:</strong> 2 ביוני 2026.
+              <strong>תאריך עדכון ההצהרה:</strong> 25 בדצמבר 2026.
             </li>
           </ul>
 

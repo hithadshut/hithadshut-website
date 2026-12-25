@@ -236,8 +236,9 @@ export async function POST(req: Request) {
   // 2) Email via Resend (primary delivery channel)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
-    // A lead that the leads inbox cannot receive goes to the public inbox. When
-    // neither receives it, the visitor gets an error with the phone and WhatsApp.
+    // A lead that the leads inbox cannot receive goes to the public inbox, when
+    // that is a different address. When no inbox receives it, the visitor gets an
+    // error with the phone and WhatsApp.
     const primaryInbox = process.env.LEAD_TO_EMAIL || leadsEmail;
     for (const recipient of new Set([primaryInbox, site.email])) {
       try {

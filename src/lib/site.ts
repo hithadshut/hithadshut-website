@@ -17,7 +17,7 @@ export const site = {
   whatsapp: "+97283006068",
   whatsappUrl:
     "https://wa.me/97283006068?text=%D7%94%D7%99%D7%99%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%97%D7%93%D7%A9%D7%95%D7%AA%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D",
-  email: "info@hithadshut.co.il",
+  email: "hithadshutyazmut@gmail.com",
   serviceArea: "כל הארץ",
   hours: "א׳-ה׳ 08:00-19:00, ו׳ 08:00-13:00",
   locale: "he_IL",
@@ -33,8 +33,8 @@ export const site = {
 
 /**
  * Inbox for site leads. Read only by src/app/api/lead/route.ts, and can be
- * overridden with LEAD_TO_EMAIL. Kept outside `site` on purpose: `site` is
- * imported by client components, so anything in it ships to the browser.
+ * overridden with LEAD_TO_EMAIL. The same address as `site.email` today, and a
+ * separate constant so that one can change without the other.
  */
 export const leadsEmail = "hithadshutyazmut@gmail.com";
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import { buildMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 const PATH = "/terms";
 const TITLE = "תנאי שימוש";
@@ -18,7 +19,7 @@ export default function Page() {
       <Section>
         <Prose>
           <p>
-            <strong>עודכן לאחרונה:</strong> 2 ביוני 2026.
+            <strong>עודכן לאחרונה:</strong> 25 בדצמבר 2026.
           </p>
 
           <h2>1. כללי</h2>
@@ -118,7 +119,7 @@ export default function Page() {
           </p>
 
           <h2>10. יצירת קשר</h2>
-          <p>10.1. בכל שאלה בנוגע לתנאים אלה: info@hithadshut.co.il.</p>
+          <p>10.1. בכל שאלה בנוגע לתנאים אלה: {site.email}.</p>
 
           <hr />
           <p>
