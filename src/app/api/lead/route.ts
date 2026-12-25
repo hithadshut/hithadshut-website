@@ -162,6 +162,7 @@ export async function POST(req: Request) {
   // Delivery tracking - we want to know if at least one channel succeeded
   let emailDelivered = false;
   let webhookDelivered = false;
+  let usedFallbackInbox = false;
   const deliveryErrors: string[] = [];
 
   // 1) Optional webhook forwarder (Zapier / Make / Slack etc.)
@@ -189,41 +190,52 @@ export async function POST(req: Request) {
   // 2) Email via Resend (primary delivery channel)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
-    try {
-      const resp = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: process.env.LEAD_FROM_EMAIL || "Hithadshut <onboarding@resend.dev>",
-          to: [process.env.LEAD_TO_EMAIL || leadsEmail],
-          reply_to: undefined,
-          subject: `ליד חדש: ${name} · ${audience || service || "לא צוין"} · ${page || "עמוד לא ידוע"}`,
-          html: buildEmailHtml({ name, phone, phoneClean, city, service, notes, page, audience, ts, ip, userAgent }),
-          text:
-            `ליד חדש מאתר התחדשות\n\n` +
-            `שם: ${name}\n` +
-            `טלפון: ${phone}\n` +
-            `מי פונה: ${audience || "לא צוין"}\n` +
-            `עמוד: ${page || "לא ידוע"}\n` +
-            `עיר: ${city || "לא צוין"}\n` +
-            `שירות: ${service || "לא צוין"}\n\n` +
-            `הערות:\n${notes || "-"}\n\n` +
-            `זמן: ${ts}\nIP: ${ip}`,
-        }),
-      });
-      if (resp.ok) {
-        emailDelivered = true;
-      } else {
-        const txt = await resp.text().catch(() => "");
-        deliveryErrors.push(`resend_${resp.status}: ${txt.slice(0, 400)}`);
-        console.error("[LEAD] resend failed", resp.status, txt.slice(0, 400));
+    // Until the sending domain is verified in Resend, it accepts mail only to
+    // the account owner, which is the public inbox. A lead the leads inbox
+    // cannot receive goes there, so it is never lost.
+    const primaryInbox = process.env.LEAD_TO_EMAIL || leadsEmail;
+    for (const recipient of new Set([primaryInbox, site.email])) {
+      try {
+        const resp = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: process.env.LEAD_FROM_EMAIL || "Hithadshut <onboarding@resend.dev>",
+            to: [recipient],
+            reply_to: undefined,
+            subject: `ליד חדש: ${name} · ${audience || service || "לא צוין"} · ${page || "עמוד לא ידוע"}`,
+            html: buildEmailHtml({ name, phone, phoneClean, city, service, notes, page, audience, ts, ip, userAgent }),
+            text:
+              `ליד חדש מאתר התחדשות\n\n` +
+              `שם: ${name}\n` +
+              `טלפון: ${phone}\n` +
+              `מי פונה: ${audience || "לא צוין"}\n` +
+              `עמוד: ${page || "לא ידוע"}\n` +
+              `עיר: ${city || "לא צוין"}\n` +
+              `שירות: ${service || "לא צוין"}\n\n` +
+              `הערות:\n${notes || "-"}\n\n` +
+              `זמן: ${ts}\nIP: ${ip}`,
+          }),
+        });
+        if (resp.ok) {
+          emailDelivered = true;
+          usedFallbackInbox = recipient !== primaryInbox;
+          if (usedFallbackInbox) {
+            console.warn("[LEAD] leads inbox refused, delivered to the public inbox instead");
+          }
+          break;
+        } else {
+          const txt = await resp.text().catch(() => "");
+          deliveryErrors.push(`resend_${resp.status}: ${txt.slice(0, 400)}`);
+          console.error("[LEAD] resend failed", resp.status, txt.slice(0, 400));
+        }
+      } catch (err) {
+        deliveryErrors.push(`resend_exception: ${(err as Error).message}`);
+        console.error("[LEAD] resend exception", err);
       }
-    } catch (err) {
-      deliveryErrors.push(`resend_exception: ${(err as Error).message}`);
-      console.error("[LEAD] resend exception", err);
     }
   } else {
     deliveryErrors.push("resend_no_api_key");
@@ -270,7 +282,7 @@ export async function POST(req: Request) {
 
   return NextResponse.json({
     ok: true,
-    delivered: { email: emailDelivered, webhook: webhookDelivered },
+    delivered: { email: emailDelivered, webhook: webhookDelivered, fallbackInbox: usedFallbackInbox },
   });
 }
 
