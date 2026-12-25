@@ -10,6 +10,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 import { howToJsonLd } from "@/lib/schema";
 import { PRICING } from "@/lib/data/pricing";
+import { MamadPhoto } from "@/components/MamadPhotos";
 import TextLink from "@/components/TextLink";
 
 const PATH = "/services/building-mamad";
@@ -594,6 +595,7 @@ export default function Page() {
           ))}
         </div>
 
+        <MamadPhoto slug="mamad-walls-cast" className="mx-auto mt-10 max-w-2xl" />
         <div className="mt-10 text-center">
           <p className="text-[var(--color-muted)] mb-4">
             מתלבטים איזה סוג מתאים לבית שלכם? התחילו במה שאפשר לבנות.

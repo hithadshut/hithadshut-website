@@ -4,6 +4,29 @@ Append-only. Each cycle gets one section, newest first.
 
 ---
 
+## 2026-12-25 - growth run: city pages, building check, visuals, links (EXP-003)
+
+Baseline, Search Console 2026-09-24 to 2026-12-23: 161 clicks, 15,203
+impressions, "פינוי בינוי" at position 39.2.
+
+| Release | What changed | Commits | Risk |
+|---|---|---|---|
+| R1 | Unsourced claims removed, one project timeline, 4422 for door and window and 4570 for ventilation, TAMA 38 in past tense on city pages, photos credited to ADRK, plain Organization schema, titles | `14946ea` to `cec1f41` | High |
+| R2 | 12 pages `/pinui-binui/[city]` from the government compound list, a real map of 79 places, search and "ask" in the list | `b4db9b2` to `bdabb40` | Medium |
+| R3 | `/hithadshut-ironit/bdikat-binyan`, four questions with an answer on the page; short form on the homepage; 3 second limit on the lead webhook | `670b9c7` to `abab9e2` | Medium |
+| R4 | A window is a home: drawings from the data, 25 image files in `public/visuals`, a side column on long pages, two work photos on memad pages, at least 3 inbound links for every indexed page | `de566bc` on | Medium |
+
+Events to watch, after consent only: `building_check_start`,
+`building_check_result`, `compound_ask`, `adrk_click`.
+
+After every `scripts/fetch-urban-renewal.mjs`, run
+`node scripts/render-visuals.mjs` and look at the files. The texts and alts read
+the numbers from the data; the image files do not change by themselves.
+
+Verdict date: 2027-01-22, together with EXP-002.
+
+---
+
 ## 2026-12-25 - urban renewal first, mamad leads to ADRK (EXP-002)
 
 Baseline, Search Console 2026-09-24 to 2026-12-23:

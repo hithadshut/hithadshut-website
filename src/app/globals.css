@@ -384,6 +384,11 @@ body.a11y-big-cursor * {
 }
 
 /* Side column of long pages (WithRail). The section backgrounds stay full width. */
+/* These two sit straight on the page in some older layouts, without a container. */
+main > .trust-block { max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+.with-rail > section > .key-stats { padding-inline: 1rem; }
+@media (min-width: 640px) { main > .trust-block, .with-rail > section > .key-stats { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { main > .trust-block { padding-inline: 2rem; } }
 .rail { display: none; }
 /* A long list scrolls inside the card, so the buttons under it always show. */
 .rail-card > nav { min-height: 0; overflow-y: auto; }

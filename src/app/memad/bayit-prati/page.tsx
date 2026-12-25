@@ -13,6 +13,7 @@ import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
+import MamadPhotos from "@/components/MamadPhotos";
 import WithRail from "@/components/WithRail";
 import TextLink from "@/components/TextLink";
 
@@ -351,6 +352,7 @@ export default function Page() {
                 </li>
               </ol>
             </ContentSection>
+            <MamadPhotos className="mt-8" />
           </Reveal>
         </Section>
 

@@ -14,7 +14,7 @@ import {
 } from "@/lib/schema";
 
 const DATE_PUBLISHED = "2026-04-15";
-const DATE_MODIFIED = "2026-04-30";
+const DATE_MODIFIED = "2026-12-25";
 import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import TextLink from "@/components/TextLink";

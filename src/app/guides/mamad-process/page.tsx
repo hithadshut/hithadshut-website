@@ -9,6 +9,7 @@ import TldrBlock from "@/components/TldrBlock";
 import RelatedLinks from "@/components/RelatedLinks";
 import ReadingTimeBadge from "@/components/ReadingTimeBadge";
 import Byline from "@/components/Byline";
+import MamadPhotos from "@/components/MamadPhotos";
 import TableOfContents from "@/components/TableOfContents";
 import RelatedArticles from "@/components/RelatedArticles";
 import KeyStats from "@/components/KeyStats";
@@ -21,7 +22,7 @@ import { RailActions } from "@/components/WithRail";
 import TextLink from "@/components/TextLink";
 
 const DATE_PUBLISHED = "2026-04-15";
-const DATE_MODIFIED = "2026-04-30";
+const DATE_MODIFIED = "2026-12-25";
 
 // Approx word count for the main prose on this page (~7 steps + intro + 3 permit tracks + failures list + closing).
 const WORD_COUNT = 620;
@@ -180,6 +181,7 @@ export default function Page() {
               </li>
             ))}
           </ol>
+          <MamadPhotos className="my-8" />
 
           <h2 id="permit-tracks">מסלולי רישוי: מה ההבדל</h2>
           <h3>מסלול פטור מהיתר</h3>

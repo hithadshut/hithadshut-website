@@ -21,7 +21,7 @@ const TITLE = "פתרונות מיגון: ממ״ד, שיפור מיגון, מק�
 const DESCRIPTION =
   "ארבעה פתרונות מיגון קיימים בישראל: ממ״ד תקני, שיפור מיגון לחדר קיים, מיגונית ומקלט משותף. מי מאשר כל אחד, למי הוא מיועד, וטווח ההשקעה. מדריך החלטה 2026.";
 const DATE_PUBLISHED = "2026-07-13";
-const DATE_MODIFIED = "2026-07-13";
+const DATE_MODIFIED = "2026-12-25";
 const WORD_COUNT = 1550;
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });

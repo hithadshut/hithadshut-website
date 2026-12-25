@@ -23,7 +23,7 @@ import {
 import { RailActions } from "@/components/WithRail";
 import TextLink from "@/components/TextLink";
 
-const DATE_MODIFIED = "2026-05-14";
+const DATE_MODIFIED = "2026-12-25";
 const DATE_PUBLISHED = "2026-04-15";
 
 // Word count for the main prose: TL;DR + 10 H2 sections of detailed content + 10 FAQs.

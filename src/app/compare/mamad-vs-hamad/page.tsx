@@ -19,7 +19,7 @@ const TITLE = "ממ״ד מול חמ״ד 2026: מה ההבדל ומה תקני ב
 const DESCRIPTION =
   "ממ״ד הוא מרחב מוגן דירתי תקני לפי דרישות פיקוד העורף. ״חמ״ד״ אינו סיווג רשמי של פיקוד העורף. מדריך 2026: מה הכינוי באמת מתאר ואילו פתרונות תקניים קיימים בפועל.";
 const PUBLISHED_DATE = "2026-05-08";
-const MODIFIED_DATE = "2026-05-08";
+const MODIFIED_DATE = "2026-12-25";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

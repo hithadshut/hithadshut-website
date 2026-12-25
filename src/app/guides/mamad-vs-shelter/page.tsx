@@ -23,7 +23,7 @@ const TITLE = "ממ״ד מול מקלט בבניין: מה ההבדל ולמה �
 const DESCRIPTION =
   "ממ״ד דירתי מול מקלט בבניין: ההבדלים בקצב הגעה, ברמת ההגנה, ביישום ובתחזוקה. למי כדאי ממ״ד פרטי, מתי המקלט המשותף מספיק, ואיך לבחור.";
 const DATE_PUBLISHED = "2026-04-30";
-const DATE_MODIFIED = "2026-04-30";
+const DATE_MODIFIED = "2026-12-25";
 const WORD_COUNT = 1500;
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });

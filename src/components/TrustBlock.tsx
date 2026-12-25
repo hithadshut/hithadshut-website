@@ -45,7 +45,7 @@ export default function TrustBlock({
 }: TrustBlockProps) {
   return (
     <aside
-      className={`my-10 border-t border-b border-[var(--color-border)] py-6 ${className}`}
+      className={`trust-block my-10 border-t border-b border-[var(--color-border)] py-6 ${className}`}
       aria-label="פרטי אמינות ומחבר"
     >
       <div className="flex flex-col gap-4">

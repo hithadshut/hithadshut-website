@@ -16,7 +16,7 @@ import WithRail from "@/components/WithRail";
 import TextLink from "@/components/TextLink";
 
 const DATE_PUBLISHED = "2026-06-15";
-const DATE_MODIFIED = "2026-06-15";
+const DATE_MODIFIED = "2026-12-25";
 
 // Word count estimated from the prose sections on this page.
 const WORD_COUNT = 640;
