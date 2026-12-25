@@ -161,6 +161,8 @@ async function checkDelivery(id: string, resendKey: string): Promise<DeliverySta
   return "unconfirmed";
 }
 
+const WEBHOOK_TIMEOUT_MS = 3000;
+
 // --- Main handler -----------------------------------------------------------
 export async function POST(req: Request) {
   // Resolve client IP early (also used for rate limit)
@@ -212,13 +214,17 @@ export async function POST(req: Request) {
   const deliveryErrors: string[] = [];
 
   // 1) Optional webhook forwarder (Zapier / Make / Slack etc.)
+  // It runs next to the email, with a limit, so a slow webhook never holds up
+  // the visitor. It gets the lead only, without the IP and the browser details.
   const webhook = process.env.LEAD_WEBHOOK_URL;
-  if (webhook) {
+  const sendWebhook = async () => {
+    if (!webhook) return;
     try {
       const resp = await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(record),
+        body: JSON.stringify({ ts, name, phone, city, service, notes, page, audience }),
+        signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
       });
       if (resp.ok) {
         webhookDelivered = true;
@@ -231,7 +237,8 @@ export async function POST(req: Request) {
       deliveryErrors.push(`webhook_exception: ${(err as Error).message}`);
       console.error("[LEAD] webhook exception", err);
     }
-  }
+  };
+  const webhookDone = sendWebhook();
 
   // 2) Email via Resend (primary delivery channel)
   const resendKey = process.env.RESEND_API_KEY;
@@ -299,6 +306,8 @@ export async function POST(req: Request) {
     deliveryErrors.push("resend_no_api_key");
     console.warn("[LEAD] RESEND_API_KEY not set - email not sent");
   }
+
+  await webhookDone;
 
   // Decide response
   // Success = at least one delivery channel succeeded.
