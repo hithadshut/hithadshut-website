@@ -116,6 +116,51 @@ function buildEmailHtml(args: {
 </html>`;
 }
 
+// --- Delivery check ---------------------------------------------------------
+// Resend answers 200 also for an address on its suppression list, and then
+// drops the mail. The real result is the email's last_event. "suppressed" shows
+// up at once and a refused address within about 1.5 seconds.
+const UNDELIVERED_EVENTS = new Set(["suppressed", "bounced", "failed", "canceled"]);
+const STATUS_CHECK_DELAYS_MS = [300, 700, 700, 800];
+
+type DeliveryStatus = "delivered" | "undelivered" | "unconfirmed";
+
+async function checkDelivery(id: string, resendKey: string): Promise<DeliveryStatus> {
+  let lastProblem = "";
+  for (const delay of STATUS_CHECK_DELAYS_MS) {
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    try {
+      const resp = await fetch(`https://api.resend.com/emails/${encodeURIComponent(id)}`, {
+        headers: { Authorization: `Bearer ${resendKey}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(1000),
+      });
+      if (!resp.ok) {
+        lastProblem = `status_${resp.status}`;
+        // A key with "Sending access" only cannot read the status, which turns
+        // this check off. RESEND_API_KEY needs "Full access".
+        if (resp.status === 401 || resp.status === 403) {
+          console.error("[LEAD] delivery check is off: RESEND_API_KEY cannot read email status", resp.status);
+          break;
+        }
+        continue;
+      }
+      const { last_event: event = "" } = (await resp.json()) as { last_event?: string };
+      if (UNDELIVERED_EVENTS.has(event)) {
+        console.error("[LEAD] resend accepted the mail but did not deliver it", { id, event });
+        return "undelivered";
+      }
+      if (event === "delivered") return "delivered";
+      lastProblem = `last_event_${event || "missing"}`;
+    } catch (err) {
+      lastProblem = (err as Error).message;
+    }
+  }
+  // Not a failure: a slow inbox stays "sent" for longer than a visitor can wait.
+  console.warn("[LEAD] delivery not confirmed", { id, lastProblem });
+  return "unconfirmed";
+}
+
 // --- Main handler -----------------------------------------------------------
 export async function POST(req: Request) {
   // Resolve client IP early (also used for rate limit)
@@ -163,6 +208,7 @@ export async function POST(req: Request) {
   let emailDelivered = false;
   let webhookDelivered = false;
   let usedFallbackInbox = false;
+  let deliveryConfirmed = false;
   const deliveryErrors: string[] = [];
 
   // 1) Optional webhook forwarder (Zapier / Make / Slack etc.)
@@ -190,13 +236,12 @@ export async function POST(req: Request) {
   // 2) Email via Resend (primary delivery channel)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
-    // Until the sending domain is verified in Resend, it accepts mail only to
-    // the account owner, which is the public inbox. A lead the leads inbox
-    // cannot receive goes there, so it is never lost.
+    // A lead that the leads inbox cannot receive goes to the public inbox. When
+    // neither receives it, the visitor gets an error with the phone and WhatsApp.
     const primaryInbox = process.env.LEAD_TO_EMAIL || leadsEmail;
     for (const recipient of new Set([primaryInbox, site.email])) {
       try {
-        const resp = await fetch("https://api.resend.com/emails", {
+        const send = () => fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${resendKey}`,
@@ -220,8 +265,20 @@ export async function POST(req: Request) {
               `זמן: ${ts}\nIP: ${ip}`,
           }),
         });
+        let resp = await send();
+        if (resp.status === 429) {
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          resp = await send();
+        }
         if (resp.ok) {
+          const { id } = (await resp.json().catch(() => ({}))) as { id?: string };
+          const status = id ? await checkDelivery(id, resendKey) : "unconfirmed";
+          if (status === "undelivered") {
+            deliveryErrors.push(`resend_undelivered: ${id}`);
+            continue;
+          }
           emailDelivered = true;
+          deliveryConfirmed = status === "delivered";
           usedFallbackInbox = recipient !== primaryInbox;
           if (usedFallbackInbox) {
             console.warn("[LEAD] leads inbox refused, delivered to the public inbox instead");
@@ -267,7 +324,7 @@ export async function POST(req: Request) {
       {
         ok: false,
         error: "delivery_failed",
-        message: `השליחה נכשלה. נסו שוב או חייגו ${site.phone}.`,
+        message: "הפרטים לא נשלחו. נסו שוב, חייגו או שלחו הודעה.",
       },
       { status: 500 },
     );
@@ -282,7 +339,7 @@ export async function POST(req: Request) {
 
   return NextResponse.json({
     ok: true,
-    delivered: { email: emailDelivered, webhook: webhookDelivered, fallbackInbox: usedFallbackInbox },
+    delivered: { email: emailDelivered, webhook: webhookDelivered, fallbackInbox: usedFallbackInbox, confirmed: deliveryConfirmed },
   });
 }
 

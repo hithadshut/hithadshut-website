@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LeadSendError from "@/components/LeadSendError";
 import { site } from "@/lib/site";
 import { pageKind } from "@/lib/page-kind";
 import { LEAD_TOPIC_EVENT, type LeadTopic } from "@/lib/urban-renewal";
@@ -51,6 +52,7 @@ export default function ContactForm({
   );
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
+  const [sendFailed, setSendFailed] = useState(false);
   // A compound the visitor picked on the map page, sent along with the lead.
   const [topic, setTopic] = useState<LeadTopic | null>(null);
 
@@ -64,6 +66,7 @@ export default function ContactForm({
     e.preventDefault();
     setStatus("loading");
     setErrorMsg("");
+    setSendFailed(false);
     const fd = new FormData(e.currentTarget);
     if (fd.get("website")) {
       setStatus("success");
@@ -119,8 +122,9 @@ export default function ContactForm({
       (e.target as HTMLFormElement).reset();
     } catch (err) {
       setStatus("error");
+      setSendFailed(true);
       const msg = err instanceof Error && err.message && err.message !== "send failed" ? err.message : null;
-      setErrorMsg(msg || `משהו השתבש. אפשר להתקשר ישירות: ${site.phone}`);
+      setErrorMsg(msg || "הפרטים לא נשלחו. נסו שוב, חייגו או שלחו הודעה.");
     }
   }
 
@@ -203,7 +207,8 @@ export default function ContactForm({
         </div>
       </fieldset>
 
-      {errorMsg && (
+      {errorMsg && sendFailed && <LeadSendError id="cf-error" message={errorMsg} />}
+      {errorMsg && !sendFailed && (
         <div id="cf-error" role="alert" aria-live="polite" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
           {errorMsg}
         </div>

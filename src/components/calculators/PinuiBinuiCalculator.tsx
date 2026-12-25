@@ -2,7 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import LeadSendError from "@/components/LeadSendError";
 import { site } from "@/lib/site";
+
+const SEND_FAILED = "הפרטים לא נשלחו. נסו שוב, חייגו או שלחו הודעה.";
 
 type CityTier = "merkaz-tzafuf" | "arei-livui" | "gush-dan-rachav" | "periferia-merkaz" | "periferia-rechoka";
 type BuildingAge = "30-40" | "40-60" | "60+";
@@ -182,9 +185,13 @@ export default function PinuiBinuiCalculator() {
   const [verdict, setVerdict] = useState<VerdictResult | null>(null);
   const [showFullCtaModal, setShowFullCtaModal] = useState(false);
   const [fullCtaSubmitted, setFullCtaSubmitted] = useState(false);
+  const [fullCtaError, setFullCtaError] = useState<string | null>(null);
   const [showExitIntent, setShowExitIntent] = useState(false);
   const [exitPhone, setExitPhone] = useState("");
   const [exitSubmitted, setExitSubmitted] = useState(false);
+  const [exitError, setExitError] = useState<string | null>(null);
+  const [exitSending, setExitSending] = useState(false);
+  const submitErrorRef = useRef<HTMLDivElement | null>(null);
   const exitDismissedRef = useRef(false);
   const [showDesktopSticky, setShowDesktopSticky] = useState(false);
   const [desktopStickyDismissed, setDesktopStickyDismissed] = useState(false);
@@ -238,6 +245,11 @@ export default function PinuiBinuiCalculator() {
     }
   }
 
+  // The result replaces a long form, so the error can land above the screen.
+  useEffect(() => {
+    if (step === 4 && submitError) submitErrorRef.current?.scrollIntoView({ block: "start" });
+  }, [step, submitError]);
+
   // Exit intent (desktop only, mouse leaves through top)
   useEffect(() => {
     if (verdict || exitDismissedRef.current) return;
@@ -271,11 +283,10 @@ export default function PinuiBinuiCalculator() {
     return !!(lead.name.trim() && isValidPhone(lead.phone) && isValidEmail(lead.email));
   }
 
-  async function submitLead(e: React.FormEvent) {
-    e.preventDefault();
-    if (!step3Valid()) return;
+  async function submitLead(e?: React.FormEvent) {
+    e?.preventDefault();
+    if (!step3Valid() || submitting) return;
     setSubmitting(true);
-    setSubmitError(null);
 
     const result = calculateScore(inputs);
     const tierLabel = TIER_RANGES[inputs.cityTier as CityTier].label;
@@ -306,18 +317,23 @@ export default function PinuiBinuiCalculator() {
 
       if (!resp.ok) {
         const data = (await resp.json().catch(() => ({}))) as { message?: string };
-        setSubmitError(data.message || "אירעה תקלה בשליחת הפרטים. נסו שוב או התקשרו ישירות.");
+        setSubmitError(data.message || SEND_FAILED);
+      } else {
+        setSubmitError(null);
       }
       // Continue to verdict even if delivery failed (per brief)
       setVerdict(result);
       setStep(4);
-      try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ inputs, verdict: result }));
-      } catch {
-        // ignore
+      // A failed send is not saved: after a refresh the error would be gone.
+      if (resp.ok) {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ inputs, verdict: result }));
+        } catch {
+          // ignore
+        }
       }
     } catch {
-      setSubmitError("נכשלה התקשרות עם השרת. ההצעה נבדקה אך הפרטים לא נשמרו. אנא נסו שוב או התקשרו.");
+      setSubmitError(SEND_FAILED);
       setVerdict(result);
       setStep(4);
     } finally {
@@ -326,9 +342,15 @@ export default function PinuiBinuiCalculator() {
   }
 
   async function submitFullCta() {
+    // After a refresh the result is restored but the contact details are not.
+    if (!step3Valid()) {
+      setStep(3);
+      return;
+    }
     setShowFullCtaModal(true);
+    setFullCtaError(null);
     try {
-      await fetch("/api/lead", {
+      const resp = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -339,17 +361,21 @@ export default function PinuiBinuiCalculator() {
           notes: `המשתמש בוקש ניתוח מלא אחרי תוצאה ראשונית (ציון ${verdict?.score}/100). מחכה לחזרה תוך 24 שעות.`,
         }),
       });
+      if (!resp.ok) throw new Error("send failed");
       setFullCtaSubmitted(true);
+      setSubmitError(null);
     } catch {
-      setFullCtaSubmitted(true);
+      setFullCtaError(SEND_FAILED);
     }
   }
 
   async function submitExitIntent(e: React.FormEvent) {
     e.preventDefault();
-    if (!isValidPhone(exitPhone)) return;
+    if (!isValidPhone(exitPhone) || exitSending) return;
+    setExitSending(true);
+    setExitError(null);
     try {
-      await fetch("/api/lead", {
+      const resp = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -360,9 +386,12 @@ export default function PinuiBinuiCalculator() {
           notes: "המשתמש ניסה לעזוב את המחשבון. ביקש בדיקה מקצועית ללא השלמת המחשבון.",
         }),
       });
+      if (!resp.ok) throw new Error("send failed");
       setExitSubmitted(true);
     } catch {
-      setExitSubmitted(true);
+      setExitError(SEND_FAILED);
+    } finally {
+      setExitSending(false);
     }
   }
 
@@ -388,6 +417,7 @@ export default function PinuiBinuiCalculator() {
     setVerdict(null);
     setShowFullCtaModal(false);
     setFullCtaSubmitted(false);
+    setFullCtaError(null);
     setSubmitError(null);
     setStep(1);
   }
@@ -684,12 +714,6 @@ export default function PinuiBinuiCalculator() {
             </Link>
           </p>
 
-          {submitError && (
-            <p className="rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm p-3">
-              {submitError}
-            </p>
-          )}
-
           <button
             type="submit"
             disabled={!step3Valid() || submitting}
@@ -722,11 +746,17 @@ export default function PinuiBinuiCalculator() {
       {/* Step 4: Verdict (PARTIAL) */}
       {step === 4 && verdict && (
         <div id="step-4">
+        {submitError && (
+          <div className="mb-4 scroll-mt-28" ref={submitErrorRef}>
+            <LeadSendError message={submitError} onRetry={() => submitLead()} retrying={submitting} />
+          </div>
+        )}
         <Verdict
           verdict={verdict}
           onRequestFull={submitFullCta}
           showFullCtaModal={showFullCtaModal}
           fullCtaSubmitted={fullCtaSubmitted}
+          fullCtaError={fullCtaError}
           onCloseModal={() => setShowFullCtaModal(false)}
           onReset={reset}
         />
@@ -802,17 +832,19 @@ export default function PinuiBinuiCalculator() {
                 onChange={(e) => setExitPhone(formatPhone(e.target.value))}
                 className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
               />
+              {exitError && <LeadSendError message={exitError} />}
               <button
                 type="submit"
-                disabled={!isValidPhone(exitPhone)}
+                disabled={!isValidPhone(exitPhone) || exitSending}
                 className="w-full bg-[var(--color-primary)] text-white font-extrabold py-3 rounded-xl disabled:opacity-50"
               >
-                צרו איתי קשר
+                {exitSending ? "שולח..." : "צרו איתי קשר"}
               </button>
               <button
                 type="button"
                 onClick={() => setShowExitIntent(false)}
-                className="w-full text-sm text-[var(--color-muted)] py-2"
+                disabled={exitSending}
+                className="w-full text-sm text-[var(--color-muted)] py-2 disabled:opacity-50"
               >
                 לא תודה
               </button>
@@ -904,6 +936,7 @@ function Verdict({
   onRequestFull,
   showFullCtaModal,
   fullCtaSubmitted,
+  fullCtaError,
   onCloseModal,
   onReset,
 }: {
@@ -911,6 +944,7 @@ function Verdict({
   onRequestFull: () => void;
   showFullCtaModal: boolean;
   fullCtaSubmitted: boolean;
+  fullCtaError: string | null;
   onCloseModal: () => void;
   onReset: () => void;
 }) {
@@ -1015,9 +1049,27 @@ function Verdict({
       {showFullCtaModal && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            {!fullCtaSubmitted ? (
+            {fullCtaError ? (
               <>
-                <h4 className="text-xl font-extrabold text-[var(--color-primary)] mb-3">מעולה! צוות הייעוץ שלנו יחזור אליכם תוך 24 שעות עם:</h4>
+                <LeadSendError message={fullCtaError} />
+                <button
+                  type="button"
+                  onClick={onRequestFull}
+                  className="mt-4 w-full bg-[var(--color-primary)] text-white font-bold py-3 rounded-xl"
+                >
+                  נסו שוב
+                </button>
+                <button
+                  type="button"
+                  onClick={onCloseModal}
+                  className="w-full text-sm text-[var(--color-muted)] py-3"
+                >
+                  סגור
+                </button>
+              </>
+            ) : !fullCtaSubmitted ? (
+              <>
+                <h4 className="text-xl font-extrabold text-[var(--color-primary)] mb-3">שולחים את הבקשה. הניתוח המלא כולל:</h4>
                 <ul className="space-y-2 mb-5 text-[var(--color-ink)]">
                   <li className="flex gap-2"><span className="text-[var(--color-accent-text)] font-black shrink-0">•</span><span>הניתוח המפורט של ההצעה (כל הפרמטרים, לא רק 3 העליונים)</span></li>
                   <li className="flex gap-2"><span className="text-[var(--color-accent-text)] font-black shrink-0">•</span><span>השוואה לטווחים המקובלים באזור</span></li>

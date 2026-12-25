@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { track } from "@/lib/analytics";
+import LeadSendError from "./LeadSendError";
 import Reveal from "./Reveal";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -49,11 +50,13 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext, id = 
   const [stage, setStage] = useState<string>("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [sendFailed, setSendFailed] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
     setErrorMsg("");
+    setSendFailed(false);
     const fd = new FormData(e.currentTarget);
     if (fd.get("website")) {
       setStatus("success");
@@ -107,8 +110,9 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext, id = 
       setStage("");
     } catch (err) {
       setStatus("error");
+      setSendFailed(true);
       const msg = err instanceof Error && err.message && err.message !== "send failed" ? err.message : null;
-      setErrorMsg(msg || `משהו השתבש. אפשר להתקשר ישירות: ${site.phone}`);
+      setErrorMsg(msg || "הפרטים לא נשלחו. נסו שוב, חייגו או שלחו הודעה.");
     }
   }
 
@@ -215,7 +219,8 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext, id = 
             </select>
           </div>
 
-          {errorMsg && (
+          {errorMsg && sendFailed && <LeadSendError id={`${uid}-error`} message={errorMsg} />}
+          {errorMsg && !sendFailed && (
             <div id={`${uid}-error`} role="alert" aria-live="polite" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
               {errorMsg}
             </div>
