@@ -31,7 +31,7 @@ export default function KeyStats({ title = "מספרים שכדאי להכיר",
       aria-labelledby="key-stats-heading"
       className="my-10 md:my-14"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="key-stats mx-auto max-w-4xl">
         <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
           {eyebrow}
         </div>

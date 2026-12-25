@@ -18,6 +18,7 @@ import {
   howToJsonLd,
 } from "@/lib/schema";
 import { RailActions } from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-04-30";
@@ -213,8 +214,9 @@ export default function Page() {
             נותנים לכם פיקוח של אחד על השני. את בדיקת ההיתכנות והבנייה מבצעת ע.ד.ר.כ בנייה, עסק אחות
             של התחדשות. קראו גם{" "}
             <Link href="/guides/choosing-mamad-contractor">איך בוחרים קבלן ממ״ד</Link>{" "}
-            ו<Link href="/guides/home-front-command-approval">אישורי פיקוד העורף</Link>.
-          </p>
+            ו<Link href="/guides/home-front-command-approval">אישורי פיקוד העורף</Link>.{" "}
+              איך נראים היסוד והקירות באתר אפשר לראות בתמונות שבעמוד <TextLink href="/memad">הממ״ד</TextLink>.
+            </p>
           <p>
             לעיון בתהליך הספציפי לפי סוג הבית: 8 השלבים המפורטים זמינים במדריך על{" "}
             <Link href="/memad/bayit-prati">ממ״ד לבית פרטי</Link>. להתקנות מורכבות יותר, ראו את המדריך על{" "}
@@ -252,8 +254,9 @@ export default function Page() {
                 הטעות הכי יקרה בפרויקט ממ״ד: להתחיל לחפור או ליצוק לפני שהאישור של פיקוד
                 העורף בידיים. אם פקע״ר חוזר עם הערות תכנוניות אחרי תחילת הביצוע, ייתכן
                 שיידרש לפרק עבודה שכבר נעשתה. <strong>לעולם לא להתחיל ביצוע לפני אישור
-                בכתב</strong>. האישור מגיע בדרך כלל תוך 14 ימי עבודה במסלול פטור.
-              </p>
+                בכתב</strong>. האישור מגיע בדרך כלל תוך 14 ימי עבודה במסלול פטור.{" "}
+              לפני ההגשה עוברים עם המתכנן על <TextLink href="/guides/mamad-specifications-2026">מידות, קירות ודלת לפי התקן</TextLink>.
+            </p>
             </article>
 
             <article
@@ -267,8 +270,9 @@ export default function Page() {
                 במסלול פטור (סעיף 30ב׳), חובה להגיש <strong>הודעת סיום ביצוע</strong>{" "}
                 לרשות הרישוי ולפיקוד העורף תוך 45 ימים מתום העבודה. ההגשה דורשת מסמכים
                 שהקבלן והאדריכל מכינים. ממ״ד שלא הוגש בו דיווח סיום אינו &ldquo;סגור&rdquo;
-                פורמלית, ולא יוכר במכירה עתידית של הנכס. ודאו שזה נכלל בחוזה.
-              </p>
+                פורמלית, ולא יוכר במכירה עתידית של הנכס. ודאו שזה נכלל בחוזה.{" "}
+              לקראת הסיום בודקים גם את <TextLink href="/guides/mamad-air-filter-system">מערכת האוורור והסינון</TextLink>.
+            </p>
             </article>
 
             <article

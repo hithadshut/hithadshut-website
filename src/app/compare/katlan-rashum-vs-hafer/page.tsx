@@ -17,6 +17,7 @@ const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-04-30";
 import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/compare/katlan-rashum-vs-hafer";
 const TITLE = "קבלן רשום מול חאפר | איך בוחרים נכון";
@@ -248,8 +249,9 @@ export default function Page() {
           <div className="max-w-4xl mx-auto mb-10">
             <div className="border-r-4 border-[var(--color-accent)] ps-4 md:ps-0 md:pr-6 mb-6">
               <p className="text-lg md:text-xl text-[var(--color-ink)] leading-relaxed font-semibold mb-4">
-                ממ״ד הוא לא חדר רגיל. זו מעטפת בטון מזוין שנבנית לפי דרישות פיקוד העורף, עם מטרה אחת: להציל חיים בזמן אמת.
-              </p>
+                ממ״ד הוא לא חדר רגיל. זו מעטפת בטון מזוין שנבנית לפי דרישות פיקוד העורף, עם מטרה אחת: להציל חיים בזמן אמת.{" "}
+              מה כולל <TextLink href="/memad">החדר לפי מפרט פיקוד העורף</TextLink> כתוב בעמוד הממ״ד.
+            </p>
               <p className="text-base text-[var(--color-muted)] leading-relaxed">
                 כל פרויקט שנעשה לא לפי הספר הוא סיכון ממשי, לא רק כלכלי, אלא פיזי. חאפר שחוסך ברזל, מטיח על קיר לא מספיק חזק, או לא מוציא את הפרויקט לאישור פקע״ר, בונה לכם משהו שנראה כמו ממ״ד אבל לא מגן כמוהו. בעמוד הזה ההבדלים, 8 הדגלים האדומים שחובה להכיר, ואת 3 השאלות שצריך לשאול כל קבלן שמגיע לבית.
               </p>

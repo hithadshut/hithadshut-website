@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/services/extensions";
 const TITLE = "הרחבות ותוספות בנייה";
@@ -116,12 +117,14 @@ export default function Page() {
           <p>
             הרחבה של בית קיים זה פרויקט הנדסי רציני, לא סתם &quot;תוספת&quot; פשוטה. צריך לבדוק זכויות בנייה, קונסטרוקציה
             של המבנה הקיים, מערכות, ולעיתים גם להתמודד עם תיאום שכנים. בהתחדשות אנחנו מטפלים בכל הרצף:
-            מהבדיקה הראשונה ועד מסירת התוספת.
-          </p>
+            מהבדיקה הראשונה ועד מסירת התוספת.{" "}
+              כשההרחבה באה יחד עם חידוש הבית, ראו גם <TextLink href="/services/renovations">שיפוצים</TextLink>.
+            </p>
           <p>
             יתרון מובנה: אם ההרחבה היא הזדמנות להוסיף ממ״ד תקני (מה שלרוב נכון מבחינת עלות וזמן), אנחנו
-            ערוכים לשלב זאת. חברה אחת, ביצוע אחד, ממ״ד שמשתלב בתכנית מראש.
-          </p>
+            ערוכים לשלב זאת. חברה אחת, ביצוע אחד, ממ״ד שמשתלב בתכנית מראש.{" "}
+              לפני שמתכננים כדאי לקרוא <TextLink href="/memad">מה הופך חדר לממ״ד</TextLink>.
+            </p>
         </>
       }
       includes={includes}

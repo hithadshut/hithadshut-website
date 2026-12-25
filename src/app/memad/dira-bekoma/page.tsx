@@ -199,8 +199,9 @@ export default function Page() {
             <ContentSection id="3-pitronot" title="3 פתרונות בקומה">
               <p>
                 לדירה בקומה בודקים שלושה פתרונות, לפי הסדר. קודם ממ״ד תקני, אחר כך ממ״ד יביל אם יש לכם
-                גג, ורק אם שניהם לא אפשריים, שיפור מיגון.
-              </p>
+                גג, ורק אם שניהם לא אפשריים, שיפור מיגון.{" "}
+              ההשוואה הכללית ביניהם נמצאת במדריך <TextLink href="/memad">הממ״ד הראשי</TextLink>.
+            </p>
             </ContentSection>
 
             <div className="mt-8 max-w-5xl">

@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 import { PRICING } from "@/lib/data/pricing";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/services/prefab-mamad";
 const TITLE = "ממ״ד מוכן | יחידה ממוגנת מהמפעל";
@@ -126,8 +127,9 @@ export default function Page() {
           </p>
           <p>
             לפני שמזמינים יחידה בודקים שמשאית ומנוף מגיעים למגרש, ושפיקוד העורף מאשר את הדגם
-            בכתובת שלכם. את בדיקת ההיתכנות מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
-          </p>
+            בכתובת שלכם. את בדיקת ההיתכנות מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.{" "}
+              מול <TextLink href="/memad">ממ״ד שנבנה במקום</TextLink> משווים גם מחיר וגם גישה למשאית.
+            </p>
         </>
       }
       includes={includes}

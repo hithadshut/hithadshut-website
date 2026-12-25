@@ -17,6 +17,7 @@ import {
   articleJsonLd,
 } from "@/lib/schema";
 import { RailActions } from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-04-30";
@@ -167,8 +168,9 @@ export default function Page() {
           <p>
             הבעיה הגדולה בבניית ממ״ד היא לא שיש טעויות, אלא שאותן טעויות חוזרות.
             הן לא בגלל שהאנשים לא חכמים, אלא בגלל שאין מסורת ברורה של איך בעל בית
-            מתנהל מול קבלנים, קונסטרוקטורים ופיקוד העורף. אלה העשר הנפוצות.
-          </p>
+            מתנהל מול קבלנים, קונסטרוקטורים ופיקוד העורף. אלה העשר הנפוצות.{" "}
+              לפני הכול כדאי להכיר את <TextLink href="/memad">שלושת הפתרונות לבית קיים</TextLink>.
+            </p>
         </Prose>
         <h2 id="mistakes-list" className="sr-only">10 הטעויות הנפוצות</h2>
         <ol className="mt-6 space-y-4">

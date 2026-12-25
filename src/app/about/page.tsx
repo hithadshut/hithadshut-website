@@ -11,6 +11,7 @@ import {
   breadcrumbJsonLd,
   type FaqItem,
 } from "@/lib/schema";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/about";
 const TITLE = "אודות: מי אנחנו ואיך אנחנו מרוויחים";
@@ -72,8 +73,9 @@ export default function Page() {
           </p>
           <p>
             באתר כותב ״צוות התחדשות״. אנחנו לא משרד עורכי דין ולא שמאים, ולכן במקומות שבהם צריך אחד
-            מהם כתוב לקחת אחד. ליד קביעות משפטיות יש קישור לחוק או למקור רשמי.
-          </p>
+            מהם כתוב לקחת אחד. ליד קביעות משפטיות יש קישור לחוק או למקור רשמי.{" "}
+              עיתונאים ימצאו נתונים ופרטי קשר ב<TextLink href="/press">ערכת התקשורת</TextLink>.
+            </p>
 
           <h2 id="eich-anachnu-marvichim" className="scroll-mt-28">
             איך אנחנו מרוויחים

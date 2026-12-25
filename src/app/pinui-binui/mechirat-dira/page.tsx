@@ -17,6 +17,7 @@ import { site } from "@/lib/site";
 import { VISUALS } from "@/lib/visuals";
 import VisualFigure from "@/components/VisualFigure";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/pinui-binui/mechirat-dira";
 const TITLE = "מכירת דירה לפני פינוי בינוי: כמה שווה הפוטנציאל";
@@ -259,8 +260,9 @@ export default function Page() {
                 <span className="text-sm text-[var(--color-muted)]">
                   (מקור: סעיף 49ב(5) לחוק מיסוי מקרקעין (שבח ורכישה), תשכ״ג-1963, נבו.)
                 </span>{" "}
-                בדיקת הזכאות לפטור היא פרטנית, ודורשת ליווי של עורך דין מקרקעין או רואה חשבון.
-              </p>
+                בדיקת הזכאות לפטור היא פרטנית, ודורשת ליווי של עורך דין מקרקעין או רואה חשבון.{" "}
+              ההסבר המלא נמצא ב<TextLink href="/madrichim/tax-meturgam-pinui-binui-2026">מדריך המיסים</TextLink>.
+            </p>
               <p>
                 כאשר דירה עוברת בירושה למספר יורשים, הם יכולים למכור אותה יחד כמכירה משותפת, או
                 להסדיר ביניהם תחילה הסכם חלוקת עיזבון שקובע מי מקבל מה, לפני שמתקדמים למכירה או

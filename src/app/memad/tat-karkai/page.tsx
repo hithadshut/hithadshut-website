@@ -13,6 +13,7 @@ import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/memad/tat-karkai";
 const TITLE = "ממ״ד תת-קרקעי 2026: מתי כדאי, איך בונים";
@@ -115,8 +116,9 @@ export default function Page() {
           <Reveal>
             <ContentSection id="metay-livchor" title="מתי כדאי לבחור ממ״ד תת-קרקעי?">
               <p>
-                ממ״ד תת-קרקעי אינו הבחירה הסטנדרטית. הוא מתאים בארבעה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.
-              </p>
+                ממ״ד תת-קרקעי אינו הבחירה הסטנדרטית. הוא מתאים בארבעה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.{" "}
+              קודם בודקים את <TextLink href="/memad">הסוגים הנפוצים של ממ״ד</TextLink>, ורק אחר כך חפירה.
+            </p>
               <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
                 <li>
                   <strong className="text-[var(--color-primary)]">דרישה לרמת הגנה גבוהה במיוחד.</strong> בבתים בקו עימות או באזורים עם איום מוגבר, מסת הקרקע מעל הממ״ד מספקת הגנה נוספת מפני פגיעה ישירה.

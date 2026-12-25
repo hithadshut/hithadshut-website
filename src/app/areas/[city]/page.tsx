@@ -17,8 +17,11 @@ import {
 import { site } from "@/lib/site";
 import { areas, getArea } from "@/content/areas";
 import { renewalCity } from "@/content/renewal-cities";
+import { AREA_NEIGHBOURS } from "@/content/area-neighbours";
+import { isGeoPairIndexable } from "@/content/indexable-geo";
 import { serviceMatrix } from "@/content/services";
 import { VISUALS } from "@/lib/visuals";
+import TextLink from "@/components/TextLink";
 import WithRail from "@/components/WithRail";
 
 type Params = Promise<{ city: string }>;
@@ -80,6 +83,10 @@ export default async function AreaPage({ params }: { params: Params }) {
 
   const renewal = renewalCity(area.slug);
   const areaUrl = `/areas/${area.slug}`;
+  const neighbours = AREA_NEIGHBOURS[area.slug].map((slug) => ({
+    ...getArea(slug)!,
+    pairs: serviceMatrix.filter((s) => isGeoPairIndexable(slug, s.slug)),
+  }));
   const faqs = baseFaqs(area.name, area.isFrontLine);
 
   const breadcrumb = breadcrumbJsonLd([
@@ -228,7 +235,7 @@ export default async function AreaPage({ params }: { params: Params }) {
               </p>
             </div>
           </Reveal>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {serviceMatrix.map((s) => (
               <Link
                 key={s.slug}
@@ -342,6 +349,26 @@ export default async function AreaPage({ params }: { params: Params }) {
               </ul>
             </div>
           </Reveal>
+        </Section>
+        <Section tone="soft">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">ממ״ד בערים סמוכות</h2>
+            <p className="mt-3 text-[17px] leading-8 text-[var(--color-ink)]">
+              אלה ארבע ערים קרובות ל{area.name} שיש להן עמוד באתר. הוועדה המקומית והבניינים שונים מעיר לעיר, ולכן גם התשובה.
+            </p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {neighbours.map((n) => (
+                <li key={n.slug} className="rounded-2xl border border-[var(--color-border)] bg-white px-5 py-4 text-[17px] leading-8">
+                  <TextLink href={`/areas/${n.slug}`}>{`ממ״ד ב${n.name}`}</TextLink>
+                  {n.pairs.map((s) => (
+                    <span key={s.slug} className="block">
+                      <TextLink href={`/areas/${n.slug}/${s.slug}`}>{`${s.name} ב${n.name}`}</TextLink>
+                    </span>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
       </WithRail>
 

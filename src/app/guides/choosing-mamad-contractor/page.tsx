@@ -16,6 +16,7 @@ import KeyStats from "@/components/KeyStats";
 import { buildMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
 import { RailActions } from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-04-30";
@@ -197,8 +198,9 @@ export default function Page() {
           <p>
             ממ״ד הוא פרויקט עם דרישות תקן, מסמכים, אישורים, וחישובים הנדסיים.
             קבלן שיפוצים טוב בחדר רגיל לא בהכרח קבלן מתאים לממ״ד. אתם מחפשים מישהו
-            שעשה ממ״דים, עדיף באזור שלכם, ויודע להתנהל מול פיקוד העורף.
-          </p>
+            שעשה ממ״דים, עדיף באזור שלכם, ויודע להתנהל מול פיקוד העורף.{" "}
+              עוד לא בחרתם איזה סוג לבנות? מתחילים מהעמוד על <TextLink href="/memad">סוגי הממ״ד וההבדלים ביניהם</TextLink>.
+            </p>
 
           <h2 id="checklist">רשימת בדיקה לפני חתימה</h2>
           <h3>מסמכים שחייבים לראות</h3>

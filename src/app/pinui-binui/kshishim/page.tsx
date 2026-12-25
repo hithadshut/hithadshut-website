@@ -85,7 +85,8 @@ export default function Page() {
           body: (
             <p>
               ההבדל בין 74 ל-75 הוא מי מחליט. בשני המקרים דירת התמורה הרגילה נשארת על השולחן, ומי
-              שרוצה אותה מקבל אותה.
+              שרוצה אותה מקבל אותה.{" "}
+              מה בכלל נחשב <TextLink href="/madrichim/dirot-temura-vs-dirot-mukdamot">דירת תמורה</TextLink> מוסבר במדריך נפרד.
             </p>
           ),
           wide: (

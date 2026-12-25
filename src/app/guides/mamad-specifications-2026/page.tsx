@@ -13,6 +13,7 @@ import Byline from "@/components/Byline";
 import { buildMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const DATE_PUBLISHED = "2026-06-15";
 const DATE_MODIFIED = "2026-06-15";
@@ -171,7 +172,8 @@ export default function Page() {
               ממ״ד דירתי נדרש לשטח רצפה מינימלי של <strong>9 מ״ר</strong>, ובמקרים חריגים מותר
               <strong> 5 מ״ר</strong>. בנוסף לשטח, נבדק הנפח הפנימי המינימלי של <strong>22.5 מ״ק</strong>{" "}
               וגובה תקני. המידות אינן שרירותיות: הן נגזרות מהצורך לאפשר שהייה בטוחה למשך זמן בחירום,
-              ולכן פיקוד העורף בוחן אותן כחלק מאישור התכנית, עוד לפני תחילת הביצוע.
+              ולכן פיקוד העורף בוחן אותן כחלק מאישור התכנית, עוד לפני תחילת הביצוע.{" "}
+              תרשים של החדר ושל חמשת חלקיו נמצא בעמוד <TextLink href="/memad">ממ״ד על כל חלקיו</TextLink>.
             </p>
 
             <h2 id="envelope">מעטפת: קירות, תקרה וחישוב סטטי</h2>

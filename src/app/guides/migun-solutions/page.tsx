@@ -14,6 +14,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
 import { PRICING, formatPriceRange } from "@/lib/data/pricing";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/guides/migun-solutions";
 const TITLE = "פתרונות מיגון: ממ״ד, שיפור מיגון, מקלט או מיגונית";
@@ -107,8 +108,9 @@ export default function Page() {
                 כשמחפשים &quot;פתרונות מיגון&quot; בגוגל, עולה בלבול בין ארבעה מונחים שנשמעים
                 דומים אבל הם ישויות רגולטוריות נפרדות לגמרי, כל אחת עם רגולטור, קהל יעד ורמת
                 הגנה משלה. הבלבול הזה יקר: הוא גורם למשפחות לשקול פתרון שלא מיועד להן בכלל,
-                או לפספס פתרון שכן מתאים.
-              </p>
+                או לפספס פתרון שכן מתאים.{" "}
+              גם השם ״חמ״ד״ מבלבל, וההסבר עליו בעמוד <TextLink href="/compare/mamad-vs-hamad">ההבדל בין ממ״ד לחמ״ד</TextLink>.
+            </p>
               <p>
                 <strong>ממ״ד תקני</strong> הוא חדר מוגן בטון מזוין בתוך הדירה או הבית, בנוי לפי
                 תקן פיקוד העורף, ומשמש גם כחדר רגיל בשגרה.{" "}
@@ -117,8 +119,9 @@ export default function Page() {
                 <strong>ממ״ד יביל</strong> הוא ממ״ד תקני שיוצר במפעל והותקן בבית, ומחייב אישור
                 פיקוד העורף פר-כתובת ולא רק תעודת דגם גנרית.{" "}
                 <strong>מיגונית</strong> היא יחידת מיגון מתועשת חיצונית, קטנה יחסית, שפיקוד
-                העורף מאשר בעיקר לאזורי גבול ולמרחב הציבורי, ואינה מוגדרת כמרחב מוגן דירתי.
-              </p>
+                העורף מאשר בעיקר לאזורי גבול ולמרחב הציבורי, ואינה מוגדרת כמרחב מוגן דירתי.{" "}
+              על החדר עצמו, על המחיר ועל האישורים קראו בעמוד <TextLink href="/memad">ממ״ד תקני</TextLink>.
+            </p>
             </Prose>
 
             <div>

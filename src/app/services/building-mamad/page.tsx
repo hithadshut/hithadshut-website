@@ -10,6 +10,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 import { howToJsonLd } from "@/lib/schema";
 import { PRICING } from "@/lib/data/pricing";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/services/building-mamad";
 const TITLE = "בניית ממ״ד | מחיר, תהליך ואישורים";
@@ -265,8 +266,9 @@ export default function Page() {
           <p>
             ממ״ד (מרחב מוגן דירתי) הוא חדר מבטון מזוין שנבנה לפי תקן פיקוד העורף: עם דלת הדף, חלון
             מוגן ומערכת אוורור וסינון. זו לא סתם תוספת חדר, זה פרויקט הנדסי שדורש חישוב קונסטרוקטיבי
-            מדויק, אישור פקע״ר וביצוע לפי מפרטים קפדניים.
-          </p>
+            מדויק, אישור פקע״ר וביצוע לפי מפרטים קפדניים.{" "}
+              עוד על הסוגים, המחירים והאישורים במדריך <TextLink href="/memad">הממ״ד</TextLink>.
+            </p>
           <p>
             מבנה כזה אפשר לבנות בבית פרטי, בדירה או כחלק מהרחבה. את בדיקת ההיתכנות ואת הבנייה מבצעת{" "}
             <a
@@ -477,8 +479,9 @@ export default function Page() {
                   <strong>אישור גמר פקע״ר</strong>. עלות אופיינית של מערכת תקנית:{" "}
                   <strong>8,000-15,000 ₪</strong> מעבר לתקציב הבסיס. אם הצעת מחיר
                   &ldquo;כולל הכל&rdquo; לא מציינת מערכת סינון פרטנית עם דגם וחותמת
-                  היצרן, זה דגל אדום שכדאי לברר לפני חתימה.
-                </p>
+                  היצרן, זה דגל אדום שכדאי לברר לפני חתימה.{" "}
+              מה המערכת כוללת ואיך מתחזקים אותה כתוב במדריך <TextLink href="/guides/mamad-air-filter-system">מערכת סינון לממ״ד</TextLink>.
+            </p>
               </article>
             </Reveal>
 
@@ -513,7 +516,8 @@ export default function Page() {
               סוגי ממ״דים: מדריך מפורט
             </h2>
             <p className="mt-3 text-[var(--color-muted)]">
-              לכל סוג ממ״ד מאפיינים שונים: מיקום, עלות, מורכבות ביצוע, מתי הוא הפתרון הנכון. להלן פירוט של ארבעה סוגי ממ״דים נפוצים.
+              לכל סוג ממ״ד מאפיינים שונים: מיקום, עלות, מורכבות ביצוע, מתי הוא הפתרון הנכון. להלן פירוט של ארבעה סוגי ממ״דים נפוצים.{" "}
+              הדרישות שמשותפות לכולם מרוכזות במדריך <TextLink href="/guides/mamad-specifications-2026">מפרט ממ״ד תקני</TextLink>.
             </p>
           </div>
         </Reveal>

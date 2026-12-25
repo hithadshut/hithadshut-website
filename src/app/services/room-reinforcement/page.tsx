@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 import { PRICING } from "@/lib/data/pricing";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/services/room-reinforcement";
 const TITLE = "מיגון חדר קיים מחיר 2026 | שיפור מיגון תקני";
@@ -131,8 +132,9 @@ export default function Page() {
           </p>
           <p>
             מתחילים בבדיקה אם אפשר לבנות ממ״ד. רק אם התשובה היא לא, מתכננים שיפור מיגון. את בדיקת
-            ההיתכנות מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
-          </p>
+            ההיתכנות מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.{" "}
+              מה צריך כדי לבנות <TextLink href="/memad">ממ״ד בבית קיים</TextLink> מוסבר בעמוד הממ״ד.
+            </p>
         </>
       }
       includes={includes}
@@ -169,8 +171,9 @@ export default function Page() {
               </h2>
               <p className="text-[var(--color-muted)] leading-relaxed">
                 שיפור מיגון מאושר רק כשאי אפשר לבנות ממ״ד תקני. ההבדלים בעלות, בזמן
-                ובהגנה משמעותיים, וההחלטה צריכה לקבל גם אישור הנדסי וגם ביטחוני.
-              </p>
+                ובהגנה משמעותיים, וההחלטה צריכה לקבל גם אישור הנדסי וגם ביטחוני.{" "}
+              אם יש בבניין מקלט, השוו גם ל<TextLink href="/guides/mamad-vs-shelter">מקלט משותף</TextLink>.
+            </p>
             </div>
           </Reveal>
 
@@ -357,7 +360,8 @@ export default function Page() {
               >
                 ממ״ד בבניין משותף
               </Link>
-              {" "}להשוואת ממ״ד דירתי לעומת משותף בבניינים קטנים.
+              {" "}להשוואת ממ״ד דירתי לעומת משותף בבניינים קטנים.{" "}
+              מוכרים לכם ״חמ״ד״ במקום שיפור מיגון? בדקו <TextLink href="/compare/mamad-vs-hamad">איזה אישור יש לו</TextLink>.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

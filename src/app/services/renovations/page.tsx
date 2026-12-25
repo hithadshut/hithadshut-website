@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/services/renovations";
 const TITLE = "שיפוצים מקיפים לבתים ודירות";
@@ -119,8 +120,9 @@ export default function Page() {
           <p>
             אנחנו עושים שיפוצים של דירות ובתים: מהכי קלים (צבע וריצוף) ועד הכי מקיפים (פירוק מוחלט, שינוי
             תכנוני, החלפת כל המערכות). יתרון נוסף ייחודי: אם מעוניינים לשלב הוספת ממ״ד או מיגון חדר בשיפוץ,
-            אין צורך להביא קבלן נוסף. זה הביזנס שלנו.
-          </p>
+            אין צורך להביא קבלן נוסף. זה הביזנס שלנו.{" "}
+              משפצים בית בלי מרחב מוגן? זה הזמן לבדוק <TextLink href="/memad">תוספת ממ״ד</TextLink>. ואם צריך גם עוד שטח, ראו <TextLink href="/services/extensions">הרחבות ותוספות בנייה</TextLink>.
+            </p>
         </>
       }
       includes={includes}

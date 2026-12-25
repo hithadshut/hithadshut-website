@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import ArticlePage from "@/components/ArticlePage";
 import ComparisonTable from "@/components/ComparisonTable";
@@ -24,6 +25,11 @@ export function generateStaticParams() {
 
 const date = dateHe(asOf);
 
+/** Cities of this list that share a border, for people who live near it. */
+const NEAR: Record<string, string[]> = {
+  "tel-aviv": ["ramat-gan", "holon"], "ramat-gan": ["tel-aviv"], "bat-yam": ["holon", "tel-aviv"], holon: ["bat-yam", "tel-aviv"], herzliya: ["tel-aviv"],
+};
+
 const titleOf = (name: string, n: number) => `פינוי בינוי ב${name}: ${n} מתחמים, שלב ומפה`;
 const descriptionOf = (name: string, n: number, ok: number) =>
   `${n} מתחמי פינוי בינוי רשומים ב${name}, ל-${ok} מהם תוכנית מאושרת. מצאו את הרחוב שלכם, ראו כמה דירות מתוכננות ובאיזה שלב, ומה לברר לפני שחותמים.`;
@@ -48,6 +54,7 @@ export default async function Page({ params }: { params: Params }) {
   const big = c.compounds.slice(0, 5);
   const source = { name: "מתחמי התחדשות עירונית, משרד הבינוי והשיכון, data.gov.il", href: sourceUrl, date: `נתונים מיום ${date}` };
   const memadArea = getArea(c.slug);
+  const near = (NEAR[c.slug] ?? []).map((slug) => renewalCity(slug)!);
 
   const faqs = [
     {
@@ -132,7 +139,23 @@ export default async function Page({ params }: { params: Params }) {
           {
             id: "mul-haaretz",
             title: `${name} מול כל הארץ`,
-            body: <p>שלושה מספרים שעוזרים להבין איפה העיר עומדת. החציוני הוא המתחם שבאמצע הרשימה: חצי גדולים ממנו וחצי קטנים.</p>,
+            body: (
+              <>
+                <p>שלושה מספרים שעוזרים להבין איפה העיר עומדת. החציוני הוא המתחם שבאמצע הרשימה: חצי גדולים ממנו וחצי קטנים.</p>
+                {near.length > 0 && (
+                  <p>
+                    גרים ליד גבול העיר? בדקו גם את המתחמים{" "}
+                    {near.map((n, i) => (
+                      <Fragment key={n.slug}>
+                        {i > 0 && " או "}
+                        <TextLink href={`/pinui-binui/${n.slug}`}>ב{n.name}</TextLink>
+                      </Fragment>
+                    ))}
+                    .
+                  </p>
+                )}
+              </>
+            ),
             wide: (
               <ComparisonTable
                 caption={`נכון ל-${date}`}

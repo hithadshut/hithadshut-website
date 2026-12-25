@@ -10,6 +10,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/compare/mamad-tzamud-vs-hitzoni";
 const TITLE = "ממ״ד צמוד מול ממ״ד חיצוני | השוואה";
@@ -201,7 +202,8 @@ export default function Page() {
         <Reveal>
           <div className="max-w-4xl mx-auto mb-10">
             <p className="text-lg text-[var(--color-ink)] leading-relaxed mb-4">
-              כשמתכננים ממ״ד, אחת ההחלטות הראשונות היא <strong>האם לבנות אותו כחלק מהבית (ממ״ד צמוד) או כיחידה עצמאית בחצר (ממ״ד חיצוני)</strong>. שתי הגרסאות הן ממ״ד תקני לכל דבר, מקבלות אישור פיקוד העורף, ומעניקות הגנה מלאה, אבל הן מתנהגות אחרת לגמרי בביצוע, בעלות ובחיים היום-יומיים.
+              כשמתכננים ממ״ד, אחת ההחלטות הראשונות היא <strong>האם לבנות אותו כחלק מהבית (ממ״ד צמוד) או כיחידה עצמאית בחצר (ממ״ד חיצוני)</strong>. שתי הגרסאות הן ממ״ד תקני לכל דבר, מקבלות אישור פיקוד העורף, ומעניקות הגנה מלאה, אבל הן מתנהגות אחרת לגמרי בביצוע, בעלות ובחיים היום-יומיים.{" "}
+              אם עוד לא בחרתם סוג, מתחילים מהמדריך <TextLink href="/memad">על ממ״ד, סוגים ומחירים</TextLink>.
             </p>
             <p className="text-base text-[var(--color-muted)] leading-relaxed">
               בעמוד הזה ההבדלים: מה כל אחד מהם, למי הוא מתאים, כמה הוא עולה לפי הערכת שוק ל-2026, איזה מסלול רישוי הוא דורש ואיך הוא משפיע על הבית. בסוף העמוד יש שאלות שכדאי לשאול בסיור הראשון.

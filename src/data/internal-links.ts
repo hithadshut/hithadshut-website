@@ -14,7 +14,11 @@
  *  - Money pages link to relevant guide pages and back.
  */
 
+import { AREA_NEIGHBOURS } from "@/content/area-neighbours";
+import { getArea } from "@/content/areas";
+import { isGeoPairIndexable } from "@/content/indexable-geo";
 import { renewalCities } from "@/content/renewal-cities";
+import { serviceMatrix } from "@/content/services";
 
 export type InternalLinkContext =
   | "inline"
@@ -43,6 +47,68 @@ export type InternalLink = {
  * The graph itself. Empty seed; entries are appended as pages ship.
  * Reading helpers below operate on this single array.
  */
+/** From, to, anchor. */
+const BODY_LINKS: [string, string, string][] = [
+  ["/guides/choosing-mamad-contractor", "/memad", "סוגי הממ״ד וההבדלים ביניהם"],
+  ["/guides/home-front-command-approval", "/memad", "ממ״ד: סוגים, מחירים ואישורים"],
+  ["/guides/mamad-air-filter-system", "/memad", "מה זה ממ״ד"],
+  ["/guides/mamad-cost", "/memad", "הממ״ד: איזה פתרון מתאים לכם"],
+  ["/guides/mamad-mistakes", "/memad", "שלושת הפתרונות לבית קיים"],
+  ["/guides/mamad-permit-exemption-2026", "/memad", "מה זה ממ״ד ואילו סוגים יש"],
+  ["/guides/mamad-process", "/memad", "הממ״ד"],
+  ["/guides/mamad-specifications-2026", "/memad", "ממ״ד על כל חלקיו"],
+  ["/guides/mamad-vs-shelter", "/memad", "ממ״ד לבית קיים"],
+  ["/guides/migun-solutions", "/memad", "ממ״ד תקני"],
+  ["/memad/bayit-prati", "/memad", "סוגי הממ״ד"],
+  ["/memad/binyan-meshutaf", "/memad", "ממ״ד: מה זה וכמה זה עולה"],
+  ["/memad/binyan-yashan", "/memad", "ממ״ד תקני, שיפור מיגון וממ״ד יביל"],
+  ["/memad/dira-bekoma", "/memad", "הממ״ד הראשי"],
+  ["/memad/koma-elyona", "/memad", "ממ״ד לפי סוג הבית"],
+  ["/memad/tat-karkai", "/memad", "הסוגים הנפוצים של ממ״ד"],
+  ["/services/building-mamad", "/memad", "הממ״ד"],
+  ["/services/prefab-mamad", "/memad", "ממ״ד שנבנה במקום"],
+  ["/services/room-reinforcement", "/memad", "ממ״ד בבית קיים"],
+  ["/services/extensions", "/memad", "מה הופך חדר לממ״ד"],
+  ["/services/renovations", "/memad", "תוספת ממ״ד"],
+  ["/services/renovations", "/services/extensions", "הרחבות ותוספות בנייה"],
+  ["/services/private-construction", "/memad", "הממ״ד לבית פרטי ולדירה"],
+  ["/compare/katlan-rashum-vs-hafer", "/memad", "החדר לפי מפרט פיקוד העורף"],
+  ["/compare/mamad-tzamud-vs-hitzoni", "/memad", "על ממ״ד, סוגים ומחירים"],
+  ["/compare/mamad-vs-hamad", "/memad", "ממ״ד תקני"],
+  ["/compare/mamad-vs-miggun-vs-migunit", "/memad", "מה זה ממ״ד ומה הוא כולל"],
+  ["/services/building-mamad", "/guides/mamad-air-filter-system", "מערכת סינון לממ״ד"],
+  ["/services/building-mamad", "/guides/mamad-specifications-2026", "מפרט ממ״ד תקני"],
+  ["/memad/bayit-prati", "/guides/mamad-specifications-2026", "מפרט פיקוד העורף לממ״ד"],
+  ["/guides/mamad-cost", "/guides/mamad-specifications-2026", "הדרישות הטכניות לממ״ד"],
+  ["/guides/mamad-process", "/guides/mamad-specifications-2026", "מידות, קירות ודלת לפי התקן"],
+  ["/guides/mamad-process", "/guides/mamad-air-filter-system", "מערכת האוורור והסינון"],
+  ["/guides/home-front-command-approval", "/guides/mamad-air-filter-system", "מערכת סינון מאושרת"],
+  ["/guides/migun-solutions", "/compare/mamad-vs-hamad", "ההבדל בין ממ״ד לחמ״ד"],
+  ["/guides/mamad-vs-shelter", "/guides/migun-solutions", "פתרונות מיגון"],
+  ["/guides/mamad-vs-shelter", "/compare/mamad-vs-hamad", "מה זה חמ״ד"],
+  ["/compare/mamad-vs-hamad", "/guides/migun-solutions", "סוגי המיגון בישראל"],
+  ["/compare/mamad-vs-hamad", "/guides/mamad-vs-shelter", "מקלט בבניין או ממ״ד בדירה"],
+  ["/services/room-reinforcement", "/guides/mamad-vs-shelter", "מקלט משותף"],
+  ["/services/room-reinforcement", "/compare/mamad-vs-hamad", "איזה אישור יש לו"],
+  ["/memad/binyan-yashan", "/guides/migun-solutions", "איזה מיגון מתאים לאיזה בית"],
+  ["/memad/binyan-yashan", "/madrichim/tosefet-mamad-binyan-kayam", "כשמוסיפים ממ״ד לבניין קיים"],
+  ["/memad/binyan-meshutaf", "/madrichim/tosefet-mamad-binyan-kayam", "תוספת ממ״ד בבניין קיים"],
+  ["/hashvaa/pinui-vs-tama", "/tama-38/sug-1", "תמ״א 38/1"],
+  ["/madrichim/sof-tama-38-ma-laasot", "/tama-38/sug-1", "מסלול החיזוק, תמ״א 38/1"],
+  ["/pinui-binui", "/madrichim/tax-meturgam-pinui-binui-2026", "המיסוי בפינוי בינוי"],
+  ["/pinui-binui/temurot", "/madrichim/tax-meturgam-pinui-binui-2026", "מס שבח ומס רכישה בפינוי בינוי"],
+  ["/pinui-binui/mechirat-dira", "/madrichim/tax-meturgam-pinui-binui-2026", "מדריך המיסים"],
+  ["/pinui-binui/yazam", "/madrichim/eravut-bankait-vs-chok-mehor", "ערבות בנקאית לערבות לפי חוק המכר"],
+  ["/madrichim/heskem-pinui-binui-shel-2-amudim", "/madrichim/eravut-bankait-vs-chok-mehor", "שני סוגי הערבויות"],
+  ["/pinui-binui/yazam", "/madrichim/sheelot-shalemot-leyazam-pinui-binui", "השאלות עם התשובות המלאות"],
+  ["/madrichim/10-shealot-le-yazam", "/madrichim/sheelot-shalemot-leyazam-pinui-binui", "רשימה מורחבת של שאלות ליזם"],
+  ["/pinui-binui/temurot", "/madrichim/dirot-temura-vs-dirot-mukdamot", "דירות תמורה מול דירות של היזם"],
+  ["/pinui-binui/kshishim", "/madrichim/dirot-temura-vs-dirot-mukdamot", "דירת תמורה"],
+  ["/madrichim/10-shealot-le-yazam", "/madrichim/dirot-temura-vs-dirot-mukdamot", "הדירה שלכם לדירות שהיזם מוכר"],
+  ["/services/extensions", "/services/renovations", "שיפוצים"],
+  ["/about", "/press", "ערכת התקשורת"],
+];
+
 export const internalLinks: InternalLink[] = [
   // 2026-05-03: inbound links to /pinui-binui pillar from the 3
   // existing pages content-lead approved per brief B §11.
@@ -1963,6 +2029,18 @@ export const internalLinks: InternalLink[] = [
   { fromUrl: "/hithadshut-ironit/bdikat-binyan", toUrl: "/mechira/binyan-shalem", anchorText: "מכירה של בניין שלם", context: "inline" },
 
   // City pages (/pinui-binui/[city]), 12 cities with 14 or more compounds
+  // Links inside sentences, added 2026-12-25: every memad page to the pillar,
+  // and the pages that had fewer than 3 links from page bodies.
+  ...BODY_LINKS.map(([fromUrl, toUrl, anchorText]): InternalLink => ({ fromUrl, toUrl, anchorText, context: "inline" })),
+  // Four nearby cities on each memad city page, with their indexed service pages.
+  ...Object.entries(AREA_NEIGHBOURS).flatMap(([from, slugs]) =>
+    slugs.flatMap((slug): InternalLink[] => [
+      { fromUrl: `/areas/${from}`, toUrl: `/areas/${slug}`, anchorText: `ממ״ד ב${getArea(slug)?.name}`, context: "inline" },
+      ...serviceMatrix.filter((x) => isGeoPairIndexable(slug, x.slug)).map((x): InternalLink => ({
+        fromUrl: `/areas/${from}`, toUrl: `/areas/${slug}/${x.slug}`, anchorText: `${x.name} ב${getArea(slug)?.name}`, context: "inline",
+      })),
+    ]),
+  ),
   ...renewalCities.flatMap((c): InternalLink[] => {
     const url = `/pinui-binui/${c.slug}`;
     return [

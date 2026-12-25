@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/services/private-construction";
 const TITLE = "בנייה פרטית ווילות";
@@ -120,8 +121,9 @@ export default function Page() {
           </p>
           <p>
             יתרון שלנו מול חברות בנייה אחרות: התמחות ייחודית בבניית ממ״דים ומיגון. אם הבית שלכם כולל ממ״ד
-            תקני, אנחנו יודעים איך לבצע אותו נכון, בלי הצורך להביא קבלן מיגון נפרד.
-          </p>
+            תקני, אנחנו יודעים איך לבצע אותו נכון, בלי הצורך להביא קבלן מיגון נפרד.{" "}
+              הדרישות מהחדר מרוכזות במדריך <TextLink href="/memad">הממ״ד לבית פרטי ולדירה</TextLink>.
+            </p>
         </>
       }
       includes={includes}

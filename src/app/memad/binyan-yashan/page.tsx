@@ -14,6 +14,7 @@ import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/memad/binyan-yashan";
 const TITLE = "ממ״ד לבניין ישן 2026: היתכנות ואלטרנטיבות";
@@ -116,8 +117,9 @@ export default function Page() {
           <Reveal>
             <ContentSection id="ezeh-yashanim" title='אילו בניינים נחשבים "ישנים"?'>
               <p>
-                חוק התכנון והבנייה תוקן בשנת 1992 כך שהוא מחייב ממ״ד דירתי בכל דירה חדשה. בניינים שנבנו לפני 1992 לא חויבו בממ״ד, ולכן הם נחשבים &ldquo;ישנים&rdquo; בהקשר זה. אך לא כל בניין ישן זהה.
-              </p>
+                חוק התכנון והבנייה תוקן בשנת 1992 כך שהוא מחייב ממ״ד דירתי בכל דירה חדשה. בניינים שנבנו לפני 1992 לא חויבו בממ״ד, ולכן הם נחשבים &ldquo;ישנים&rdquo; בהקשר זה. אך לא כל בניין ישן זהה.{" "}
+              מה עושים <TextLink href="/madrichim/tosefet-mamad-binyan-kayam">כשמוסיפים ממ״ד לבניין קיים</TextLink> כתוב במדריך נפרד.
+            </p>
               <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
                 <li>
                   <strong className="text-[var(--color-primary)]">בניינים מ-1980 עד 1992.</strong> בנויים בסטנדרטים הנדסיים מוקדמים יחסית, אך עדיין סבירים. הוספת ממ״ד בדרך כלל אפשרית עם חיזוק קונסטרוקטיבי מוגבל.
@@ -164,8 +166,9 @@ export default function Page() {
           <Reveal>
             <ContentSection id="4-pitronot" title="4 פתרונות לבניין ישן">
               <p>
-                ארבעה מסלולים שונים לבעלי דירות בבניין ישן. הבחירה תלויה במצב הבניין, בגודל המתחם, ובהיתכנות הכלכלית.
-              </p>
+                ארבעה מסלולים שונים לבעלי דירות בבניין ישן. הבחירה תלויה במצב הבניין, בגודל המתחם, ובהיתכנות הכלכלית.{" "}
+              ההבדל בין <TextLink href="/memad">ממ״ד תקני, שיפור מיגון וממ״ד יביל</TextLink> מוסבר בעמוד נפרד.
+            </p>
             </ContentSection>
 
             <div className="mt-8 max-w-5xl">
@@ -225,8 +228,9 @@ export default function Page() {
           <Reveal>
             <ContentSection id="bdikat-hetacanut" title="בדיקת היתכנות הנדסית: מה כוללת?">
               <p>
-                לפני קבלת החלטה על מסלול, בדיקת היתכנות הנדסית מספקת תמונה ברורה. הבדיקה כוללת חמישה שלבים, ועלותה 5,000-15,000 ש&ldquo;ח.
-              </p>
+                לפני קבלת החלטה על מסלול, בדיקת היתכנות הנדסית מספקת תמונה ברורה. הבדיקה כוללת חמישה שלבים, ועלותה 5,000-15,000 ש&ldquo;ח.{" "}
+              המדריך <TextLink href="/guides/migun-solutions">איזה מיגון מתאים לאיזה בית</TextLink> עוזר לצמצם את האפשרויות.
+            </p>
               <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
                 <li>
                   <strong className="text-[var(--color-primary)]">סקירת תיק הבניין.</strong> במשרדי הוועדה המקומית. כולל תוכניות מקוריות, היסטוריית שינויים, וזכויות בנייה זמינות.

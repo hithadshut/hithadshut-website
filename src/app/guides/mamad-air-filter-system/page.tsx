@@ -13,6 +13,7 @@ import KeyStats from "@/components/KeyStats";
 import { buildMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/guides/mamad-air-filter-system";
 const TITLE = "מערכת אוורור וסינון לממ״ד | איך זה עובד";
@@ -104,7 +105,8 @@ export default function Page() {
             <p>
               הקירות מבטון מזוין מספקים הגנה פיזית מטילים, מגלי הדף ומשברים. אבל ממ״ד אינו רק
               הגנה פיזית, הוא גם הגנה אטמוספרית מאיומים כימיים וביולוגיים. ההפרדה הזאת היא
-              תפקיד מערכת האוורור והסינון. בלעדיה, הממ״ד הוא חדר חזק, לא מרחב מוגן.
+              תפקיד מערכת האוורור והסינון. בלעדיה, הממ״ד הוא חדר חזק, לא מרחב מוגן.{" "}
+              את חמשת החלקים של החדר, עם תרשים, תמצאו בעמוד <TextLink href="/memad">מה זה ממ״ד</TextLink>.
             </p>
             <p>
               בתקן פיקוד העורף, מערכת הסינון נבדקת כחלק מתהליך אישור הממ״ד. רכיב לא מאושר =

@@ -13,6 +13,7 @@ import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/memad/koma-elyona";
 const TITLE = "ממ״ד בקומה עליונה 2026: ממ״ד על הגג, פנטהאוז";
@@ -115,8 +116,9 @@ export default function Page() {
           <Reveal>
             <ContentSection id="metay-matim" title="מתי ממ״ד עליון מתאים?">
               <p>
-                ממ״ד בקומה עליונה אינו פתרון אוניברסלי. הוא מתאים בכמה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.
-              </p>
+                ממ״ד בקומה עליונה אינו פתרון אוניברסלי. הוא מתאים בכמה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.{" "}
+              לשאר סוגי הבתים יש עמודים נפרדים, והקישורים אליהם במדריך <TextLink href="/memad">ממ״ד לפי סוג הבית</TextLink>.
+            </p>
               <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
                 <li>
                   <strong className="text-[var(--color-primary)]">בעל דירת גג עם זכויות בנייה.</strong> כאשר יש זכויות בלעדיות לגג, הביצוע פשוט יחסית: אין צורך בהסכמת דיירים אחרים, ויש שטח זמין לבנייה.

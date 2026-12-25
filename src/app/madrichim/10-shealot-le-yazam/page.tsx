@@ -15,6 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
 import WithRail from "@/components/WithRail";
+import TextLink from "@/components/TextLink";
 
 const PATH = "/madrichim/10-shealot-le-yazam";
 const TITLE = "10 שאלות שכל דייר חייב לשאול יזם פינוי בינוי";
@@ -214,8 +215,9 @@ export default function Page() {
                 <li>
                   <strong className="text-[var(--color-primary)]">איזו דירת תמורה אקבל בדיוק?</strong>
                   <p className="mt-2 leading-7">
-                    בקשו קומה, כיוונים, שטח במ״ר ושיטת מדידה. אם התכנון עוד לא הסתיים ואי אפשר לסמן דירה, בקשו בכתב את השיטה שלפיה יחלקו את הדירות, ושטח שלא יורדים ממנו. &ldquo;דירה במתחם&rdquo; או &ldquo;דירה דומה&rdquo; לא מספיקות. במרכז הארץ מקובלת תוספת של 15 עד 35 מ״ר, לפי הערכת שוק. זו לא זכות בחוק, ולכן קובע מה שכתוב בהסכם.
-                  </p>
+                    בקשו קומה, כיוונים, שטח במ״ר ושיטת מדידה. אם התכנון עוד לא הסתיים ואי אפשר לסמן דירה, בקשו בכתב את השיטה שלפיה יחלקו את הדירות, ושטח שלא יורדים ממנו. &ldquo;דירה במתחם&rdquo; או &ldquo;דירה דומה&rdquo; לא מספיקות. במרכז הארץ מקובלת תוספת של 15 עד 35 מ״ר, לפי הערכת שוק. זו לא זכות בחוק, ולכן קובע מה שכתוב בהסכם.{" "}
+              כדאי לדעת מה ההבדל בין <TextLink href="/madrichim/dirot-temura-vs-dirot-mukdamot">הדירה שלכם לדירות שהיזם מוכר</TextLink>.
+            </p>
                 </li>
                 <li>
                   <strong className="text-[var(--color-primary)]">מה הזכויות לדיירים מבוגרים?</strong>
@@ -240,8 +242,9 @@ export default function Page() {
             <ContentSection id="degalim-adumim" title="דגלים אדומים בתשובות">
               <p>
                 חמש תשובות שמצדיקות לעצור ולברר. הן לא מוכיחות שהיזם בעייתי, אבל כדאי לסגור אותן לפני
-                החתימה:
-              </p>
+                החתימה:{" "}
+              רוצים להתכונן לעומק? יש גם <TextLink href="/madrichim/sheelot-shalemot-leyazam-pinui-binui">רשימה מורחבת של שאלות ליזם</TextLink>.
+            </p>
               <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
                 <li>
                   <strong className="text-[var(--color-primary)]">תשובות כלליות מדי.</strong> &ldquo;אנחנו דואגים להכול&rdquo; או &ldquo;יהיה בסדר&rdquo;. בקשו מספר, תאריך או מסמך.
