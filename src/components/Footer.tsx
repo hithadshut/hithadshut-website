@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { site, guides, compares, constructionServices } from "@/lib/site";
 import { getArea } from "@/content/areas";
-import { HREF_MAP, TARGET_LABEL } from "@/lib/anchors";
+import { DISCLOSURE_HREF } from "./RevenueNote";
+import { GUIDE_LINKS, MAMAD_LINKS, RENEWAL_LINKS, SELL_LINKS, URBAN_LINKS, type NavItem } from "@/lib/nav";
+import { compares, constructionServices, guides, site } from "@/lib/site";
 
-const TOP_AREA_SLUGS = [
+const AREA_SLUGS = [
   "tel-aviv",
   "jerusalem",
   "haifa",
@@ -17,196 +18,100 @@ const TOP_AREA_SLUGS = [
   "beer-sheva",
 ];
 
-const SERVICE_TARGETS = [
-  "building-mamad",
-  "room-reinforcement",
-  "prefab-mamad",
-] as const;
+const areaLinks: NavItem[] = AREA_SLUGS.flatMap((slug) => {
+  const a = getArea(slug);
+  return a ? [{ href: `/areas/${slug}`, label: a.name }] : [];
+});
 
-const COMPARE_TARGETS = [
-  "compare-main",
-  "compare-tzamud",
-  "compare-rashum-hafer",
-] as const;
+const known = new Set(MAMAD_LINKS.map((l) => l.href));
+const mamadMore: NavItem[] = guides
+  .map((g) => ({ href: `/guides/${g.slug}`, label: g.short }))
+  .filter((l) => !known.has(l.href));
+
+const compareLinks: NavItem[] = compares.map((c) => ({
+  href: `/compare/${c.slug}`,
+  label: c.short.replaceAll(" vs ", " מול "),
+}));
+
+const company: NavItem[] = [
+  { href: "/about", label: "אודות" },
+  { href: DISCLOSURE_HREF, label: "איך אנחנו מרוויחים" },
+  { href: "/contact", label: "צור קשר" },
+  { href: "/projects", label: "עבודות בנייה" },
+  { href: "/accessibility", label: "הצהרת נגישות" },
+  { href: "/privacy", label: "מדיניות פרטיות" },
+  { href: "/terms", label: "תנאי שימוש" },
+];
+
+function Column({ title, links }: { title: string; links: readonly NavItem[] }) {
+  return (
+    <nav aria-label={title}>
+      <h2 className="mb-2 text-base font-extrabold text-[var(--color-accent)]">{title}</h2>
+      <ul>
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="block py-1.5 text-base text-white/85 underline-offset-4 hover:text-white hover:underline">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-[var(--color-primary)] text-white mt-24 no-print relative overflow-hidden">
-      <div aria-hidden className="absolute inset-0 grid-pattern opacity-20 pointer-events-none" />
-      <div aria-hidden className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)]/50 to-transparent" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 md:grid-cols-6 gap-10">
-        <div className="col-span-2 md:col-span-2">
-          <Logo variant="light" size="md" />
-          <p className="mt-5 text-sm text-white/70 leading-relaxed max-w-sm">
-            חברת התחדשות בינוי ויזמות. בניית ממ״ד, מיגון חדרים, ממ״ד מוכן, בנייה פרטית, שיפוצים, הרחבות, ופינוי בינוי.
-            ליווי מלא מהתכנון ועד מסירת המפתח.
-          </p>
-          <div className="mt-6 space-y-2.5 text-sm">
-            <a
-              href={`tel:${site.phoneDial}`}
-              className="flex items-center gap-2 hover:text-[var(--color-accent)] transition font-semibold"
-            >
-              <span aria-hidden className="text-[var(--color-accent)]">📞</span> {site.phone}
-            </a>
-            <a
-              href={`mailto:${site.email}`}
-              className="flex items-center gap-2 hover:text-[var(--color-accent)] transition"
-            >
-              <span aria-hidden className="text-[var(--color-accent)]">✉️</span> {site.email}
-            </a>
-            <div className="text-white/70 flex items-center gap-2">
-              <span aria-hidden className="text-[var(--color-accent)]">📍</span> אזור שירות:{" "}
-              {site.serviceArea}
-            </div>
-            <div className="text-white/70 flex items-center gap-2">
-              <span aria-hidden className="text-[var(--color-accent)]">🕒</span> {site.hours}
-            </div>
+    <footer className="no-print bg-[var(--color-primary)] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-2">
+          <div>
+            <Logo variant="light" size="md" />
+            <p className="mt-5 max-w-md text-base leading-7 text-white/85">{site.shortDescription}</p>
           </div>
+          <address className="space-y-1 text-base not-italic text-white/85">
+            <a href={`tel:${site.phoneDial}`} className="flex min-h-12 items-center text-2xl font-black text-white hover:underline">
+              {site.phone}
+            </a>
+            <a href={`mailto:${site.email}`} className="flex min-h-12 items-center hover:underline">
+              {site.email}
+            </a>
+            <p>{site.hours}</p>
+            <p>אזור שירות: {site.serviceArea}</p>
+          </address>
         </div>
 
-        <nav aria-label="שירותים">
-          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
-            מיגון וממ״ד
-          </h3>
-          <ul className="space-y-2.5 text-sm text-white/80">
-            {SERVICE_TARGETS.map((t) => (
-              <li key={t}>
-                <Link href={HREF_MAP[t]} className="hover:text-[var(--color-accent)]">
-                  {TARGET_LABEL[t]}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-x-8 gap-y-10 py-10 sm:grid-cols-2 lg:grid-cols-4">
+          <Column title="פינוי בינוי" links={URBAN_LINKS} />
+          <Column title="התחדשות עירונית" links={RENEWAL_LINKS} />
+          <div className="space-y-8">
+            <Column title="מכירת נכס" links={SELL_LINKS} />
+            <Column title="מדריכים" links={GUIDE_LINKS} />
+          </div>
+          <Column title="החברה" links={company} />
+        </div>
 
-          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mt-6 mb-5">
-            בנייה ושיפוצים
-          </h3>
-          <ul className="space-y-2.5 text-sm text-white/80">
-            {constructionServices.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="hover:text-[var(--color-accent)]">
-                  {s.shortTitle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="מדריכים">
-          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
-            מדריכים
-          </h3>
-          <ul className="space-y-2.5 text-sm text-white/80">
-            {guides.map((g) => (
-              <li key={g.slug}>
-                <Link href={`/guides/${g.slug}`} className="hover:text-[var(--color-accent)]">
-                  {g.short}
-                </Link>
-              </li>
-            ))}
-            <li className="pt-2 border-t border-white/10 mt-3">
-              <Link href="/madrichim" className="hover:text-[var(--color-accent)] font-semibold">
-                כל המדריכים ←
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="אזורים">
-          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
-            אזורים
-          </h3>
-          <ul className="space-y-2.5 text-sm text-white/80">
-            {TOP_AREA_SLUGS.map((slug) => {
-              const a = getArea(slug);
-              if (!a) return null;
-              return (
-                <li key={slug}>
-                  <Link href={`/areas/${slug}`} className="hover:text-[var(--color-accent)]">
-                    {a.name}
-                  </Link>
-                </li>
-              );
-            })}
-            <li className="pt-2 border-t border-white/10 mt-3">
-              <Link
-                href={HREF_MAP["areas"]}
-                className="hover:text-[var(--color-accent)] font-semibold"
-              >
-                כל האזורים ←
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="השוואות">
-          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
-            השוואות
-          </h3>
-          <ul className="space-y-2.5 text-sm text-white/80">
-            {COMPARE_TARGETS.map((t) => {
-              const meta = compares.find((c) => HREF_MAP[t].endsWith(c.slug));
-              const label = meta?.short ?? TARGET_LABEL[t];
-              return (
-                <li key={t}>
-                  <Link href={HREF_MAP[t]} className="hover:text-[var(--color-accent)]">
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-            <li className="pt-2 border-t border-white/10 mt-3">
-              <Link href="/hashvaa" className="hover:text-[var(--color-accent)] font-semibold">
-                כל ההשוואות ←
-              </Link>
-            </li>
-          </ul>
-
-          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mt-6 mb-5">
-            החברה
-          </h3>
-          <ul className="space-y-2.5 text-sm text-white/80">
-            <li>
-              <Link href="/about" className="hover:text-[var(--color-accent)]">
-                אודות
-              </Link>
-            </li>
-            <li>
-              <Link href="/mechira" className="hover:text-[var(--color-accent)]">
-                מכירת בניין, נחלה או קרקע
-              </Link>
-            </li>
-            <li>
-              <Link href="/accessibility" className="hover:text-[var(--color-accent)]">
-                הצהרת נגישות
-              </Link>
-            </li>
-            <li>
-              <Link href="/privacy" className="hover:text-[var(--color-accent)]">
-                מדיניות פרטיות
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="hover:text-[var(--color-accent)]">
-                תנאי שימוש
-              </Link>
-            </li>
-            <li>
-              <Link href={HREF_MAP["contact"]} className="hover:text-[var(--color-accent)]">
-                צור קשר
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <div className="grid gap-x-8 gap-y-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <Column title="ממ״ד" links={MAMAD_LINKS} />
+          <Column title="עוד על ממ״ד" links={mamadMore} />
+          <div className="space-y-8">
+            <Column title="השוואות מיגון" links={compareLinks} />
+            <Column
+              title="בנייה ושיפוצים"
+              links={constructionServices.map((s) => ({ href: `/services/${s.slug}`, label: s.shortTitle }))}
+            />
+          </div>
+          <Column title="ממ״ד לפי עיר" links={areaLinks} />
+        </div>
       </div>
 
-      <div className="relative border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col items-center gap-3 text-xs text-white/60">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
-            <div>© {new Date().getFullYear()} התחדשות בינוי ויזמות. כל הזכויות שמורות.</div>
-            <div>אתר זה אינו מהווה ייעוץ הנדסי או משפטי. כל החלטה דורשת בדיקה פרטנית.</div>
-          </div>
+      <div className="border-t border-white/15">
+        <div className="mx-auto max-w-7xl space-y-1 px-4 py-6 text-sm leading-6 text-white/75 sm:px-6 lg:px-8">
+          <p>© {new Date().getFullYear()} התחדשות בינוי ויזמות. כל הזכויות שמורות.</p>
+          <p>
+            מידע זה אינו מהווה ייעוץ משפטי, פיננסי או הנדסי. מומלץ להתייעץ עם בעלי המקצוע הרלוונטיים
+            לפני קבלת החלטות.
+          </p>
         </div>
       </div>
     </footer>

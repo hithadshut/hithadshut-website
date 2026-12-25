@@ -1,459 +1,266 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import AudienceCards from "@/components/AudienceCards";
+import CityPicker from "@/components/CityPicker";
+import CompoundDiagram from "@/components/CompoundDiagram";
 import CTAButton from "@/components/CTAButton";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
-import Reveal from "@/components/Reveal";
-import ServiceIcon from "@/components/ServiceIcon";
-import HeroBackground from "@/components/HeroBackground";
-import FounderSection from "@/components/FounderSection";
-import TrustStrip from "@/components/TrustStrip";
-import HomeQuickAnswer from "@/components/HomeQuickAnswer";
-import ProjectsTeaser from "@/components/ProjectsTeaser";
+import InlineLeadForm from "@/components/InlineLeadForm";
 import JsonLd from "@/components/JsonLd";
+import { DISCLOSURE_HREF } from "@/components/RevenueNote";
+import Section from "@/components/Section";
+import SourceNote from "@/components/SourceNote";
+import TextLink from "@/components/TextLink";
+import TrackTable from "@/components/TrackTable";
 import { localBusinessJsonLd } from "@/lib/schema";
-import { protectionServices, constructionServices, guides, compare, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { SOURCES } from "@/lib/sources";
+import { dateHe, fmt } from "@/lib/urban-renewal";
+import { asOf, cities, sourceUrl, totals } from "@/lib/urban-renewal-stats";
+
+export const metadata: Metadata = {
+  title: { absolute: site.homeTitle },
+  description: site.description,
+};
 
 const faqs = [
   {
-    q: "כמה עולה לבנות ממ\"ד?",
-    a: "ממ״ד סטנדרטי (9 מ״ר) בבית פרטי: 160,000-200,000 ₪ + מע״מ. ממ״ד 12 מ״ר: 200,000-220,000 ₪ + מע״מ. באזורי קו קדמי או עובי קירות 40 ס״מ קיימת תוספת של 15-25%. המחיר תלוי בתנאי השטח, מפרט הגמר ומורכבות הפרויקט. אצלנו מקבלים הצעת מחיר שקופה עם כל רכיב בפני עצמו.",
+    q: "איך יודעים אם הבניין שלי מתאים לפינוי בינוי?",
+    a: "מתחילים מספירת דירות: פינוי בינוי דורש מתחם של 24 דירות קיימות לפחות. אחר כך בודקים אם יש תוכנית שחלה על הרחוב ומה מחירי הדירות באזור. בניין בודד, מ-4 דירות, הולך לחלופת שקד. השאירו כתובת ומספר דירות ונגיד לכם באיזה מסלול מדובר.",
   },
   {
-    q: "כמה זמן לוקח לבנות ממ\"ד?",
-    a: "ביצוע של ממ״ד סטנדרטי לוקח 6 עד 10 שבועות, אחרי אישור פיקוד העורף והרישוי. הזמן של הרישוי תלוי בוועדה המקומית ובמסלול שחל על הבית.",
+    q: "כמה דיירים צריכים להסכים?",
+    a: "כדי לתבוע בעל דירה שמסרב לפינוי בינוי צריך בעלים של שני שלישים מהדירות במתחם, של 60% מהדירות בכל בניין, ויותר ממחצית הרכוש המשותף בכל בניין. בחלופת שקד, בהריסה ובנייה מחדש, צריך בעלים של שני שלישים מהדירות ושני שלישים מהרכוש המשותף.",
   },
   {
-    q: "מה ההבדל בין ממ\"ד למיגון חדר קיים?",
-    a: "ממ\"ד הוא מרחב מוגן דירתי שנבנה לפי תקן פיקוד העורף: קירות בטון מזוין, דלת הדף תקנית, מערכת סינון. מיגון חדר קיים הוא חיזוק של חדר קיים לרמת הגנה משופרת, אך אינו ממ\"ד תקני. הפתרון הנכון תלוי במבנה ובצרכים שלכם.",
+    q: "כמה עולה השירות שלכם לבעלי דירות?",
+    a: "השיחה הראשונה ללא עלות. אם הנציגות בוחרת יזם שהגיע דרכנו, היזם משלם לנו ובעלי הדירות לא משלמים לנו על זה. אם אנחנו מתווכים במכירה של דירה או נכס, העמלה נקבעת בהסכם כתוב לפני שמתחילים.",
   },
   {
-    q: "האם צריך היתר בנייה?",
-    a: "הוראת השעה שפטרה תוספת ממ״ד מהיתר בנייה נקבעה עד 26.10.2026. לפני שמתחילים, בדקו בוועדה המקומית או באתר מינהל התכנון אם היא הוארכה ואיזה מסלול חל על הבית שלכם.",
+    q: "אתם קונים דירות בעצמכם?",
+    a: "לפעמים. אז אנחנו הצד השני בעסקה, ונגיד את זה בתחילת השיחה. לפני שמוכרים לנו כדאי שעורך דין ושמאי מטעמכם יבדקו את המחיר. כשאנחנו לא הקונים אנחנו יכולים לתווך במכירה לקונה אחר.",
   },
   {
-    q: "איך מתחילים?",
-    a: `שיחת ייעוץ ראשונה ללא עלות. אפשר להתקשר ל-${site.phone}, לשלוח וואטסאפ או להשאיר פרטים ונחזור תוך שעות ספורות עם מפגש סיור וייעוץ בבית שלכם.`,
+    q: "כמה זמן לוקח פרויקט?",
+    a: "פינוי בינוי לוקח 7 עד 12 שנים מההתארגנות עד המפתח, לפי הערכת שוק. מתוך זה, אישור התוכנית לוקח 18 עד 36 חודשים והבנייה 24 עד 60 חודשים. בשכירות גרים רק בתקופת הבנייה, והיזם משלם אותה לפי ההסכם.",
+  },
+  {
+    q: "כבר חתמנו עם יזם ושום דבר לא זז. מה עושים?",
+    a: "בודקים את המועדים בהסכם ואת החוק. בפינוי בינוי רוב בעלי הדירות בבניין יכולים להחליט על ביטול, אם היזם לא חתם עם מחצית מהם בתוך שנתיים או עם שלוש חמישיות בתוך ארבע שנים. במתחם של 120 דירות ומעלה מתווספת שנה. לפני צעד כזה קחו עורך דין מקרקעין.",
   },
 ];
 
-const whyUs = [
-  {
-    icon: "shield" as const,
-    title: "חברת בינוי ויזמות",
-    desc: "אנחנו מתכננים, מבצעים ומוסרים. חוזה אחד, אחריות אחת, צוות שלנו.",
-  },
-  {
-    icon: "key" as const,
-    title: "ליווי מ-א׳ ועד ת׳",
-    desc: "תכנון, רישוי, ביצוע, אישורי פיקוד העורף, מסירה ואחריות.",
-  },
-  {
-    icon: "team" as const,
-    title: "צוות מקצועי ומורשה",
-    desc: "קבלנים רשומים, מהנדסים ואדריכלים. צוות קבוע, לא משימה חד-פעמית.",
-  },
-  {
-    icon: "certificate" as const,
-    title: "שקיפות מלאה",
-    desc: "מחיר סופי בחוזה, לוח זמנים ברור, אחריות מלאה. בלי הפתעות.",
-  },
+const steps = [
+  { title: "אתם נותנים כתובת", text: "ואת מספר הדירות בבניין. אם יש כבר הצעה מיזם, שולחים גם אותה." },
+  { title: "אנחנו בודקים", text: "איזה מסלול חל על הבניין, אם הוא בתוך מתחם רשום ובאיזה שלב התוכנית." },
+  { title: "אתם מקבלים תשובה", text: "מה אפשר לעשות היום, מה חסר, ומי ישלם לנו אם נתקדם. בכתב." },
+  { title: "אתם מחליטים", text: "להתארגן, להשוות הצעות, למכור או לחכות. עם עורך דין ושמאי משלכם." },
 ];
 
-const processSteps = [
-  { n: 1, title: "פנייה ראשונית", desc: "שיחה טלפונית או טופס. מבינים את הצורך ומתאמים סיור." },
-  { n: 2, title: "סיור וייעוץ", desc: "ביקור בבית, מדידות, הבנת המגבלות וההעדפות. ייעוץ מקצועי ללא עלות." },
-  { n: 3, title: "תכנון ואישורים", desc: "אדריכל וקונסטרוקטור, תכניות מפורטות, הגשה לפיקוד העורף ולרשויות." },
-  { n: 4, title: "ביצוע ומסירה", desc: "בנייה עם צוות קבוע, בקרת איכות, אישור פקע״ר סופי, מסירת מפתח ואחריות." },
+const guides = [
+  { href: "/pinui-binui", title: "פינוי בינוי: התהליך והסיכונים", text: "11 שלבים, ומה כותבים בהסכם מול כל סיכון." },
+  { href: "/hithadshut-ironit", title: "התחדשות עירונית: כל המסלולים", text: "איזה מסלול מתאים לבניין לפי מספר הדירות ושנת ההיתר." },
+  { href: "/pinui-binui/temurot", title: "כמה מטרים מקבלים", text: "טווחים לפי אזור, ומה קורה למי שיש לו שתי דירות." },
+  { href: "/pinui-binui/sarvan", title: "דייר סרבן", text: "מתי סירוב נחשב סביר, ומה בית המשפט יכול לעשות." },
+  { href: "/pinui-binui/kshishim", title: "זכויות מגיל 70", text: "ההצעה הנוספת שהיזם חייב לתת, ומה משתנה בגיל 75." },
+  { href: "/tama-38", title: "אחרי תמ״א 38", text: "מי ממשיך עם היתר, ומה עושים עם הסכם שנתקע." },
 ];
 
-const mainServices = protectionServices.slice(0, 3);
+const h2 = "text-2xl font-black leading-tight text-[var(--color-primary)] md:text-4xl";
+const lead = "mt-3 max-w-[720px] text-base leading-8 text-[var(--color-ink)] md:text-lg";
 
 export default function Home() {
   return (
     <>
-      {/* LocalBusiness on the home page only. Organization + WebSite are
-          already in layout.tsx and apply site-wide. Per-area pages emit their
-          own LocalBusiness with city-specific @id, so this top-level node is
-          scoped to / to avoid graph collisions. */}
+      {/* LocalBusiness on the home page only. Organization and WebSite are in
+          layout.tsx; area pages emit their own LocalBusiness per city. */}
       <JsonLd data={localBusinessJsonLd()} />
 
-      {/* ===== HERO ===== */}
-      <section className="bg-hero-animated text-white relative overflow-hidden">
-        <HeroBackground />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 text-xs font-extrabold rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/40">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
-              חברת בינוי ויזמות · כל הארץ
-            </div>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black leading-[1.05] tracking-tight">
-              בונים לכם ממ״ד
-              <br />
-              <span className="text-[var(--color-accent)]">מהתכנון ועד המפתח</span>
+      <section className="bg-hero text-white" data-ga-section="hero">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-10 pt-8 sm:px-6 md:pb-20 md:pt-16 lg:grid-cols-[1.25fr_1fr] lg:px-8">
+          <div>
+            <h1 className="text-[1.75rem] font-black leading-tight md:text-5xl md:leading-[1.15]">
+              {site.headline}
             </h1>
-            <p className="mt-7 text-lg md:text-xl text-white/85 max-w-2xl leading-relaxed">
-              חברת התחדשות בינוי ויזמות. בניית ממ״דים, מיגון חדרים וממ״ד מוכן לפי תקן פקע״ר, עם מהנדס קונסטרוקציה רשום.
-              תכנון, ביצוע ואישורי פיקוד העורף. הכל אצלנו, תחת גג אחד.
+            <p className="mt-4 max-w-[640px] text-base leading-7 text-white/90 md:mt-6 md:text-xl md:leading-9">
+              הבניין ישן, יזם כבר דפק בדלת, או שאתם שוקלים למכור? נבדוק באיזה מסלול הבניין יכול
+              להתקדם, מה מקובל לקבל, ומה כדאי לברר לפני שחותמים.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <CTAButton href="/contact" size="lg">
-                לקבלת הצעת מחיר ←
+            <div className="mt-6 flex flex-wrap gap-3 md:mt-9">
+              <CTAButton href="#lead" size="lg" className="w-full sm:w-auto">
+                בדקו את הבניין שלכם
               </CTAButton>
-              <CTAButton href={`tel:${site.phoneDial}`} variant="ghost" size="lg">
-                📞 דברו עם מומחה: {site.phone}
+              <CTAButton href={`tel:${site.phoneDial}`} size="lg" variant="outline-light" className="w-full sm:w-auto">
+                חייגו {site.phone}
               </CTAButton>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/75">
-              <li className="flex items-center gap-2"><span className="text-[var(--color-accent)]">✓</span> קבלנים רשומים</li>
-              <li className="flex items-center gap-2"><span className="text-[var(--color-accent)]">✓</span> אישור פיקוד העורף</li>
-              <li className="flex items-center gap-2"><span className="text-[var(--color-accent)]">✓</span> עמידה בלו״ז</li>
-              <li className="flex items-center gap-2"><span className="text-[var(--color-accent)]">✓</span> אחריות מלאה</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* bottom gradient fade */}
-        <div aria-hidden className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-white to-transparent" />
-      </section>
-
-      {/* ===== TRUST STRIP (W2 - entity-level trust signals below hero) ===== */}
-      <TrustStrip />
-
-      {/* ===== QUICK ANSWER (S2 - direct-answer block for AI citation) ===== */}
-      <HomeQuickAnswer />
-
-      {/* ===== MAIN SERVICES (3 big cards) ===== */}
-      <section id="services" className="bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl mb-14">
-              <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
-                השירותים שלנו
-              </div>
-              <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
-                מיגון מקצועי לכל בית, לכל צורך
-              </h2>
-              <p className="mt-4 text-lg text-[var(--color-muted)] max-w-2xl leading-relaxed">
-                התחדשות מתמחה בבניית ממ״דים, מיגון חדרים וממ״ד מוכן. כל פרויקט מבוצע
-                לפי תקן פיקוד העורף, עם ליווי מלא עד אישור הגמר. בנוסף לבניית ממ״ד
-                ושיפור מיגון, אנחנו מלווים בעלי דירות במתחמים גם בתהליכי{" "}
-                <Link
-                  href="/pinui-binui"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-                >
-                  פינוי בינוי
-                </Link>{" "}
-                במסלול ההתחדשות העירונית, ורוכשים במסלול ישיר{" "}
-                <Link
-                  href="/mechira"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-                >
-                  בניינים שלמים, נחלות וקרקעות עם היתר בנייה
-                </Link>
-                .
-              </p>
-            </div>
-          </Reveal>
-          <div className="grid md:grid-cols-3 gap-6">
-            {mainServices.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 120}>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group card-premium p-8 h-full flex flex-col relative overflow-hidden shine"
-                >
-                  <div aria-hidden className="absolute top-0 end-0 w-32 h-32 bg-gradient-to-bl from-[var(--color-accent)]/10 to-transparent" />
-                  <div className="relative">
-                    <div className="inline-flex w-14 h-14 rounded-xl bg-[var(--color-primary)] text-[var(--color-accent)] items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                      <ServiceIcon name={s.icon as "shield"} size={28} />
-                    </div>
-                    <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
-                      {i === 0 ? "פופולרי" : i === 1 ? "מהיר" : "מיידי"}
-                    </div>
-                    <h3 className="text-2xl font-black text-[var(--color-primary)] mb-3 leading-tight">
-                      {s.title}
-                    </h3>
-                    <p className="text-[var(--color-muted)] leading-relaxed mb-6">{s.summary}</p>
-                    <div className="inline-flex items-center gap-2 text-[var(--color-accent-text)] font-extrabold group-hover:gap-3 transition-all">
-                      למידע נוסף
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <div className="mt-10 text-center">
-              <Link href={`/services/prefab-mamad`} className="text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]">
-                עוד אפשרות: ממ״ד מוכן / יחידה ממוגנת מהמפעל ←
+            <p className="mt-6 max-w-[640px] text-base leading-7 text-white/85">
+              אם תבחרו יזם שהגיע דרכנו, הוא משלם לנו עמלה.{" "}
+              <Link href={DISCLOSURE_HREF} className="font-bold text-[var(--color-accent)] underline underline-offset-4">
+                איך אנחנו מרוויחים
               </Link>
-              {" · "}
-              <Link href={`/compare/${compare.slug}`} className="text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]">
-                השוואה בין הפתרונות ←
-              </Link>
-            </div>
-          </Reveal>
+            </p>
+          </div>
+          <div className="hidden rounded-2xl bg-white p-6 lg:block">
+            <CompoundDiagram />
+          </div>
         </div>
       </section>
 
-      {/* ===== TOOLS ===== */}
-      <section className="bg-white py-20 md:py-28 relative">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
-              <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
-                כלים אינטראקטיביים
-              </div>
-              <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight mb-3">
-                בדקו את ההצעה שקיבלתם
-              </h2>
-              <p className="text-base text-[var(--color-muted)] leading-8">
-                מחשבון פינוי בינוי שלנו משווה את ההצעה של היזם ל-5 פרמטרים מרכזיים בסטנדרט השוק 2026: תוספת מ״ר, חניה, מחסן, פיצוי כספי, וזכויות גיל. תוצאה ראשונית בתוך 60 שניות.
-              </p>
+      <Section tone="soft">
+        <h2 className={`${h2} mb-6 md:mb-8`}>במה מדובר אצלכם?</h2>
+        <AudienceCards />
+      </Section>
+
+      <Section>
+        <div className="grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className={h2}>הבניין שלכם כבר בתוך מתחם?</h2>
+            <p className={lead}>
+              במאגר משרד הבינוי והשיכון רשומים {fmt(totals.compounds)} מתחמים ב-{totals.cities}{" "}
+              יישובים. ל-{fmt(totals.approved)} מהם כבר יש תוכנית מאושרת. בחרו עיר ותראו את השלב ואת
+              מספר הדירות בכל אחד.
+            </p>
+            <div className="mt-6">
+              <CityPicker />
             </div>
-          </Reveal>
-          <Reveal>
-            <div className="grid md:grid-cols-[2fr_1fr] gap-6 items-stretch">
-              <Link
-                href="/pinui-binui/machshvon-temurot"
-                className="block rounded-2xl border border-[var(--color-border)] bg-white p-6 md:p-8 shadow-[var(--shadow-card)] hover:border-[var(--color-accent-dark)] hover:shadow-[var(--shadow-deep)] transition group"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="shrink-0 inline-flex w-12 h-12 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] items-center justify-center text-2xl font-black">
-                    📊
-                  </span>
-                  <div className="flex-1">
-                    <h3 className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-2 group-hover:underline underline-offset-4">
-                      מחשבון פינוי בינוי 2026
-                    </h3>
-                    <p className="text-[var(--color-muted)] leading-relaxed mb-4">
-                      בדיקה ראשונית של הצעת היזם מול סטנדרט השוק. הזינו את פרטי הדירה הישנה, האזור, ותנאי ההצעה, וקבלו ציון מצרפי וניתוח של נקודות החוזק והחולשה.
-                    </p>
-                    <ul className="grid grid-cols-2 gap-1.5 text-sm text-[var(--color-muted)] mb-5">
-                      <li>✓ 5 פרמטרים</li>
-                      <li>✓ 5 אזורים גיאוגרפיים</li>
-                      <li>✓ זכויות גיל 70+/75+</li>
-                      <li>✓ ייעוץ ראשוני חינם</li>
-                    </ul>
-                    <span className="inline-flex items-center bg-[var(--color-primary)] text-white font-extrabold px-6 py-3 rounded-xl group-hover:brightness-110 transition">
-                      התחילו את הבדיקה ←
+            <SourceNote
+              className="mt-4"
+              sources={[{ name: "משרד הבינוי והשיכון, data.gov.il", href: sourceUrl, date: `נתונים מיום ${dateHe(asOf)}` }]}
+            />
+          </div>
+          <div>
+            <h3 className="text-xl font-extrabold text-[var(--color-primary)]">הערים עם הכי הרבה מתחמים</h3>
+            <ol className="mt-4 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+              {cities.slice(0, 6).map((c) => (
+                <li key={c.city} className="py-3">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="text-lg font-bold text-[var(--color-ink)]">{c.city}</span>
+                    <span className="text-base text-[var(--color-ink)]">
+                      <strong className="tabular-nums">{c.compounds}</strong> מתחמים, {c.approved} מאושרים
                     </span>
                   </div>
-                </div>
-              </Link>
-              <div className="rounded-2xl border border-[var(--color-border)] bg-soft p-6 md:p-8 flex flex-col justify-center">
-                <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-2">
-                  נתוני שוק
-                </div>
-                <div className="text-4xl md:text-5xl font-black text-[var(--color-primary)] mb-1">1.6M</div>
-                <div className="text-sm text-[var(--color-muted)] mb-4">דירות בישראל ללא ממ״ד (מקור: בנק ישראל)</div>
-                <div className="text-4xl md:text-5xl font-black text-[var(--color-primary)] mb-1">12-21%</div>
-                <div className="text-sm text-[var(--color-muted)]">פער מחירים בין דירה עם/בלי ממ״ד לפי אזור</div>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal>
-            <Link
-              href="/pinui-binui/mechirat-dira"
-              className="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-soft p-6 md:p-7 hover:border-[var(--color-accent-dark)] transition group"
-            >
-              <div>
-                <div className="text-sm font-extrabold text-[var(--color-primary)] mb-1 group-hover:underline underline-offset-4">
-                  שוקלים למכור דירה בבניין ישן?
-                </div>
-                <p className="text-[var(--color-muted)] text-sm leading-relaxed">
-                  בדקו כמה שווה הפוטנציאל של דירה עם פינוי בינוי, למי מוכרים, ומתי עדיף למכור לעומת לחכות.
-                </p>
-              </div>
-              <span className="shrink-0 inline-flex items-center bg-[var(--color-primary)] text-white font-extrabold px-5 py-2.5 rounded-xl group-hover:brightness-110 transition">
-                בדקו כמה שווה ←
-              </span>
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ===== WHY US ===== */}
-      <section className="bg-soft py-20 md:py-28 relative">
-        <div aria-hidden className="absolute inset-0 dots-pattern opacity-40 pointer-events-none" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl mb-14">
-              <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
-                למה התחדשות
-              </div>
-              <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
-                חברת בנייה שאפשר לסמוך עליה
-              </h2>
-            </div>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {whyUs.map((t, i) => (
-              <Reveal key={t.title} delay={i * 80}>
-                <div className="card-premium p-7 h-full">
-                  <div className="inline-flex w-12 h-12 rounded-xl bg-[var(--color-primary)]/5 text-[var(--color-primary)] items-center justify-center mb-4">
-                    <ServiceIcon name={t.icon} size={26} />
+                  <div aria-hidden className="mt-2 h-2 rounded-full bg-[var(--color-soft-2)]">
+                    <div
+                      className="h-2 rounded-full bg-[var(--color-accent)]"
+                      style={{ width: `${(c.compounds / cities[0].compounds) * 100}%` }}
+                    />
                   </div>
-                  <h3 className="font-black text-lg text-[var(--color-primary)] mb-2">{t.title}</h3>
-                  <p className="text-sm text-[var(--color-muted)] leading-relaxed">{t.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== FOUNDER ===== */}
-      <FounderSection />
-
-      {/* ===== PROCESS ===== */}
-      <section id="process" className="bg-white py-20 md:py-28 relative">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl mb-14">
-              <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
-                איך זה עובד
-              </div>
-              <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
-                4 שלבים: מהשיחה הראשונה עד המפתח
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="relative">
-            {/* Horizontal timeline line */}
-            <div aria-hidden className="hidden md:block absolute top-10 start-[10%] end-[10%] h-0.5 bg-gradient-to-r from-transparent via-[var(--color-accent)]/60 to-transparent" />
-
-            <ol className="grid md:grid-cols-4 gap-6 relative">
-              {processSteps.map((p, i) => (
-                <Reveal key={p.n} delay={i * 120}>
-                  <li className="relative text-center md:text-start">
-                    <div className="relative z-10 mx-auto md:mx-0 w-20 h-20 rounded-full bg-[var(--color-primary)] text-[var(--color-accent)] flex items-center justify-center text-3xl font-black shadow-[var(--shadow-deep)] border-4 border-white">
-                      {p.n}
-                    </div>
-                    <h3 className="font-black text-lg text-[var(--color-primary)] mt-5 mb-2">{p.title}</h3>
-                    <p className="text-sm text-[var(--color-muted)] leading-relaxed">{p.desc}</p>
-                  </li>
-                </Reveal>
+                </li>
               ))}
             </ol>
+            <p className="mt-4 text-base">
+              <TextLink href="/hithadshut-ironit/mapa">כל הערים ומפת המתחמים</TextLink>
+            </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* ===== MAIN CTA ===== */}
-      <ContactCTA
-        title="רוצים ממ״ד? בואו נדבר."
-        subtitle="השאירו פרטים ונחזור אליכם תוך שעות ספורות עם הצעה מותאמת. אין התחייבות."
-      />
+      <Section tone="soft">
+        <h2 className={h2}>איזה מסלול פתוח לבניין שלכם</h2>
+        <p className={`${lead} mb-8`}>
+          מספר הדירות קובע. מ-24 דירות בכמה בניינים בודקים פינוי בינוי, ומ-4 דירות בבניין אחד בודקים
+          חלופת שקד. תמ״א 38 כבר לא פתוחה לבקשות חדשות.
+        </p>
+        <TrackTable caption="המסלולים זה מול זה" />
+        <SourceNote className="mt-4" sources={[SOURCES.pinuiLawText, SOURCES.strengtheningLaw]} />
+      </Section>
 
-      {/* ===== FAQ ===== */}
-      <FAQ
-        items={faqs}
-        eyebrow="שאלות ותשובות"
-        title="מה שבעלי בתים שואלים אותנו הכי הרבה"
-        tone="soft"
-      />
-
-      {/* ===== PROJECTS TEASER (S2 - real-work signal, B-020) ===== */}
-      <ProjectsTeaser />
-
-      {/* ===== "WE BUILD EVERYTHING" ===== */}
-      <section className="bg-dark-section text-white py-20 md:py-28 relative overflow-hidden">
-        <div aria-hidden className="absolute inset-0 grid-pattern opacity-20" />
-        <div aria-hidden className="absolute -top-20 start-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-[var(--color-accent)]/5 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl mb-14">
-              <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold text-[var(--color-accent)] mb-3">
-                לא רק ממ״דים
-              </div>
-              <h2 className="text-3xl md:text-5xl font-black leading-tight">
-                חברת התחדשות בונה הכל
-              </h2>
-              <p className="mt-4 text-lg text-white/75 max-w-2xl leading-relaxed">
-                בנייה פרטית, שיפוצים, הרחבות, תוספות ווילות, באותה רמת מקצועיות,
-                באותה שקיפות, עם אותו צוות מנוסה.
-              </p>
-            </div>
-          </Reveal>
-          <div className="grid sm:grid-cols-3 gap-5">
-            {constructionServices.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 100}>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group card-dark p-7 h-full flex flex-col justify-between block"
-                >
-                  <div>
-                    <div className="inline-flex w-12 h-12 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent)] items-center justify-center mb-4">
-                      <ServiceIcon name={s.icon as "villa"} size={26} />
-                    </div>
-                    <h3 className="font-black text-xl mb-2">{s.title}</h3>
-                    <p className="text-sm text-white/70 leading-relaxed">{s.summary}</p>
-                  </div>
-                  <div className="mt-6 inline-flex items-center gap-2 text-[var(--color-accent)] font-extrabold text-sm group-hover:gap-3 transition-all">
-                    פרטים
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+      <Section>
+        <div className="grid items-center gap-8 rounded-2xl border-2 border-[var(--color-accent)] p-6 md:grid-cols-[1.6fr_1fr] md:p-10">
+          <div>
+            <h2 className={h2}>קיבלתם הצעה מיזם? בדקו אותה מול המקובל</h2>
+            <p className={lead}>
+              במרכז הארץ מקובלת תוספת של כ-25 מ״ר לדירה, בטווח של 15 עד 35 מ״ר, לפי הערכת שוק. המחשבון
+              משווה את ההצעה שלכם לטווח באזור ומראה מה חסר בה: חניה, מחסן, ערבויות וזכויות מגיל 70.
+            </p>
           </div>
+          <CTAButton href="/pinui-binui/machshvon-temurot" variant="secondary" size="lg">
+            למחשבון התמורות
+          </CTAButton>
         </div>
-      </section>
+      </Section>
 
-      {/* ===== GUIDES ===== */}
-      <section id="guides" className="bg-soft py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="max-w-3xl mb-12">
-              <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
-                מדריכים
-              </div>
-              <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
-                כל מה שצריך לדעת לפני שמתחילים
-              </h2>
-              <p className="mt-4 text-lg text-[var(--color-muted)] max-w-2xl leading-relaxed">
-                מחירים, מסלולי רישוי, אישורי פיקוד העורף, טעויות נפוצות. הידע שחוסך לכם כסף וזמן.
-              </p>
+      <Section tone="soft">
+        <h2 className={`${h2} mb-8`}>איך זה עובד</h2>
+        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.title} className="border-t-4 border-[var(--color-primary)] pt-4">
+              <span aria-hidden className="text-3xl font-black text-[var(--color-accent-text)]">{i + 1}</span>
+              <h3 className="mt-1 text-xl font-extrabold text-[var(--color-primary)]">{s.title}</h3>
+              <p className="mt-2 text-base leading-7 text-[var(--color-ink)]">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section tone="dark">
+        <h2 className="text-2xl font-black leading-tight md:text-4xl">איך אנחנו מרוויחים</h2>
+        <p className="mt-3 max-w-[720px] text-base leading-8 text-white/90 md:text-lg">
+          בארבע דרכים. בכל פנייה נגיד לכם מראש, ובכתב, איזו מהן חלה עליכם.
+        </p>
+        <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["עמלה מהיזם", "כשנציגות בוחרת יזם שהגיע דרכנו."],
+            ["עמלת תיווך", "כשדירה או נכס נמכרים דרכנו, לפי הסכם כתוב."],
+            ["רכישה ישירה", "לפעמים אנחנו הקונים, והצד השני בעסקה."],
+            ["ביצוע", "לפעמים אנחנו היזם או הקבלן."],
+          ].map(([t, d]) => (
+            <div key={t}>
+              <dt className="text-xl font-extrabold text-[var(--color-accent)]">{t}</dt>
+              <dd className="mt-2 text-base leading-7 text-white/90">{d}</dd>
             </div>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {guides.map((g, i) => (
-              <Reveal key={g.slug} delay={i * 80}>
-                <Link href={`/guides/${g.slug}`} className="card-premium p-7 h-full block group">
-                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">מדריך</div>
-                  <h3 className="font-black text-lg text-[var(--color-primary)] mb-3 leading-snug">{g.title}</h3>
-                  <div className="text-sm font-bold text-[var(--color-accent-text)] group-hover:underline">לקריאה ←</div>
-                </Link>
-              </Reveal>
-            ))}
+          ))}
+        </dl>
+        <p className="mt-8 max-w-[720px] text-base leading-8 text-white/90">
+          לכן נציגות צריכה עורך דין ושמאי משלה, שלא קשורים אלינו ולא ליזם.{" "}
+          <Link href={DISCLOSURE_HREF} className="font-bold text-[var(--color-accent)] underline underline-offset-4">
+            הגילוי המלא
+          </Link>
+        </p>
+      </Section>
+
+      <div className="border-b border-[var(--color-border)] bg-[var(--color-soft-2)]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div>
+            <h2 className="text-xl font-black text-[var(--color-primary)] md:text-2xl">צריכים ממ״ד?</h2>
+            <p className="mt-1 max-w-[720px] text-base leading-7 text-[var(--color-ink)]">
+              סוגים, מחירים ואישורים במדריך אחד. את הבנייה מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
+            </p>
           </div>
-          <Reveal>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/madrichim"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[var(--color-primary)] text-white font-bold hover:bg-[var(--color-accent-dark)] transition"
-              >
-                לכל המדריכים ←
+          <CTAButton href="/memad" variant="outline">
+            למדריך הממ״ד
+          </CTAButton>
+        </div>
+      </div>
+
+      <Section>
+        <h2 className={`${h2} mb-8`}>מדריכים לפני שחותמים</h2>
+        <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {guides.map((g) => (
+            <li key={g.href} className="border-t border-[var(--color-border)]">
+              <Link href={g.href} className="group block py-5">
+                <h3 className="text-xl font-extrabold text-[var(--color-primary)] underline-offset-4 group-hover:underline">
+                  {g.title}
+                </h3>
+                <p className="mt-1 text-base leading-7 text-[var(--color-ink)]">{g.text}</p>
               </Link>
-              <Link
-                href="/hashvaa"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-xl border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-bold hover:bg-[var(--color-primary)] hover:text-white transition"
-              >
-                השוואות 2026: איזה מסלול מתאים לבניין שלי ←
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-base">
+          <TextLink href="/madrichim">כל המדריכים</TextLink>
+        </p>
+      </Section>
+
+      <FAQ items={faqs} title="שאלות ששואלים אותנו" tone="soft" includeSchema />
+
+      <InlineLeadForm
+        title="בדקו את הבניין שלכם"
+        subtitle="שם וטלפון. נשאל על הכתובת ועל מספר הדירות, ונגיד באיזה מסלול מדובר."
+        defaultService="homepage"
+        tone="dark"
+      />
     </>
   );
 }

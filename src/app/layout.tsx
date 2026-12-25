@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `התחדשות בינוי ויזמות | בניית ממ״ד, מיגון ופינוי בינוי בכל הארץ`,
+    default: site.homeTitle,
     template: `%s | התחדשות`,
   },
   description: site.description,
@@ -46,21 +46,21 @@ export const metadata: Metadata = {
     locale: "he_IL",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} בינוי ויזמות | בניית ממ"ד ומיגון`,
+    title: site.homeTitle,
     description: site.description,
     images: [
       {
         url: site.ogImage,
         width: 1200,
         height: 630,
-        alt: 'התחדשות - חברת בנייה לממ"דים והתחדשות עירונית',
+        alt: "התחדשות בינוי ויזמות: התחדשות עירונית ופינוי בינוי",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: site.name,
+    title: site.homeTitle,
     description: site.description,
     images: ["/twitter-image.jpg"],
   },

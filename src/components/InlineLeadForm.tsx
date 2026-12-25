@@ -58,7 +58,7 @@ export default function InlineLeadForm({
           </ul>
         </Reveal>
         <Reveal variant="left">
-          <div className="bg-white rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-deep)] p-6 md:p-8">
+          <div className="bg-white text-[var(--color-ink)] rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-deep)] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-5">
               <span className="inline-flex w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] items-center justify-center">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M12 2L15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>

@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 const PATH = "/contact";
 const TITLE = "צור קשר: בדיקת בניין, מכירת נכס או ממ״ד";
 const DESCRIPTION =
-  `צרו קשר עם התחדשות בינוי ויזמות: בניית ממ״ד, מיגון ובנייה פרטית. ייעוץ ראשוני ללא עלות, חזרה באותו יום. ${site.phone} או WhatsApp.`;
+  `יש לכם דירה בבניין ישן, נכס למכירה או הצעה מיזם? השאירו שם וטלפון, או חייגו ${site.phone}. השיחה הראשונה ללא עלות, ונגיד מראש מי משלם לנו.`;
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -19,9 +19,8 @@ export default function Page() {
     <>
       <PageHero
         action={false}
-        eyebrow="צור קשר"
-        title="בואו נדבר"
-        subtitle="ייעוץ ראשוני ללא התחייבות. אפשר להתקשר, לשלוח הודעה בוואטסאפ, או להשאיר פרטים כאן. נחזור אליכם באותו יום עסקים."
+        title="צור קשר: בדיקת בניין, מכירת נכס או ממ״ד"
+        subtitle="התקשרו, שלחו הודעה בוואטסאפ או השאירו שם וטלפון. השיחה הראשונה ללא עלות."
         crumbs={[{ name: "צור קשר", href: PATH }]}
       />
 
@@ -40,41 +39,41 @@ export default function Page() {
               <h2 className="text-xl font-bold mb-3">פרטי יצירת קשר</h2>
               <ul className="space-y-3 text-white/90">
                 <li>
-                  <div className="text-xs tracking-wide text-white/60">טלפון</div>
+                  <div className="text-sm text-white/75">טלפון</div>
                   <a href={`tel:${site.phoneDial}`} className="text-lg font-bold hover:text-[var(--color-accent)]">
                     {site.phone}
                   </a>
                 </li>
                 <li>
-                  <div className="text-xs tracking-wide text-white/60">וואטסאפ</div>
+                  <div className="text-sm text-white/75">וואטסאפ</div>
                   <a href={site.whatsappUrl} target="_blank" rel="noopener" className="text-lg font-bold hover:text-[var(--color-accent)]">
                     שליחת הודעה
                   </a>
                 </li>
                 <li>
-                  <div className="text-xs tracking-wide text-white/60">אימייל</div>
+                  <div className="text-sm text-white/75">אימייל</div>
                   <a href={`mailto:${site.email}`} className="text-lg font-bold hover:text-[var(--color-accent)]" dir="ltr">
                     {site.email}
                   </a>
                 </li>
                 <li>
-                  <div className="text-xs tracking-wide text-white/60">אזור שירות</div>
+                  <div className="text-sm text-white/75">אזור שירות</div>
                   <div>{site.serviceArea}</div>
                 </li>
                 <li>
-                  <div className="text-xs tracking-wide text-white/60">שעות פעילות</div>
+                  <div className="text-sm text-white/75">שעות פעילות</div>
                   <div>{site.hours}</div>
                 </li>
               </ul>
             </div>
             <div className="rounded-2xl bg-white border border-[var(--color-border)] p-6">
-              <h3 className="font-bold mb-2">מה אפשר לשאול בשיחה?</h3>
-              <ul className="text-sm text-[var(--color-muted)] space-y-1 list-disc pe-5">
-                <li>האם ריאלי לבנות ממ״ד בבית שלי?</li>
-                <li>מה הפתרון הנכון לתקציב שלי?</li>
-                <li>מה לוח הזמנים הריאלי?</li>
-                <li>מה לעשות אם כבר יש לי הצעת מחיר מקבלן?</li>
-                <li>איך מתחילים?</li>
+              <h2 className="text-xl font-bold mb-2">מה אפשר לשאול בשיחה?</h2>
+              <ul className="text-sm text-[var(--color-muted)] space-y-1 list-disc ps-5">
+                <li>הבניין שלי מתאים לפינוי בינוי או לחלופת שקד?</li>
+                <li>יזם שלח הסכם. מה חסר בו?</li>
+                <li>כדאי למכור את הדירה עכשיו או לחכות?</li>
+                <li>יש לי בניין או קרקע. אתם קונים או מתווכים?</li>
+                <li>אני צריך ממ״ד. למי פונים?</li>
               </ul>
             </div>
           </aside>

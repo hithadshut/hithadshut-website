@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "התחדשות בינוי ויזמות",
     short_name: "התחדשות",
     description:
-      "חברת בנייה לממ״דים, מיגון, בנייה פרטית ושיפוצים, ומלווה דיירים בהתחדשות עירונית.",
+      "חברת התחדשות עירונית ופינוי בינוי לבעלי דירות, למוכרים וליזמים.",
     lang: "he",
     dir: "rtl",
     start_url: "/",
