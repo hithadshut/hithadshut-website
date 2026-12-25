@@ -299,7 +299,7 @@ export default function PinuiBinuiCalculator() {
       `גיל דייר ראשי: ${inputs.dwellerAge}` +
         (inputs.alternativesClause ? `, סעיף חלופות לקשישים: ${inputs.alternativesClause}` : ""),
       `אימייל: ${lead.email}`,
-      `ציון מחשבון: ${result.score}/100 (טייר ${result.tier})`,
+      `ציון מחשבון: ${result.score}/100 (רמה ${result.tier})`,
     ].join("\n");
 
     try {
@@ -358,7 +358,7 @@ export default function PinuiBinuiCalculator() {
           phone: lead.phone.replace(/\D/g, ""),
           city: lead.projectCity || "",
           service: "פינוי בינוי / מחשבון: בקשה לניתוח מלא",
-          notes: `המשתמש בוקש ניתוח מלא אחרי תוצאה ראשונית (ציון ${verdict?.score}/100). מחכה לחזרה תוך 24 שעות.`,
+          notes: `המשתמש בוקש ניתוח מלא אחרי תוצאה ראשונית (ציון ${verdict?.score}/100). מחכה לחזרה.`,
         }),
       });
       if (!resp.ok) throw new Error("send failed");
@@ -642,8 +642,6 @@ export default function PinuiBinuiCalculator() {
         <form id="step-3" className="space-y-5" onSubmit={submitLead}>
           <h3 className="text-xl md:text-2xl font-extrabold text-[var(--color-primary)]">שלב 3: פרטים אישיים לקבלת התוצאה</h3>
 
-          <p className="text-sm text-[var(--color-muted)]">השבוע נבדקו 47 הצעות פינוי בינוי במחשבון.</p>
-
           <Field label="שם מלא" required>
             <input
               type="text"
@@ -702,9 +700,8 @@ export default function PinuiBinuiCalculator() {
           </Field>
 
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--color-muted)] py-3 border-y border-[var(--color-border)]">
-            <li>✓ הפרטים שלכם נשארים אצלנו</li>
+            <li>✓ הפרטים משמשים רק כדי לחזור אליכם</li>
             <li>✓ ייעוץ ראשוני ללא עלות</li>
-            <li>✓ תגובה תוך 24 שעות</li>
           </ul>
 
           <p className="text-sm text-[var(--color-muted)]">
@@ -857,7 +854,7 @@ export default function PinuiBinuiCalculator() {
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center">
             <h4 className="text-xl font-extrabold text-[var(--color-primary)] mb-2">תודה.</h4>
-            <p className="text-[var(--color-ink)] mb-4">צוות הייעוץ שלנו ייצור איתכם קשר תוך 24 שעות.</p>
+            <p className="text-[var(--color-ink)] mb-4">צוות הייעוץ שלנו ייצור איתכם קשר.</p>
             <button
               type="button"
               onClick={() => setShowExitIntent(false)}
@@ -950,24 +947,24 @@ function Verdict({
 }) {
   const tierCopy: Record<1 | 2 | 3 | 4, { headline: string; bodyIntro: string; cta: string }> = {
     1: {
-      headline: "ההצעה שקיבלתם נראית טובה. תואמת או טובה מסטנדרט השוק במרכז הארץ.",
+      headline: "ההצעה שקיבלתם נראית טובה. היא בתוך הטווח המקובל באזור או מעליו, לפי הערכת שוק.",
       bodyIntro: "",
-      cta: "לניתוח המפורט שלכם + המלצות פעולה. צוות הייעוץ שלנו ייצור קשר תוך 24 שעות.",
+      cta: "לניתוח המפורט שלכם + המלצות פעולה. צוות הייעוץ שלנו ייצור קשר.",
     },
     2: {
       headline: "ההצעה שקיבלתם בטווח הסביר אך כמה סעיפים דורשים תשומת לב.",
       bodyIntro: "",
-      cta: "רוצים לדעת בדיוק מה לדרוש מהיזם? צוות הייעוץ שלנו יחזור אליכם עם רשימת שיפורים ספציפית לפרויקט שלכם תוך 24 שעות.",
+      cta: "רוצים לדעת בדיוק מה לדרוש מהיזם? צוות הייעוץ שלנו יחזור אליכם עם רשימת שיפורים ספציפית לפרויקט שלכם.",
     },
     3: {
       headline: "ההצעה נמצאת מתחת לסטנדרט בכמה היבטים מהותיים.",
       bodyIntro: "",
-      cta: "הצעות בטווח הזה לעיתים קרובות ניתנות לשיפור משמעותי במו״מ. צוות הייעוץ שלנו ייצור קשר תוך 24 שעות עם תוכנית פעולה.",
+      cta: "לפני שעונים ליזם, בדקו עם עורך הדין והשמאי שלכם אילו סעיפים אפשר לשפר. צוות הייעוץ שלנו ייצור קשר ויעבור איתכם על ההצעה.",
     },
     4: {
       headline: "ההצעה נמוכה משמעותית מהסטנדרט. אנחנו ממליצים לא לחתום בלי בדיקה מקצועית מקיפה.",
       bodyIntro: "",
-      cta: "צוות הייעוץ שלנו ייצור קשר תוך 24 שעות עם הערכה מלאה ואסטרטגיה.",
+      cta: "צוות הייעוץ שלנו ייצור קשר ויעבור איתכם על ההצעה, סעיף אחרי סעיף.",
     },
   };
 
@@ -1081,7 +1078,7 @@ function Verdict({
             ) : (
               <>
                 <h4 className="text-xl font-extrabold text-[var(--color-primary)] mb-2">תודה.</h4>
-                <p className="text-[var(--color-ink)] mb-5">ניצור קשר תוך 24 שעות.</p>
+                <p className="text-[var(--color-ink)] mb-5">ניצור איתכם קשר.</p>
                 <button
                   type="button"
                   onClick={onCloseModal}

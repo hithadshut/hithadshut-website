@@ -218,7 +218,7 @@ export default function Page() {
             <p>
               עיון נוסף על הליכי רישוי ב
               <a
-                href="https://www.gov.il/he/departments/topics/building_permits/"
+                href="https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3"
                 target="_blank"
                 rel="noopener nofollow"
                 className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
@@ -291,8 +291,8 @@ export default function Page() {
         publishedDate={PUBLISHED_DATE}
         modifiedDate={MODIFIED_DATE}
         source={{
-          label: "פיקוד העורף: מערך המיגון",
-          url: "https://www.idf.il/he/minisites/pikud-haoref/",
+          label: "הוספת מרחב מוגן, מינהל התכנון",
+          url: "https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3",
         }}
       />
 

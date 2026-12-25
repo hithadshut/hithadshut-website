@@ -299,7 +299,7 @@ export default function Page() {
             <p>
               <strong className="text-[var(--color-primary)]">תמ״א 38</strong> הייתה המסלול לבניין בודד, והיא פקעה. מי שקיבל היתר בזמן ממשיך לפי הוראות המעבר. <strong className="text-[var(--color-primary)]">חלופת שקד</strong> היא המסלול לבניין בודד היום. תביעה נגד בעל דירה שמסרב דורשת בעלים של שני שלישים מהדירות ומהרכוש המשותף. מידע נוסף ב
               <a
-                href="https://www.gov.il/he/departments/topics/urban_renewal/"
+                href="https://www.gov.il/he/departments/government_authority_for_urban_renewal"
                 target="_blank"
                 rel="noopener nofollow"
                 className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
@@ -373,8 +373,8 @@ export default function Page() {
         publishedDate={PUBLISHED_DATE}
         modifiedDate={MODIFIED_DATE}
         source={{
-          label: "פיקוד העורף: מערך המיגון",
-          url: "https://www.idf.il/he/minisites/pikud-haoref/",
+          label: "הוספת מרחב מוגן, מינהל התכנון",
+          url: "https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3",
         }}
       />
 

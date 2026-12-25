@@ -248,7 +248,7 @@ export default function Page() {
               <li>
                 <strong className="text-[var(--color-primary)]">סיוע מפיקוד העורף לאוכלוסיות זכאיות.</strong> משפחות שכולות, נכי צה&ldquo;ל, תושבי קו עימות, ואוכלוסיות זכאיות נוספות עשויות לקבל סיוע חלקי או מלא. יש לבדוק זכאות באתר{" "}
                 <a
-                  href="https://www.idf.il/he/minisites/pikud-haoref/"
+                  href="https://www.oref.org.il"
                   target="_blank"
                   rel="noopener nofollow"
                   className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
@@ -331,8 +331,8 @@ export default function Page() {
         publishedDate={PUBLISHED_DATE}
         modifiedDate={MODIFIED_DATE}
         source={{
-          label: "פיקוד העורף: מערך המיגון",
-          url: "https://www.idf.il/he/minisites/pikud-haoref/",
+          label: "הוספת מרחב מוגן, מינהל התכנון",
+          url: "https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3",
         }}
       />
 

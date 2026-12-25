@@ -258,7 +258,7 @@ export default function Page() {
               <li>
                 <strong className="text-[var(--color-primary)]">למי היא התאימה.</strong> בתים צמודי קרקע ובניינים עד 2 קומות. כדאי לבדוק את הסטטוס העדכני של ההוראה ב
                 <a
-                  href="https://www.gov.il/he/departments/topics/building_permits/"
+                  href="https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3"
                   target="_blank"
                   rel="noopener nofollow"
                   className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
@@ -300,7 +300,7 @@ export default function Page() {
               </Link>
               . מידע נוסף ניתן למצוא גם ב
               <a
-                href="https://www.idf.il/he/minisites/pikud-haoref/"
+                href="https://www.oref.org.il"
                 target="_blank"
                 rel="noopener nofollow"
                 className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
@@ -396,8 +396,8 @@ export default function Page() {
         publishedDate={PUBLISHED_DATE}
         modifiedDate={MODIFIED_DATE}
         source={{
-          label: "פיקוד העורף: מערך המיגון",
-          url: "https://www.idf.il/he/minisites/pikud-haoref/",
+          label: "הוספת מרחב מוגן, מינהל התכנון",
+          url: "https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3",
         }}
       />
 
