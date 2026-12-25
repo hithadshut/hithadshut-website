@@ -16,6 +16,7 @@ import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
+import WithRail from "@/components/WithRail";
 
 const PATH = "/madrichim/mechirat-dira-beyerusha";
 const TITLE = "מכירת דירה בירושה 2026: מס שבח, צו ירושה ופטורים";
@@ -106,270 +107,272 @@ export default function Page() {
         ]}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="mb-5">
-              <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
-            </div>
+      <WithRail path="/madrichim/mechirat-dira-beyerusha">
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl">
+              <div className="mb-5">
+                <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
+              </div>
 
-            <div
-              className="rounded-2xl border-2 border-[var(--color-accent)] bg-[var(--color-soft)] p-6 md:p-7 mb-6"
-              aria-labelledby="bekitzur-yerusha"
-            >
-              <h2 id="bekitzur-yerusha" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
-                בקצרה: מכירת דירה שירשתם
-              </h2>
-              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
-                על הירושה עצמה אין מס שבח. המס נבדק רק כשמוכרים, ויש פטור למי שעומד בתנאי
-                החוק. כדי להעביר את הדירה לקונה צריך צו ירושה או צו קיום צוואה, ורישום של
-                היורשים כבעלים. עד שהצו מגיע אפשר לאסוף מסמכים, להזמין שמאי ולהסכים ביניכם
-                מה עושים. אם אחד היורשים מתנגד ואין הסכמה, בית המשפט מחליט. לפני שחותמים על
-                מסמך כלשהו, קחו עורך דין מקרקעין.
+              <div
+                className="rounded-2xl border-2 border-[var(--color-accent)] bg-[var(--color-soft)] p-6 md:p-7 mb-6"
+                aria-labelledby="bekitzur-yerusha"
+              >
+                <h2 id="bekitzur-yerusha" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
+                  בקצרה: מכירת דירה שירשתם
+                </h2>
+                <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
+                  על הירושה עצמה אין מס שבח. המס נבדק רק כשמוכרים, ויש פטור למי שעומד בתנאי
+                  החוק. כדי להעביר את הדירה לקונה צריך צו ירושה או צו קיום צוואה, ורישום של
+                  היורשים כבעלים. עד שהצו מגיע אפשר לאסוף מסמכים, להזמין שמאי ולהסכים ביניכם
+                  מה עושים. אם אחד היורשים מתנגד ואין הסכמה, בית המשפט מחליט. לפני שחותמים על
+                  מסמך כלשהו, קחו עורך דין מקרקעין.
+                </p>
+              </div>
+
+              <p className="text-base text-[var(--color-ink)] leading-8">
+                המדריך הזה מתאים ל
+                <strong className="text-[var(--color-primary)]">כל דירה שעברה בירושה</strong>, בכל
+                בניין. אם הדירה נמצאת במתחם{" "}
+                <TextLink href="/pinui-binui">פינוי בינוי</TextLink> ואתם שוקלים למכור לפני שהפרויקט
+                מסתיים, קראו את{" "}
+                <TextLink href="/pinui-binui/mechirat-dira">מכירת דירה לפני פינוי בינוי</TextLink>. אם
+                כבר יש הסכם חתום עם יזם ואתם רוצים להבין מה עבר אליכם, קראו את{" "}
+                <TextLink href="/pinui-binui/yorshim">ירושה דירה בפינוי בינוי</TextLink>.
+              </p>
+
+              <p className="mt-4 text-base text-[var(--color-ink)] leading-8">
+                כמה יורשים? התחילו מהחלק על{" "}
+                <TextLink href="#kama-yorshim">הסכם חלוקת עיזבון</TextLink>. הסדר בין האחים קודם
+                לשיחה עם קונה, כי קונה רציני ישאל מי מוכר ומי חותם.
+              </p>
+
+              <p className="mt-5 text-base text-[var(--color-ink)] leading-8">
+                רוצים לדעת כמה שווה הדירה שירשתם, או לדבר עם מישהו לפני שמתחילים בתהליך?
+                אפשר להתקשר ל
+                <a
+                  href={`tel:${site.phoneDial}`}
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  {site.phone}
+                </a>
+                .
               </p>
             </div>
+          </Reveal>
+        </Section>
 
-            <p className="text-base text-[var(--color-ink)] leading-8">
-              המדריך הזה מתאים ל
-              <strong className="text-[var(--color-primary)]">כל דירה שעברה בירושה</strong>, בכל
-              בניין. אם הדירה נמצאת במתחם{" "}
-              <TextLink href="/pinui-binui">פינוי בינוי</TextLink> ואתם שוקלים למכור לפני שהפרויקט
-              מסתיים, קראו את{" "}
-              <TextLink href="/pinui-binui/mechirat-dira">מכירת דירה לפני פינוי בינוי</TextLink>. אם
-              כבר יש הסכם חתום עם יזם ואתם רוצים להבין מה עבר אליכם, קראו את{" "}
-              <TextLink href="/pinui-binui/yorshim">ירושה דירה בפינוי בינוי</TextLink>.
-            </p>
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="hashlavim" title="השלבים: מצו ירושה עד רישום בטאבו">
+              <p>
+                יש שלושה שלבים לפני שהדירה עוברת לקונה. את השלישי אפשר להתחיל כבר היום.
+              </p>
+              <ol className="mt-2 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">צו ירושה או צו קיום צוואה.</strong>{" "}
+                  אם אין צוואה, מבקשים צו ירושה. אם יש צוואה, מבקשים צו קיום צוואה. את שתי הבקשות
+                  מגישים לרשם לענייני ירושה, וגם באינטרנט. אם מישהו מתנגד לבקשה, היא עוברת לבית
+                  המשפט לענייני משפחה.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">רישום היורשים כבעלים.</strong>{" "}
+                  אם המנוח גר בישראל, אפשר לבקש את הצו ואת הרישום בטאבו בבקשה אחת. אם הדירה לא
+                  רשומה בטאבו, בררו עם עורך הדין איפה היא רשומה ומה צריך להגיש שם.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">איסוף המסמכים.</strong>{" "}
+                  נסח טאבו עדכני, חוזה הרכישה של המוריש, היתר בנייה אם יש, אישור על תשלום ארנונה
+                  וועד בית, ותעודות זהות של כל היורשים. שימו הכול בתיק אחד שכל היורשים יכולים
+                  לראות.
+                </li>
+              </ol>
+              <SourceNote sources={[REGISTRAR, INHERITANCE_LAW]} />
+            </ContentSection>
 
-            <p className="mt-4 text-base text-[var(--color-ink)] leading-8">
-              כמה יורשים? התחילו מהחלק על{" "}
-              <TextLink href="#kama-yorshim">הסכם חלוקת עיזבון</TextLink>. הסדר בין האחים קודם
-              לשיחה עם קונה, כי קונה רציני ישאל מי מוכר ומי חותם.
-            </p>
+            <div className="mt-8 max-w-5xl">
+              <ComparisonTable
+                caption="מה אפשר להתחיל לפני צו הירושה, ומה מחייב להמתין לו"
+                columns={[{ key: "status", header: "מצב" }]}
+                rows={[
+                  {
+                    label: "בירור זהות היורשים ושיחה עם עורך דין מקרקעין",
+                    cells: { status: "אפשר להתחיל מיד" },
+                  },
+                  {
+                    label: "איסוף מסמכים, שמאי ושיחה ראשונה עם קונים",
+                    cells: { status: "אפשר להתחיל לפני שיש צו" },
+                  },
+                  {
+                    label: "חתימה על זיכרון דברים או על חוזה מכר",
+                    cells: { status: "רק אחרי שעורך הדין שלכם אישר" },
+                  },
+                  {
+                    label: "העברת הבעלות בפועל בטאבו לשם הקונה",
+                    cells: { status: "אחרי הצו ואחרי שהיורשים נרשמו" },
+                  },
+                ]}
+                footnote="כל עוד העיזבון לא חולק, יורש לא יכול להעביר את זכותו בנכס מסוים מתוכו. כך כתוב בסעיף 7 לחוק הירושה."
+              />
+            </div>
+          </Reveal>
+        </Section>
 
-            <p className="mt-5 text-base text-[var(--color-ink)] leading-8">
-              רוצים לדעת כמה שווה הדירה שירשתם, או לדבר עם מישהו לפני שמתחילים בתהליך?
-              אפשר להתקשר ל
-              <a
-                href={`tel:${site.phoneDial}`}
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                {site.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </Reveal>
-      </Section>
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="mas-shevach" title="מס שבח על דירת ירושה">
+              <p>
+                כשדירה עוברת בירושה אין מס שבח, כי לפי סעיף 4 לחוק מיסוי מקרקעין הורשה איננה
+                מכירה. השאלה עולה כשהיורשים מוכרים את הדירה.
+              </p>
+              <p>סעיף 49ב(5) לחוק נותן פטור במכירה של דירת ירושה. צריך לעמוד בשלושת התנאים:</p>
+              <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">מי מוכר.</strong> בן הזוג של המוריש,
+                  ילד, נכד או צאצא אחר שלו, או בן זוג של צאצא. אח שירש אח לא נכלל.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">מה היה למוריש.</strong> דירת מגורים
+                  אחת בלבד לפני הפטירה. לפי כל-זכות, גם חלק בדירה נוספת יכול לשלול את הפטור.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">מה היה קורה אילו הוא מכר.</strong>{" "}
+                  אם המוריש עצמו היה פטור ממס במכירה, התנאי מתקיים.
+                </li>
+              </ul>
+              <p>
+                הפטור ניתן עד תקרת שווי שקבועה בחוק. מי שלא עומד בתנאים יכול לבדוק פטור אחר, למשל אם
+                זו הדירה היחידה שלו.
+              </p>
+              <p>
+                אין פטור? אם המוריש נפטר ב-1 באפריל 1981 או אחר כך, שווי הרכישה הוא זה שהיה נקבע אילו
+                הוא עצמו מכר את הדירה. כך כתוב בסעיף 26. לכן כדאי לחפש את חוזה הרכישה של ההורים לפני
+                שפונים לבדיקת מס.
+              </p>
+              <SourceNote sources={[TAX_LAW, EXEMPTION_GUIDE]} />
+              <p className="text-sm text-[var(--color-muted)]">
+                זה הסבר כללי ולא ייעוץ מס. מומלץ להתייעץ עם עו״ד מקרקעין או עם רואה חשבון לפני
+                שקובעים מחיר וחותמים.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="hashlavim" title="השלבים: מצו ירושה עד רישום בטאבו">
-            <p>
-              יש שלושה שלבים לפני שהדירה עוברת לקונה. את השלישי אפשר להתחיל כבר היום.
-            </p>
-            <ol className="mt-2 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">צו ירושה או צו קיום צוואה.</strong>{" "}
-                אם אין צוואה, מבקשים צו ירושה. אם יש צוואה, מבקשים צו קיום צוואה. את שתי הבקשות
-                מגישים לרשם לענייני ירושה, וגם באינטרנט. אם מישהו מתנגד לבקשה, היא עוברת לבית
-                המשפט לענייני משפחה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">רישום היורשים כבעלים.</strong>{" "}
-                אם המנוח גר בישראל, אפשר לבקש את הצו ואת הרישום בטאבו בבקשה אחת. אם הדירה לא
-                רשומה בטאבו, בררו עם עורך הדין איפה היא רשומה ומה צריך להגיש שם.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">איסוף המסמכים.</strong>{" "}
-                נסח טאבו עדכני, חוזה הרכישה של המוריש, היתר בנייה אם יש, אישור על תשלום ארנונה
-                וועד בית, ותעודות זהות של כל היורשים. שימו הכול בתיק אחד שכל היורשים יכולים
-                לראות.
-              </li>
-            </ol>
-            <SourceNote sources={[REGISTRAR, INHERITANCE_LAW]} />
-          </ContentSection>
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="kama-yorshim" title="כמה יורשים, לא תמיד מסכימים">
+              <p>
+                כמה יורשים הם שותפים בירושה, וכל אחד מהם רוצה לפעמים משהו אחר. יש שלוש דרכים
+                להתקדם.
+              </p>
+              <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">מוכרים יחד.</strong> כולם חותמים על
+                  חוזה אחד מול הקונה, והכסף מתחלק לפי החלק של כל אחד. קבעו מראש מי מדבר עם הקונה
+                  ומה המחיר הנמוך ביותר שכולם מקבלים.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">הסכם חלוקת עיזבון.</strong>{" "}
+                  היורשים מחליטים מי מקבל מה. יורש אחד יכול לקבל את הדירה ואחר נכס אחר. אם יורש
+                  משלם לאחרים מכסף שלא היה בעיזבון, החלק הזה נחשב במס שבח כאילו נמכר, ולכן בודקים
+                  את זה לפני החתימה.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">בית המשפט.</strong> אין הסכם? העיזבון
+                  מתחלק לפי צו של בית המשפט. אם אין הוראה אחרת בצוואה, דירה שאי אפשר לחלק נמסרת ליורש שמציע את המחיר הגבוה
+                  ביותר, ולא פחות ממחיר השוק. אם אף אחד מהם לא קונה, היא נמכרת והכסף מתחלק. שותפים
+                  שכבר רשומים כבעלים יכולים לדרוש פירוק שיתוף.
+                </li>
+              </ul>
+              <SourceNote sources={[INHERITANCE_LAW, LAND_LAW, TAX_LAW]} />
+              <p className="mt-4">
+                יורש אחד מתנגד? שאלו אותו למה לפני ששולחים מכתב מעורך דין. אולי הוא חושב שהמחיר נמוך,
+                אולי הוא גר בדירה, ואולי קשה לו להיפרד מהבית. על מחיר אפשר להביא שמאי שכולם בחרו. על
+                מועד פינוי אפשר להסכים בכתב. אם זה לא עוזר, בקשו מעורך הדין הערכה של הזמן והעלות של
+                הליך בבית המשפט, ורק אז תחליטו.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-          <div className="mt-8 max-w-5xl">
-            <ComparisonTable
-              caption="מה אפשר להתחיל לפני צו הירושה, ומה מחייב להמתין לו"
-              columns={[{ key: "status", header: "מצב" }]}
-              rows={[
-                {
-                  label: "בירור זהות היורשים ושיחה עם עורך דין מקרקעין",
-                  cells: { status: "אפשר להתחיל מיד" },
-                },
-                {
-                  label: "איסוף מסמכים, שמאי ושיחה ראשונה עם קונים",
-                  cells: { status: "אפשר להתחיל לפני שיש צו" },
-                },
-                {
-                  label: "חתימה על זיכרון דברים או על חוזה מכר",
-                  cells: { status: "רק אחרי שעורך הדין שלכם אישר" },
-                },
-                {
-                  label: "העברת הבעלות בפועל בטאבו לשם הקונה",
-                  cells: { status: "אחרי הצו ואחרי שהיורשים נרשמו" },
-                },
-              ]}
-              footnote="כל עוד העיזבון לא חולק, יורש לא יכול להעביר את זכותו בנכס מסוים מתוכו. כך כתוב בסעיף 7 לחוק הירושה."
-            />
-          </div>
-        </Reveal>
-      </Section>
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl mb-8">
+              <p className="text-base text-[var(--color-ink)] leading-8">
+                רוצים לבדוק כמה שווה דירת הירושה שלכם, או פשוט לשאול שאלה לפני שמתחילים?
+                השאירו פרטים או התקשרו ל
+                <a
+                  href={`tel:${site.phoneDial}`}
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  {site.phone}
+                </a>
+                .
+              </p>
+            </div>
+            <SellerLeadForm defaultPropertyType="דירת ירושה" pageContext="madrichim-mechirat-dira-beyerusha" />
+          </Reveal>
+        </Section>
 
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="mas-shevach" title="מס שבח על דירת ירושה">
-            <p>
-              כשדירה עוברת בירושה אין מס שבח, כי לפי סעיף 4 לחוק מיסוי מקרקעין הורשה איננה
-              מכירה. השאלה עולה כשהיורשים מוכרים את הדירה.
-            </p>
-            <p>סעיף 49ב(5) לחוק נותן פטור במכירה של דירת ירושה. צריך לעמוד בשלושת התנאים:</p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">מי מוכר.</strong> בן הזוג של המוריש,
-                ילד, נכד או צאצא אחר שלו, או בן זוג של צאצא. אח שירש אח לא נכלל.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מה היה למוריש.</strong> דירת מגורים
-                אחת בלבד לפני הפטירה. לפי כל-זכות, גם חלק בדירה נוספת יכול לשלול את הפטור.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מה היה קורה אילו הוא מכר.</strong>{" "}
-                אם המוריש עצמו היה פטור ממס במכירה, התנאי מתקיים.
-              </li>
-            </ul>
-            <p>
-              הפטור ניתן עד תקרת שווי שקבועה בחוק. מי שלא עומד בתנאים יכול לבדוק פטור אחר, למשל אם
-              זו הדירה היחידה שלו.
-            </p>
-            <p>
-              אין פטור? אם המוריש נפטר ב-1 באפריל 1981 או אחר כך, שווי הרכישה הוא זה שהיה נקבע אילו
-              הוא עצמו מכר את הדירה. כך כתוב בסעיף 26. לכן כדאי לחפש את חוזה הרכישה של ההורים לפני
-              שפונים לבדיקת מס.
-            </p>
-            <SourceNote sources={[TAX_LAW, EXEMPTION_GUIDE]} />
-            <p className="text-sm text-[var(--color-muted)]">
-              זה הסבר כללי ולא ייעוץ מס. מומלץ להתייעץ עם עו״ד מקרקעין או עם רואה חשבון לפני
-              שקובעים מחיר וחותמים.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="binyan-yashan" title="דירת ירושה בבניין ישן">
+              <p>
+                אם הדירה נמצאת בבניין ישן, בדקו במחלקת ההנדסה של העירייה אם יש תוכנית להתחדשות
+                ברחוב. שאלו גם את השכנים אם כבר נבחר יזם. התשובה משפיעה על המחיר ועל המסמכים שקונה
+                יבקש.
+              </p>
+              <p>
+                אם הבניין במתחם <TextLink href="/pinui-binui">פינוי בינוי</TextLink> ועוד לא נחתם
+                הסכם, השאלה היא אם למכור עכשיו או לחכות לפרויקט. על זה כתבנו בעמוד{" "}
+                <TextLink href="/pinui-binui/mechirat-dira">מכירת דירה לפני פינוי בינוי</TextLink>.
+              </p>
+              <p>
+                אם המוריש כבר חתם עם יזם, בקשו עותק של ההסכם ושל כל הנספחים. בדקו מה כתוב בו על
+                פטירה, על יורשים ועל מכירה של הדירה. ההסבר נמצא בעמוד{" "}
+                <TextLink href="/pinui-binui/yorshim">ירושה דירה בפינוי בינוי</TextLink>.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="kama-yorshim" title="כמה יורשים, לא תמיד מסכימים">
-            <p>
-              כמה יורשים הם שותפים בירושה, וכל אחד מהם רוצה לפעמים משהו אחר. יש שלוש דרכים
-              להתקדם.
-            </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">מוכרים יחד.</strong> כולם חותמים על
-                חוזה אחד מול הקונה, והכסף מתחלק לפי החלק של כל אחד. קבעו מראש מי מדבר עם הקונה
-                ומה המחיר הנמוך ביותר שכולם מקבלים.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">הסכם חלוקת עיזבון.</strong>{" "}
-                היורשים מחליטים מי מקבל מה. יורש אחד יכול לקבל את הדירה ואחר נכס אחר. אם יורש
-                משלם לאחרים מכסף שלא היה בעיזבון, החלק הזה נחשב במס שבח כאילו נמכר, ולכן בודקים
-                את זה לפני החתימה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בית המשפט.</strong> אין הסכם? העיזבון
-                מתחלק לפי צו של בית המשפט. אם אין הוראה אחרת בצוואה, דירה שאי אפשר לחלק נמסרת ליורש שמציע את המחיר הגבוה
-                ביותר, ולא פחות ממחיר השוק. אם אף אחד מהם לא קונה, היא נמכרת והכסף מתחלק. שותפים
-                שכבר רשומים כבעלים יכולים לדרוש פירוק שיתוף.
-              </li>
-            </ul>
-            <SourceNote sources={[INHERITANCE_LAW, LAND_LAW, TAX_LAW]} />
-            <p className="mt-4">
-              יורש אחד מתנגד? שאלו אותו למה לפני ששולחים מכתב מעורך דין. אולי הוא חושב שהמחיר נמוך,
-              אולי הוא גר בדירה, ואולי קשה לו להיפרד מהבית. על מחיר אפשר להביא שמאי שכולם בחרו. על
-              מועד פינוי אפשר להסכים בכתב. אם זה לא עוזר, בקשו מעורך הדין הערכה של הזמן והעלות של
-              הליך בבית המשפט, ורק אז תחליטו.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl mb-8">
-            <p className="text-base text-[var(--color-ink)] leading-8">
-              רוצים לבדוק כמה שווה דירת הירושה שלכם, או פשוט לשאול שאלה לפני שמתחילים?
-              השאירו פרטים או התקשרו ל
-              <a
-                href={`tel:${site.phoneDial}`}
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                {site.phone}
-              </a>
-              .
-            </p>
-          </div>
-          <SellerLeadForm defaultPropertyType="דירת ירושה" pageContext="madrichim-mechirat-dira-beyerusha" />
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="binyan-yashan" title="דירת ירושה בבניין ישן">
-            <p>
-              אם הדירה נמצאת בבניין ישן, בדקו במחלקת ההנדסה של העירייה אם יש תוכנית להתחדשות
-              ברחוב. שאלו גם את השכנים אם כבר נבחר יזם. התשובה משפיעה על המחיר ועל המסמכים שקונה
-              יבקש.
-            </p>
-            <p>
-              אם הבניין במתחם <TextLink href="/pinui-binui">פינוי בינוי</TextLink> ועוד לא נחתם
-              הסכם, השאלה היא אם למכור עכשיו או לחכות לפרויקט. על זה כתבנו בעמוד{" "}
-              <TextLink href="/pinui-binui/mechirat-dira">מכירת דירה לפני פינוי בינוי</TextLink>.
-            </p>
-            <p>
-              אם המוריש כבר חתם עם יזם, בקשו עותק של ההסכם ושל כל הנספחים. בדקו מה כתוב בו על
-              פטירה, על יורשים ועל מכירה של הדירה. ההסבר נמצא בעמוד{" "}
-              <TextLink href="/pinui-binui/yorshim">ירושה דירה בפינוי בינוי</TextLink>.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="bli-lehitrotzetz" title="למכור בלי להתרוצץ">
-            <p>
-              אפשר לפרסם מודעה, לפנות למתווך או לדבר עם קונה ישיר. בכל דרך, קבעו מראש יורש אחד
-              שמרכז את הטלפונים ואת הביקורים בדירה. אלה הדרכים שבהן אנחנו יכולים להיות בתמונה:
-            </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">קנייה ישירה.</strong>{" "}
-                לפעמים אנחנו הקונים, גם של דירות ירושה. אז אנחנו הצד השני בעסקה, ושמאי מטעמכם צריך
-                לבדוק את המחיר.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מכירה לקונה אחר.</strong>{" "}
-                לפעמים אנחנו מתווכים. העמלה נקבעת בהסכם כתוב לפני שמתחילים.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מישהו עדיין גר בדירה.</strong>{" "}
-                ספרו לנו על זה בשיחה הראשונה. אם מסכימים שהוא נשאר אחרי המכירה, כותבים בחוזה עד
-                מתי ובאילו תנאים.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">עוד אין צו.</strong>{" "}
-                אפשר לדבר איתנו גם לפני הצו, לבדוק את הנכס ולהבין מה חסר. המכירה עצמה תחכה לצו
-                ולרישום.
-              </li>
-            </ul>
-            <p className="mt-4">
-              בכל אחת מהדרכים, קחו עורך דין שעובד רק בשבילכם. הוא צריך לקרוא את ההצעה ואת החוזה
-              לפני שאתם חותמים.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="bli-lehitrotzetz" title="למכור בלי להתרוצץ">
+              <p>
+                אפשר לפרסם מודעה, לפנות למתווך או לדבר עם קונה ישיר. בכל דרך, קבעו מראש יורש אחד
+                שמרכז את הטלפונים ואת הביקורים בדירה. אלה הדרכים שבהן אנחנו יכולים להיות בתמונה:
+              </p>
+              <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">קנייה ישירה.</strong>{" "}
+                  לפעמים אנחנו הקונים, גם של דירות ירושה. אז אנחנו הצד השני בעסקה, ושמאי מטעמכם צריך
+                  לבדוק את המחיר.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">מכירה לקונה אחר.</strong>{" "}
+                  לפעמים אנחנו מתווכים. העמלה נקבעת בהסכם כתוב לפני שמתחילים.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">מישהו עדיין גר בדירה.</strong>{" "}
+                  ספרו לנו על זה בשיחה הראשונה. אם מסכימים שהוא נשאר אחרי המכירה, כותבים בחוזה עד
+                  מתי ובאילו תנאים.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">עוד אין צו.</strong>{" "}
+                  אפשר לדבר איתנו גם לפני הצו, לבדוק את הנכס ולהבין מה חסר. המכירה עצמה תחכה לצו
+                  ולרישום.
+                </li>
+              </ul>
+              <p className="mt-4">
+                בכל אחת מהדרכים, קחו עורך דין שעובד רק בשבילכם. הוא צריך לקרוא את ההצעה ואת החוזה
+                לפני שאתם חותמים.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
+      </WithRail>
 
       <TrustBlock
         publishedDate={PUBLISHED_DATE}

@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 type Item = { id: string; label: string };
 
 type Props = {
   items: Item[];
   title?: string;
+  /** Under the list on desktop: the buttons of the side column. */
+  actions?: ReactNode;
+  /** The list and actions only, for a side column that is already sticky and hidden on a phone. */
+  bare?: boolean;
 };
 
 /**
@@ -15,7 +19,7 @@ type Props = {
  * - RTL-correct: uses margin-inline / padding-inline via Tailwind logical properties.
  * - Accessible: wrapper is <nav aria-label="תוכן עניינים">.
  */
-export default function TableOfContents({ items, title = "תוכן עניינים" }: Props) {
+export default function TableOfContents({ items, title = "תוכן עניינים", actions, bare = false }: Props) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -75,6 +79,14 @@ export default function TableOfContents({ items, title = "תוכן ענייני�
     </ol>
   );
 
+  if (bare)
+    return (
+      <nav aria-label="תוכן עניינים">
+        <p className="mb-2 px-2 text-base font-extrabold text-[var(--color-primary)]">{title}</p>
+        {list}
+      </nav>
+    );
+
   return (
     <nav aria-label="תוכן עניינים" className="w-full">
       {/* Mobile: collapsible */}
@@ -106,6 +118,7 @@ export default function TableOfContents({ items, title = "תוכן ענייני�
         </div>
         <div className="h-px bg-[var(--color-border)] mb-3" />
         {list}
+        {actions}
       </div>
     </nav>
   );

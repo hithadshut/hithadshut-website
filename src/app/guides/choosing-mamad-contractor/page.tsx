@@ -15,6 +15,7 @@ import RelatedArticles from "@/components/RelatedArticles";
 import KeyStats from "@/components/KeyStats";
 import { buildMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
+import { RailActions } from "@/components/WithRail";
 
 const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-04-30";
@@ -250,7 +251,7 @@ export default function Page() {
           </Prose>
 
           <aside>
-            <TableOfContents items={TOC_ITEMS} />
+            <TableOfContents items={TOC_ITEMS} actions={<RailActions path="/guides/choosing-mamad-contractor" />} />
           </aside>
         </div>
       </Section>

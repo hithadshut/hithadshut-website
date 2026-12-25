@@ -8,15 +8,20 @@ import RelatedLinks from "@/components/RelatedLinks";
 import RevenueNote from "@/components/RevenueNote";
 import SchemaArticle from "@/components/schema/article";
 import TrustBlock from "@/components/TrustBlock";
+import VisualFigure from "@/components/VisualFigure";
+import WithRail from "@/components/WithRail";
 import Byline from "@/components/Byline";
 import type { LinkTarget } from "@/lib/anchors";
 import type { FaqItem } from "@/lib/schema";
+import type { Visual } from "@/lib/visuals";
 
 export type ArticleSection = {
   id: string;
   title: string;
   body: ReactNode;
-  /** Full-width block under the text: a table, a timeline, a tool. */
+  /** Image file under the text. */
+  image?: Visual;
+  /** Wide block under the text: a table, a timeline, a tool. */
   wide?: ReactNode;
 };
 
@@ -40,6 +45,8 @@ type Props = {
   /** Full-width call to action in place of the form. */
   closing?: ReactNode;
   heroAction?: { href: string; label: string };
+  /** Side of the hero, see PageHero. */
+  heroVisual?: ReactNode;
   related: LinkTarget[];
   faqs: FaqItem[];
   faqTitle: string;
@@ -68,23 +75,27 @@ export default function ArticlePage(p: Props) {
         crumbs={p.crumbs}
         facts={p.facts}
         action={p.heroAction}
+        visual={p.heroVisual}
       />
 
-      <Section tone="white">
-        <div className="max-w-[720px] space-y-4 text-base leading-8 text-[var(--color-ink)]">
-          <Byline author="hithadshut-team" dateModified={p.modified} />
-          {p.intro}
-        </div>
-      </Section>
-
-      {p.sections.map((s, i) => (
-        <Section key={s.id} tone={i % 2 === 0 ? "soft" : "white"}>
-          <ContentSection id={s.id} title={s.title}>
-            {s.body}
-          </ContentSection>
-          {s.wide && <div className="mt-8 max-w-5xl">{s.wide}</div>}
+      <WithRail path={p.path} items={p.sections.map((s) => ({ id: s.id, label: s.title }))}>
+        <Section tone="white">
+          <div className="max-w-[720px] space-y-4 text-base leading-8 text-[var(--color-ink)]">
+            <Byline author="hithadshut-team" dateModified={p.modified} />
+            {p.intro}
+          </div>
         </Section>
-      ))}
+
+        {p.sections.map((s, i) => (
+          <Section key={s.id} tone={i % 2 === 0 ? "soft" : "white"}>
+            <ContentSection id={s.id} title={s.title}>
+              {s.body}
+            </ContentSection>
+            {s.image && <VisualFigure visual={s.image} className="mt-8" />}
+            {s.wide && <div className="mt-8 max-w-5xl">{s.wide}</div>}
+          </Section>
+        ))}
+      </WithRail>
 
       {p.closing}
 

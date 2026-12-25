@@ -20,6 +20,7 @@ import {
   breadcrumbJsonLd,
   faqJsonLd,
 } from "@/lib/schema";
+import { RailActions } from "@/components/WithRail";
 
 const DATE_MODIFIED = "2026-05-14";
 const DATE_PUBLISHED = "2026-04-15";
@@ -721,7 +722,7 @@ export default function Page() {
           <aside className="space-y-6">
             {/* Desktop TOC (hidden on mobile: mobile gets the accordion version above) */}
             <div className="hidden lg:block">
-              <TableOfContents items={TOC_ITEMS} />
+              <TableOfContents items={TOC_ITEMS} actions={<RailActions path="/guides/mamad-cost" />} />
             </div>
             <div className="card-premium p-6 sticky top-24">
               <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">

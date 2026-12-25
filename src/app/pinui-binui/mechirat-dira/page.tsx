@@ -14,6 +14,9 @@ import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
+import { VISUALS } from "@/lib/visuals";
+import VisualFigure from "@/components/VisualFigure";
+import WithRail from "@/components/WithRail";
 
 const PATH = "/pinui-binui/mechirat-dira";
 const TITLE = "מכירת דירה לפני פינוי בינוי: כמה שווה הפוטנציאל";
@@ -26,6 +29,7 @@ export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.mechiratDira.src,
 });
 
 const faqs = [
@@ -87,241 +91,244 @@ export default function Page() {
         ]}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="mb-5">
-              <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
-            </div>
+      <WithRail path="/pinui-binui/mechirat-dira">
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl">
+              <div className="mb-5">
+                <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
+              </div>
 
-            <div
-              className="rounded-2xl border-2 border-[var(--color-accent)] bg-[var(--color-soft)] p-6 md:p-7 mb-6"
-              aria-labelledby="bekitzur-mechira"
-            >
-              <h2 id="bekitzur-mechira" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
-                בקצרה: מכירת דירה עם פוטנציאל פינוי בינוי
-              </h2>
-              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
-                דירה בבניין עם פוטנציאל פינוי בינוי ניתנת למכירה גם לפני חתימת הסכם וגם במהלכו,
-                בדיוק כמו כל דירה אחרת. הקונים מתמחרים את הפוטנציאל לפי שלב הפרויקט, רמת הוודאות
-                שלו, והתמורות הצפויות. המכירה אינה דורשת הסכמה של שאר בעלי הדירות בבניין.
-                בהתחדשות בינוי ויזמות רוכשים דירות, בניינים ומגרשים כאלה במסלול ישיר, וגם עובדים
-                מול משקיעים המתעניינים בנכסים מסוג זה.
+              <div
+                className="rounded-2xl border-2 border-[var(--color-accent)] bg-[var(--color-soft)] p-6 md:p-7 mb-6"
+                aria-labelledby="bekitzur-mechira"
+              >
+                <h2 id="bekitzur-mechira" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
+                  בקצרה: מכירת דירה עם פוטנציאל פינוי בינוי
+                </h2>
+                <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
+                  דירה בבניין עם פוטנציאל פינוי בינוי ניתנת למכירה גם לפני חתימת הסכם וגם במהלכו,
+                  בדיוק כמו כל דירה אחרת. הקונים מתמחרים את הפוטנציאל לפי שלב הפרויקט, רמת הוודאות
+                  שלו, והתמורות הצפויות. המכירה אינה דורשת הסכמה של שאר בעלי הדירות בבניין.
+                  בהתחדשות בינוי ויזמות רוכשים דירות, בניינים ומגרשים כאלה במסלול ישיר, וגם עובדים
+                  מול משקיעים המתעניינים בנכסים מסוג זה.
+                </p>
+              </div>
+
+              <p className="text-base text-[var(--color-ink)] leading-8">
+                בעלי דירות ויורשים בבניינים ישנים שנכללים במתחם{" "}
+                <Link
+                  href="/pinui-binui"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  פינוי בינוי
+                </Link>{" "}
+                עומדים לא פעם בפני החלטה: להישאר עד תום התהליך ולקבל את דירת התמורה בעוד שנים, או
+                למכור את הדירה עכשיו עם הפוטנציאל שהיא נושאת. שתי האפשרויות לגיטימיות. מדריך זה
+                מסביר איך מתומחר הפוטנציאל, למי מוכרים, ומה חשוב לבדוק לפני שמחליטים.
               </p>
             </div>
+          </Reveal>
+        </Section>
 
-            <p className="text-base text-[var(--color-ink)] leading-8">
-              בעלי דירות ויורשים בבניינים ישנים שנכללים במתחם{" "}
-              <Link
-                href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                פינוי בינוי
-              </Link>{" "}
-              עומדים לא פעם בפני החלטה: להישאר עד תום התהליך ולקבל את דירת התמורה בעוד שנים, או
-              למכור את הדירה עכשיו עם הפוטנציאל שהיא נושאת. שתי האפשרויות לגיטימיות. מדריך זה
-              מסביר איך מתומחר הפוטנציאל, למי מוכרים, ומה חשוב לבדוק לפני שמחליטים.
-            </p>
-          </div>
-        </Reveal>
-      </Section>
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="kama-shave" title="כמה שווה דירה עם פוטנציאל פינוי בינוי">
+              <p>
+                אין נוסחה אחידה או אחוז קבוע שמתווסף למחיר דירה בגלל פוטנציאל פינוי בינוי. השווי
+                נגזר משילוב של כמה גורמים, וכל מקרה נבדק לגופו על ידי הקונה ושמאי מטעמו.
+              </p>
+              <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">שלב הפרויקט.</strong> מתחם מוכרז,
+                  שלב החתמות דיירים, יזם נבחר, תכנית מאושרת בוועדה המקומית, או היתר בנייה בתוקף.
+                  ככל שהפרויקט מתקדם בשלבים אלה, כך עולה רמת הוודאות שהוא אכן יצא לפועל.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">רמת הוודאות של הפרויקט הספציפי.</strong>{" "}
+                  זהות היזם, עמידה בלוחות זמנים עד כה, ומידת ההתארגנות של הדיירים במתחם.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">התמורות הצפויות.</strong> תוספת
+                  המ״ר, החניה והמחסן שדירת התמורה אמורה לכלול, לפי מה שמפורט במדריך{" "}
+                  <Link
+                    href="/pinui-binui/temurot"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                  >
+                    תמורות בפינוי בינוי
+                  </Link>
+                  , ובדיקה ראשונית באמצעות{" "}
+                  <Link
+                    href="/pinui-binui/machshvon-temurot"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                  >
+                    מחשבון פינוי בינוי
+                  </Link>
+                  .
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">מיקום וגודל הבניין.</strong> אזור
+                  ביקוש, זכויות בנייה, וגודל המתחם משפיעים על האטרקטיביות של הפרויקט לקונים ולמשקיעים.
+                </li>
+              </ul>
+              <p className="mt-4 font-bold text-[var(--color-primary)]">
+                אין אחוז אחיד שמתווסף למחיר בגלל הפוטנציאל. כל מקרה נבדק לגופו לפי הגורמים האלה יחד.
+              </p>
+            </ContentSection>
+            <VisualFigure visual={VISUALS.mechiratDira} className="mt-8" />
+          </Reveal>
+        </Section>
 
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="kama-shave" title="כמה שווה דירה עם פוטנציאל פינוי בינוי">
-            <p>
-              אין נוסחה אחידה או אחוז קבוע שמתווסף למחיר דירה בגלל פוטנציאל פינוי בינוי. השווי
-              נגזר משילוב של כמה גורמים, וכל מקרה נבדק לגופו על ידי הקונה ושמאי מטעמו.
-            </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">שלב הפרויקט.</strong> מתחם מוכרז,
-                שלב החתמות דיירים, יזם נבחר, תכנית מאושרת בוועדה המקומית, או היתר בנייה בתוקף.
-                ככל שהפרויקט מתקדם בשלבים אלה, כך עולה רמת הוודאות שהוא אכן יצא לפועל.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">רמת הוודאות של הפרויקט הספציפי.</strong>{" "}
-                זהות היזם, עמידה בלוחות זמנים עד כה, ומידת ההתארגנות של הדיירים במתחם.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">התמורות הצפויות.</strong> תוספת
-                המ״ר, החניה והמחסן שדירת התמורה אמורה לכלול, לפי מה שמפורט במדריך{" "}
-                <Link
-                  href="/pinui-binui/temurot"
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl mb-8">
+              <p className="text-base text-[var(--color-ink)] leading-8">
+                רוצים בדיקה ראשונית של הנכס שלכם? השאירו פרטים או התקשרו ל
+                <a
+                  href={`tel:${site.phoneDial}`}
                   className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
-                  תמורות בפינוי בינוי
+                  {site.phone}
+                </a>
+                .
+              </p>
+            </div>
+            <SellerLeadForm />
+          </Reveal>
+        </Section>
+
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="mochrim-o-mechakim" title="למכור עכשיו או לחכות לפרויקט">
+              <p>
+                זו ההחלטה המרכזית, ואין לה תשובה אחת נכונה לכולם. לכל צד יתרונות ועלויות אמיתיים,
+                והם תלויים בנסיבות האישיות, בגיל, ובאופק הזמן של בעל הדירה.
+              </p>
+              <p>
+                <strong className="text-[var(--color-primary)]">מה המתנה עשויה להוסיף:</strong>{" "}
+                ככל שהפרויקט מתקדם בשלביו, לרוב עולה גם רמת הוודאות וגם מידת הפירוט של התמורה
+                הצפויה, מה שיכול להקל על תמחור מדויק יותר בהמשך, ובסופו של דבר, אם הפרויקט אכן
+                יוצא לפועל, על קבלת דירת תמורה כפי שמפורט במדריך התמורות.
+              </p>
+              <p>
+                <strong className="text-[var(--color-primary)]">מה המתנה עולה בפועל:</strong> פרויקט
+                פינוי בינוי טיפוסי אורך שנים רבות מרגע ההתארגנות ועד מסירת הדירה החדשה, כפי שמפורט
+                במדריך{" "}
+                <Link
+                  href="/madrichim/luach-zmanim-pinui-binui-2026"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  לוח הזמנים לפינוי בינוי 2026
                 </Link>
-                , ובדיקה ראשונית באמצעות{" "}
+                . בנוסף, פרויקטים עלולים להיתקע, להתעכב, או להתחלף ביזם אחר תוך כדי דרך.
+              </p>
+              <p>
+                <strong className="text-[var(--color-primary)]">גורמי סיכון שכדאי לשקול:</strong>{" "}
+                עיכוב הפרויקט בשלב התכנוני, החלפת יזם באמצע הדרך, ומצב שבו הפרויקט נתקע בגלל{" "}
                 <Link
-                  href="/pinui-binui/machshvon-temurot"
+                  href="/pinui-binui/sarvan"
                   className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
-                  מחשבון פינוי בינוי
+                  דייר סרבן
+                </Link>{" "}
+                אחד או יותר במתחם. כל אלה יכולים להאריך את הציפייה מעבר להערכה המקורית.
+              </p>
+              <p>
+                ההחלטה הנכונה תלויה בשאלה כמה זמן אתם מוכנים או יכולים לחכות, ומה חשוב לכם יותר:
+                ודאות של מכירה עכשיו, או האפשרות (לא ההבטחה) לתמורה גדולה יותר בעתיד.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="yorshim" title="ירשתם דירה בבניין ישן">
+              <p>
+                ירושה של דירה עצמה אינה עסקת מקרקעין וממילא אינה ממוסה במועד ההעברה מהמוריש
+                ליורשים.{" "}
+                <span className="text-sm text-[var(--color-muted)]">
+                  (מקור: סעיף 4 לחוק מיסוי מקרקעין (שבח ורכישה), תשכ״ג-1963, נבו.)
+                </span>{" "}
+                מס שבח עשוי לחול רק בשלב מאוחר יותר, כאשר היורש מוכר את הדירה שירש.
+              </p>
+              <p>
+                במקרים מסוימים קיים פטור ממס שבח על מכירת דירת ירושה, לפי סעיף 49ב(5) לחוק מיסוי
+                מקרקעין, בכפוף לתנאים מצטברים שקובע החוק (בין היתר לגבי זהות היורש וזכאות המוריש
+                לפטור אילו מכר את הדירה בעצמו).{" "}
+                <span className="text-sm text-[var(--color-muted)]">
+                  (מקור: סעיף 49ב(5) לחוק מיסוי מקרקעין (שבח ורכישה), תשכ״ג-1963, נבו.)
+                </span>{" "}
+                בדיקת הזכאות לפטור היא פרטנית, ודורשת ליווי של עורך דין מקרקעין או רואה חשבון.
+              </p>
+              <p>
+                כאשר דירה עוברת בירושה למספר יורשים, הם יכולים למכור אותה יחד כמכירה משותפת, או
+                להסדיר ביניהם תחילה הסכם חלוקת עיזבון שקובע מי מקבל מה, לפני שמתקדמים למכירה או
+                להמשך בפרויקט פינוי בינוי. חלוקה כזו דורשת הסכמה בין היורשים וליווי משפטי מסודר.
+              </p>
+              <p className="text-sm text-[var(--color-muted)]">
+                מידע זה אינו מהווה ייעוץ משפטי או מיסויי. מומלץ להתייעץ עם עורך דין מקרקעין ורואה
+                חשבון לפני קבלת החלטות בנוגע לדירת ירושה.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="kshishim" title="בני 70 ומעלה: הזכויות שלכם, וגם אפשרות המכירה">
+              <p>
+                דיירים בני 70 ומעלה בפרויקט פינוי בינוי זכאים להגנות מיוחדות: דירת תמורה ולפחות
+                חלופה אחת נוספת. מגיל 75 היזם חייב להציע בחירה בין בית הורים, דירה חלופית וכסף
+                לרכישת דירה. הפירוט המלא של זכויות אלה מופיע במדריך{" "}
+                <Link
+                  href="/pinui-binui/kshishim"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  זכויות קשישים בפינוי בינוי
                 </Link>
                 .
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מיקום וגודל הבניין.</strong> אזור
-                ביקוש, זכויות בנייה, וגודל המתחם משפיעים על האטרקטיביות של הפרויקט לקונים ולמשקיעים.
-              </li>
-            </ul>
-            <p className="mt-4 font-bold text-[var(--color-primary)]">
-              אין אחוז אחיד שמתווסף למחיר בגלל הפוטנציאל. כל מקרה נבדק לגופו לפי הגורמים האלה יחד.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+              </p>
+              <p>
+                לצד הזכויות האלה, מכירת הדירה היא אפשרות לגיטימית נוספת, ולא סתירה להן. עבור בעל
+                דירה מבוגר ששוקל אם עדיף לו לחכות שנים לתום התהליך או למכור עכשיו ולקבל ודאות
+                מיידית, שתי הדרכים ראויות לשיקול רגוע, ללא לחץ, ורצוי בליווי בן משפחה ועורך דין
+                דיירים מנוסה.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl mb-8">
-            <p className="text-base text-[var(--color-ink)] leading-8">
-              רוצים בדיקה ראשונית של הנכס שלכם? השאירו פרטים או התקשרו ל
-              <a
-                href={`tel:${site.phoneDial}`}
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                {site.phone}
-              </a>
-              .
-            </p>
-          </div>
-          <SellerLeadForm />
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="mochrim-o-mechakim" title="למכור עכשיו או לחכות לפרויקט">
-            <p>
-              זו ההחלטה המרכזית, ואין לה תשובה אחת נכונה לכולם. לכל צד יתרונות ועלויות אמיתיים,
-              והם תלויים בנסיבות האישיות, בגיל, ובאופק הזמן של בעל הדירה.
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">מה המתנה עשויה להוסיף:</strong>{" "}
-              ככל שהפרויקט מתקדם בשלביו, לרוב עולה גם רמת הוודאות וגם מידת הפירוט של התמורה
-              הצפויה, מה שיכול להקל על תמחור מדויק יותר בהמשך, ובסופו של דבר, אם הפרויקט אכן
-              יוצא לפועל, על קבלת דירת תמורה כפי שמפורט במדריך התמורות.
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">מה המתנה עולה בפועל:</strong> פרויקט
-              פינוי בינוי טיפוסי אורך שנים רבות מרגע ההתארגנות ועד מסירת הדירה החדשה, כפי שמפורט
-              במדריך{" "}
-              <Link
-                href="/madrichim/luach-zmanim-pinui-binui-2026"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                לוח הזמנים לפינוי בינוי 2026
-              </Link>
-              . בנוסף, פרויקטים עלולים להיתקע, להתעכב, או להתחלף ביזם אחר תוך כדי דרך.
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">גורמי סיכון שכדאי לשקול:</strong>{" "}
-              עיכוב הפרויקט בשלב התכנוני, החלפת יזם באמצע הדרך, ומצב שבו הפרויקט נתקע בגלל{" "}
-              <Link
-                href="/pinui-binui/sarvan"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                דייר סרבן
-              </Link>{" "}
-              אחד או יותר במתחם. כל אלה יכולים להאריך את הציפייה מעבר להערכה המקורית.
-            </p>
-            <p>
-              ההחלטה הנכונה תלויה בשאלה כמה זמן אתם מוכנים או יכולים לחכות, ומה חשוב לכם יותר:
-              ודאות של מכירה עכשיו, או האפשרות (לא ההבטחה) לתמורה גדולה יותר בעתיד.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="yorshim" title="ירשתם דירה בבניין ישן">
-            <p>
-              ירושה של דירה עצמה אינה עסקת מקרקעין וממילא אינה ממוסה במועד ההעברה מהמוריש
-              ליורשים.{" "}
-              <span className="text-sm text-[var(--color-muted)]">
-                (מקור: סעיף 4 לחוק מיסוי מקרקעין (שבח ורכישה), תשכ״ג-1963, נבו.)
-              </span>{" "}
-              מס שבח עשוי לחול רק בשלב מאוחר יותר, כאשר היורש מוכר את הדירה שירש.
-            </p>
-            <p>
-              במקרים מסוימים קיים פטור ממס שבח על מכירת דירת ירושה, לפי סעיף 49ב(5) לחוק מיסוי
-              מקרקעין, בכפוף לתנאים מצטברים שקובע החוק (בין היתר לגבי זהות היורש וזכאות המוריש
-              לפטור אילו מכר את הדירה בעצמו).{" "}
-              <span className="text-sm text-[var(--color-muted)]">
-                (מקור: סעיף 49ב(5) לחוק מיסוי מקרקעין (שבח ורכישה), תשכ״ג-1963, נבו.)
-              </span>{" "}
-              בדיקת הזכאות לפטור היא פרטנית, ודורשת ליווי של עורך דין מקרקעין או רואה חשבון.
-            </p>
-            <p>
-              כאשר דירה עוברת בירושה למספר יורשים, הם יכולים למכור אותה יחד כמכירה משותפת, או
-              להסדיר ביניהם תחילה הסכם חלוקת עיזבון שקובע מי מקבל מה, לפני שמתקדמים למכירה או
-              להמשך בפרויקט פינוי בינוי. חלוקה כזו דורשת הסכמה בין היורשים וליווי משפטי מסודר.
-            </p>
-            <p className="text-sm text-[var(--color-muted)]">
-              מידע זה אינו מהווה ייעוץ משפטי או מיסויי. מומלץ להתייעץ עם עורך דין מקרקעין ורואה
-              חשבון לפני קבלת החלטות בנוגע לדירת ירושה.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="kshishim" title="בני 70 ומעלה: הזכויות שלכם, וגם אפשרות המכירה">
-            <p>
-              דיירים בני 70 ומעלה בפרויקט פינוי בינוי זכאים להגנות מיוחדות: דירת תמורה ולפחות
-              חלופה אחת נוספת. מגיל 75 היזם חייב להציע בחירה בין בית הורים, דירה חלופית וכסף
-              לרכישת דירה. הפירוט המלא של זכויות אלה מופיע במדריך{" "}
-              <Link
-                href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                זכויות קשישים בפינוי בינוי
-              </Link>
-              .
-            </p>
-            <p>
-              לצד הזכויות האלה, מכירת הדירה היא אפשרות לגיטימית נוספת, ולא סתירה להן. עבור בעל
-              דירה מבוגר ששוקל אם עדיף לו לחכות שנים לתום התהליך או למכור עכשיו ולקבל ודאות
-              מיידית, שתי הדרכים ראויות לשיקול רגוע, ללא לחץ, ורצוי בליווי בן משפחה ועורך דין
-              דיירים מנוסה.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="lemi-mochrim" title="למי מוכרים, ואיך זה עובד מולנו">
-            <p>
-              בהתחדשות בינוי ויזמות רוכשים דירות, בניינים ומגרשים במסלול ישיר, וגם עובדים מול
-              משקיעים המתעניינים בנכסים עם פוטנציאל התחדשות עירונית. התהליך מול הצוות שלנו פשוט
-              ושקוף:
-            </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">פנייה ראשונית.</strong> משאירים
-                פרטים או מתקשרים, ומספרים בקצרה על הנכס ועל מצב הפרויקט אם ידוע.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בדיקת הנכס והפרויקט.</strong>{" "}
-                בודקים את מסמכי הבעלות, את שלב הפרויקט במתחם, ואת הגורמים שמשפיעים על השווי.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">הצעה.</strong> מקבלים הצעה
-                מסודרת בכתב, בלי לחץ להחליט מיד.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">ליווי משפטי עצמאי.</strong> המוכר
-                מלווה בעורך דין מטעמו לאורך כל התהליך, עד לחתימה ולהעברת הבעלות.
-              </li>
-            </ol>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="lemi-mochrim" title="למי מוכרים, ואיך זה עובד מולנו">
+              <p>
+                בהתחדשות בינוי ויזמות רוכשים דירות, בניינים ומגרשים במסלול ישיר, וגם עובדים מול
+                משקיעים המתעניינים בנכסים עם פוטנציאל התחדשות עירונית. התהליך מול הצוות שלנו פשוט
+                ושקוף:
+              </p>
+              <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">פנייה ראשונית.</strong> משאירים
+                  פרטים או מתקשרים, ומספרים בקצרה על הנכס ועל מצב הפרויקט אם ידוע.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">בדיקת הנכס והפרויקט.</strong>{" "}
+                  בודקים את מסמכי הבעלות, את שלב הפרויקט במתחם, ואת הגורמים שמשפיעים על השווי.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">הצעה.</strong> מקבלים הצעה
+                  מסודרת בכתב, בלי לחץ להחליט מיד.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">ליווי משפטי עצמאי.</strong> המוכר
+                  מלווה בעורך דין מטעמו לאורך כל התהליך, עד לחתימה ולהעברת הבעלות.
+                </li>
+              </ol>
+            </ContentSection>
+          </Reveal>
+        </Section>
+      </WithRail>
 
       <TrustBlock
         publishedDate={PUBLISHED_DATE}

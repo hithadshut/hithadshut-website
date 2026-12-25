@@ -17,6 +17,7 @@ import {
   articleJsonLd,
   howToJsonLd,
 } from "@/lib/schema";
+import { RailActions } from "@/components/WithRail";
 
 const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-04-30";
@@ -223,7 +224,7 @@ export default function Page() {
           </Prose>
 
           <aside>
-            <TableOfContents items={TOC_ITEMS} />
+            <TableOfContents items={TOC_ITEMS} actions={<RailActions path="/guides/mamad-process" />} />
           </aside>
         </div>
       </Section>

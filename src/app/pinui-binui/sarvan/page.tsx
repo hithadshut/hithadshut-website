@@ -6,6 +6,7 @@ import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
+import { VISUALS } from "@/lib/visuals";
 
 const PATH = "/pinui-binui/sarvan";
 const DESCRIPTION =
@@ -15,6 +16,7 @@ export const metadata: Metadata = buildMetadata({
   title: "דייר סרבן בפינוי בינוי: זכויות, רוב נדרש וההליך",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.sarvan.src,
 });
 
 const faqs = [
@@ -83,6 +85,7 @@ export default function Page() {
         {
           id: "seruv-saviv",
           title: "שבעה מצבים שבהם החוק מגן על מי שמסרב",
+          image: VISUALS.sarvan,
           body: (
             <>
               <p>

@@ -18,6 +18,8 @@ import { site } from "@/lib/site";
 import { areas, getArea } from "@/content/areas";
 import { renewalCity } from "@/content/renewal-cities";
 import { serviceMatrix } from "@/content/services";
+import { VISUALS } from "@/lib/visuals";
+import WithRail from "@/components/WithRail";
 
 type Params = Promise<{ city: string }>;
 
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`,
     description: `ממ״ד, שיפור מיגון וממ״ד יביל ב${area.name}: מה אפשר לבנות בבית קיים, טווחי מחירים, אישור פיקוד העורף ומה בודקים בוועדה המקומית.`,
     path: `/areas/${area.slug}`,
+    ogImage: VISUALS.memad.src,
   });
   // Cities flagged with noindexReason fail the doorway-pages quality bar
   // and stay out of Google's index until their content is upgraded. The
@@ -106,239 +109,241 @@ export default async function AreaPage({ params }: { params: Params }) {
 
       <JsonLd data={[breadcrumb, service, faqJsonLd(faqs)]} />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="h-1 w-16 gold-line mb-5" />
-            <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-              מה מיוחד בבנייה ב{area.name}
-            </h2>
-            <p className="text-[var(--color-muted)] leading-relaxed">
-              {area.localNote ??
-                `ב${area.name} יש שלושה פתרונות לבית בלי ממ״ד: ממ״ד תקני, ממ״ד יביל ושיפור מיגון.`}{" "}
-              מה מתאים אצלכם תלוי בסוג הבית ובדרישות של פיקוד העורף ל{area.district}.
-            </p>
-            <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
-              מתחילים בממ״ד תקני, כי הוא נותן הגנה מלאה. אם אי אפשר לבנות אותו, בודקים ממ״ד יביל
-              ואחריו שיפור מיגון. את בדיקת ההיתכנות והבנייה מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
-            </p>
-            {renewal && (
-              <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
-                גרים בבניין משותף ישן? לפני שמשקיעים בממ״ד בדקו אם הבניין נמצא באחד מ-{renewal.f.n}{" "}
-                המתחמים שרשומים בעיר. הרשימה המלאה בעמוד{" "}
-                <Link href={`/pinui-binui/${area.slug}`} className="font-bold text-[var(--color-primary)] underline underline-offset-4">
-                  פינוי בינוי ב{area.name}
-                </Link>
-                .
-              </p>
-            )}
-          </div>
-        </Reveal>
-
-        {area.neighborhoods && area.neighborhoods.length > 0 && (
-          <Reveal>
-            <div className="mt-10">
-              <h3 className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-4">
-                שכונות ב{area.name}
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {area.neighborhoods.map((n) => (
-                  <li
-                    key={n}
-                    className="px-3.5 py-1.5 text-sm rounded-full bg-[var(--color-soft)] border border-[var(--color-border)] text-[var(--color-ink)] font-semibold"
-                  >
-                    {n}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm text-[var(--color-muted)]">
-                רשימה חלקית.
-              </p>
-            </div>
-          </Reveal>
-        )}
-
-        {(area.localCommittee || (area.localPlans && area.localPlans.length > 0)) && (
-          <Reveal>
-            <div className="mt-10 grid sm:grid-cols-2 gap-5">
-              {area.localCommittee && (
-                <div className="card-premium p-5">
-                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
-                    ועדה מקומית
-                  </div>
-                  <div className="font-bold text-[var(--color-primary)]">
-                    {area.localCommittee}
-                  </div>
-                  <p className="mt-1 text-sm text-[var(--color-muted)] leading-snug">
-                    כאן בודקים איזה מסלול רישוי חל על הבית.
-                  </p>
-                </div>
-              )}
-              {area.localPlans && area.localPlans.length > 0 && (
-                <div className="card-premium p-5">
-                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
-                    תכניות החלות
-                  </div>
-                  <ul className="font-bold text-[var(--color-primary)] space-y-0.5">
-                    {area.localPlans.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                  <p className="mt-1 text-sm text-[var(--color-muted)] leading-snug">
-                    משפיעות על מסלול הרישוי וזכויות הבנייה.
-                  </p>
-                </div>
-              )}
-            </div>
-          </Reveal>
-        )}
-      </Section>
-
-      {area.extendedNotes && area.extendedNotes.length > 0 && (
+      <WithRail path={`/areas/${area.slug}`}>
         <Section tone="white">
           <Reveal>
             <div className="max-w-3xl">
               <div className="h-1 w-16 gold-line mb-5" />
               <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-                מה כדאי לדעת על בנייה ומיגון ב{area.name}
+                מה מיוחד בבנייה ב{area.name}
               </h2>
-              <div className="space-y-4 text-[var(--color-muted)] leading-relaxed">
-                {area.extendedNotes.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
+              <p className="text-[var(--color-muted)] leading-relaxed">
+                {area.localNote ??
+                  `ב${area.name} יש שלושה פתרונות לבית בלי ממ״ד: ממ״ד תקני, ממ״ד יביל ושיפור מיגון.`}{" "}
+                מה מתאים אצלכם תלוי בסוג הבית ובדרישות של פיקוד העורף ל{area.district}.
+              </p>
+              <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
+                מתחילים בממ״ד תקני, כי הוא נותן הגנה מלאה. אם אי אפשר לבנות אותו, בודקים ממ״ד יביל
+                ואחריו שיפור מיגון. את בדיקת ההיתכנות והבנייה מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
+              </p>
+              {renewal && (
+                <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
+                  גרים בבניין משותף ישן? לפני שמשקיעים בממ״ד בדקו אם הבניין נמצא באחד מ-{renewal.f.n}{" "}
+                  המתחמים שרשומים בעיר. הרשימה המלאה בעמוד{" "}
+                  <Link href={`/pinui-binui/${area.slug}`} className="font-bold text-[var(--color-primary)] underline underline-offset-4">
+                    פינוי בינוי ב{area.name}
+                  </Link>
+                  .
+                </p>
+              )}
+            </div>
+          </Reveal>
+
+          {area.neighborhoods && area.neighborhoods.length > 0 && (
+            <Reveal>
+              <div className="mt-10">
+                <h3 className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-4">
+                  שכונות ב{area.name}
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {area.neighborhoods.map((n) => (
+                    <li
+                      key={n}
+                      className="px-3.5 py-1.5 text-sm rounded-full bg-[var(--color-soft)] border border-[var(--color-border)] text-[var(--color-ink)] font-semibold"
+                    >
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-sm text-[var(--color-muted)]">
+                  רשימה חלקית.
+                </p>
               </div>
+            </Reveal>
+          )}
+
+          {(area.localCommittee || (area.localPlans && area.localPlans.length > 0)) && (
+            <Reveal>
+              <div className="mt-10 grid sm:grid-cols-2 gap-5">
+                {area.localCommittee && (
+                  <div className="card-premium p-5">
+                    <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
+                      ועדה מקומית
+                    </div>
+                    <div className="font-bold text-[var(--color-primary)]">
+                      {area.localCommittee}
+                    </div>
+                    <p className="mt-1 text-sm text-[var(--color-muted)] leading-snug">
+                      כאן בודקים איזה מסלול רישוי חל על הבית.
+                    </p>
+                  </div>
+                )}
+                {area.localPlans && area.localPlans.length > 0 && (
+                  <div className="card-premium p-5">
+                    <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
+                      תכניות החלות
+                    </div>
+                    <ul className="font-bold text-[var(--color-primary)] space-y-0.5">
+                      {area.localPlans.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-1 text-sm text-[var(--color-muted)] leading-snug">
+                      משפיעות על מסלול הרישוי וזכויות הבנייה.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          )}
+        </Section>
+
+        {area.extendedNotes && area.extendedNotes.length > 0 && (
+          <Section tone="white">
+            <Reveal>
+              <div className="max-w-3xl">
+                <div className="h-1 w-16 gold-line mb-5" />
+                <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
+                  מה כדאי לדעת על בנייה ומיגון ב{area.name}
+                </h2>
+                <div className="space-y-4 text-[var(--color-muted)] leading-relaxed">
+                  {area.extendedNotes.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </Section>
+        )}
+
+        <Section tone="soft">
+          <Reveal>
+            <div className="max-w-3xl mb-10">
+              <div className="h-1 w-16 gold-line mb-5" />
+              <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
+                הפתרונות ב{area.name}
+              </h2>
+              <p className="mt-3 text-[var(--color-muted)]">
+                שלושה פתרונות, וההבדל ביניהם הוא ברמת ההגנה, במחיר ובאישור.
+              </p>
+            </div>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {serviceMatrix.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/areas/${area.slug}/${s.slug}`}
+                className="card-premium p-6 h-full block hover:shadow-[var(--shadow-deep)] transition"
+              >
+                <div className="text-[var(--color-accent-text)] font-extrabold text-xs mb-2">
+                  {area.name}
+                </div>
+                <h3 className="font-black text-lg text-[var(--color-primary)] mb-2">
+                  {s.name} ב{area.name}
+                </h3>
+                <p className="text-sm text-[var(--color-muted)] leading-relaxed">{s.blurb}</p>
+                <div className="mt-4 text-sm font-bold text-[var(--color-primary)]">
+                  פרטים ומחירים ←
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Section>
+
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl mb-10">
+              <div className="h-1 w-16 gold-line mb-5" />
+              <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
+                התהליך ב{area.name}: ארבעה שלבים
+              </h2>
+            </div>
+          </Reveal>
+          <ol className="grid md:grid-cols-2 gap-5">
+            {[
+              {
+                t: "בדיקת היתכנות",
+                d: `מהנדס בודק איפה אפשר לבנות בבית שלכם ב${area.name} ומה המבנה נושא.`,
+              },
+              {
+                t: "תכנון ואישורים",
+                d: "אדריכל וקונסטרוקטור מכינים תוכניות ומגישים לפיקוד העורף ולוועדה המקומית.",
+              },
+              {
+                t: "חוזה וביצוע",
+                d: "חוזה עם מפרט ולוח זמנים, ואחריו יסוד, יציקה, דלת, חלון, סינון וגמר.",
+              },
+              {
+                t: "בדיקות ומסירה",
+                d: "בדיקת אטימות, הודעה על סיום העבודה ותיק עם כל האישורים.",
+              },
+            ].map((s, i) => (
+              <Reveal key={s.t} delay={i * 60}>
+                <li className="card-premium p-6 h-full flex gap-5">
+                  <div className="w-12 h-12 shrink-0 rounded-xl bg-[var(--color-primary)] text-[var(--color-accent)] flex items-center justify-center text-xl font-black">
+                    {i + 1}
+                  </div>
+                  <div>
+                    <h3 className="font-black text-lg text-[var(--color-primary)] mb-1">{s.t}</h3>
+                    <p className="text-sm text-[var(--color-muted)] leading-relaxed">{s.d}</p>
+                  </div>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </Section>
+
+        <Section tone="soft-reverse">
+          <Reveal>
+            <div className="max-w-3xl">
+              <div className="h-1 w-16 gold-line mb-5" />
+              <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
+                עוד על בניית ממ״ד: מדריכים מקצועיים
+              </h2>
+              <p className="text-[var(--color-muted)] leading-relaxed">
+                לפני שמבקשים הצעות מחיר ב{area.name}, קראו על עלויות, תהליך ומסלולי רישוי. כל
+                המדריכים מרוכזים בעמוד{" "}
+                <Link href="/memad" className="font-bold text-[var(--color-primary)] underline underline-offset-4">
+                  ממ״ד: סוגים, מחירים ואישורים
+                </Link>
+                .
+              </p>
+              <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+                <li>
+                  <Link href="/guides/mamad-cost" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
+                    ← כמה עולה ממ״ד
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/guides/mamad-process" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
+                    ← איך בונים ממ״ד, שלב אחר שלב
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/guides/home-front-command-approval" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
+                    ← אישורי פיקוד העורף
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/guides/choosing-mamad-contractor" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
+                    ← איך בוחרים קבלן ממ״ד
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/compare/mamad-vs-miggun-vs-migunit" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
+                    ← ממ״ד מול מיגון מול מיגונית: השוואה
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/areas" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
+                    ← כל אזורי השירות
+                  </Link>
+                </li>
+              </ul>
             </div>
           </Reveal>
         </Section>
-      )}
-
-      <Section tone="soft">
-        <Reveal>
-          <div className="max-w-3xl mb-10">
-            <div className="h-1 w-16 gold-line mb-5" />
-            <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-              הפתרונות ב{area.name}
-            </h2>
-            <p className="mt-3 text-[var(--color-muted)]">
-              שלושה פתרונות, וההבדל ביניהם הוא ברמת ההגנה, במחיר ובאישור.
-            </p>
-          </div>
-        </Reveal>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {serviceMatrix.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/areas/${area.slug}/${s.slug}`}
-              className="card-premium p-6 h-full block hover:shadow-[var(--shadow-deep)] transition"
-            >
-              <div className="text-[var(--color-accent-text)] font-extrabold text-xs mb-2">
-                {area.name}
-              </div>
-              <h3 className="font-black text-lg text-[var(--color-primary)] mb-2">
-                {s.name} ב{area.name}
-              </h3>
-              <p className="text-sm text-[var(--color-muted)] leading-relaxed">{s.blurb}</p>
-              <div className="mt-4 text-sm font-bold text-[var(--color-primary)]">
-                פרטים ומחירים ←
-              </div>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl mb-10">
-            <div className="h-1 w-16 gold-line mb-5" />
-            <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-              התהליך ב{area.name}: ארבעה שלבים
-            </h2>
-          </div>
-        </Reveal>
-        <ol className="grid md:grid-cols-2 gap-5">
-          {[
-            {
-              t: "בדיקת היתכנות",
-              d: `מהנדס בודק איפה אפשר לבנות בבית שלכם ב${area.name} ומה המבנה נושא.`,
-            },
-            {
-              t: "תכנון ואישורים",
-              d: "אדריכל וקונסטרוקטור מכינים תוכניות ומגישים לפיקוד העורף ולוועדה המקומית.",
-            },
-            {
-              t: "חוזה וביצוע",
-              d: "חוזה עם מפרט ולוח זמנים, ואחריו יסוד, יציקה, דלת, חלון, סינון וגמר.",
-            },
-            {
-              t: "בדיקות ומסירה",
-              d: "בדיקת אטימות, הודעה על סיום העבודה ותיק עם כל האישורים.",
-            },
-          ].map((s, i) => (
-            <Reveal key={s.t} delay={i * 60}>
-              <li className="card-premium p-6 h-full flex gap-5">
-                <div className="w-12 h-12 shrink-0 rounded-xl bg-[var(--color-primary)] text-[var(--color-accent)] flex items-center justify-center text-xl font-black">
-                  {i + 1}
-                </div>
-                <div>
-                  <h3 className="font-black text-lg text-[var(--color-primary)] mb-1">{s.t}</h3>
-                  <p className="text-sm text-[var(--color-muted)] leading-relaxed">{s.d}</p>
-                </div>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="soft-reverse">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="h-1 w-16 gold-line mb-5" />
-            <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-              עוד על בניית ממ״ד: מדריכים מקצועיים
-            </h2>
-            <p className="text-[var(--color-muted)] leading-relaxed">
-              לפני שמבקשים הצעות מחיר ב{area.name}, קראו על עלויות, תהליך ומסלולי רישוי. כל
-              המדריכים מרוכזים בעמוד{" "}
-              <Link href="/memad" className="font-bold text-[var(--color-primary)] underline underline-offset-4">
-                ממ״ד: סוגים, מחירים ואישורים
-              </Link>
-              .
-            </p>
-            <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
-              <li>
-                <Link href="/guides/mamad-cost" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
-                  ← כמה עולה ממ״ד
-                </Link>
-              </li>
-              <li>
-                <Link href="/guides/mamad-process" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
-                  ← איך בונים ממ״ד, שלב אחר שלב
-                </Link>
-              </li>
-              <li>
-                <Link href="/guides/home-front-command-approval" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
-                  ← אישורי פיקוד העורף
-                </Link>
-              </li>
-              <li>
-                <Link href="/guides/choosing-mamad-contractor" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
-                  ← איך בוחרים קבלן ממ״ד
-                </Link>
-              </li>
-              <li>
-                <Link href="/compare/mamad-vs-miggun-vs-migunit" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
-                  ← ממ״ד מול מיגון מול מיגונית: השוואה
-                </Link>
-              </li>
-              <li>
-                <Link href="/areas" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
-                  ← כל אזורי השירות
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </Reveal>
-      </Section>
+      </WithRail>
 
       <MamadPartnerCTA
         title={`רוצים ממ״ד ב${area.name}?`}

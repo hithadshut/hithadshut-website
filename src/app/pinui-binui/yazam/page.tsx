@@ -7,6 +7,7 @@ import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
+import { VISUALS } from "@/lib/visuals";
 
 const PATH = "/pinui-binui/yazam";
 const DESCRIPTION =
@@ -16,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
   title: "יזם פינוי בינוי: 12 שאלות ו-8 דגלים אדומים",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.yazam.src,
 });
 
 const questions = [
@@ -162,6 +164,7 @@ export default function Page() {
         {
           id: "hashvaa",
           title: "איך משווים בין הצעות של כמה יזמים",
+          image: VISUALS.yazam,
           body: (
             <p>
               שמים את כל ההצעות בטבלה אחת, ומתחילים מהשורות שיכולות להפיל את הפרויקט: מימון, ערבות

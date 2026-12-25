@@ -22,7 +22,9 @@ const isApproved = (c: Compound) => c.status !== "initial" && c.status !== "stat
 export function factsOf(list: Compound[]) {
   const by = (s: CompoundStatus) => list.filter((c) => c.status === s).length;
   const ok = list.filter(isApproved).length;
-  const ratios = list.filter((c) => !c.conflict && c.units && c.added).map((c) => (c.units! + c.added!) / c.units!);
+  const both = list.filter((c) => !c.conflict && c.units && c.added);
+  const ratios = both.map((c) => (c.units! + c.added!) / c.units!);
+  const today = both.reduce((t, c) => t + c.units!, 0);
   return {
     n: list.length,
     ok,
@@ -30,11 +32,14 @@ export function factsOf(list: Compound[]) {
     units: list.reduce((t, c) => t + (c.units ?? 0), 0),
     initial: by("initial"),
     statutory: by("statutory"),
+    approved: by("approved"),
     permitted: by("permitted"),
     building: by("building"),
     small: list.filter((c) => c.units && c.units <= 50).length,
     medianUnits: Math.round(median(list.filter((c) => c.units).map((c) => c.units!))),
     ratio: median(ratios).toFixed(1),
+    /** Homes today and homes planned, over the compounds that list both numbers. */
+    homes: { compounds: both.length, today, planned: today + both.reduce((t, c) => t + c.added!, 0) },
   };
 }
 export type CityFacts = ReturnType<typeof factsOf>;

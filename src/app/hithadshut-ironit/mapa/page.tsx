@@ -13,6 +13,7 @@ import { coordinatesSource } from "@/lib/renewal-map";
 import { site } from "@/lib/site";
 import { STATUS_LABEL, dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, byStatus, cities, cityNames, largest, sourceUrl, totals } from "@/lib/urban-renewal-stats";
+import { VISUALS } from "@/lib/visuals";
 
 const PATH = "/hithadshut-ironit/mapa";
 const DESCRIPTION =
@@ -22,6 +23,7 @@ export const metadata: Metadata = buildMetadata({
   title: "מפת התחדשות עירונית: מתחמי פינוי בינוי לפי עיר",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.mapa.src,
 });
 
 const date = dateHe(asOf);
@@ -139,6 +141,7 @@ export default function Page() {
           {
             id: "shlavim",
             title: "מה אומר השלב שרשום ליד המתחם",
+            image: VISUALS.mapa,
             body: (
               <>
                 <p>

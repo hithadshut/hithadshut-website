@@ -10,6 +10,9 @@ import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { PINUI_STAGES } from "@/lib/pinui-stages";
 import { SOURCES } from "@/lib/sources";
+import { VISUALS } from "@/lib/visuals";
+import { StagesVisual } from "@/components/WindowGrid";
+import { unitRatio } from "@/lib/urban-renewal-stats";
 
 const PATH = "/pinui-binui";
 const DESCRIPTION =
@@ -19,6 +22,7 @@ export const metadata: Metadata = buildMetadata({
   title: "פינוי בינוי 2026: התהליך, הסיכונים וכמה זמן לוקח",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.pinui.src,
 });
 
 const faqs = [
@@ -71,6 +75,7 @@ export default function Page() {
       description={DESCRIPTION}
       h1="פינוי בינוי 2026: התהליך המלא, הסיכונים וכמה זמן זה באמת לוקח"
       answer="הורסים מתחם ישן, בונים חדש, וכל בעל דירה מקבל דירה חדשה. זה לוקח שנים, ולכן ההסכם חשוב יותר מההבטחה."
+      heroVisual={<StagesVisual ratio={unitRatio.median} />}
       facts={[
         { value: "24 דירות", label: "קיימות במתחם, לפחות" },
         { value: "7 עד 12 שנים", label: "מהתארגנות עד מפתח, הערכת שוק" },
@@ -121,6 +126,7 @@ export default function Page() {
         {
           id: "tahalich",
           title: "תהליך פינוי בינוי: 11 השלבים",
+          image: VISUALS.pinui,
           body: (
             <p>
               תהליך פינוי בינוי עובר ב-11 שלבים: התארגנות, נציגות ועורך דין, שמאי, הצעות מיזמים,

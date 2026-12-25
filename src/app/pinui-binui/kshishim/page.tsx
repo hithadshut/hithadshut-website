@@ -6,6 +6,7 @@ import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
+import { VISUALS } from "@/lib/visuals";
 
 const PATH = "/pinui-binui/kshishim";
 const DESCRIPTION =
@@ -15,6 +16,7 @@ export const metadata: Metadata = buildMetadata({
   title: "זכויות קשישים בפינוי בינוי: גיל 70 וגיל 75",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.kshishim.src,
 });
 
 const faqs = [
@@ -79,6 +81,7 @@ export default function Page() {
         {
           id: "chalufot",
           title: "החלופות לפי הגיל",
+          image: VISUALS.kshishim,
           body: (
             <p>
               ההבדל בין 74 ל-75 הוא מי מחליט. בשני המקרים דירת התמורה הרגילה נשארת על השולחן, ומי

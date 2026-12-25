@@ -6,6 +6,8 @@ import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
+import { VISUALS } from "@/lib/visuals";
+import { ShakedVisual } from "@/components/WindowGrid";
 
 const PATH = "/chalufat-shaked";
 const DESCRIPTION =
@@ -15,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
   title: "חלופת שקד (תיקון 139): תנאים, רוב וזכויות",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.shaked.src,
 });
 
 const faqs = [
@@ -59,6 +62,7 @@ export default function Page() {
       description={DESCRIPTION}
       h1="חלופת שקד: איך מחדשים בניין בודד אחרי תמ״א 38"
       answer="הוועדה המקומית מאשרת תוכנית להריסה או לחיזוק של בניין ישן, עם שטח כולל של עד פי ארבעה מהקיים."
+      heroVisual={<ShakedVisual />}
       facts={[
         { value: "שני שלישים", label: "מהדירות ומהרכוש המשותף, לתביעה נגד מסרב" },
         { value: "עד 400%", label: "שטח כולל מעל הקרקע בהריסה ובנייה" },
@@ -109,6 +113,7 @@ export default function Page() {
         {
           id: "zechuyot",
           title: "כמה מותר לבנות, ולמה 400% זה לא מה שזה נשמע",
+          image: VISUALS.shaked,
           body: (
             <>
               <p>

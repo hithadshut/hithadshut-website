@@ -11,6 +11,9 @@ import TextLink from "@/components/TextLink";
 import { ADRK_URL } from "@/lib/adrk";
 import { PRICING } from "@/lib/data/pricing";
 import { buildMetadata } from "@/lib/metadata";
+import MamadPhotos, { MamadPhoto } from "@/components/MamadPhotos";
+import { VISUALS } from "@/lib/visuals";
+import JumpMenu from "@/components/JumpMenu";
 
 const PATH = "/memad";
 const DESCRIPTION =
@@ -20,6 +23,7 @@ export const metadata: Metadata = buildMetadata({
   title: "ממ״ד: סוגים, מחירים, אישורים ומי בונה",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.memad.src,
 });
 
 const { mamadStandard, migunImprovement, mamadYavilAllIn, mamadYavilUnitOnly } = PRICING;
@@ -98,6 +102,7 @@ export default function Page() {
       h1="ממ״ד: סוגים, מחירים, אישורים ומי בונה"
       eyebrow="מדריך הממ״ד"
       answer="שלושה פתרונות לבית קיים. לפני שמשווים מחירים בודקים מה אפשר לבנות אצלכם."
+      heroVisual={<MamadPhoto slug="mamad-walls-cast" dark />}
       facts={[
         { value: "9 מ״ר", label: "השטח המינימלי של ממ״ד דירתי" },
         { value: "14 ימי עבודה", label: "תשובה של פיקוד העורף, בדרך כלל, לתיק מלא" },
@@ -118,6 +123,15 @@ export default function Page() {
             מי שמחפש ״ממד״ מתכוון לפעמים לדברים שונים: חדר חדש, חיזוק של חדר קיים או יחידה
             שמגיעה מהמפעל. ההבדל ביניהם הוא ברמת ההגנה, באישור ובמחיר.
           </p>
+          <JumpMenu
+            items={[
+              { id: "hashvaa", label: "איזה סוג מתאים" },
+              { id: "mechir", label: "כמה עולה" },
+              { id: "eize-bayit", label: "לפי סוג הבית" },
+              { id: "ishurim", label: "אישורים" },
+              { id: "lifnei", label: "לפני שחותמים" },
+            ]}
+          />
         </>
       }
       sections={[
@@ -132,6 +146,18 @@ export default function Page() {
             </p>
           ),
           wide: <MamadDiagram />,
+        },
+        {
+          id: "ba-shetach",
+          title: "ממ״ד בשטח: היסוד והקירות",
+          body: (
+            <p>
+              שתי תמונות מעבודות של ע.ד.ר.כ בנייה. בראשונה רשת הזיון של היסוד לפני היציקה, צמוד לבית
+              קיים. בשנייה קירות הבטון אחרי היציקה, עם זיון שממתין לתקרה. אלה השלבים שבהם כדאי לבקר
+              באתר, כי אחרי הגמר כבר אי אפשר לראות את הזיון.
+            </p>
+          ),
+          wide: <MamadPhotos />,
         },
         {
           id: "hashvaa",

@@ -12,6 +12,9 @@ import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
 import { dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, totals } from "@/lib/urban-renewal-stats";
+import { VISUALS } from "@/lib/visuals";
+import { HomesVisual } from "@/components/WindowGrid";
+import { national } from "@/content/renewal-cities";
 
 const PATH = "/hithadshut-ironit";
 const DESCRIPTION =
@@ -21,6 +24,7 @@ export const metadata: Metadata = buildMetadata({
   title: "התחדשות עירונית: מה זה, המסלולים והזכויות",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.ironit.src,
 });
 
 const faqs = [
@@ -62,6 +66,7 @@ export default function Page() {
       h1="התחדשות עירונית: מה זה, אילו מסלולים יש ומה הזכויות שלכם"
       eyebrow="המדריך לבעלי דירות"
       answer="שלושה מסלולים פתוחים היום. מספר הדירות בבניין הוא מה שקובע איזה מהם מתאים לכם."
+      heroVisual={<HomesVisual title="מתחמי פינוי בינוי בכל הארץ" {...national.homes} />}
       facts={[
         { value: "24 דירות", label: "המינימום למתחם של פינוי בינוי" },
         { value: "4 דירות", label: "המינימום לבניין בודד בחלופת שקד" },
@@ -191,6 +196,7 @@ export default function Page() {
         {
           id: "bdikat-mitcham",
           title: "איך בודקים אם הבניין במתחם",
+          image: VISUALS.ironit,
           body: (
             <>
               <p>

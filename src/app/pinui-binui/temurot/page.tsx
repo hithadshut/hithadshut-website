@@ -7,6 +7,7 @@ import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
 import { asOf, sourceUrl, unitRatio } from "@/lib/urban-renewal-stats";
+import { VISUALS } from "@/lib/visuals";
 
 const PATH = "/pinui-binui/temurot";
 const DESCRIPTION =
@@ -16,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
   title: "תמורות פינוי בינוי 2026: כמה דירות וכמה מ״ר תקבלו",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.temurot.src,
 });
 
 const dataDate = asOf.split("-").reverse().map(Number).join(".");
@@ -119,6 +121,7 @@ export default function Page() {
         {
           id: "kama-meter",
           title: "כמה מטרים מוסיפים, לפי אזור",
+          image: VISUALS.temurot,
           body: (
             <>
               <p>

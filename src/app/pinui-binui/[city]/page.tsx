@@ -12,6 +12,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { STATUS_LABEL, dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, sourceUrl } from "@/lib/urban-renewal-stats";
+import { HomesVisual } from "@/components/WindowGrid";
+import { cityVisual } from "@/lib/visuals";
 
 type Params = Promise<{ city: string }>;
 
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: titleOf(c.name, c.f.n),
     description: descriptionOf(c.name, c.f.n, c.f.ok),
     path: `/pinui-binui/${c.slug}`,
+    ogImage: cityVisual(c.slug).src,
   });
 }
 
@@ -93,6 +96,7 @@ export default async function Page({ params }: { params: Params }) {
         h1={`פינוי בינוי ב${name}: כל ${f.n} המתחמים, ובאיזה שלב כל אחד`}
         eyebrow={`נתונים מיום ${date}`}
         answer={`ל-${f.ok} מתוך ${f.n} המתחמים יש תוכנית מאושרת. חפשו את הרחוב שלכם ברשימה.`}
+        heroVisual={<HomesVisual title={`הדירות במתחמים ב${name}`} {...f.homes} />}
         facts={[
           { value: fmt(f.n), label: "מתחמים רשומים" },
           { value: fmt(f.ok), label: "מהם עם תוכנית מאושרת" },
@@ -119,6 +123,7 @@ export default async function Page({ params }: { params: Params }) {
           {
             id: "mitchamim",
             title: `כל המתחמים ב${name}, לפי שלב`,
+            image: cityVisual(c.slug),
             body: <p>מהמתחמים שהכי קרובים לבנייה ועד לתכנון הראשוני. בתוך כל שלב, הגדולים קודם.</p>,
             wide: (
               <CompoundTable city={name} compounds={c.compounds} />

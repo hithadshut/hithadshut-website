@@ -16,6 +16,7 @@ import { buildMetadata } from "@/lib/metadata";
 import {
   articleJsonLd,
 } from "@/lib/schema";
+import { RailActions } from "@/components/WithRail";
 
 const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-04-30";
@@ -197,7 +198,7 @@ export default function Page() {
           </div>
 
           <aside>
-            <TableOfContents items={TOC_ITEMS} />
+            <TableOfContents items={TOC_ITEMS} actions={<RailActions path="/guides/mamad-mistakes" />} />
           </aside>
         </div>
       </Section>

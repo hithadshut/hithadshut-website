@@ -3,7 +3,6 @@ import Link from "next/link";
 import AudienceCards from "@/components/AudienceCards";
 import BuildingCheckStart from "@/components/BuildingCheckStart";
 import CityPicker from "@/components/CityPicker";
-import CompoundDiagram from "@/components/CompoundDiagram";
 import CTAButton from "@/components/CTAButton";
 import FAQ from "@/components/FAQ";
 import InlineLeadForm from "@/components/InlineLeadForm";
@@ -12,6 +11,7 @@ import { DISCLOSURE_HREF } from "@/components/RevenueNote";
 import Section from "@/components/Section";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
+import VisualFigure from "@/components/VisualFigure";
 import TrackTable from "@/components/TrackTable";
 import { localBusinessJsonLd } from "@/lib/schema";
 import { renewalCityPath } from "@/content/renewal-cities";
@@ -19,10 +19,15 @@ import { site } from "@/lib/site";
 import { SOURCES } from "@/lib/sources";
 import { dateHe, fmt, siteCityName } from "@/lib/urban-renewal";
 import { asOf, cities, sourceUrl, totals } from "@/lib/urban-renewal-stats";
+import { VISUALS } from "@/lib/visuals";
 
 export const metadata: Metadata = {
   title: { absolute: site.homeTitle },
   description: site.description,
+  openGraph: {
+    type: "website", locale: "he_IL", siteName: site.name, url: site.url, title: site.homeTitle, description: site.description,
+    images: [{ url: VISUALS.home.src, width: 1200, height: 675, alt: VISUALS.home.alt }],
+  },
 };
 
 const faqs = [
@@ -164,13 +169,15 @@ export default function Home() {
       </Section>
 
       <Section tone="soft">
+        <div className="mb-10 items-center gap-12 lg:grid lg:grid-cols-2">
+          <div>
         <h2 className={h2}>איזה מסלול פתוח לבניין שלכם</h2>
         <p className={`${lead} mb-8`}>
           מספר הדירות קובע. מ-24 דירות בכמה בניינים בודקים פינוי בינוי, ומ-4 דירות בבניין אחד בודקים
           חלופת שקד. תמ״א 38 כבר לא פתוחה לבקשות חדשות.
         </p>
-        <div className="mb-8 max-w-xl rounded-2xl border border-[var(--color-border)] bg-white p-5 md:p-6">
-          <CompoundDiagram />
+          </div>
+          <VisualFigure visual={VISUALS.home} />
         </div>
         <TrackTable caption="המסלולים זה מול זה" />
         <SourceNote className="mt-4" sources={[SOURCES.pinuiLawText, SOURCES.strengtheningLaw]} />

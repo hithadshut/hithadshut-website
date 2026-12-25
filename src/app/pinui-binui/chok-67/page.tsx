@@ -6,6 +6,8 @@ import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
+import { VISUALS } from "@/lib/visuals";
+import { SignaturesVisual } from "@/components/WindowGrid";
 
 const PATH = "/pinui-binui/chok-67";
 const DESCRIPTION =
@@ -15,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
   title: "חוק 67% בפינוי בינוי: אחוז ההסכמה המלא לפי החוק",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.chok67.src,
 });
 
 const faqs = [
@@ -52,6 +55,7 @@ export default function Page() {
       eyebrow="פינוי בינוי"
       h1="חוק 67% בפינוי בינוי: כמה דיירים באמת צריכים להסכים"
       answer="שני שלישים במתחם הם התנאי הראשון. יש עוד שניים, והם נבדקים בכל בניין בנפרד."
+      heroVisual={<SignaturesVisual />}
       facts={[
         { value: "שני שלישים", label: "מהדירות בכל המתחם" },
         { value: "60%", label: "מהדירות בכל בניין" },
@@ -79,6 +83,7 @@ export default function Page() {
         {
           id: "sfira",
           title: "איך סופרים: דוגמה למתחם של 60 דירות",
+          image: VISUALS.chok67,
           body: (
             <p>
               במתחם יש שלושה בניינים. בכל המתחם צריך 40 חתימות, שהן שני שלישים מ-60. אחר כך בודקים כל

@@ -13,6 +13,7 @@ import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
+import WithRail from "@/components/WithRail";
 
 const PATH = "/memad/binyan-meshutaf";
 const TITLE = "ממ״ד בבניין משותף 2026: דירתי או משותף";
@@ -90,242 +91,244 @@ export default function Page() {
         ]}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="mb-5">
-              <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
+      <WithRail path="/memad/binyan-meshutaf">
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl">
+              <div className="mb-5">
+                <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
+              </div>
+              <p className="text-base text-[var(--color-ink)] leading-8">
+                דיירים ב
+                <Link
+                  href="/services/building-mamad"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  בניין משותף
+                </Link>{" "}
+                של 2 עד 8 יחידות דיור עומדים בפני בחירה: לבנות ממ״ד דירתי לכל דירה בנפרד, או ממ״ד משותף שישרת את כל הבניין. הבחירה תלויה בעלות, ברמת ההגנה, בנגישות, ובהסכמת הדיירים. ממ״ד דירתי מציע הגנה אישית ויומיומית מירבית, אך עלותו לכל דייר גבוהה. ממ״ד משותף חוסך עלויות אך דורש הליכה במצב חירום וחלוקת תחזוקה. מדריך זה משווה את שתי האפשרויות, מסביר את ההליך, ומציג את ההיבטים הכלכליים והמשפטיים.
+              </p>
             </div>
-            <p className="text-base text-[var(--color-ink)] leading-8">
-              דיירים ב
-              <Link
-                href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                בניין משותף
-              </Link>{" "}
-              של 2 עד 8 יחידות דיור עומדים בפני בחירה: לבנות ממ״ד דירתי לכל דירה בנפרד, או ממ״ד משותף שישרת את כל הבניין. הבחירה תלויה בעלות, ברמת ההגנה, בנגישות, ובהסכמת הדיירים. ממ״ד דירתי מציע הגנה אישית ויומיומית מירבית, אך עלותו לכל דייר גבוהה. ממ״ד משותף חוסך עלויות אך דורש הליכה במצב חירום וחלוקת תחזוקה. מדריך זה משווה את שתי האפשרויות, מסביר את ההליך, ומציג את ההיבטים הכלכליים והמשפטיים.
-            </p>
-          </div>
-        </Reveal>
-      </Section>
+          </Reveal>
+        </Section>
 
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="shtei-efsharot" title="שתי האפשרויות: דירתי או משותף">
-            <p>
-              דיירים בבניין קטן (2-8 יחידות) יכולים לבחור בין שני מודלים שונים של פתרון מיגון. ההבחנה ביניהם אינה רק כלכלית. היא נוגעת בנגישות, באוטונומיה, ובאיכות החיים היומיומית.
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">ממ״ד דירתי:</strong> כל דייר בונה ממ״ד בתוך הדירה שלו, או צמוד אליה. הממ״ד נגיש ישירות מתוך הדירה, ומשמש כחדר נוסף ביומיום. עלות הביצוע גבוהה לכל דייר בנפרד, אך התוצאה היא הגנה מירבית עם נוחות מירבית. דורש שמבנה הדירה מאפשר תוספת.
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">ממ״ד משותף:</strong> הדיירים בונים ממ״ד אחד שישרת את כל הבניין, בדרך כלל בקומת הקרקע או במרתף. העלות מתחלקת בין כל הדיירים, מה שמוזיל משמעותית את ההוצאה לכל בית אב. החיסרון: במצב חירום, הדיירים בקומות העליונות צריכים לרדת לקומת הממ״ד תוך זמן קצר.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="shtei-efsharot" title="שתי האפשרויות: דירתי או משותף">
+              <p>
+                דיירים בבניין קטן (2-8 יחידות) יכולים לבחור בין שני מודלים שונים של פתרון מיגון. ההבחנה ביניהם אינה רק כלכלית. היא נוגעת בנגישות, באוטונומיה, ובאיכות החיים היומיומית.
+              </p>
+              <p>
+                <strong className="text-[var(--color-primary)]">ממ״ד דירתי:</strong> כל דייר בונה ממ״ד בתוך הדירה שלו, או צמוד אליה. הממ״ד נגיש ישירות מתוך הדירה, ומשמש כחדר נוסף ביומיום. עלות הביצוע גבוהה לכל דייר בנפרד, אך התוצאה היא הגנה מירבית עם נוחות מירבית. דורש שמבנה הדירה מאפשר תוספת.
+              </p>
+              <p>
+                <strong className="text-[var(--color-primary)]">ממ״ד משותף:</strong> הדיירים בונים ממ״ד אחד שישרת את כל הבניין, בדרך כלל בקומת הקרקע או במרתף. העלות מתחלקת בין כל הדיירים, מה שמוזיל משמעותית את ההוצאה לכל בית אב. החיסרון: במצב חירום, הדיירים בקומות העליונות צריכים לרדת לקומת הממ״ד תוך זמן קצר.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="hashvaa" title="ממ״ד דירתי לעומת ממ״ד משותף: השוואה">
-            <p>
-              השוואה מסודרת בין שני המודלים מאפשרת קבלת החלטה מבוססת. חמישה קריטריונים שמשפיעים על הבחירה.
-            </p>
-          </ContentSection>
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="hashvaa" title="ממ״ד דירתי לעומת ממ״ד משותף: השוואה">
+              <p>
+                השוואה מסודרת בין שני המודלים מאפשרת קבלת החלטה מבוססת. חמישה קריטריונים שמשפיעים על הבחירה.
+              </p>
+            </ContentSection>
 
-          <div className="mt-8 max-w-5xl">
-            <ComparisonTable
-              caption="ממ״ד דירתי לעומת ממ״ד משותף בבניין של 2-8 דיירים"
-              columns={[
-                { key: "diraty", header: "ממ״ד דירתי" },
-                { key: "meshutaf", header: "ממ״ד משותף" },
-              ]}
-              rows={[
-                {
-                  label: "עלות לכל דייר",
-                  cells: {
-                    diraty: '220,000-350,000 ש"ח',
-                    meshutaf: '50,000-100,000 ש"ח',
+            <div className="mt-8 max-w-5xl">
+              <ComparisonTable
+                caption="ממ״ד דירתי לעומת ממ״ד משותף בבניין של 2-8 דיירים"
+                columns={[
+                  { key: "diraty", header: "ממ״ד דירתי" },
+                  { key: "meshutaf", header: "ממ״ד משותף" },
+                ]}
+                rows={[
+                  {
+                    label: "עלות לכל דייר",
+                    cells: {
+                      diraty: '220,000-350,000 ש"ח',
+                      meshutaf: '50,000-100,000 ש"ח',
+                    },
                   },
-                },
-                {
-                  label: "נגישות במצב חירום",
-                  cells: {
-                    diraty: "מיידית, מתוך הדירה",
-                    meshutaf: "1-3 דקות הליכה לחלל המשותף",
+                  {
+                    label: "נגישות במצב חירום",
+                    cells: {
+                      diraty: "מיידית, מתוך הדירה",
+                      meshutaf: "1-3 דקות הליכה לחלל המשותף",
+                    },
                   },
-                },
-                {
-                  label: "רמת הגנה",
-                  cells: {
-                    diraty: "מקסימלית, תקן פקע״ר",
-                    meshutaf: "מקסימלית, תקן פקע״ר",
+                  {
+                    label: "רמת הגנה",
+                    cells: {
+                      diraty: "מקסימלית, תקן פקע״ר",
+                      meshutaf: "מקסימלית, תקן פקע״ר",
+                    },
                   },
-                },
-                {
-                  label: "תחזוקה",
-                  cells: {
-                    diraty: "באחריות הדייר עצמו",
-                    meshutaf: "באחריות ועד הבית, חלוקה",
+                  {
+                    label: "תחזוקה",
+                    cells: {
+                      diraty: "באחריות הדייר עצמו",
+                      meshutaf: "באחריות ועד הבית, חלוקה",
+                    },
                   },
-                },
-                {
-                  label: "זכויות שימוש יומיומי",
-                  cells: {
-                    diraty: "כחדר רגיל בדירה",
-                    meshutaf: "אחסון משותף, לא חדר פרטי",
+                  {
+                    label: "זכויות שימוש יומיומי",
+                    cells: {
+                      diraty: "כחדר רגיל בדירה",
+                      meshutaf: "אחסון משותף, לא חדר פרטי",
+                    },
                   },
-                },
-              ]}
-              footnote="הטווחים הם הערכות שוק 2026. כל פרויקט נבחן פרטנית לפי גודל הבניין ומורכבות הביצוע."
-            />
-          </div>
-        </Reveal>
-      </Section>
+                ]}
+                footnote="הטווחים הם הערכות שוק 2026. כל פרויקט נבחן פרטנית לפי גודל הבניין ומורכבות הביצוע."
+              />
+            </div>
+          </Reveal>
+        </Section>
 
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="haskama" title="הסכמת דיירים: איך משיגים?">
-            <p>
-              ממ״ד משותף, או אפילו תוספת ממ״ד דירתי שמשפיעה על הרכוש המשותף, דורש הסכמת רוב הדיירים. ההליך מורכב מארבעה שלבים מסודרים.
-            </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">בדיקת התקנון.</strong> תקנון הבית המשותף קובע את רף ההסכמה הנדרש. רף סטנדרטי הוא 60% עד 75% מבעלי הדירות, אך תקנונים ספציפיים יכולים לדרוש יותר. הוועדה המקומית מסייעת בפרשנות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">הצגה לדיירים.</strong> הצגה מסודרת של הפרויקט: עלות, לוח זמנים, חלוקת עלויות, השפעה על הדירות. רצוי להציג את התוכנית האדריכלית.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">אסיפת דיירים והצבעה.</strong> אסיפה רשמית עם פרוטוקול. ההחלטה נחתמת על ידי הדיירים שהסכימו, ופרוטוקול מועבר לוועדה המקומית כחלק מהבקשה להיתר.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">תיעוד משפטי.</strong> ההסכם הפנימי בין הדיירים נחתם בנוכחות עורך דין, וכולל חלוקת עלויות, אחריות תחזוקה, וזכויות שימוש.
-              </li>
-            </ol>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="haskama" title="הסכמת דיירים: איך משיגים?">
+              <p>
+                ממ״ד משותף, או אפילו תוספת ממ״ד דירתי שמשפיעה על הרכוש המשותף, דורש הסכמת רוב הדיירים. ההליך מורכב מארבעה שלבים מסודרים.
+              </p>
+              <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">בדיקת התקנון.</strong> תקנון הבית המשותף קובע את רף ההסכמה הנדרש. רף סטנדרטי הוא 60% עד 75% מבעלי הדירות, אך תקנונים ספציפיים יכולים לדרוש יותר. הוועדה המקומית מסייעת בפרשנות.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">הצגה לדיירים.</strong> הצגה מסודרת של הפרויקט: עלות, לוח זמנים, חלוקת עלויות, השפעה על הדירות. רצוי להציג את התוכנית האדריכלית.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">אסיפת דיירים והצבעה.</strong> אסיפה רשמית עם פרוטוקול. ההחלטה נחתמת על ידי הדיירים שהסכימו, ופרוטוקול מועבר לוועדה המקומית כחלק מהבקשה להיתר.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">תיעוד משפטי.</strong> ההסכם הפנימי בין הדיירים נחתם בנוכחות עורך דין, וכולל חלוקת עלויות, אחריות תחזוקה, וזכויות שימוש.
+                </li>
+              </ol>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="chalukat-aluyot" title="חלוקת עלויות בין דיירים">
-            <p>
-              שלושה מודלים מקובלים לחלוקת עלויות. הבחירה תלויה בהרכב הדיירים ובערך הדירות.
-            </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">חלוקה לפי גודל הדירות (מ&ldquo;ר נטו).</strong> הנפוצה ביותר. דייר עם דירה של 80 מ&ldquo;ר משלם פחות מדייר עם דירה של 120 מ&ldquo;ר. הוגנת בבניינים מעורבי גדלים.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">חלוקה לפי שווי הדירות.</strong> מתחשבת גם בקומה, בכיוון, ובמצב הדירה. דורשת שמאות מקדימה. הוגנת יותר מבחינה כלכלית, אך דורשת יותר זמן ועלות הכנה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">חלוקה שווה.</strong> כל דייר משלם חלק זהה. פשוטה לחישוב, מתאימה לבניינים שבהם הדירות זהות. בבניינים מעורבי גדלים יוצרת חוסר הוגנות.
-              </li>
-            </ul>
-            <p>
-              חלוקה הוגנת היא קריטית להצלחת הפרויקט. אם דיירים מסוימים מרגישים שהם משלמים יותר מהראוי, ההתנגדות עלולה לעצור את הפרויקט. ייעוץ עם עורך דין מקרקעין שעוסק בבתים משותפים מסייע בקביעת חלוקה הוגנת ומשפטית.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="chalukat-aluyot" title="חלוקת עלויות בין דיירים">
+              <p>
+                שלושה מודלים מקובלים לחלוקת עלויות. הבחירה תלויה בהרכב הדיירים ובערך הדירות.
+              </p>
+              <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">חלוקה לפי גודל הדירות (מ&ldquo;ר נטו).</strong> הנפוצה ביותר. דייר עם דירה של 80 מ&ldquo;ר משלם פחות מדייר עם דירה של 120 מ&ldquo;ר. הוגנת בבניינים מעורבי גדלים.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">חלוקה לפי שווי הדירות.</strong> מתחשבת גם בקומה, בכיוון, ובמצב הדירה. דורשת שמאות מקדימה. הוגנת יותר מבחינה כלכלית, אך דורשת יותר זמן ועלות הכנה.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">חלוקה שווה.</strong> כל דייר משלם חלק זהה. פשוטה לחישוב, מתאימה לבניינים שבהם הדירות זהות. בבניינים מעורבי גדלים יוצרת חוסר הוגנות.
+                </li>
+              </ul>
+              <p>
+                חלוקה הוגנת היא קריטית להצלחת הפרויקט. אם דיירים מסוימים מרגישים שהם משלמים יותר מהראוי, ההתנגדות עלולה לעצור את הפרויקט. ייעוץ עם עורך דין מקרקעין שעוסק בבתים משותפים מסייע בקביעת חלוקה הוגנת ומשפטית.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="mimun" title="מימון אופציות">
-            <p>
-              שלוש אופציות מימון לפרויקט ממ״ד משותף. הבחירה תלויה במצב הכלכלי של הדיירים ובהיקף הפרויקט.
-            </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">מימון עצמי.</strong> כל דייר משלם את חלקו מכספו. מתאים לבניינים שבהם הדיירים בעלי יכולת כלכלית. תשלום מתפצל לתשלומים לאורך הביצוע.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">מימון בנקאי.</strong> בנקים מציעים הלוואות לפרויקטי שיפור בית, כולל ממ״ד. ריביות תחרותיות, תקופת החזר 5-10 שנים. נדרשת הסכמה של כל הדיירים על נטילת ההלוואה הקולקטיבית.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">סיוע מפיקוד העורף לאוכלוסיות זכאיות.</strong> משפחות שכולות, נכי צה&ldquo;ל, תושבי קו עימות, ואוכלוסיות זכאיות נוספות עשויות לקבל סיוע חלקי או מלא. יש לבדוק זכאות באתר{" "}
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="mimun" title="מימון אופציות">
+              <p>
+                שלוש אופציות מימון לפרויקט ממ״ד משותף. הבחירה תלויה במצב הכלכלי של הדיירים ובהיקף הפרויקט.
+              </p>
+              <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">מימון עצמי.</strong> כל דייר משלם את חלקו מכספו. מתאים לבניינים שבהם הדיירים בעלי יכולת כלכלית. תשלום מתפצל לתשלומים לאורך הביצוע.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">מימון בנקאי.</strong> בנקים מציעים הלוואות לפרויקטי שיפור בית, כולל ממ״ד. ריביות תחרותיות, תקופת החזר 5-10 שנים. נדרשת הסכמה של כל הדיירים על נטילת ההלוואה הקולקטיבית.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">סיוע מפיקוד העורף לאוכלוסיות זכאיות.</strong> משפחות שכולות, נכי צה&ldquo;ל, תושבי קו עימות, ואוכלוסיות זכאיות נוספות עשויות לקבל סיוע חלקי או מלא. יש לבדוק זכאות באתר{" "}
+                  <a
+                    href="https://www.oref.org.il"
+                    target="_blank"
+                    rel="noopener nofollow"
+                    className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
+                  >
+                    פיקוד העורף
+                  </a>
+                  .
+                </li>
+              </ul>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="rishuy" title="רישוי וועדה מקומית">
+              <p>
+                רישוי בבניין משותף מורכב מרישוי בית פרטי. הוועדה המקומית בוחנת את ההשפעה על המבנה המשותף ועל הדיירים האחרים בנוסף לבדיקה הסטנדרטית.
+              </p>
+              <p>
+                שלבי הרישוי: הגשת בקשה עם תוכניות אדריכליות וקונסטרוקטיביות, תיעוד הסכמת הדיירים (פרוטוקול אסיפה), חישוב השפעה על המבנה המשותף, ואישור פיקוד העורף. זמן אישור 8-16 שבועות.
+              </p>
+              <p>
+                הוראת השעה שפטרה תוספת ממ״ד מהיתר בנייה נקבעה עד 26.10.2026. היא התאימה לבניינים עד 2 קומות, ובניין גבוה יותר צריך היתר. לפני שמתחילים, בדקו בוועדה המקומית אם היא הוארכה.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="vaad-bayit" title="ועד בית ופרוטוקולים">
+              <p>
+                פרויקט ממ״ד משותף דורש ניהול מסודר של ועד הבית. שלוש פעולות מרכזיות שצריכות להיעשות בכתב.
+              </p>
+              <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">פרוטוקול אסיפת הדיירים.</strong> תיעוד מלא של הדיון, ההצבעה, וההחלטה. נחתם על ידי כל הנוכחים. שולח לוועדה המקומית כחלק מהבקשה להיתר.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">הסכם פנימי בין דיירים.</strong> מסמך משפטי מחייב שמפרט חלוקת עלויות, אחריות תחזוקה, וזכויות שימוש. נחתם בנוכחות עורך דין.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">דוח כספי שוטף.</strong> מעקב אחרי הוצאות הפרויקט, תשלומים מדיירים, ויתרות. ועד הבית מחויב לשקיפות מול כל הדיירים.
+                </li>
+              </ul>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="dayar-mitnaged" title="מה אם דייר אחד מתנגד?">
+              <p>
+                התנגדות של דייר יחיד היא אתגר נפוץ בפרויקטי בית משותף. ההתנהלות הנכונה תלויה בסיבת ההתנגדות ובמסגרת המשפטית.
+              </p>
+              <p>
+                ראשית, להבין את הסיבה. לעיתים ההתנגדות נובעת מחשש לגיטימי: השפעה על הדירה הספציפית, רעידות במהלך הבנייה, או חוסר ביטחון לגבי איכות הביצוע. פתרונות תכנוניים, התחייבויות בכתב, או פיצוי הולם יכולים להסיר את ההתנגדות.
+              </p>
+              <p>
+                שנית, לבדוק את התקנון. אם רף ההסכמה הנדרש נמוך מ-100%, הפרויקט יכול להתקדם גם בלי הסכמת הדייר המתנגד. עם זאת, התנגדות מתועדת עלולה להוביל להליכים משפטיים מאוחרים, ולכן חשוב להגיע להסכמה במידת האפשר.
+              </p>
+              <p>
+                שלישית, ייעוץ משפטי. במצבים מורכבים, עורך דין מקרקעין שעוסק בבתים משותפים יכול לסייע במציאת פתרון. במקרים קיצוניים, ניתן לפנות למפקח על הבתים המשותפים במשרד המשפטים. עיון בהוראות החוק זמין באתר{" "}
                 <a
-                  href="https://www.oref.org.il"
+                  href="https://www.gov.il/he/departments/topics/condominiums/"
                   target="_blank"
                   rel="noopener nofollow"
                   className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                 >
-                  פיקוד העורף
+                  המפקח על הבתים המשותפים
                 </a>
                 .
-              </li>
-            </ul>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="rishuy" title="רישוי וועדה מקומית">
-            <p>
-              רישוי בבניין משותף מורכב מרישוי בית פרטי. הוועדה המקומית בוחנת את ההשפעה על המבנה המשותף ועל הדיירים האחרים בנוסף לבדיקה הסטנדרטית.
-            </p>
-            <p>
-              שלבי הרישוי: הגשת בקשה עם תוכניות אדריכליות וקונסטרוקטיביות, תיעוד הסכמת הדיירים (פרוטוקול אסיפה), חישוב השפעה על המבנה המשותף, ואישור פיקוד העורף. זמן אישור 8-16 שבועות.
-            </p>
-            <p>
-              הוראת השעה שפטרה תוספת ממ״ד מהיתר בנייה נקבעה עד 26.10.2026. היא התאימה לבניינים עד 2 קומות, ובניין גבוה יותר צריך היתר. לפני שמתחילים, בדקו בוועדה המקומית אם היא הוארכה.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="vaad-bayit" title="ועד בית ופרוטוקולים">
-            <p>
-              פרויקט ממ״ד משותף דורש ניהול מסודר של ועד הבית. שלוש פעולות מרכזיות שצריכות להיעשות בכתב.
-            </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">פרוטוקול אסיפת הדיירים.</strong> תיעוד מלא של הדיון, ההצבעה, וההחלטה. נחתם על ידי כל הנוכחים. שולח לוועדה המקומית כחלק מהבקשה להיתר.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">הסכם פנימי בין דיירים.</strong> מסמך משפטי מחייב שמפרט חלוקת עלויות, אחריות תחזוקה, וזכויות שימוש. נחתם בנוכחות עורך דין.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">דוח כספי שוטף.</strong> מעקב אחרי הוצאות הפרויקט, תשלומים מדיירים, ויתרות. ועד הבית מחויב לשקיפות מול כל הדיירים.
-              </li>
-            </ul>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="dayar-mitnaged" title="מה אם דייר אחד מתנגד?">
-            <p>
-              התנגדות של דייר יחיד היא אתגר נפוץ בפרויקטי בית משותף. ההתנהלות הנכונה תלויה בסיבת ההתנגדות ובמסגרת המשפטית.
-            </p>
-            <p>
-              ראשית, להבין את הסיבה. לעיתים ההתנגדות נובעת מחשש לגיטימי: השפעה על הדירה הספציפית, רעידות במהלך הבנייה, או חוסר ביטחון לגבי איכות הביצוע. פתרונות תכנוניים, התחייבויות בכתב, או פיצוי הולם יכולים להסיר את ההתנגדות.
-            </p>
-            <p>
-              שנית, לבדוק את התקנון. אם רף ההסכמה הנדרש נמוך מ-100%, הפרויקט יכול להתקדם גם בלי הסכמת הדייר המתנגד. עם זאת, התנגדות מתועדת עלולה להוביל להליכים משפטיים מאוחרים, ולכן חשוב להגיע להסכמה במידת האפשר.
-            </p>
-            <p>
-              שלישית, ייעוץ משפטי. במצבים מורכבים, עורך דין מקרקעין שעוסק בבתים משותפים יכול לסייע במציאת פתרון. במקרים קיצוניים, ניתן לפנות למפקח על הבתים המשותפים במשרד המשפטים. עיון בהוראות החוק זמין באתר{" "}
-              <a
-                href="https://www.gov.il/he/departments/topics/condominiums/"
-                target="_blank"
-                rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
-              >
-                המפקח על הבתים המשותפים
-              </a>
-              .
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
+      </WithRail>
 
       <TrustBlock
         publishedDate={PUBLISHED_DATE}

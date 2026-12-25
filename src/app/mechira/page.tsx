@@ -15,6 +15,7 @@ import AboutBuyer from "@/components/AboutBuyer";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { serviceJsonLd } from "@/lib/schema";
+import WithRail from "@/components/WithRail";
 
 const PATH = "/mechira";
 const TITLE = "מכירת בניין, נחלה או קרקע: מי קונה ואיך מתחילים 2026";
@@ -81,134 +82,136 @@ export default function Page() {
         crumbs={[{ name: "מכירת בניין, נחלה או קרקע", href: PATH }]}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="mb-5">
-              <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
-            </div>
+      <WithRail path="/mechira">
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl">
+              <div className="mb-5">
+                <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
+              </div>
 
-            <div
-              className="rounded-2xl border-2 border-[var(--color-accent)] bg-[var(--color-soft)] p-6 md:p-7 mb-6"
-              aria-labelledby="bekitzur-mechira"
-            >
-              <h2 id="bekitzur-mechira" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
-                בקצרה
+              <div
+                className="rounded-2xl border-2 border-[var(--color-accent)] bg-[var(--color-soft)] p-6 md:p-7 mb-6"
+                aria-labelledby="bekitzur-mechira"
+              >
+                <h2 id="bekitzur-mechira" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
+                  בקצרה
+                </h2>
+                <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
+                  מכירת בניין שלם, נחלה או קרקע עם היתר בנייה הן שלוש עסקאות שונות מהותית, לא
+                  גרסה גדולה יותר של מכירת דירה. לכל אחת יש בדיקות זכויות משלה, קונים אופייניים
+                  משלה, ומסמכים שצריך להכין מראש. הצעד הראשון בכל שלושתן זהה: לזהות בדיוק איזה
+                  סוג נכס יש בידיכם ומה מצב הזכויות בו, לפני פנייה לכל קונה.
+                </p>
+              </div>
+
+              <p className="text-base text-[var(--color-ink)] leading-8">
+                מדריך זה מפנה לשלושה מדריכים ייעודיים, כל אחד למסלול נפרד: מכירת בניין שלם לבעלים
+                של בניין בבעלות אחת, מכירת נחלה לבעלי משק חקלאי במושב, ומכירת קרקע עם היתר בנייה
+                לבעלי מגרש עם היתר בתוקף. שלושת המדריכים מפורטים בכרטיסים למטה. אם אתם מוכרים דירה
+                בודדת, כולל דירה בבניין עם פוטנציאל פינוי בינוי, המדריכים המתאימים נמצאים במקום
+                אחר באתר: ראו{" "}
+                <Link
+                  href="/pinui-binui/mechirat-dira"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  מכירת דירה לפני פינוי בינוי
+                </Link>
+                .
+              </p>
+            </div>
+          </Reveal>
+        </Section>
+
+        <Section tone="soft">
+          <Reveal>
+            <div className="max-w-3xl mb-8">
+              <div className="h-1 w-16 gold-line mb-5" />
+              <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] leading-tight">
+                שלושת המסלולים בקצרה
               </h2>
-              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
-                מכירת בניין שלם, נחלה או קרקע עם היתר בנייה הן שלוש עסקאות שונות מהותית, לא
-                גרסה גדולה יותר של מכירת דירה. לכל אחת יש בדיקות זכויות משלה, קונים אופייניים
-                משלה, ומסמכים שצריך להכין מראש. הצעד הראשון בכל שלושתן זהה: לזהות בדיוק איזה
-                סוג נכס יש בידיכם ומה מצב הזכויות בו, לפני פנייה לכל קונה.
-              </p>
             </div>
 
-            <p className="text-base text-[var(--color-ink)] leading-8">
-              מדריך זה מפנה לשלושה מדריכים ייעודיים, כל אחד למסלול נפרד: מכירת בניין שלם לבעלים
-              של בניין בבעלות אחת, מכירת נחלה לבעלי משק חקלאי במושב, ומכירת קרקע עם היתר בנייה
-              לבעלי מגרש עם היתר בתוקף. שלושת המדריכים מפורטים בכרטיסים למטה. אם אתם מוכרים דירה
-              בודדת, כולל דירה בבניין עם פוטנציאל פינוי בינוי, המדריכים המתאימים נמצאים במקום
-              אחר באתר: ראו{" "}
-              <Link
-                href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                מכירת דירה לפני פינוי בינוי
-              </Link>
-              .
-            </p>
-          </div>
-        </Reveal>
-      </Section>
+            <div className="grid gap-6 md:grid-cols-3">
+              <ContentSection level={3} id="sq-binyan" title="בניין שלם">
+                <p>
+                  בניין מגורים או מסחר בבעלות אחת, שלא עבר פיצול רישומי לדירות נפרדות. נבדק מול
+                  נסח טאבו וזכויות בנייה. מדריך{" "}
+                  <Link
+                    href="/mechira/binyan-shalem"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                  >
+                    מכירת בניין שלם
+                  </Link>{" "}
+                  מפרט מה צריך להכין ומה קובע את השווי.
+                </p>
+              </ContentSection>
 
-      <Section tone="soft">
-        <Reveal>
-          <div className="max-w-3xl mb-8">
-            <div className="h-1 w-16 gold-line mb-5" />
-            <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] leading-tight">
-              שלושת המסלולים בקצרה
-            </h2>
-          </div>
+              <ContentSection level={3} id="sq-nachla" title="נחלה">
+                <p>
+                  משק חקלאי במושב, מוחזק ברוב המקרים בזכויות חכירה או בר-רשות מול רשות מקרקעי
+                  ישראל, לא בבעלות פרטית מלאה. מדריך{" "}
+                  <Link
+                    href="/mechira/nachla"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                  >
+                    מכירת נחלה
+                  </Link>{" "}
+                  מסביר בן ממשיך, פיצול והיוון.
+                </p>
+              </ContentSection>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            <ContentSection level={3} id="sq-binyan" title="בניין שלם">
+              <ContentSection level={3} id="sq-karka" title="קרקע עם היתר">
+                <p>
+                  מגרש שקיים לו היתר בנייה בתוקף, לרוב מיועד לקונה שרוצה לבנות בעצמו או ליזם.
+                  מדריך{" "}
+                  <Link
+                    href="/mechira/karka-im-heter"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                  >
+                    מכירת קרקע עם היתר בנייה
+                  </Link>{" "}
+                  מפרט זכויות בנייה וייעוד.
+                </p>
+              </ContentSection>
+            </div>
+          </Reveal>
+        </Section>
+
+        <Section tone="white">
+          <Reveal>
+            <ContentSection
+              id="hurim-diur-mugan"
+              title="ההורים רוצים למכור נחלה או בניין ולעבור לדיור מוגן"
+            >
+              <p className="font-bold">
+                התשובה הקצרה: אין מסלול אחיד, כי סוג הנכס קובע את קצב התהליך. נחלה טעונה בדיקת
+                זכויות מול רמ״י לפני כל צעד, ולוקחת בדרך כלל יותר זמן. בניין בבעלות פרטית נבדק
+                מול הטאבו, ולרוב מתקדם מהר יותר. הצעד הראשון בשני המקרים זהה: בדיקת מסמכי הזכויות
+                במקביל לקבלת הערכה ראשונית לשווי, כדי לתכנן את התקציב למעבר בלי לחץ.
+              </p>
               <p>
-                בניין מגורים או מסחר בבעלות אחת, שלא עבר פיצול רישומי לדירות נפרדות. נבדק מול
-                נסח טאבו וזכויות בנייה. מדריך{" "}
+                תכנון מוקדם של שני התהליכים במקביל, בדיקת הזכויות וחיפוש המקום בדיור המוגן, מונע
+                מצב שבו אחד מהם מעכב את השני. למשפחות ששוקלות את השאלה הזאת בהקשר של דירה בפרויקט
+                פינוי בינוי, ולא בניין או נחלה, קיים מדריך ייעודי ב
                 <Link
-                  href="/mechira/binyan-shalem"
+                  href="/pinui-binui/diur-mugan"
                   className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
-                  מכירת בניין שלם
-                </Link>{" "}
-                מפרט מה צריך להכין ומה קובע את השווי.
+                  מכירת דירה ומעבר לדיור מוגן
+                </Link>
+                .
               </p>
             </ContentSection>
+          </Reveal>
+        </Section>
 
-            <ContentSection level={3} id="sq-nachla" title="נחלה">
-              <p>
-                משק חקלאי במושב, מוחזק ברוב המקרים בזכויות חכירה או בר-רשות מול רשות מקרקעי
-                ישראל, לא בבעלות פרטית מלאה. מדריך{" "}
-                <Link
-                  href="/mechira/nachla"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-                >
-                  מכירת נחלה
-                </Link>{" "}
-                מסביר בן ממשיך, פיצול והיוון.
-              </p>
-            </ContentSection>
-
-            <ContentSection level={3} id="sq-karka" title="קרקע עם היתר">
-              <p>
-                מגרש שקיים לו היתר בנייה בתוקף, לרוב מיועד לקונה שרוצה לבנות בעצמו או ליזם.
-                מדריך{" "}
-                <Link
-                  href="/mechira/karka-im-heter"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-                >
-                  מכירת קרקע עם היתר בנייה
-                </Link>{" "}
-                מפרט זכויות בנייה וייעוד.
-              </p>
-            </ContentSection>
-          </div>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection
-            id="hurim-diur-mugan"
-            title="ההורים רוצים למכור נחלה או בניין ולעבור לדיור מוגן"
-          >
-            <p className="font-bold">
-              התשובה הקצרה: אין מסלול אחיד, כי סוג הנכס קובע את קצב התהליך. נחלה טעונה בדיקת
-              זכויות מול רמ״י לפני כל צעד, ולוקחת בדרך כלל יותר זמן. בניין בבעלות פרטית נבדק
-              מול הטאבו, ולרוב מתקדם מהר יותר. הצעד הראשון בשני המקרים זהה: בדיקת מסמכי הזכויות
-              במקביל לקבלת הערכה ראשונית לשווי, כדי לתכנן את התקציב למעבר בלי לחץ.
-            </p>
-            <p>
-              תכנון מוקדם של שני התהליכים במקביל, בדיקת הזכויות וחיפוש המקום בדיור המוגן, מונע
-              מצב שבו אחד מהם מעכב את השני. למשפחות ששוקלות את השאלה הזאת בהקשר של דירה בפרויקט
-              פינוי בינוי, ולא בניין או נחלה, קיים מדריך ייעודי ב
-              <Link
-                href="/pinui-binui/diur-mugan"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                מכירת דירה ומעבר לדיור מוגן
-              </Link>
-              .
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <AboutBuyer variant="full" />
-        </Reveal>
-      </Section>
+        <Section tone="soft">
+          <Reveal>
+            <AboutBuyer variant="full" />
+          </Reveal>
+        </Section>
+      </WithRail>
 
       <InlineLeadForm
         title="יש לכם בניין, נחלה או קרקע?"

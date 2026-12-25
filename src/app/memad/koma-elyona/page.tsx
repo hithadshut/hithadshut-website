@@ -12,6 +12,7 @@ import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
+import WithRail from "@/components/WithRail";
 
 const PATH = "/memad/koma-elyona";
 const TITLE = "ממ״ד בקומה עליונה 2026: ממ״ד על הגג, פנטהאוז";
@@ -89,203 +90,205 @@ export default function Page() {
         ]}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <div className="mb-5">
-              <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
-            </div>
-            <p className="text-base text-[var(--color-ink)] leading-8">
-              ממ״ד ב
-              <Link
-                href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                קומה עליונה
-              </Link>{" "}
-              הוא פתרון מיגון לבעלי דירות גג, פנטהאוזים, או דירות בקומה עליונה של בניינים נמוכים. הביצוע מורכב יותר מממ״ד בקומה תחתונה: דורש חיזוק קונסטרוקציה של המבנה הנושא, משאבת בטון בגובה, וחישוב מדויק של העומס. עלות בנייה גבוהה ב-10% עד 30% מממ&quot;ד דומה בקומת קרקע, ומגיעה בדרך כלל לטווח 200,000-280,000 ש&ldquo;ח. מדריך זה מסביר מתי ממ״ד עליון מתאים, איך עושים, וכמה זה עולה.
-            </p>
-          </div>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="metay-matim" title="מתי ממ״ד עליון מתאים?">
-            <p>
-              ממ״ד בקומה עליונה אינו פתרון אוניברסלי. הוא מתאים בכמה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.
-            </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">בעל דירת גג עם זכויות בנייה.</strong> כאשר יש זכויות בלעדיות לגג, הביצוע פשוט יחסית: אין צורך בהסכמת דיירים אחרים, ויש שטח זמין לבנייה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">פנטהאוז עם גג נלווה.</strong> פנטהאוזים בדרך כלל כוללים גג פרטי. הוספת ממ״ד על הגג מנצלת שטח שאינו בשימוש מלא.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בניינים נמוכים (2-3 קומות) עם הסכמת דיירים.</strong> בבניינים קטנים יחסית, הסכמת הדיירים נמוכה יותר. הביצוע מספק פתרון לכל הבניין.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">אין שטח לממ״ד צמוד בדירה.</strong> אם הדירה קטנה ואי אפשר להוסיף ממ״ד פנימי, הגג הוא האפשרות. גם אם זה דורש יציאה לחצר.
-              </li>
-            </ul>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="mesibichut" title="המורכבות הטכנית">
-            <p>
-              שלוש מורכבויות מרכזיות שמייקרות את הביצוע ומאריכות את לוחות הזמנים. ההיכרות איתן מאפשרת תכנון נכון של תקציב ולוח זמנים.
-            </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקציה של המבנה הנושא.</strong> תוספת ממ״ד שוקלת 15-25 טון. עומס זה מתווסף למבנה הקיים, ועלול לדרוש חיזוק עמודים, יסודות, או תקרות. עלות חיזוק 30,000-100,000 ש&ldquo;ח.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">משאבת בטון בגובה.</strong> בקומה רביעית ומעלה, יציקת בטון דורשת משאבה מיוחדת. עלות 15,000-30,000 ש&ldquo;ח, תלוי בכמות הבטון ובגובה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">לוגיסטיקה של חומרים.</strong> הובלת ברזל, דלת הדף (ששוקלת 200-400 ק&ldquo;ג), וחלון תקני לקומה גבוהה דורשת מנוף או מעלון. עלות 10,000-20,000 ש&ldquo;ח.
-              </li>
-            </ul>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="aluyot" title="עלויות מפורטות">
-            <p>
-              ממ״ד בקומה עליונה עולה 200,000 עד 280,000 ש״ח, לפי הערכת שוק. הפירוט הבא מסביר את ההפרש מקומת קרקע.
-            </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">עלות בסיס לממ״ד תקני.</strong> 160,000-220,000 ש&ldquo;ח. כולל תכנון, רישוי, יציקת בטון, דלת הדף, חלון, ומערכת אוורור.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקטיבי.</strong> 30,000-100,000 ש&ldquo;ח, תלוי במצב הבניין. עמודי תמיכה נוספים, חיזוק עמודים קיימים, או חיזוק תקרה.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">לוגיסטיקה בגובה.</strong> 25,000-50,000 ש&ldquo;ח. כולל משאבת בטון, מנוף, ומעלון.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">איטום נוסף.</strong> 5,000-15,000 ש&ldquo;ח. הגנה מפני חדירת מים מהגג ומבחוץ. בקומות עליונות זה קריטי במיוחד.
-              </li>
-            </ul>
-            <p>
-              עיון מקיף בכל מבנה העלות זמין במדריך על{" "}
-              <Link
-                href="/guides/mamad-cost"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                מחיר ממ״ד 2026
-              </Link>
-              .
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
-
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="ishurim" title="אישורים נדרשים">
-            <p>
-              ארבעה אישורים מרכזיים לפרויקט ממ״ד בקומה עליונה. כל אחד בעל מסלול נפרד ולוחות זמנים שונים.
-            </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">היתר בנייה.</strong> מהוועדה המקומית. במצבים מסוימים מסלול פטור חל, אך בדרך כלל היתר רגיל נדרש. 6-12 שבועות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">אישור פיקוד העורף.</strong> נדרש לכל ממ״ד. 4-8 שבועות. למידע מקיף ראו את המדריך על{" "}
+      <WithRail path="/memad/koma-elyona">
+        <Section tone="white">
+          <Reveal>
+            <div className="max-w-3xl">
+              <div className="mb-5">
+                <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
+              </div>
+              <p className="text-base text-[var(--color-ink)] leading-8">
+                ממ״ד ב
                 <Link
-                  href="/guides/home-front-command-approval"
+                  href="/services/building-mamad"
                   className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
-                  אישורי פיקוד העורף
+                  קומה עליונה
+                </Link>{" "}
+                הוא פתרון מיגון לבעלי דירות גג, פנטהאוזים, או דירות בקומה עליונה של בניינים נמוכים. הביצוע מורכב יותר מממ״ד בקומה תחתונה: דורש חיזוק קונסטרוקציה של המבנה הנושא, משאבת בטון בגובה, וחישוב מדויק של העומס. עלות בנייה גבוהה ב-10% עד 30% מממ&quot;ד דומה בקומת קרקע, ומגיעה בדרך כלל לטווח 200,000-280,000 ש&ldquo;ח. מדריך זה מסביר מתי ממ״ד עליון מתאים, איך עושים, וכמה זה עולה.
+              </p>
+            </div>
+          </Reveal>
+        </Section>
+
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="metay-matim" title="מתי ממ״ד עליון מתאים?">
+              <p>
+                ממ״ד בקומה עליונה אינו פתרון אוניברסלי. הוא מתאים בכמה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.
+              </p>
+              <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">בעל דירת גג עם זכויות בנייה.</strong> כאשר יש זכויות בלעדיות לגג, הביצוע פשוט יחסית: אין צורך בהסכמת דיירים אחרים, ויש שטח זמין לבנייה.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">פנטהאוז עם גג נלווה.</strong> פנטהאוזים בדרך כלל כוללים גג פרטי. הוספת ממ״ד על הגג מנצלת שטח שאינו בשימוש מלא.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">בניינים נמוכים (2-3 קומות) עם הסכמת דיירים.</strong> בבניינים קטנים יחסית, הסכמת הדיירים נמוכה יותר. הביצוע מספק פתרון לכל הבניין.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">אין שטח לממ״ד צמוד בדירה.</strong> אם הדירה קטנה ואי אפשר להוסיף ממ״ד פנימי, הגג הוא האפשרות. גם אם זה דורש יציאה לחצר.
+                </li>
+              </ul>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="mesibichut" title="המורכבות הטכנית">
+              <p>
+                שלוש מורכבויות מרכזיות שמייקרות את הביצוע ומאריכות את לוחות הזמנים. ההיכרות איתן מאפשרת תכנון נכון של תקציב ולוח זמנים.
+              </p>
+              <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקציה של המבנה הנושא.</strong> תוספת ממ״ד שוקלת 15-25 טון. עומס זה מתווסף למבנה הקיים, ועלול לדרוש חיזוק עמודים, יסודות, או תקרות. עלות חיזוק 30,000-100,000 ש&ldquo;ח.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">משאבת בטון בגובה.</strong> בקומה רביעית ומעלה, יציקת בטון דורשת משאבה מיוחדת. עלות 15,000-30,000 ש&ldquo;ח, תלוי בכמות הבטון ובגובה.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">לוגיסטיקה של חומרים.</strong> הובלת ברזל, דלת הדף (ששוקלת 200-400 ק&ldquo;ג), וחלון תקני לקומה גבוהה דורשת מנוף או מעלון. עלות 10,000-20,000 ש&ldquo;ח.
+                </li>
+              </ul>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="aluyot" title="עלויות מפורטות">
+              <p>
+                ממ״ד בקומה עליונה עולה 200,000 עד 280,000 ש״ח, לפי הערכת שוק. הפירוט הבא מסביר את ההפרש מקומת קרקע.
+              </p>
+              <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">עלות בסיס לממ״ד תקני.</strong> 160,000-220,000 ש&ldquo;ח. כולל תכנון, רישוי, יציקת בטון, דלת הדף, חלון, ומערכת אוורור.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקטיבי.</strong> 30,000-100,000 ש&ldquo;ח, תלוי במצב הבניין. עמודי תמיכה נוספים, חיזוק עמודים קיימים, או חיזוק תקרה.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">לוגיסטיקה בגובה.</strong> 25,000-50,000 ש&ldquo;ח. כולל משאבת בטון, מנוף, ומעלון.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">איטום נוסף.</strong> 5,000-15,000 ש&ldquo;ח. הגנה מפני חדירת מים מהגג ומבחוץ. בקומות עליונות זה קריטי במיוחד.
+                </li>
+              </ul>
+              <p>
+                עיון מקיף בכל מבנה העלות זמין במדריך על{" "}
+                <Link
+                  href="/guides/mamad-cost"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  מחיר ממ״ד 2026
                 </Link>
                 .
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">הסכמת דיירים.</strong> אם הגג רכוש משותף, נדרשת הסכמה לפי תקנון הבית המשותף. בדירת גג עם זכויות בלעדיות לגג, בדרך כלל לא נדרשת.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בדיקה הנדסית.</strong> חישוב קונסטרוקטיבי שמאשר את היתכנות הבנייה. נכלל בתיק הבקשה לוועדה המקומית.
-              </li>
-            </ol>
-            <p>
-              עיון נוסף על הליכי רישוי ב
-              <a
-                href="https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3"
-                target="_blank"
-                rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
-              >
-                מנהל התכנון
-              </a>
-              .
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="white">
-        <Reveal>
-          <ContentSection id="alternatives" title="אלטרנטיבות לממ״ד עליון">
-            <p>
-              לפני בחירה בממ״ד עליון, כדאי לבחון שתי אלטרנטיבות. הבחירה תלויה במצב הספציפי של הבניין והדירה.
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">ממ״ד דירתי פנימי.</strong> אם הדירה גדולה מספיק להוסיף ממ״ד פנימי (9-12 מ&ldquo;ר), זוהי בדרך כלל האפשרות הפשוטה יותר. אין צורך במשאבת בטון בגובה, חיזוק קונסטרוקציה מצומצם, ולוגיסטיקה פשוטה. ראו את המדריך על{" "}
-              <Link
-                href="/memad/dira-bekoma"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
-              >
-                ממ״ד בדירה בקומה
-              </Link>
-              .
-            </p>
-            <p>
-              <strong className="text-[var(--color-primary)]">שיפור מיגון לחדר קיים.</strong> במצבים בהם ממ״ד תקני אינו אפשרי, או כאשר התקציב מוגבל, שיפור מיגון לחדר קיים מספק הגנה חלקית בעלות נמוכה יותר. עלות 120,000 עד 150,000 ש״ח לעומת 200,000 עד 280,000 ש״ח לממ״ד עליון.
-            </p>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="ishurim" title="אישורים נדרשים">
+              <p>
+                ארבעה אישורים מרכזיים לפרויקט ממ״ד בקומה עליונה. כל אחד בעל מסלול נפרד ולוחות זמנים שונים.
+              </p>
+              <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">היתר בנייה.</strong> מהוועדה המקומית. במצבים מסוימים מסלול פטור חל, אך בדרך כלל היתר רגיל נדרש. 6-12 שבועות.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">אישור פיקוד העורף.</strong> נדרש לכל ממ״ד. 4-8 שבועות. למידע מקיף ראו את המדריך על{" "}
+                  <Link
+                    href="/guides/home-front-command-approval"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                  >
+                    אישורי פיקוד העורף
+                  </Link>
+                  .
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">הסכמת דיירים.</strong> אם הגג רכוש משותף, נדרשת הסכמה לפי תקנון הבית המשותף. בדירת גג עם זכויות בלעדיות לגג, בדרך כלל לא נדרשת.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">בדיקה הנדסית.</strong> חישוב קונסטרוקטיבי שמאשר את היתכנות הבנייה. נכלל בתיק הבקשה לוועדה המקומית.
+                </li>
+              </ol>
+              <p>
+                עיון נוסף על הליכי רישוי ב
+                <a
+                  href="https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3"
+                  target="_blank"
+                  rel="noopener nofollow"
+                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
+                >
+                  מנהל התכנון
+                </a>
+                .
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
 
-      <Section tone="soft">
-        <Reveal>
-          <ContentSection id="shlavim" title="שלבי ביצוע">
-            <p>
-              שבעה שלבים מובנים לביצוע ממ״ד בקומה עליונה. ההיכרות מראש איתם מאפשרת תכנון נכון.
-            </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
-              <li>
-                <strong className="text-[var(--color-primary)]">סיור ראשוני וייעוץ.</strong> מהנדס וקבלן מבקרים בבניין, בוחנים את האפשרויות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בדיקה הנדסית.</strong> חישוב קונסטרוקטיבי, בדיקת מבנה. 2-4 שבועות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">תכנון אדריכלי.</strong> תוכניות מלאות לאישורים. 3-6 שבועות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">הגשה לוועדה ולפיקוד העורף.</strong> 8-16 שבועות לאישורים.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקטיבי.</strong> אם נדרש, מתבצע לפני בנייה. 1-3 שבועות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בנייה.</strong> חפירה, יציקות, התקנות. 8-12 שבועות.
-              </li>
-              <li>
-                <strong className="text-[var(--color-primary)]">בדיקת אישור גמר וגמר.</strong> אישור פיקוד העורף, גמר פנים, מסירה. 2-4 שבועות.
-              </li>
-            </ol>
-          </ContentSection>
-        </Reveal>
-      </Section>
+        <Section tone="white">
+          <Reveal>
+            <ContentSection id="alternatives" title="אלטרנטיבות לממ״ד עליון">
+              <p>
+                לפני בחירה בממ״ד עליון, כדאי לבחון שתי אלטרנטיבות. הבחירה תלויה במצב הספציפי של הבניין והדירה.
+              </p>
+              <p>
+                <strong className="text-[var(--color-primary)]">ממ״ד דירתי פנימי.</strong> אם הדירה גדולה מספיק להוסיף ממ״ד פנימי (9-12 מ&ldquo;ר), זוהי בדרך כלל האפשרות הפשוטה יותר. אין צורך במשאבת בטון בגובה, חיזוק קונסטרוקציה מצומצם, ולוגיסטיקה פשוטה. ראו את המדריך על{" "}
+                <Link
+                  href="/memad/dira-bekoma"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
+                >
+                  ממ״ד בדירה בקומה
+                </Link>
+                .
+              </p>
+              <p>
+                <strong className="text-[var(--color-primary)]">שיפור מיגון לחדר קיים.</strong> במצבים בהם ממ״ד תקני אינו אפשרי, או כאשר התקציב מוגבל, שיפור מיגון לחדר קיים מספק הגנה חלקית בעלות נמוכה יותר. עלות 120,000 עד 150,000 ש״ח לעומת 200,000 עד 280,000 ש״ח לממ״ד עליון.
+              </p>
+            </ContentSection>
+          </Reveal>
+        </Section>
+
+        <Section tone="soft">
+          <Reveal>
+            <ContentSection id="shlavim" title="שלבי ביצוע">
+              <p>
+                שבעה שלבים מובנים לביצוע ממ״ד בקומה עליונה. ההיכרות מראש איתם מאפשרת תכנון נכון.
+              </p>
+              <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
+                <li>
+                  <strong className="text-[var(--color-primary)]">סיור ראשוני וייעוץ.</strong> מהנדס וקבלן מבקרים בבניין, בוחנים את האפשרויות.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">בדיקה הנדסית.</strong> חישוב קונסטרוקטיבי, בדיקת מבנה. 2-4 שבועות.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">תכנון אדריכלי.</strong> תוכניות מלאות לאישורים. 3-6 שבועות.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">הגשה לוועדה ולפיקוד העורף.</strong> 8-16 שבועות לאישורים.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקטיבי.</strong> אם נדרש, מתבצע לפני בנייה. 1-3 שבועות.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">בנייה.</strong> חפירה, יציקות, התקנות. 8-12 שבועות.
+                </li>
+                <li>
+                  <strong className="text-[var(--color-primary)]">בדיקת אישור גמר וגמר.</strong> אישור פיקוד העורף, גמר פנים, מסירה. 2-4 שבועות.
+                </li>
+              </ol>
+            </ContentSection>
+          </Reveal>
+        </Section>
+      </WithRail>
 
       <TrustBlock
         publishedDate={PUBLISHED_DATE}

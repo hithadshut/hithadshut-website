@@ -5,6 +5,7 @@ type BuildMeta = {
   title: string;
   description: string;
   path: string; // e.g. "/services/building-mamad"
+  /** A file in /public/visuals, 1200x675. Default: the site image, 1200x630. */
   ogImage?: string;
 };
 
@@ -37,7 +38,7 @@ export function buildMetadata({
         {
           url: image,
           width: 1200,
-          height: 630,
+          height: ogImage ? 675 : 630,
           alt: title,
         },
       ],

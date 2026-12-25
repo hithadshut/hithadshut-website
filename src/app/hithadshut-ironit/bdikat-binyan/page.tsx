@@ -12,6 +12,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { SOURCES } from "@/lib/sources";
 import { dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, cities, cityNames, sourceUrl, totals } from "@/lib/urban-renewal-stats";
+import { VISUALS } from "@/lib/visuals";
+import { CheckVisual } from "@/components/WindowGrid";
 
 const TITLE = "בדיקת זכאות לפינוי בינוי: 4 שאלות על הבניין";
 const H1 = "הבניין שלכם מתאים לפינוי בינוי? 4 שאלות ותשובה";
@@ -19,7 +21,7 @@ const DESCRIPTION =
   "עונים על 4 שאלות ורואים איזה מסלול פתוח לבניין: פינוי בינוי, חלופת שקד או תוכנית עירונית. לפי מספר הדירות, שנת ההיתר ורשימת המתחמים הממשלתית.";
 const DAY = "2026-12-25";
 
-export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: CHECK_PATH });
+export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: CHECK_PATH, ogImage: VISUALS.check.src });
 
 const byName = new Map(cities.map((c) => [c.city, c]));
 const checkCities = cityNames.map((name) => {
@@ -58,6 +60,7 @@ export default function Page() {
       description={DESCRIPTION}
       h1={H1}
       answer="עיר, מספר דירות, בניינים סמוכים ושנת ההיתר. התשובה מופיעה כאן, בלי להשאיר פרטים."
+      heroVisual={<CheckVisual />}
       crumbs={[
         { name: "התחדשות עירונית", href: "/hithadshut-ironit" },
         { name: "בדיקת בניין", href: CHECK_PATH },
@@ -103,6 +106,7 @@ export default function Page() {
         {
           id: "kol-hatshuvot",
           title: "כל התשובות בטבלה אחת",
+          image: VISUALS.check,
           body: <p>קוראים מלמעלה למטה, ועוצרים בשורה הראשונה שמתאימה לבניין שלכם.</p>,
           wide: (
             <table className="block w-full text-base leading-7 md:table">
