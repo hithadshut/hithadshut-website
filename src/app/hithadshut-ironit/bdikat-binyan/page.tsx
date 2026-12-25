@@ -3,7 +3,7 @@ import ArticlePage from "@/components/ArticlePage";
 import Bullets from "@/components/Bullets";
 import BuildingCheck from "@/components/BuildingCheck";
 import InlineLeadForm from "@/components/InlineLeadForm";
-import RevenueNote from "@/components/RevenueNote";
+import RevenueNote, { DISCLOSURE_HREF } from "@/components/RevenueNote";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { renewalCityPath } from "@/content/renewal-cities";
@@ -86,7 +86,12 @@ export default function Page() {
         {
           id: "dabru",
           title: "רוצים שנעבור איתכם על התשובה?",
-          body: <p>השאירו שם וטלפון. אם עניתם על השאלות, העיר והתשובה יגיעו אלינו יחד עם הפנייה.</p>,
+          body: (
+            <p>
+              השאירו שם וטלפון. אם עניתם על השאלות, העיר והתשובה יגיעו אלינו יחד עם הפנייה. מי משלם לנו
+              ומתי, כתוב בעמוד <TextLink href={DISCLOSURE_HREF}>איך אנחנו מרוויחים</TextLink>.
+            </p>
+          ),
           wide: (
             <InlineLeadForm
               title="דברו איתנו על הבניין שלכם"
