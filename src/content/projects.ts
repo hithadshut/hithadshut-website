@@ -1,16 +1,22 @@
 /**
- * Real projects gallery - anchor for E-E-A-T (B-020).
+ * Photos of works by ADRK (ע.ד.ר.כ בנייה), the sister business.
  *
- * Each entry corresponds to a real project executed by Hithadshut.
- * The image filenames below are the agreed canonical names; the actual
- * image files live in `public/projects/`. Placeholder SVGs may exist
- * temporarily until the real photographs are saved at the same paths
- * (see public/projects/README.md and seo/BLOCKERS.md B-020).
+ * Every entry is a work ADRK built, and every place that shows a photo
+ * credits ADRK (`PHOTO_CREDIT`). Hithadshut did not build them. The image
+ * files live in `public/projects/`.
  *
- * Do not invent projects. Every entry here must correspond to an
- * actual project the company executed. Anonymized location is fine
+ * Do not invent projects. Write only what the photo shows. Anonymized location is fine
  * (city + neighborhood); precise street address is not published.
  */
+export const PHOTO_CREDIT = "ביצוע: ע.ד.ר.כ בנייה";
+
+/** The creator of every work and photo here, for schema. */
+export const ADRK_ORGANIZATION = {
+  "@type": "Organization",
+  name: "ע.ד.ר.כ בנייה",
+  url: "https://adrk.co.il",
+} as const;
+
 export type ProjectStage =
   | "foundation"     // יסודות וזיון
   | "structure"      // שלד ויציקת קונסטרוקציה
@@ -28,7 +34,7 @@ export type Project = {
     | "ממ״ד"
     | "מיגון חדר"
     | "מיגונית"
-    | "ממ״ד טרומי"
+    | "מבנה מוכן"
     | "בנייה פרטית"
     | "תוספת בנייה"
     | "שיפוץ";
@@ -62,7 +68,9 @@ export type Project = {
    * flip this to "photograph" once the real images are provided.
    */
   imageType?: "illustration" | "photograph";
-  /** Optional which service slug this project showcases - used to embed it on the service page. */
+  /** The service page that explains this kind of work. */
+  relatedService: "building-mamad" | "prefab-mamad" | "private-construction" | "extensions";
+  /** Set only when the photo is also embedded on that service page. */
   showcaseOnService?:
     | "building-mamad"
     | "room-reinforcement"
@@ -84,10 +92,9 @@ export function getProject(slug: string): Project | undefined {
 }
 
 /**
- * Five real company projects (sourced from the operator's photo library).
- * Filenames below are the agreed canonical paths; until the JPGs are
- * actually saved at /public/projects/<filename>, hasRealImage is `false`
- * and the card renders the description-only placeholder.
+ * Five works of ADRK. Titles of four pages stay as they were indexed; the
+ * backyard unit was renamed on 2026-12-25, because nothing in the photo proves
+ * that it is an approved mamad.
  */
 export const projects: Project[] = [
   {
@@ -98,31 +105,32 @@ export const projects: Project[] = [
     capturedAt: "2026-04",
     stage: "structure",
     description:
-      "וילה דו-קומתית בבנייה פרטית מלאה: יציקת קונסטרוקציה, קירות בטון מזוין, ושלד מוכן לחיפוי. תכנון משלב ממ״ד דירתי בקומת הקרקע.",
+      "וילה בת שתי קומות בשלב השלד. רואים את קירות הבטון, את הפתחים לחלונות ואת הפיגום של הבניין הסמוך. עבודה של ע.ד.ר.כ בנייה.",
     image: "/projects/private-villa-structure.jpg",
-    alt: "וילה דו-קומתית בשלב שלד עם פיגום ויציקות בטון מזוין. פרויקט בנייה פרטית של התחדשות בינוי ויזמות",
+    alt: "שלד בטון של וילה בת שתי קומות באתר בנייה, ומשמאל פיגום. ביצוע: ע.ד.ר.כ בנייה",
     width: 2000,
     height: 1500,
     hasRealImage: true,
     imageType: "photograph",
+    relatedService: "private-construction",
     showcaseOnService: "private-construction",
   },
   {
     slug: "migunit-backyard-finished",
-    title: "ממ״ד יביל מותקן בחצר אחורית",
-    serviceType: "ממ״ד טרומי",
+    title: "מבנה מוכן בחצר של בית פרטי",
+    serviceType: "מבנה מוכן",
     location: "אזור המרכז",
     capturedAt: "2026-03",
     stage: "finished",
     description:
-      "ממ״ד יביל (טרומי) מותקן בחצר אחורית קטנה לאחר אישור פיקוד העורף נקודתי לכתובת. דלת הדף תקנית, חלון אטום, חיבור חשמל. התקנה מהירה ללא בנייה רטובה. החצר עובדה לדשא סינתטי.",
+      "מבנה שהגיע מוכן והוצב בחצר של בית פרטי, עם דלת, חלון ומדרגת כניסה. לפני שמזמינים ממ״ד יביל בודקים שיש אישור של פיקוד העורף לדגם וגם לכתובת.",
     image: "/projects/migunit-backyard-finished.jpg",
-    alt: "ממ״ד יביל מותקן בחצר אחורית עם דשא סינתטי, דלת הדף לבנה וחלון תקני. התחדשות בינוי ויזמות",
+    alt: "מבנה מוכן בחצר של בית פרטי, עם דלת לבנה, חלון, מדרגת כניסה ודשא סינתטי. ביצוע: ע.ד.ר.כ בנייה",
     width: 1600,
     height: 1200,
     hasRealImage: true,
     imageType: "photograph",
-    showcaseOnService: "prefab-mamad",
+    relatedService: "prefab-mamad",
   },
   {
     slug: "extension-roof-pour",
@@ -132,13 +140,14 @@ export const projects: Project[] = [
     capturedAt: "2026-04",
     stage: "slab",
     description:
-      "יציקת תקרת בטון מזוין בתוספת בנייה לבית פרטי. זיון לפי חישוב סטטי, יציקה ביום אחד, בלי לחסום את הבית הראשי.",
+      "יציקת תקרת בטון בתוספת בנייה לבית פרטי. הבטון עוד רטוב, וקוצי הזיון בולטים ממנו. עבודה של ע.ד.ר.כ בנייה.",
     image: "/projects/extension-roof-pour.jpg",
-    alt: "יציקת תקרת בטון רטוב על זיון פלדה בתוספת בנייה. פרויקט של התחדשות בינוי ויזמות",
+    alt: "תקרת בטון רטוב אחרי יציקה בתוספת בנייה, עם קוצי זיון בולטים. ביצוע: ע.ד.ר.כ בנייה",
     width: 1152,
     height: 2048,
     hasRealImage: true,
     imageType: "photograph",
+    relatedService: "extensions",
     showcaseOnService: "extensions",
   },
   {
@@ -149,13 +158,14 @@ export const projects: Project[] = [
     capturedAt: "2026-04",
     stage: "foundation",
     description:
-      "ביסוס וזיון פלדה לתוספת ממ״ד צמוד לבית פרטי קיים. רשת זיון כפולה לפי חישוב קונסטרוקטור, יריעת איטום, והכנה ליציקת בטון מזוין.",
+      "רשת הזיון של היסוד לתוספת ממ״ד, לפני היציקה, צמוד לבית פרטי קיים. מתחת לברזל רואים את היריעה. עבודה של ע.ד.ר.כ בנייה.",
     image: "/projects/mamad-foundation-rebar.jpg",
-    alt: "יסודות וזיון פלדה כפול לפני יציקה לתוספת ממ״ד צמוד לבית פרטי. התחדשות בינוי ויזמות",
+    alt: "רשת זיון של יסוד לתוספת ממ״ד לפני היציקה, צמוד לבית פרטי. ביצוע: ע.ד.ר.כ בנייה",
     width: 1200,
     height: 1600,
     hasRealImage: true,
     imageType: "photograph",
+    relatedService: "building-mamad",
     showcaseOnService: "building-mamad",
   },
   {
@@ -166,14 +176,14 @@ export const projects: Project[] = [
     capturedAt: "2026-04",
     stage: "walls",
     description:
-      "תוספת ממ״ד צמוד לבית פרטי קיים: קירות בטון מזוין יצוקים בעובי תקני, זיון לתקרה מוכן, מיקום בין שני בתים בשכונה צפופה.",
+      "קירות הבטון של תוספת ממ״ד, אחרי היציקה, צמוד לבית קיים. הזיון שבולט למעלה ממתין לתקרה. עבודה של ע.ד.ר.כ בנייה.",
     image: "/projects/mamad-walls-cast.jpg",
-    alt: "קירות בטון מזוין יצוקים לתוספת ממ״ד צמוד עם זיון לתקרה בולט. פרויקט של התחדשות בינוי ויזמות",
+    alt: "קירות בטון של תוספת ממ״ד אחרי היציקה, עם זיון שממתין לתקרה. ביצוע: ע.ד.ר.כ בנייה",
     width: 1600,
     height: 747,
     hasRealImage: true,
     imageType: "photograph",
-    showcaseOnService: "room-reinforcement",
+    relatedService: "building-mamad",
   },
 ];
 

@@ -9,14 +9,14 @@ import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
-import { projects, getProject } from "@/content/projects";
+import { ADRK_ORGANIZATION, PHOTO_CREDIT, projects, getProject } from "@/content/projects";
 
 const PROJECT_IMAGE_KEYWORDS: Record<string, string> = {
-  "private-villa-structure": "וילה דו-קומתית, שלד בטון מזוין, בנייה פרטית, ממ״ד דירתי, פיגום, יציקות קונסטרוקציה",
-  "migunit-backyard-finished": "ממ״ד יביל, ממ״ד טרומי, חצר אחורית, התקנה מהירה, אישור פיקוד העורף, דלת הדף",
+  "private-villa-structure": "וילה, שתי קומות, שלד בטון, בנייה פרטית, פיגום",
+  "migunit-backyard-finished": "מבנה מוכן, חצר, בית פרטי",
   "extension-roof-pour": "תוספת בנייה, יציקת תקרה, בטון מזוין, זיון פלדה, הרחבת בית פרטי",
-  "mamad-foundation-rebar": "ממ״ד צמוד, יסודות, זיון פלדה כפול, בית פרטי, יריעת איטום, תקן 4570",
-  "mamad-walls-cast": "ממ״ד צמוד, קירות בטון מזוין, יציקה, שכונה צפופה, מיגון תקני",
+  "mamad-foundation-rebar": "ממ״ד צמוד, יסודות, זיון פלדה כפול, בית פרטי, יריעת איטום",
+  "mamad-walls-cast": "ממ״ד צמוד, קירות בטון מזוין, יציקה, זיון לתקרה",
 };
 
 type Params = Promise<{ slug: string }>;
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const p = getProject(slug);
   if (!p) return {};
   return buildMetadata({
-    title: `${p.title} | ${p.serviceType}`,
+    title: p.slug === "migunit-backyard-finished" ? p.title : `${p.title} | ${p.serviceType}`,
     description: p.description,
     path: `/projects/${slug}`,
     ogImage: p.hasRealImage ? p.image : undefined,
@@ -56,6 +56,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
     publisher: { "@id": `${site.url}/#organization` },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}${url}` },
     about: p.serviceType,
+    contributor: ADRK_ORGANIZATION,
     contentLocation: { "@type": "Place", name: p.location },
     ...(p.hasRealImage && {
       image: {
@@ -83,9 +84,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
         inLanguage: "he-IL",
         keywords: PROJECT_IMAGE_KEYWORDS[p.slug] ?? p.serviceType,
         contentLocation: { "@type": "Place", name: p.location },
-        creditText: "התחדשות בינוי ויזמות",
-        creator: { "@id": `${site.url}/#organization` },
-        copyrightHolder: { "@id": `${site.url}/#organization` },
+        creditText: "ע.ד.ר.כ בנייה",
+        creator: ADRK_ORGANIZATION,
+        copyrightHolder: ADRK_ORGANIZATION,
         copyrightYear: 2026,
         license: `${site.url}/odot`,
         acquireLicensePage: `${site.url}/contact`,
@@ -146,26 +147,25 @@ export default async function ProjectPage({ params }: { params: Params }) {
               )}
             </div>
 
+            <p className="-mt-5 mb-8 text-sm font-bold text-[var(--color-muted)]">{PHOTO_CREDIT}, עסק אחות של התחדשות</p>
+
             <Prose>
-              <h2>על הפרויקט</h2>
+              <h2>מה רואים בתמונה</h2>
               <p>{p.description}</p>
 
-              <h2>מה בוצע</h2>
+              <h2>פרטי העבודה</h2>
               <ul>
-                <li><strong>סוג שירות:</strong> {p.serviceType}.</li>
+                <li><strong>סוג העבודה:</strong> {p.serviceType}.</li>
+                <li><strong>ביצוע:</strong> ע.ד.ר.כ בנייה.</li>
                 <li><strong>מיקום:</strong> {p.location} (מטעמי פרטיות אנו לא מפרסמים כתובת מדויקת).</li>
                 <li><strong>תיעוד מ-:</strong> {p.capturedAt}.</li>
               </ul>
 
               <h2>שירותים רלוונטיים</h2>
               <p>
-                לקריאה על השירות שביצענו בפרויקט זה,{" "}
-                <Link href={`/services/${p.showcaseOnService ?? "building-mamad"}`}>
-                  ראו את עמוד השירות הרלוונטי
-                </Link>
-                . מעוניינים בפרויקט דומה?{" "}
-                <Link href="/contact">השאירו פרטים</Link>{" "}
-                ונחזור אליכם עם תיאום סיור.
+                איך עובדת עבודה כזאת, מה בודקים לפניה ומה משפיע על המחיר,{" "}
+                <Link href={`/services/${p.relatedService}`}>בעמוד השירות</Link>. יש לכם שאלה על הבית
+                שלכם? <Link href="/contact">השאירו פרטים</Link>.
               </p>
             </Prose>
           </div>
@@ -188,7 +188,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 href="/contact"
                 className="block w-full text-center bg-[var(--color-primary)] text-white font-extrabold px-5 py-3 rounded-xl hover:brightness-110 transition"
               >
-                בקשת פרויקט דומה ←
+                שאלה על עבודה דומה ←
               </Link>
             </div>
 
@@ -221,8 +221,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </Section>
 
       <InlineLeadForm
-        title="רוצים פרויקט דומה?"
-        subtitle="השאירו פרטים. נגיע לסיור, נבדוק אפשרויות ונחזור עם הצעה מותאמת."
+        title="שוקלים עבודה דומה?"
+        subtitle="השאירו שם וטלפון. בנייה וממ״ד מבצעת ע.ד.ר.כ בנייה, ונעביר אתכם אליה."
         defaultService={p.serviceType}
       />
     </>

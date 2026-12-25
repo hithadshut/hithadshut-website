@@ -136,7 +136,7 @@ export default function Page() {
             <Link href="/memad">סוגי ממ״ד</Link>, על{" "}
             <Link href="/guides/mamad-cost">המחיר</Link> ועל{" "}
             <Link href="/guides/home-front-command-approval">אישור פיקוד העורף</Link> נשארים כאן באתר.
-            תמונות מעבודות בנייה שביצענו נמצאות ב<Link href="/projects">עמוד הפרויקטים</Link>.
+            תמונות מעבודות של ע.ד.ר.כ בנייה נמצאות ב<Link href="/projects">עמוד הפרויקטים</Link>.
           </p>
 
           <h2>איך נראית הפנייה הראשונה</h2>

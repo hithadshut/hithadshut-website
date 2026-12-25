@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getProjectForService } from "@/content/projects";
+import { getProjectForService, PHOTO_CREDIT } from "@/content/projects";
 
 /**
- * ServiceProjectShowcase - embeds a real project on a service page.
+ * ServiceProjectShowcase - embeds a photo of an ADRK work on a service page.
  *
  * Renders nothing if there's no project tagged for this service, OR if
  * the tagged project doesn't yet have a real photo (`hasRealImage:false`).
@@ -34,7 +34,7 @@ export default function ServiceProjectShowcase({ serviceSlug }: { serviceSlug: s
           </div>
           <div className="p-6 md:p-8 flex flex-col justify-center">
             <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
-              פרויקט שביצענו · {p.location}
+              {PHOTO_CREDIT} · {p.location}
             </div>
             <h3 className="text-xl md:text-2xl font-black text-[var(--color-primary)] leading-tight mb-3">
               {p.title}
@@ -47,7 +47,7 @@ export default function ServiceProjectShowcase({ serviceSlug }: { serviceSlug: s
                 href={`/projects/${p.slug}`}
                 className="inline-flex items-center gap-2 text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
-                לפרטי הפרויקט המלאים ←
+                לתמונה ולפרטים ←
               </Link>
             </div>
           </div>

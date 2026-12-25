@@ -1,4 +1,6 @@
-# /public/projects/ — Real Project Photos
+# /public/projects/ : photos of works by ADRK (ע.ד.ר.כ בנייה)
+
+Every photo is a work of ADRK, the sister business. Credit ADRK wherever a photo is shown.
 
 This folder is the canonical location for real project photographs.
 Filenames are referenced from `src/content/projects.ts`. Keep names

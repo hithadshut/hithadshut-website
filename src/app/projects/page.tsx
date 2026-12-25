@@ -9,12 +9,13 @@ import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
-import { projects } from "@/content/projects";
+import { ADRK_BUTTON_TEXT, ADRK_BUTTON_URL } from "@/lib/adrk";
+import { ADRK_ORGANIZATION, PHOTO_CREDIT, projects } from "@/content/projects";
 
 const PATH = "/projects";
-const TITLE = "פרויקטים שביצענו";
+const TITLE = "עבודות בנייה וממ״ד של ע.ד.ר.כ בנייה";
 const DESCRIPTION =
-  "פרויקטי בנייה אמיתיים של התחדשות בינוי ויזמות: ממ״דים, מיגון חדרים, מיגוניות, וילות פרטיות, תוספות בנייה. תיעוד פרויקטים שאנחנו מבצעים בשטח.";
+  "תמונות מעבודות של ע.ד.ר.כ בנייה, עסק אחות של התחדשות: יסוד וקירות של ממ״ד, יציקת תקרה, שלד של וילה ומבנה מוכן בחצר. לבדיקת היתכנות פונים לע.ד.ר.כ.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -44,7 +45,7 @@ export default function ProjectsPage() {
             height: p.height,
           },
         }),
-        creator: { "@id": `${site.url}/#organization` },
+        creator: ADRK_ORGANIZATION,
       },
     })),
   };
@@ -53,8 +54,9 @@ export default function ProjectsPage() {
     <>
       <PageHero
         eyebrow="פרויקטים"
-        title="פרויקטים שביצענו"
-        subtitle="תיעוד פרויקטים אמיתיים שלנו: שלד, יציקות, ממ״דים, מיגוניות וגמר. כל פרויקט בוצע על ידי הצוות שלנו, תחת חוזה אחד."
+        title="עבודות של ע.ד.ר.כ בנייה"
+        subtitle="תמונות מהשטח של ע.ד.ר.כ בנייה, עסק אחות של התחדשות: שלד, יציקות וממ״דים."
+        action={{ href: ADRK_BUTTON_URL, label: ADRK_BUTTON_TEXT }}
         crumbs={[{ name: "פרויקטים", href: PATH }]}
       />
 
@@ -73,12 +75,12 @@ export default function ProjectsPage() {
           <div className="max-w-3xl mb-10">
             <div className="h-1 w-16 gold-line mb-5" />
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-              עבודה אמיתית, לא רנדורים
+              חמש עבודות, בשלבים שונים
             </h2>
             <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
-              הפרויקטים כאן הם חלק מהעבודה השוטפת שלנו ב-2026: ממ״דים בבתים פרטיים, מיגון חדרים בדירות
-              ותיקות, מיגוניות מותקנות בחצרות, ותוספות בנייה משולבות. הזיהוי המדויק (כתובת, שם בעלים)
-              לא מפורסם מטעמי פרטיות; כל פרויקט מתואר עם עיר ושכונה בלבד.
+              התמונות צולמו ב-2026 באתרים של ע.ד.ר.כ בנייה באזור המרכז: יסוד וקירות של ממ״ד, תקרה של
+              תוספת בנייה, שלד של וילה ומבנה מוכן בחצר. הכתובת והשם של הבעלים לא מופיעים, כדי לשמור
+              על הפרטיות שלהם.
             </p>
           </div>
         </Reveal>
@@ -136,6 +138,7 @@ export default function ProjectsPage() {
                   <p className="text-sm text-[var(--color-muted)] leading-relaxed">
                     {p.description}
                   </p>
+                  <p className="mt-3 text-sm font-bold text-[var(--color-primary)]">{PHOTO_CREDIT}</p>
                 </div>
               </article>
             </Reveal>
@@ -145,19 +148,20 @@ export default function ProjectsPage() {
         <Reveal>
           <div className="mt-10 max-w-3xl">
             <p className="text-sm text-[var(--color-muted)] leading-relaxed">
-              רוצים לראות פרויקטים דומים לשלכם, או לבקש ייעוץ ראשוני בלי התחייבות?{" "}
-              <Link href="/contact" className="font-bold text-[var(--color-primary)] hover:underline">
-                השאירו פרטים
+              על בדיקת היתכנות ובנייה של ממ״ד מדברים ישירות עם ע.ד.ר.כ בנייה. על סוגי הממ״ד ועל
+              האישורים קוראים{" "}
+              <Link href="/memad" className="font-bold text-[var(--color-primary)] hover:underline">
+                במדריך הממ״ד
               </Link>
-              {" "}ונחזור אליכם עם תיאום סיור.
+              .
             </p>
           </div>
         </Reveal>
       </Section>
 
       <InlineLeadForm
-        title="מתחילים פרויקט? בואו נדבר."
-        subtitle="השאירו פרטים. נגיע לסיור, נבדוק אפשרויות הנדסיות, ונחזור עם הצעה מדויקת."
+        title="יש לכם שאלה על הנכס?"
+        subtitle="השאירו שם וטלפון. אם מדובר בממ״ד או בבנייה, נעביר אתכם לע.ד.ר.כ בנייה."
         defaultService="mamad"
       />
     </>
