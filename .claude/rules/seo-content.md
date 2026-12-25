@@ -27,7 +27,7 @@ Every money or guide page on the site follows this structure. The `/new-page` co
 2. **Above the fold**
    - H1 — clear, contains primary keyword, ≤70 chars.
    - First paragraph (50–100 words) — direct answer to user intent. This is the chunk Google AI Overviews and Perplexity will quote.
-   - Primary CTA button: "צרו קשר עכשיו" / "קבלו ייעוץ ראשוני".
+   - Primary CTA button: "בדקו את הבניין שלכם" on urban-renewal pages, "לבדיקת היתכנות באתר ע.ד.ר.כ בנייה" on memad pages.
 
 3. **Content body**
    - H2/H3 logical hierarchy. Each section 100–250 words.
@@ -66,8 +66,8 @@ Every money or guide page on the site follows this structure. The `/new-page` co
 
 ## 2. Word counts
 
-- **Money pages** (`/services/*`, `/memad/*` core, `/pinui-binui/`, `/tama-38/*`, `/chalufat-shaked/`): ≥1500 words.
-- **Sub-pages** (`/pinui-binui/zechuyot/`, etc.): ≥1200 words.
+- **Money pages** (`/hithadshut-ironit`, `/pinui-binui`, `/chalufat-shaked`, `/tama-38/*`, `/services/*`): ≥1500 words. `/memad`: ≥1200. `/yazamim`: ≥800.
+- **Sub-pages** (`/pinui-binui/*`): ≥1200 words.
 - **Knowledge hub articles** (`/madrichim/*`): ≥1500 words.
 - **Comparison pages**: ≥1200 words with at least one large comparison table.
 
@@ -115,14 +115,15 @@ This is a YMYL (Your Money Your Life) site. Inaccuracy ruins us.
 1. **Never fabricate** numbers, dates, percentages, code names, law sections, sums, contractor names, project names.
 2. **If unsure**, write `[טעון אימות]` inline AND surface every instance in your final reply for the operator to verify.
 3. **Verified sources only** for outbound links: gov.il, oref.org.il, kolzchut.org.il, nevo.co.il, taxes.gov.il, planning.gov.il, boi.org.il, cbs.gov.il.
-4. **Regulatory facts must match strategic context**:
-   - TAMA 38 expires May 2026 (most areas).
-   - Pinui-binui: 67% threshold to sue holdout (after reform). 100% needed to execute.
-   - Chalufat Shaked: 80% consent required.
-   - TAMA 38/1: 66% needed (retrofit only).
-   - Senior rights: age 70+ entitled to "דירת תמורה" + at least one alternative; age 75+ entitled to all alternatives.
-   - Hardut Barzel exemption track for ממ"ד: extended into 2026, deadline October 2026 per latest publications. Always link to oref.org.il for current status.
-   - 03/2026 Tax Authority position paper: heirs in pinui-binui projects — exemption from capital gains preserved post-demolition.
+4. **Regulatory facts must match strategic context** (majorities checked against the text of the laws on 2026-12-25):
+   - TAMA 38 expired. The national plan ended on 29.8.2024. In municipalities that had an extension it applied until 18.5.2026. Projects with a permit continue under the transition rules. Past tense only.
+   - Pinui-binui: a compound of at least 24 existing units. Claim against an unreasonably refusing owner, all cumulative: owners of two thirds of the apartments in the compound, 60% of the apartments in each building (in a building of 4 or 5 apartments, at least 3), and more than half of the common property in each building.
+   - Chalufat Shaked (Amendment 139), demolition and rebuild: owners of two thirds of the apartments and two thirds of the common property, in a building with at least 4 apartments and more than 2 owners. Special counting rules from 6 apartments.
+   - TAMA 38/1: two thirds of the apartments and two thirds of the common property. TAMA 38/2: the majority was reduced from four fifths to two thirds. Never put the old figure near the word שקד.
+   - These majorities allow a claim. They do not force an owner to sign, and the court or the land registrar decides.
+   - Senior rights in pinui-binui: age 70+ on the day the first deal in the building is signed, and living there for at least two years. Age 75+ has a wider choice.
+   - Memad permit exemption: a temporary order set until 26.10.2026. No official extension found on 2026-12-25. Use the approved wording: check with the local committee or the planning administration whether it was extended. Never write that it is valid now.
+   - Age and tax details that are not already sourced on the site: leave out and report.
 
 If any of these conflicts with what you find in source files or web search, flag the conflict to the operator. Do not silently update the rule.
 
@@ -146,11 +147,10 @@ Never write that "מיגונית is a private-home solution" in Tel Aviv / Cente
 
 | Track | Scope | Consent threshold | Notes |
 |---|---|---|---|
-| תמ"א 38/1 | Retrofit, no demolition | 66% | Expires May 2026 in most municipalities |
-| תמ"א 38/2 | Demolition + rebuild of single building | 80% | Expires May 2026 |
-| פינוי בינוי | Demolition + rebuild of compound (24+ units) | 67% to sue holdout / 100% to execute | Post-2024 reform |
-| חלופת שקד | Single-building track replacing TAMA 38 (Amendment 139) | 80% | Local committee approval |
-| תוכניות עירוניות | Local municipal plans | Varies | ~30 municipalities |
+| פינוי בינוי | Demolition + rebuild of a compound (24+ units) | Two thirds in the compound + 60% in each building + over half of the common property in each building | Needed for a claim against a refusing owner |
+| חלופת שקד | Demolition + rebuild of a single building (Amendment 139) | Two thirds of the apartments + two thirds of the common property | 4+ apartments, more than 2 owners. Local committee approval |
+| תוכניות עירוניות | Local municipal plans | By type of project | Check with the municipality |
+| תמ"א 38/1, 38/2 | Retrofit, or demolition of a single building | Two thirds | Expired. Past tense only |
 
 ---
 
@@ -158,8 +158,8 @@ Never write that "מיגונית is a private-home solution" in Tel Aviv / Cente
 
 ### Layer A — Commercial intent (money pages get these)
 
-- ממ"ד: בניית ממ"ד / מחיר ממ"ד / ממ"ד יביל / שיפור מיגון / אישור פיקוד העורף לממ"ד
-- Renewal: פינוי בינוי / מה זה פינוי בינוי / תמ"א 38 פוקעת / חלופת שקד / חוק 67% פינוי בינוי / כדאי פינוי בינוי
+- Renewal (first): פינוי בינוי / התחדשות עירונית / מה זה פינוי בינוי / מפת התחדשות עירונית / חברת התחדשות עירונית / חלופת שקד / יזם פינוי בינוי / דייר סרבן
+- ממ"ד (second, leads to ADRK): ממ"ד / בניית ממ"ד / מחיר ממ"ד / ממ"ד יביל / שיפור מיגון / אישור פיקוד העורף לממ"ד
 - Senior + special: פינוי בינוי לקשישים / זכויות גיל 70 פינוי בינוי / ירושה דירה פינוי בינוי
 
 ### Layer B — Informational (knowledge hub)
@@ -178,12 +178,16 @@ A city page exists only if it has unique content: active compounds named, local 
 
 | Topic | Single canonical URL | Other URLs do |
 |---|---|---|
-| בניית ממ"ד | `/services/building-mamad` (or `/memad/banya`) | Homepage = sales hub. `/guides/mamad-process` = process explainer that links to canonical |
-| מחיר ממ"ד | `/guides/mamad-cost` | Linked from canonical, never competes |
-| ממ"ד יביל | `/services/prefab-mamad` (or `/memad/yavil`) | Different intent, separate page |
-| שיפור מיגון | `/services/room-reinforcement` (or `/memad/shipur-migun`) | NEVER mixed with ממ"ד pages |
-| תמ"א 38 | `/tama-38/` hub | Sub-pages for `/sug-1`, `/sug-2`, `/pkia-2026` |
-| פינוי בינוי | `/pinui-binui/` hub | Separate from TAMA 38 entirely |
+| התחדשות עירונית | `/hithadshut-ironit` | Umbrella term. H1, title and H2s lead with התחדשות עירונית, never compete with `/pinui-binui` |
+| מפת התחדשות עירונית, מתחמים | `/hithadshut-ironit/mapa` | One page only, no page per city |
+| חברת התחדשות עירונית | `/` | Homepage |
+| פינוי בינוי | `/pinui-binui` hub | Separate from TAMA 38 entirely |
+| תמ"א 38 | `/tama-38` hub | Sub-pages `/sug-1`, `/sug-2`, `/pkia-2026` |
+| ממ"ד | `/memad` | Compares the solutions, routes to the guides |
+| בניית ממ"ד | `/services/building-mamad` | `/guides/mamad-process` explains the process and links to it |
+| מחיר ממ"ד | `/guides/mamad-cost` | Never competes with `/memad` |
+| ממ"ד יביל | `/services/prefab-mamad` | Different intent, separate page |
+| שיפור מיגון | `/services/room-reinforcement` | Never mixed with ממ"ד |
 
 **Rule:** If you find yourself writing two pages with the same primary keyword, stop and reconcile.
 
@@ -193,7 +197,7 @@ A city page exists only if it has unique content: active compounds named, local 
 
 To get cited in ChatGPT / Perplexity / Gemini / Google AI Overviews:
 
-1. **Direct answer in first 100 words.** Not "פינוי בינוי הוא נושא מרכזי…", but "פינוי בינוי הוא הריסת בניין ישן ובניית מתחם חדש במקומו, כאשר הדיירים מקבלים דירה חדשה. נדרשים 67% מבעלי הדירות להגשת תביעה נגד דייר סרבן."
+1. **Direct answer in first 100 words.** Not "פינוי בינוי הוא נושא מרכזי…", but "פינוי בינוי הוא הריסת בניין ישן ובניית מתחם חדש במקומו, כאשר הדיירים מקבלים דירה חדשה. תביעה נגד דייר סרבן דורשת בעלים של שני שלישים מהדירות במתחם, 60% בכל בניין ויותר ממחצית הרכוש המשותף בכל בניין."
 2. **Self-contained paragraphs.** Each paragraph stands alone semantically.
 3. **Concrete numbers in every paragraph.**
 4. **Cite official sources.** Outbound links matter for AI trust.

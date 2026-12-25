@@ -47,3 +47,5 @@ next-env.d.ts
 # claude code (worktrees, local agent state)
 .claude/worktrees/
 .claude/scheduled_tasks.lock
+/test-results/
+/playwright-report/

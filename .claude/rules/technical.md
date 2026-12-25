@@ -16,7 +16,7 @@ This file governs implementation. CLAUDE.md links here. Read fully before struct
 
 ---
 
-## 1. Next.js 15 conventions
+## 1. Next.js 16 conventions
 
 - App Router only. No `pages/` directory.
 - Server Components by default. Use `"use client"` only when truly necessary (forms, interactive UI).
@@ -73,10 +73,7 @@ All four templates ship with every page. Use these as the source of truth.
   "datePublished": "{{ page.publishedDate }}",
   "dateModified": "{{ page.lastUpdated }}",
   "author": {
-    "@type": "Person",
-    "name": "צוות התחדשות",
-    "jobTitle": "מנכ\"ל ומייסד, התחדשות בינוי ויזמות",
-    "url": "https://hithadshut.co.il/odot"
+    "@id": "https://hithadshut.co.il/#organization"
   },
   "publisher": {
     "@type": "Organization",
@@ -133,15 +130,10 @@ The FAQPage schema must mirror the visible FAQ exactly. Do not include questions
 ```json
 {
   "@context": "https://schema.org",
-  "@type": "GeneralContractor",
+  "@type": ["Organization", "GeneralContractor"],
   "name": "התחדשות בינוי ויזמות",
   "url": "https://hithadshut.co.il",
   "logo": "https://hithadshut.co.il/logo.png",
-  "founder": {
-    "@type": "Person",
-    "name": "צוות התחדשות",
-    "jobTitle": "מנכ\"ל ומייסד"
-  },
   "areaServed": "IL",
   "telephone": "+97283006068",
   "email": "info@hithadshut.co.il",
@@ -157,7 +149,7 @@ The FAQPage schema must mirror the visible FAQ exactly. Do not include questions
 
 ### 4.5 HowTo schema (process pages only)
 
-For step-by-step pages like `/guides/mamad-process` or `/pinui-binui/madrich`. Build only when content is genuinely a procedure.
+For step-by-step pages like `/guides/mamad-process`. Build only when content is genuinely a procedure.
 
 ---
 
@@ -167,7 +159,7 @@ After implementing schema for any page, run mental validation against:
 - Schema must match visible content exactly. No invisible questions, no fabricated dates.
 - All `datePublished` and `dateModified` are ISO 8601 (`2026-05-02T00:00:00+03:00`).
 - All URLs are absolute, starting with `https://hithadshut.co.il/`.
-- Author always = the company team unless specifically a guest post.
+- Author is always the Organization (`{ "@id": "https://hithadshut.co.il/#organization" }`), never a Person.
 
 If you cannot validate without external tooling, surface to the operator: "Schema needs validation at https://validator.schema.org/ before merge."
 
@@ -200,7 +192,7 @@ Rules:
 - Anchor text matches user search intent, not the page title verbatim.
 - No more than 7 internal links inside one page's body.
 - "כתבות קשורות" block at bottom shows 3–4 contextually relevant pages.
-- Pillar pages (`/memad/`, `/hithadshut-ironit/`, `/pinui-binui/`, `/tama-38/`) link to ALL their children.
+- Pillar pages (`/memad`, `/hithadshut-ironit`, `/pinui-binui`, `/tama-38`) link to ALL their children.
 - Children link to their pillar.
 - Money pages link to relevant guide pages and back.
 
@@ -208,8 +200,8 @@ Rules:
 
 ## 7. URL structure
 
-- Hebrew transliteration only, kebab-case (`/pinui-binui/kshishim/`, not `/PinuiBinui/Kshishim/`).
-- Trailing slash on all routes (configure Next.js for consistency).
+- Hebrew transliteration only, kebab-case (`/pinui-binui/kshishim`, not `/PinuiBinui/Kshishim`).
+- No trailing slash on any route (`trailingSlash: false` in next.config.ts).
 - No `.html` extensions.
 - No query parameters in canonical URLs.
 - One canonical URL per page. Set in metadata.
@@ -248,7 +240,8 @@ The lead form is the highest-value asset on the site. Build with care.
 
 - Two fields only on primary form: name + phone. Email optional.
 - No "service type" required dropdown — that's friction.
-- Server action posts to Resend → forwards to the operator's inbox.
+- The form posts to `/api/lead`, which sends through Resend to `LEAD_TO_EMAIL` or the default in `src/lib/site.ts`. The inbox address never renders in public HTML.
+- Urban-renewal pages show the four optional audience buttons (apartment, selling, building or land, developer or contractor). Mamad options do not appear there.
 - Success state: thank-you message + WhatsApp deep link as fallback CTA.
 - Failure state: explicit error + WhatsApp link + phone number.
 - Honeypot for spam prevention. No CAPTCHA (alienates older audience).
@@ -259,9 +252,9 @@ The lead form is the highest-value asset on the site. Build with care.
 
 - Primary CTA color: distinct from links. Suggested: solid brand color, not transparent.
 - CTA text: action-oriented, never "Submit".
-  - Good: "שלחו לי פרטים", "אני רוצה לדבר עם אופק", "קבלו ייעוץ ראשוני".
+  - Good: "שלחו לי פרטים", "בדקו את הבניין שלכם", "קבלו ייעוץ ראשוני".
   - Bad: "שלח", "אישור", "המשך".
-- Sticky bottom bar on mobile with phone + WhatsApp icons.
+- Sticky bottom bar on mobile: phone, WhatsApp, and "בדקו את הבניין" on urban pages or "בדיקת היתכנות" to ADRK on memad pages.
 - Click-to-call: `tel:+97283006068` (full international format).
 - WhatsApp deep link with pre-populated message: `https://wa.me/97283006068?text=...`
 

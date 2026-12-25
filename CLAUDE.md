@@ -8,11 +8,12 @@ If a user prompt conflicts with this file, this file wins. If you are uncertain,
 ## Mission
 
 Build the #1 organic Hebrew-language authority in Israel for:
-1. **Urban renewal** — pinui-binui, TAMA 38 expiry, Chalufat Shaked, condominium plans, tenant rights.
-2. **Memad construction** — building, retrofitting, prefab, Home Front Command approvals.
+1. **Urban renewal (primary)** — pinui-binui, Chalufat Shaked, municipal plans, what happens after TAMA 38, owner rights. Leads wanted: apartment owners and tenant committees, apartment sellers, owners of whole buildings or land, developers and contractors.
+2. **Memad (secondary)** — existing pages stay indexed, `/memad` is the pillar. Every memad call to action leads to the sister business ADRK (ע.ד.ר.כ בנייה), `https://adrk.co.il/mamad-takni`.
 
-The site is a real construction company: **התחדשות בינוי ויזמות**, founded by the company team.
-Treat the site as a construction firm, not as a brokerage. The company speaks with one institutional voice.
+The site belongs to **התחדשות בינוי ויזמות**. The company speaks with one institutional voice, "צוות התחדשות". No personal name, licence number or private phone anywhere.
+
+Revenue is disclosed openly on `/about#eich-anachnu-marvichim`: commission from the developer, brokerage commission on a sale, direct purchase, construction. Never claim that the company works only for the tenants or against the developer. Every urban-renewal page links to the disclosure from its body.
 
 We are not optimizing for vanity rankings. We optimize for: **citable answers in Google AI Overviews, ChatGPT, Perplexity, Gemini, plus #1 organic positions on transactional Hebrew queries.**
 
@@ -20,12 +21,12 @@ We are not optimizing for vanity rankings. We optimize for: **citable answers in
 
 ## Stack
 
-- Next.js 15 (App Router) on Vercel
+- Next.js 16 (App Router) on Vercel
 - TypeScript
 - Tailwind CSS
 - Heebo font (Hebrew UI, body ≥17px)
 - Full RTL layout
-- Resend for contact-form email
+- Resend for contact-form email. Leads go to `LEAD_TO_EMAIL`, default in `src/lib/site.ts`. That inbox never appears in public HTML or schema. The public address is `info@hithadshut.co.il`.
 - Deployed via GitHub → Vercel CI
 
 Build commands (always run before declaring a page complete):
@@ -52,7 +53,7 @@ If `build` fails, fix it before opening a PR. Never commit a broken build.
 1. **Never fabricate** dates, percentages, sums, code numbers, law sections, company names, or market figures. If unsure, output `[טעון אימות]` inline AND raise it in your final reply. Do not silently invent.
 2. **Never present "מיגונית" as a private-home solution** in the central or coastal regions. Migunit is for border zones and public spaces. For private homes use ממ"ד תקני or שיפור מיגון.
 3. **Never confuse the four protection solutions:** ממ"ד תקני / שיפור מיגון / ממ"ד יביל / מיגונית. Each has distinct definition, regulator, audience.
-4. **Never confuse renewal tracks:** TAMA 38/1 (66% needed), TAMA 38/2 (single building demolition), pinui-binui (compound, 67% to sue holdout), Chalufat Shaked (80% needed). Mix-up = critical content failure.
+4. **Never confuse renewal tracks:** pinui-binui (compound of 24+ units), Chalufat Shaked (single building, demolition and rebuild), municipal plans, and TAMA 38 (expired, past tense only). Majorities are in section 6 of seo-content.md. Mix-up = critical content failure.
 5. **Never give explicit legal or tax advice.** Explain principles and state: "מומלץ להתייעץ עם עו"ד מקרקעין".
 6. **Never promise outcomes:** "אתם תקבלו דירה גדולה ב-25 מ"ר" is forbidden. "התמורה הסטנדרטית כיום עומדת על תוספת של כ-25 מ"ר במרכז הארץ, אך זה משתנה לפי עיר ופרויקט" is correct.
 7. **Never write AI-tone Hebrew.** No "במאמר זה למדנו", no "בהחלט", no "אקוסיסטם", no "סינרגיה", no "הפתרון המוביל", no openings with "שאלה מעולה". Read seo-content.md for the voice spec.
@@ -76,54 +77,33 @@ If `build` fails, fix it before opening a PR. Never commit a broken build.
 ## Site architecture (current target — may evolve)
 
 ```
-/                                      Homepage — sales hub
-├── /memad/                            PILLAR: ממ"ד ומיגון (existing, refactor not rebuild)
-│   ├── /memad/banya/                  בניית ממ"ד
-│   ├── /memad/mehir/                  מחיר ממ"ד 2026
-│   ├── /memad/yavil/                  ממ"ד יביל
-│   ├── /memad/shipur-migun/           שיפור מיגון
-│   ├── /memad/ishur-pikud-haoref/     אישור פיקוד העורף
-│   └── /memad/maslul-ptor/            מסלול פטור (חרבות ברזל)
-│
-├── /hithadshut-ironit/                PILLAR: התחדשות עירונית (NEW — primary 2026 focus)
-│   ├── /pinui-binui/                  Hub — pinui-binui
-│   │   ├── /pinui-binui/madrich/
-│   │   ├── /pinui-binui/temurot/
-│   │   ├── /pinui-binui/zechuyot/
-│   │   ├── /pinui-binui/kshishim/      Senior rights — top priority page
-│   │   ├── /pinui-binui/chok-67/
-│   │   ├── /pinui-binui/eravut/
-│   │   ├── /pinui-binui/misui/
-│   │   ├── /pinui-binui/yorshim/
-│   │   ├── /pinui-binui/sarvan/
-│   │   ├── /pinui-binui/yazam/
-│   │   └── /pinui-binui/owner-attorney/
-│   ├── /tama-38/                      Hub — TAMA 38
-│   │   ├── /tama-38/madrich/
-│   │   ├── /tama-38/pkia-2026/         Top priority — TAMA 38 expiry
-│   │   ├── /tama-38/sug-1/
-│   │   └── /tama-38/sug-2/
-│   ├── /chalufat-shaked/              Top priority — content gap in market
-│   └── /tochnit-ironit/
-│
-├── /madrichim/                        Knowledge hub (1500+ word authority articles)
-├── /odot/                             About the company
-└── /tzor-kesher/                      Contact
+/                                Homepage: urban renewal first, one memad strip
+├── /hithadshut-ironit           PILLAR: umbrella term, routes to the tracks
+│   └── /hithadshut-ironit/mapa  Compounds by city, computed from data.gov.il
+├── /pinui-binui                 Hub: pinui-binui
+│   └── temurot, chok-67, kshishim, eravut, sarvan, yazam, yorshim,
+│       yorshim-mechira, mechirat-dira, diur-mugan, machshvon-temurot
+├── /chalufat-shaked             Single-building track
+├── /tama-38                     What happened to TAMA 38 (pkia-2026, sug-1, sug-2)
+├── /mechira                     Selling: binyan-shalem, karka-im-heter, nachla, yerusha
+├── /yazamim                     For developers and contractors
+├── /hashvaa, /madrichim         Comparisons and long guides
+├── /memad                       PILLAR: memad, routes to the guides and to ADRK
+│   └── bayit-prati, binyan-meshutaf, binyan-yashan, dira-bekoma, koma-elyona, tat-karkai
+├── /services/*, /guides/*, /compare/*   Existing memad and construction pages
+├── /areas/[city]                28 city pages, indexed
+│   └── /areas/[city]/[service]  noindex, except the pairs in INDEXABLE_GEO_PAIRS
+└── /about, /contact, /press, /projects
 ```
 
-**Build sequence (do not skip):**
-1. Critical fixes first (positioning rewrites, מיגונית cleanup).
-2. Top 4 urban-renewal pages: `/pinui-binui/`, `/tama-38/pkia-2026/`, `/chalufat-shaked/`, `/pinui-binui/kshishim/`.
-3. Sub-pages of pinui-binui (priority order in seo-content.md).
-4. TAMA 38 sub-pages.
-5. Comparison pages.
+Routes have no trailing slash. Existing URLs are not renamed or removed.
 
 ---
 
 ## Voice — who the company is on the site
 
-- CEO and founder of התחדשות בינוי ויזמות.
-- The company is a construction firm with contractor partnerships.
+- "צוות התחדשות". The author in schema is the Organization.
+- The company connects owners with developers, buys and sells apartments, buildings and land, and sometimes builds. It always says who pays it.
 - Audience: dwelling owners 50–80+ facing the largest financial decision of their lives.
 - Tone: clear, direct, calm, professional. Never marketing-puffed. Never legalese.
 - Specifics over slogans. Numbers in every paragraph where possible.
