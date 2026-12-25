@@ -14,6 +14,8 @@
  *  - Money pages link to relevant guide pages and back.
  */
 
+import { renewalCities } from "@/content/renewal-cities";
+
 export type InternalLinkContext =
   | "inline"
   | "related"
@@ -1950,6 +1952,18 @@ export const internalLinks: InternalLink[] = [
   { fromUrl: "/pinui-binui/yazam", toUrl: "/pinui-binui/temurot", anchorText: "תמורות בפינוי בינוי", context: "inline" },
   { fromUrl: "/pinui-binui/yazam", toUrl: "/pinui-binui/sarvan", anchorText: "דייר סרבן", context: "inline" },
   { fromUrl: "/pinui-binui/temurot", toUrl: "/hithadshut-ironit/mapa", anchorText: "רשימת המתחמים לפי עיר", context: "inline" },
+
+  // City pages (/pinui-binui/[city]), 12 cities with 14 or more compounds
+  ...renewalCities.flatMap((c): InternalLink[] => {
+    const url = `/pinui-binui/${c.slug}`;
+    return [
+      { fromUrl: "/pinui-binui", toUrl: url, anchorText: c.name, context: "inline" },
+      { fromUrl: "/hithadshut-ironit/mapa", toUrl: url, anchorText: `${c.name} במפה ובטבלה`, context: "inline" },
+      { fromUrl: url, toUrl: "/pinui-binui/chok-67", anchorText: "הרוב שהחוק דורש", context: "inline" },
+      { fromUrl: url, toUrl: "/pinui-binui/temurot", anchorText: "התמורות המקובלות", context: "inline" },
+      { fromUrl: url, toUrl: "/pinui-binui/mechirat-dira", anchorText: "מכירת דירה לפני פינוי בינוי", context: "inline" },
+    ];
+  }),
 ];
 
 /** All internal links pointing FROM a given URL. */

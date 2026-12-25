@@ -7,6 +7,7 @@ import { areas } from "@/content/areas";
 import { serviceMatrix } from "@/content/services";
 import { isGeoPairIndexable } from "@/content/indexable-geo";
 import { projects } from "@/content/projects";
+import { renewalCities } from "@/content/renewal-cities";
 
 /**
  * Per-URL lastmod fidelity.
@@ -178,6 +179,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    // City pages, only for cities with 14 or more compounds in the dataset
+    ...renewalCities.map((c) => ({
+      url: `${site.url}/pinui-binui/${c.slug}`,
+      lastModified: lastModifiedFor("src/app/pinui-binui/[city]/page.tsx", "src/content/renewal-cities.ts", "src/data/urban-renewal.json"),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     // Mechira cluster - large-asset sellers (whole building, agricultural
     // estate, permitted land). Isolated from /pinui-binui/ deliberately
     // (2026-07-21): shares the 60+ seller/heir persona but not the

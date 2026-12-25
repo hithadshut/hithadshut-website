@@ -42,6 +42,10 @@ export const STATUS_LABEL: Record<CompoundStatus, string> = {
 
 export const fmt = (n: number) => n.toLocaleString("en-US");
 
+/** The dataset spells a few names differently from the rest of the site. */
+const SITE_NAME: Record<string, string> = { "תל אביב יפו": "תל אביב", "פתח תקוה": "פתח תקווה", "גבעתים": "גבעתיים" };
+export const siteCityName = (dataName: string) => SITE_NAME[dataName] ?? dataName;
+
 export function dateHe(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d}.${m}.${y}`;

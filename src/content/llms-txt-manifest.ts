@@ -1,3 +1,4 @@
+import { renewalCities, renewalCity } from "@/content/renewal-cities";
 import { site } from "@/lib/site";
 
 /**
@@ -93,6 +94,14 @@ export const llmsManifest: LlmsManifest = {
           description:
             "טבלת כל היישובים והמתחמים ממאגר משרד הבינוי והשיכון, עם שלב התכנון, הדירות הקיימות והתוספת, ותאריך הנתונים.",
         },
+        ...renewalCities.map((c) => {
+          const { f } = renewalCity(c.slug)!;
+          return {
+            url: `/pinui-binui/${c.slug}`,
+            label: `פינוי בינוי ב${c.name}`,
+            description: `${f.n} מתחמים, ל-${f.ok} מהם תוכנית מאושרת. רשימה מלאה לפי שלב, עם מפה ומספר תוכנית.`,
+          };
+        }),
         {
           url: "/yazamim",
           label: "ליזמים ולקבלנים",
