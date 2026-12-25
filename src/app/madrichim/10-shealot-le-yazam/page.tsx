@@ -96,11 +96,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               בחירת יזם בפינוי בינוי היא ההחלטה הקריטית של הפרויקט. במאמר זה אנחנו מציגים 10 שאלות מובנות שכל דייר חייב לשאול לפני חתימה, עם ניתוח עומק של כל שאלה, מה התשובה הראויה, ואילו דגלים אדומים לחפש בתשובת היזם. המאמר מרחיב את 12 השאלות הבסיסיות שמופיעות במדריך על{" "}
               <Link
                 href="/pinui-binui/yazam"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 איך בוחרים יזם פינוי בינוי
               </Link>
@@ -113,7 +113,7 @@ export default function Page() {
       <Section tone="white">
         <Reveal>
           <ContentSection id="shealot-1-3" title="שאלות 1-3: ניסיון והוכחות">
-            <ol className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">כמה פרויקטי פינוי בינוי השלמתם בעבר?</strong>
                 <p className="mt-2 leading-7">
@@ -134,7 +134,7 @@ export default function Page() {
                     href="https://www.gov.il/he/departments/dynamic_collectors/companies-registry/"
                     target="_blank"
                     rel="noopener nofollow"
-                    className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                    className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                   >
                     רשם החברות
                   </a>
@@ -149,14 +149,14 @@ export default function Page() {
       <Section tone="soft">
         <Reveal>
           <ContentSection id="shealot-4-6" title="שאלות 4-6: ערבויות ומימון">
-            <ol start={4} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={4} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">איזו ערבויות תספקו, ואיזה בנק או חברת ביטוח מנפיקה אותן?</strong>
                 <p className="mt-2 leading-7">
                   התשובה הראויה: ערבות חוק מכר על דירת התמורה, ערבויות בנייה לכל שלב, ערבות שכר דירה לתקופת הביניים. כל הערבויות מבנק גדול. דגל אדום: ערבויות אישיות בלבד, ערבויות חברה-בת, או חוסר נכונות לפרט. למידע מקיף על ערבויות ראו את המדריך על{" "}
                   <Link
                     href="/pinui-binui/eravut"
-                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                   >
                     ערבויות בפינוי בינוי
                   </Link>
@@ -183,7 +183,7 @@ export default function Page() {
       <Section tone="white">
         <Reveal>
           <ContentSection id="shealot-7-8" title="שאלות 7-8: תהליך וביצוע">
-            <ol start={7} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={7} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מה לוח הזמנים המפורט עד מסירת הדירה?</strong>
                 <p className="mt-2 leading-7">
@@ -204,7 +204,7 @@ export default function Page() {
       <Section tone="soft">
         <Reveal>
           <ContentSection id="shealot-9-10" title="שאלות 9-10: זכויות ספציפיות">
-            <ol start={9} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={9} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">איזו דירת תמורה אקבל בדיוק?</strong>
                 <p className="mt-2 leading-7">
@@ -217,7 +217,7 @@ export default function Page() {
                   התשובה הראויה: עיגון מלא של זכויות גיל לבני 70+ ובני 75+ בהסכם. חלופות חובה (דיור מוגן, דירה חלופית, שתי דירות), שמירת הזכויות ליורשים. דגל אדום: התעלמות מנושא זכויות הגיל, או הצהרה כללית בלי עיגון בכתב. למידע מקיף ראו את המדריך על{" "}
                   <Link
                     href="/pinui-binui/kshishim"
-                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                   >
                     זכויות קשישים בפינוי בינוי
                   </Link>
@@ -235,7 +235,7 @@ export default function Page() {
             <p>
               חמישה דפוסי תשובות שמצביעים על יזם בעייתי, גם אם המספרים נכונים:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">תשובות כלליות מדי.</strong> &ldquo;כמובן&rdquo;, &ldquo;אנחנו דואגים לכל&rdquo;, &ldquo;תהיה הכל בסדר&rdquo; ללא פירוט. מקצועיות = פירוט.
               </li>
@@ -258,7 +258,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>

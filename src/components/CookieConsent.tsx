@@ -9,6 +9,9 @@ import { hasChosenConsent, setConsent, subscribeConsent } from "@/lib/consent";
  * תיקון 13). Appears on first visit, disappears once the user chooses, and
  * remembers the choice in localStorage (key: `cookie-consent`).
  *
+ * A slim bar above the sticky call bar, so the call buttons stay reachable.
+ * Accept and refuse look the same on purpose.
+ *
  * Three actions: accept all / necessary only / settings (per-category).
  * Analytics cookies (Google Analytics) load ONLY after consent is granted.
  * See `Analytics` and `lib/consent`. The banner is keyboard-operable and
@@ -35,107 +38,76 @@ export default function CookieConsent() {
     setConsent(opts);
   }
 
+  const button =
+    "inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-xl border-2 border-[var(--color-primary)] bg-white px-4 text-base font-bold text-[var(--color-primary)] hover:bg-[var(--color-soft)] sm:flex-none";
+
   return (
     <div
       role="dialog"
       aria-modal="false"
-      aria-labelledby="cookie-consent-title"
+      aria-label="שימוש בעוגיות"
       aria-describedby="cookie-consent-desc"
-      className="no-print fixed inset-x-0 bottom-0 z-[60] px-3 pb-3 sm:px-4 sm:pb-4"
+      data-cookie-bar
+      className="no-print fixed inset-x-0 bottom-[calc(var(--sticky-bar)+env(safe-area-inset-bottom))] z-[45] border-t border-[var(--color-border)] bg-white px-3 py-2 shadow-[0_-4px_16px_rgba(10,22,40,0.12)] lg:bottom-0"
     >
-      <div className="mx-auto max-w-3xl rounded-2xl border border-[var(--color-border)] bg-white shadow-[var(--shadow-deep)] p-5 sm:p-6">
-        <h2
-          id="cookie-consent-title"
-          className="text-lg font-extrabold text-[var(--color-primary)] mb-2"
-        >
-          שימוש בעוגיות
-        </h2>
-        <p
-          id="cookie-consent-desc"
-          className="text-[15px] leading-7 text-[var(--color-muted)]"
-        >
-          אתר זה משתמש בעוגיות הכרחיות לתפעולו, ובעוגיות ניתוח (כגון Google
-          Analytics) לשיפור חוויית הגלישה. עוגיות שאינן הכרחיות ייטמעו רק
-          באישורכם. למידע נוסף ראו{" "}
-          <Link
-            href="/privacy"
-            className="font-bold text-[var(--color-primary)] underline underline-offset-2"
-          >
-            מדיניות הפרטיות
-          </Link>
-          .
-        </p>
-
+      <div className="mx-auto max-w-7xl">
         {showSettings && (
-          <fieldset className="mt-4 space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-soft)] p-4">
-            <legend className="px-1 text-sm font-bold text-[var(--color-primary)]">
-              הגדרות עוגיות
-            </legend>
-
-            <label className="flex items-start gap-3 text-[15px] text-[var(--color-ink)]">
+          <fieldset className="mb-3 space-y-2 border-b border-[var(--color-border)] pb-3 text-base">
+            <legend className="font-bold text-[var(--color-primary)]">הגדרות עוגיות</legend>
+            <label className="flex min-h-12 items-center gap-3">
               <input
                 type="checkbox"
                 checked
                 disabled
-                aria-label="עוגיות הכרחיות (תמיד פעילות)"
-                className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-primary)]"
+                className="h-6 w-6 shrink-0 accent-[var(--color-primary)]"
               />
               <span>
-                <span className="font-bold">עוגיות הכרחיות</span>: חיוניות
-                לתפעול האתר ולאבטחתו. תמיד פעילות, לא ניתן לבטלן.
+                <strong>הכרחיות.</strong> דרושות להפעלת האתר ותמיד פעילות.
               </span>
             </label>
-
-            <label className="flex items-start gap-3 text-[15px] text-[var(--color-ink)]">
+            <label className="flex min-h-12 items-center gap-3">
               <input
                 type="checkbox"
                 checked={analytics}
                 onChange={(e) => setAnalytics(e.target.checked)}
-                className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-primary)]"
+                className="h-6 w-6 shrink-0 accent-[var(--color-primary)]"
               />
               <span>
-                <span className="font-bold">עוגיות ניתוח</span>: מדידת תנועה
-                ושיפור האתר באמצעות Google Analytics.
+                <strong>ניתוח.</strong> מדידת תנועה באתר באמצעות Google Analytics.
               </span>
             </label>
           </fieldset>
         )}
 
-        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-          <button
-            type="button"
-            onClick={() => choose({ analytics: true, marketing: false })}
-            className="inline-flex items-center justify-center rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-dark)] text-[var(--color-primary)] font-extrabold px-5 py-3 transition"
-          >
-            אישור הכל
-          </button>
-
-          {showSettings ? (
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
+          <p id="cookie-consent-desc" className="text-sm leading-6 text-[var(--color-ink)] sm:flex-1">
+            עוגיות ניתוח נטענות רק באישורכם.{" "}
+            <Link href="/privacy" className="font-bold text-[var(--color-primary)] underline underline-offset-2">
+              מדיניות פרטיות
+            </Link>
+          </p>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => choose({ analytics: true, marketing: false })} className={button}>
+              אישור
+            </button>
+            {showSettings ? (
+              <button type="button" onClick={() => choose({ analytics, marketing: false })} className={button}>
+                שמירת הבחירה
+              </button>
+            ) : (
+              <button type="button" onClick={() => choose({ analytics: false, marketing: false })} className={button}>
+                סירוב
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => choose({ analytics, marketing: false })}
-              className="inline-flex items-center justify-center rounded-xl border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-bold px-5 py-3 hover:bg-[var(--color-primary)]/5 transition"
+              onClick={() => setShowSettings((v) => !v)}
+              aria-expanded={showSettings}
+              className="min-h-12 px-3 text-base font-bold text-[var(--color-muted)] underline underline-offset-2"
             >
-              שמירת הבחירה
+              {showSettings ? "סגירה" : "הגדרות"}
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => choose({ analytics: false, marketing: false })}
-              className="inline-flex items-center justify-center rounded-xl border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-bold px-5 py-3 hover:bg-[var(--color-primary)]/5 transition"
-            >
-              עוגיות הכרחיות בלבד
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setShowSettings((v) => !v)}
-            aria-expanded={showSettings}
-            className="inline-flex items-center justify-center rounded-xl px-5 py-3 font-bold text-[var(--color-muted)] hover:text-[var(--color-primary)] underline underline-offset-2 transition sm:ms-auto"
-          >
-            {showSettings ? "סגירת ההגדרות" : "הגדרות"}
-          </button>
+          </div>
         </div>
       </div>
     </div>

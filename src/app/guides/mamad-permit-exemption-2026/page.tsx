@@ -146,7 +146,7 @@ export default function Page() {
               href="https://www.kolzchut.org.il/he/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C_%D7%9E%D7%94%D7%99%D7%A8_%D7%9C%D7%91%D7%A0%D7%99%D7%99%D7%AA_%D7%9E%D7%9E%22%D7%93_%D7%91%D7%9E%D7%91%D7%A0%D7%99%D7%9D_%D7%A0%D7%9E%D7%95%D7%9B%D7%99%D7%9D_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%94%D7%99%D7%AA%D7%A8_%D7%91%D7%A0%D7%99%D7%99%D7%94)"
               target="_blank"
               rel="nofollow noopener"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               אתר כל זכות
             </a>
@@ -169,7 +169,7 @@ export default function Page() {
               href="https://www.iplan.gov.il"
               target="_blank"
               rel="nofollow noopener"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               מינהל התכנון (iplan.gov.il)
             </a>
@@ -178,7 +178,7 @@ export default function Page() {
               href="https://www.oref.org.il"
               target="_blank"
               rel="nofollow noopener"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               פיקוד העורף (oref.org.il)
             </a>
@@ -356,7 +356,7 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8 text-center">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               לפני שמשתמשים במסלול
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -368,7 +368,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
               aria-labelledby="exempt-warn-deadline"
             >
-              <div className="text-2xl mb-2" aria-hidden>⚠️</div>
               <h3 id="exempt-warn-deadline" className="font-extrabold text-red-900 text-lg mb-2">
                 הוראת שעה, לא חוק קבוע
               </h3>
@@ -382,7 +381,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
               aria-labelledby="exempt-hidden-conditions"
             >
-              <div className="text-2xl mb-2" aria-hidden>💰</div>
               <h3 id="exempt-hidden-conditions" className="font-extrabold text-amber-900 text-lg mb-2">
                 לא כל בית זכאי, גם אם זה נראה שכן
               </h3>
@@ -398,7 +396,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
               aria-labelledby="exempt-savings-real"
             >
-              <div className="text-2xl mb-2" aria-hidden>💡</div>
               <h3 id="exempt-savings-real" className="font-extrabold text-emerald-900 text-lg mb-2">
                 כמה חסך מסלול הפטור
               </h3>

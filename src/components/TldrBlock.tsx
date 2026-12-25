@@ -23,7 +23,7 @@ export default function TldrBlock({ title = "בקצרה", bullets, id = "tldr" }
           className="relative rounded-2xl bg-white border border-[var(--color-border)] shadow-[var(--shadow-card)] p-6 md:p-8"
           style={{ borderInlineStartWidth: 6, borderInlineStartColor: "var(--color-accent)" }}
         >
-          <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+          <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
             {title}
           </div>
           <h2
@@ -36,7 +36,7 @@ export default function TldrBlock({ title = "בקצרה", bullets, id = "tldr" }
             {bullets.map((b, i) => (
               <li
                 key={i}
-                className="flex gap-3 text-[var(--color-ink)] leading-relaxed text-base md:text-[17px]"
+                className="flex gap-3 text-[var(--color-ink)] leading-relaxed text-base"
               >
                 <span
                   aria-hidden

@@ -242,7 +242,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
           ].map((it, i) => (
             <Reveal key={it.t} delay={i * 50}>
               <div className="card-premium p-6 h-full">
-                <div className="text-[var(--color-accent-dark)] font-extrabold text-xs mb-2">
+                <div className="text-[var(--color-accent-text)] font-extrabold text-xs mb-2">
                   0{i + 1}
                 </div>
                 <h3 className="font-black text-lg text-[var(--color-primary)] mb-2">{it.t}</h3>
@@ -305,7 +305,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
                   <span key={s.slug}>
                     <Link
                       href={`/areas/${area.slug}/${s.slug}`}
-                      className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
+                      className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]"
                     >
                       {s.shortName}
                     </Link>

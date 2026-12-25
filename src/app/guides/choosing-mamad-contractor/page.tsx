@@ -261,7 +261,7 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8 text-center">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               סימני אזהרה ועלויות נסתרות
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -273,7 +273,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
               aria-labelledby="contractor-warn-cash"
             >
-              <div className="text-2xl mb-2" aria-hidden>⚠️</div>
               <h3 id="contractor-warn-cash" className="font-extrabold text-red-900 text-lg mb-2">
                 דרישת מזומן או היעדר חשבונית
               </h3>
@@ -298,7 +297,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
               aria-labelledby="contractor-hidden-insurance"
             >
-              <div className="text-2xl mb-2" aria-hidden>💰</div>
               <h3 id="contractor-hidden-insurance" className="font-extrabold text-amber-900 text-lg mb-2">
                 ביטוח עבודות = הגנה שלכם
               </h3>
@@ -314,7 +312,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
               aria-labelledby="contractor-savings-contract"
             >
-              <div className="text-2xl mb-2" aria-hidden>✓</div>
               <h3 id="contractor-savings-contract" className="font-extrabold text-emerald-900 text-lg mb-2">
                 חוזה של 20+ עמודים, לא של חצי
               </h3>

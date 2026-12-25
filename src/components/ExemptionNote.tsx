@@ -7,7 +7,7 @@ export const EXEMPTION_TEXT =
 export default function ExemptionNote({ className = "" }: { className?: string }) {
   return (
     <aside
-      className={`rounded-xl border-s-4 border-[var(--color-accent)] bg-soft px-5 py-4 text-[17px] leading-8 text-[var(--color-ink)] ${className}`}
+      className={`rounded-xl border-s-4 border-[var(--color-accent)] bg-soft px-5 py-4 text-base leading-8 text-[var(--color-ink)] ${className}`}
     >
       {EXEMPTION_TEXT}{" "}
       <a

@@ -98,7 +98,7 @@ export default function AccessibilityWidget() {
         aria-label="תפריט נגישות"
         aria-expanded={open}
         aria-controls="a11y-panel"
-        className="fixed bottom-5 end-5 z-50 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#1B365D] text-white shadow-[0_8px_24px_rgba(10,22,40,0.35)] hover:scale-105 hover:shadow-[0_12px_32px_rgba(10,22,40,0.5)] transition-all flex items-center justify-center no-print"
+        className="float-control fixed end-3 lg:end-6 z-[44] w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#1B365D] text-white shadow-[0_8px_24px_rgba(10,22,40,0.35)] hover:scale-105 hover:shadow-[0_12px_32px_rgba(10,22,40,0.5)] transition-all flex items-center justify-center no-print"
       >
         <svg
           width="28"
@@ -125,7 +125,7 @@ export default function AccessibilityWidget() {
           id="a11y-panel"
           role="dialog"
           aria-label="הגדרות נגישות"
-          className="fixed bottom-20 end-5 md:bottom-24 z-50 w-[300px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-[0_20px_60px_rgba(10,22,40,0.28)] border border-[var(--color-border)] p-5 no-print"
+          className="fixed bottom-36 end-3 lg:end-6 lg:bottom-24 z-50 max-h-[70vh] overflow-y-auto w-[300px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-[0_20px_60px_rgba(10,22,40,0.28)] border border-[var(--color-border)] p-5 no-print"
         >
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-extrabold text-[var(--color-primary)]">

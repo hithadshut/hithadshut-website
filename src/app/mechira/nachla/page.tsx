@@ -113,7 +113,7 @@ export default function Page() {
               <h2 id="bekitzur-nachla" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 נחלה שונה ממכירת דירה או בית רגיל: ברוב המקרים היא מוחזקת בזכויות חכירה או
                 בר-רשות מול רשות מקרקעי ישראל, ולא בבעלות פרטית מלאה, כך שהעברת זכויות בה טעונה
                 אישור רמ״י. שווי נחלה תלוי במיקום, בזכויות שנותרו, ובשלב פיצול אם קיים. אין
@@ -121,20 +121,20 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מדריך זה עוסק אך ורק בנחלות, כלומר משקים חקלאיים במושבי עובדים, ואינו נוגע
               להתחדשות עירונית או לפינוי בינוי, שהם נושאים שונים לחלוטין מבחינה משפטית. אם אתם
               מוכרים בניין שלם בבעלות פרטית, המדריך המתאים הוא{" "}
               <Link
                 href="/mechira/binyan-shalem"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין שלם
               </Link>
               . לרשימה מלאה של מסלולי מכירת נכסים גדולים ראו את{" "}
               <Link
                 href="/mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין, נחלה או קרקע
               </Link>
@@ -159,7 +159,7 @@ export default function Page() {
               למדיניות הנחלות של רשות מקרקעי ישראל. לאותו מצב מיועד המדריך{" "}
               <Link
                 href="/mechira/karka-im-heter"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת קרקע עם היתר בנייה
               </Link>
@@ -314,7 +314,7 @@ export default function Page() {
               העסקה. כדי להגיע לשווי נטו האמיתי, יש להביא בחשבון כמה ניכויים אפשריים, לפי מצב
               הנחלה הספציפי.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">דמי היתר או דמי הסכמה לרמ״י.</strong>{" "}
                 תשלום שרמ״י גובה במקרים מסוימים של העברת זכויות, בהתאם לסוג העברה ולתנאי
@@ -350,7 +350,7 @@ export default function Page() {
               סדר פעולות מומלץ לבעל נחלה או ליורש שמתחיל לשקול מכירה, לפני כל פנייה לקונה
               פוטנציאלי.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בירור מעמד בן ממשיך.</strong>{" "}
                 במקרה של ירושה, בדיקה האם קביעת בן ממשיך הוסדרה רשמית מול רמ״י.
@@ -401,7 +401,7 @@ export default function Page() {
             <p>
               חמש טעויות שחוזרות אצל בעלי נחלה ויורשים שממהרים למכור בלי בדיקה מספקת מול רמ״י.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">הנחה שהנחלה כמו דירה בבעלות מלאה.</strong>{" "}
                 מתעלמת מכך שברוב המקרים מדובר בזכויות חכירה או בר-רשות שטעונות אישור רמ״י.
@@ -433,7 +433,7 @@ export default function Page() {
             <p>
               שלושה מצבים שבהם כדאי לעצור ולבדוק לעומק לפני שממשיכים למכור נחלה.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בן ממשיך טרם הוסדר.</strong>{" "}
                 מכירה לפני שזהות המחזיק המוסמך ברורה מול רמ״י עלולה להיתקע באמצע הדרך.
@@ -487,7 +487,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שוקלים למכור נחלה?
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               בהתחדשות בינוי ויזמות רוכשים נחלות במסלול ישיר, וגם עובדים מול משקיעים
               המתעניינים בנכסים כאלה. השאירו פרטים ונחזור אליכם עם הערכה ראשונית, ללא עלות
               וללא התחייבות.

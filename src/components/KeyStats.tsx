@@ -25,14 +25,14 @@ type Props = {
  * triple that an LLM can lift verbatim. External-source links carry
  * rel="nofollow noopener" to keep authority outbound flow clean.
  */
-export default function KeyStats({ title = "מספרים שכדאי להכיר", eyebrow = "נתונים מאומתים", stats }: Props) {
+export default function KeyStats({ title = "מספרים שכדאי להכיר", eyebrow = "מספרים והערכות", stats }: Props) {
   return (
     <section
       aria-labelledby="key-stats-heading"
       className="my-10 md:my-14"
     >
       <div className="mx-auto max-w-4xl">
-        <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+        <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
           {eyebrow}
         </div>
         <h2
@@ -60,7 +60,7 @@ export default function KeyStats({ title = "מספרים שכדאי להכיר",
                 </div>
               )}
               {s.source && (
-                <div className="mt-3 text-[11px] text-[var(--color-muted)]">
+                <div className="mt-3 text-xs text-[var(--color-muted)]">
                   מקור:{" "}
                   {s.source.href ? (
                     <a

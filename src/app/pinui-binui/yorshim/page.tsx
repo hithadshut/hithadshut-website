@@ -97,17 +97,17 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ירושה של דירה ב
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
               בישראל הייתה עד לאחרונה מקור לאי-ודאות גדולה ליורשים. רשות המסים פרסמה לאחרונה נייר עמדה שמרחיב את הפטור ממס שבח גם ליורשי דירות במתחמי התחדשות עירונית, גם לאחר שהבניין הישן נהרס. מדריך זה מסביר את &ldquo;מלכוד היורשים&rdquo; שהיה קיים בעבר, את הפטור החדש, ומה צריך לעגן בהסכם הפינוי כדי להגן על הזכויות של היורשים.
             </p>
-            <p className="mt-4 text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="mt-4 text-base text-[var(--color-ink)] leading-8">
               מדריך זה עוסק ספציפית ביורשים של דירה שכבר נמצאת{" "}
               <strong className="text-[var(--color-primary)]">בתוך פרויקט פינוי בינוי פעיל</strong>{" "}
               - כלומר, כשהמוריש כבר היה צד להסכם, או כשהבניין כבר בתהליך פעיל. אם אתם
@@ -115,7 +115,7 @@ export default function Page() {
               שבח וצו ירושה, המדריך המתאים הוא{" "}
               <Link
                 href="/madrichim/mechirat-dira-beyerusha"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה בירושה
               </Link>
@@ -123,7 +123,7 @@ export default function Page() {
               המדריך{" "}
               <Link
                 href="/pinui-binui/yorshim-mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירת ירושה בפינוי בינוי
               </Link>
@@ -164,7 +164,7 @@ export default function Page() {
                 href="https://www.taxes.gov.il/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 רשות המסים
               </a>
@@ -216,12 +216,12 @@ export default function Page() {
             <p>
               הגנת היורשים בהסכם הפינוי אינה מובנית מאליה. ארבעה סעיפים קריטיים שיש לוודא קיומם בהסכם, גם בשלב חתימה ראשונית וגם בעת בדיקה רטרואקטיבית של הסכם קיים.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סעיף יורשים מקיף.</strong> קובע שכל הזכויות בהסכם עוברות ליורשים אוטומטית, לרבות זכויות לדירת תמורה, חניה, מחסן, ושכר דירה לתקופת הביניים. למידע מפורט על מבנה התמורות ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/temurot"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   תמורות בפינוי בינוי
                 </Link>
@@ -254,7 +254,7 @@ export default function Page() {
               אם מספר יורשים החזיקו את הדירה במשותף, חלוקת ההחלטה ביניהם דורשת הסכמה. אם אחד היורשים סרבן,{" "}
               <Link
                 href="/pinui-binui/chok-67"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 חוק 67%
               </Link>{" "}
@@ -277,7 +277,7 @@ export default function Page() {
               אם המוריש כבר חתם על ההסכם בלי הסעיף הזה, יש מקום לבחון תיקון ההסכם בהסכמה עם היזם. תיקון בדיעבד אפשרי בתנאים מסוימים, וכדאי לפנות ליזם בכתב לפני שמתפתחת מחלוקת. ראו גם את המדריך על{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>{" "}
@@ -293,14 +293,14 @@ export default function Page() {
             <p>
               שישה צעדים מסודרים שיורש צריך לבצע, בסדר זה, מיד אחרי שזיהה שהדירה שירש נמצאת בפרויקט פעיל או צפוי.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בדיקת מסלול הפרויקט.</strong> האם הבניין במסלול פינוי בינוי, תמ&ldquo;א 38, או ללא מסלול. ניתן לברר ב
                 <a
                   href="https://www.gov.il/he/departments/topics/urban_renewal/"
                   target="_blank"
                   rel="noopener nofollow"
-                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                 >
                   הרשות הממשלתית להתחדשות עירונית
                 </a>{" "}
@@ -332,7 +332,7 @@ export default function Page() {
             <p>
               ארבעה סוגי מס שהיורש צריך להכיר. אין כאן ייעוץ מס פרטני, אלא תמונה כללית של זירת המיסוי הרלוונטית.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מס שבח.</strong> פטור בתנאים מסוימים, לא אוטומטי. נייר העמדה החדש של רשות המסים מרחיב את הפטור ליורשים גם בשלב הביניים שבין הריסה למסירה.
               </li>

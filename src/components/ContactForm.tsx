@@ -175,7 +175,7 @@ export default function ContactForm({
                 type="button"
                 onClick={() => setAudience(selected ? "" : opt.value)}
                 aria-pressed={selected}
-                className={`min-h-12 py-3 px-3 rounded-xl border-2 text-[15px] font-bold transition ${
+                className={`min-h-12 py-3 px-3 rounded-xl border-2 text-sm font-bold transition ${
                   selected
                     ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5 text-[var(--color-primary)]"
                     : "border-[var(--color-border)] bg-white text-[var(--color-muted)] hover:border-[var(--color-accent)]"

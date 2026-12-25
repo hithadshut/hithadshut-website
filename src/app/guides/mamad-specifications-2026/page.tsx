@@ -207,7 +207,7 @@ export default function Page() {
               href="https://www.oref.org.il/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               פיקוד העורף
             </a>

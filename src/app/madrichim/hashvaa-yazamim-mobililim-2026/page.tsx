@@ -97,11 +97,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מאמר זה לא מספק רשימה של יזמים ספציפיים. הוא מספק מסגרת מקצועית להערכת כל יזם פינוי בינוי בישראל ב-2026. הסיבה: המלצה על יזם ספציפי תלויה בנסיבות הפרויקט. יזם שמצוין במרכז הארץ עשוי להיות חלש בפריפריה. יזם שמתאים לבניין יחיד עשוי להיות לא מתאים למתחם גדול. במקום רשימה, מאמר זה מציע 8 קריטריונים מקצועיים, השוואה בין שלושה סוגי יזמים, ומסגרת החלטה. למידע על שאלות ספציפיות לשאול יזם ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/yazam"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 איך בוחרים יזם פינוי בינוי
               </Link>
@@ -117,7 +117,7 @@ export default function Page() {
             <p>
               רשימה של &ldquo;יזמים מובילים&rdquo; היא לעיתים מטעה ומסוכנת. שלוש סיבות מרכזיות:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">תלות בנסיבות.</strong> יזם שמתאים למתחם של 100 יחידות במרכז הארץ עשוי להיות לא מתאים לבניין של 10 יחידות בפריפריה. רשימה כללית לא לוקחת בחשבון את הגוון.
               </li>
@@ -196,7 +196,7 @@ export default function Page() {
             <p>
               היזמים בשוק הישראלי מתחלקים לשלושה סוגים. כל סוג מתאים לפרויקטים שונים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">יזם גדול ומוכר.</strong> חברות גדולות בורסאיות או פרטיות עם 20+ פרויקטים פעילים. יתרונות: יציבות, ניסיון, מוסדות פיננסיים. חסרונות: שירות פחות אישי, פרויקטים מרובים שמתחרים על תשומת הלב, גדלים שלא מתאימים לפרויקטים בינוניים. מתאים: למתחמים גדולים (50+ יחידות) במרכז הארץ.
               </li>
@@ -217,14 +217,14 @@ export default function Page() {
             <p>
               איך לבדוק כל קריטריון בפועל. שש שיטות בדיקה:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">רשם החברות.</strong> וידוא שהחברה רשומה, פעילה, ובעלי תפקידים מזוהים. חיפוש ב
                 <a
                   href="https://www.gov.il/he/departments/dynamic_collectors/companies-registry/"
                   target="_blank"
                   rel="noopener nofollow"
-                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                 >
                   רשם החברות
                 </a>
@@ -252,7 +252,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -268,7 +268,7 @@ export default function Page() {
             <p>
               שמונה דגלים שמצביעים על יזם שכדאי להימנע ממנו, ללא קשר לקריטריונים אחרים:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">לחץ לחתימה מהירה.</strong> יזם מקצועי מבין את הצורך בתהליך מסודר. לחץ לחתום תוך ימים הוא דגל אדום מהותי.
               </li>
@@ -304,7 +304,7 @@ export default function Page() {
             <p>
               לפני חתימה על הסכם, וודאו שכל הפריטים האלה סומנו:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>קיבלתי הצעות מ-3 יזמים לפחות.</li>
               <li>שוחחתי עם 2-3 דיירים מפרויקטים קודמים של היזם הנבחר.</li>
               <li>בדקתי את היזם ברשם החברות.</li>

@@ -96,7 +96,7 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               <strong>ממ״ד</strong> הוא מרחב מוגן דירתי תקני לפי{" "}
               <strong>תקן 4422</strong> של פיקוד העורף: קירות בטון מזוין בעובי 25 ס״מ,
               דלת הדף, חלון תקני, ומערכת אוורור וסינון אב״כ. <strong>״חמ״ד״ אינו סיווג
@@ -105,7 +105,7 @@ export default function Page() {
               של תקן 4422, סיווג רשמי, ומספר אישור פיקוד העורף, לרוב מתארת{" "}
               <Link
                 href="/services/room-reinforcement"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 שיפור מיגון
               </Link>
@@ -125,7 +125,7 @@ export default function Page() {
               <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
                 כמה עולה ממ״ד יביל באמת
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8">
+              <p className="text-base text-[var(--color-ink)] leading-8">
                 מחיר ממ״ד יביל בישראל ב-2026 מפוצל לשני טווחים שונים לחלוטין: {PRICING.mamadYavilUnitOnly.min.toLocaleString("en-US")} עד {PRICING.mamadYavilUnitOnly.max.toLocaleString("en-US")} ש״ח עבור הממ״ד היביל בלבד (יוצא מהמפעל, ללא יסודות והובלה), ו-{PRICING.mamadYavilAllIn.min.toLocaleString("en-US")} עד {PRICING.mamadYavilAllIn.max.toLocaleString("en-US")} ש״ח עבור פתרון מלא הכולל יסודות, הובלה, הנפה, חיבורי תשתית, אטימה ואישור פיקוד העורף.
               </p>
             </div>
@@ -189,7 +189,7 @@ export default function Page() {
           </Reveal>
 
           <Reveal>
-            <p className="mt-6 text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="mt-6 text-base text-[var(--color-ink)] leading-8">
               רוב הספקים מפרסמים רק את המחיר הראשון. אנחנו מציגים את שניהם משום שהמחיר השני הוא מה שתשלם בפועל. הפער הוא 40 עד 50 אחוז מהעלות הכוללת, והוא לא רכיב אופציונלי, הוא תנאי לקבלת אישור פיקוד העורף לממ״ד.
             </p>
           </Reveal>
@@ -304,7 +304,7 @@ export default function Page() {
               ראו גם את ההשוואה המלאה{" "}
               <Link
                 href="/compare/mamad-vs-miggun-vs-migunit"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד, שיפור מיגון או מיגונית
               </Link>
@@ -319,7 +319,7 @@ export default function Page() {
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="mb-8 text-center">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 לפני שחותמים על הצעה ל&ldquo;חמ״ד&rdquo;
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -334,7 +334,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
                 aria-labelledby="hamad-warn-classification"
               >
-                <div className="text-2xl mb-2" aria-hidden>⚠️</div>
                 <h3 id="hamad-warn-classification" className="font-extrabold text-red-900 text-lg mb-2">
                   הצעה ל&ldquo;חמ״ד&rdquo; ללא סיווג רשמי = דגל אדום
                 </h3>
@@ -353,7 +352,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
                 aria-labelledby="hamad-hidden-spec"
               >
-                <div className="text-2xl mb-2" aria-hidden>💰</div>
                 <h3 id="hamad-hidden-spec" className="font-extrabold text-amber-900 text-lg mb-2">
                   שיפור מיגון במחיר של ממ״ד תקני
                 </h3>
@@ -372,7 +370,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
                 aria-labelledby="hamad-what-to-ask"
               >
-                <div className="text-2xl mb-2" aria-hidden>✓</div>
                 <h3 id="hamad-what-to-ask" className="font-extrabold text-emerald-900 text-lg mb-2">
                   ארבע השאלות בכתב לפני חתימה
                 </h3>
@@ -397,7 +394,7 @@ export default function Page() {
 
       {/* Body content - for word count + AI depth */}
       <Section tone="white">
-        <div className="max-w-3xl mx-auto prose prose-headings:text-[var(--color-primary)] prose-p:text-[17px] prose-p:leading-8 prose-p:text-[var(--color-ink)]">
+        <div className="max-w-3xl mx-auto prose prose-headings:text-[var(--color-primary)] prose-p:text-base prose-p:leading-8 prose-p:text-[var(--color-ink)]">
           <h2 id="why-the-confusion">למה בכלל קיים בלבול בין ממ״ד לחמ״ד</h2>
           <p>
             הכינוי &ldquo;חמ״ד&rdquo; נכנס לשפה המקצועית בעיקר בשני הקשרים. ראשית,
@@ -485,7 +482,7 @@ export default function Page() {
               href="https://www.oref.org.il"
               target="_blank"
               rel="noopener nofollow"
-              className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               פיקוד העורף
             </a>

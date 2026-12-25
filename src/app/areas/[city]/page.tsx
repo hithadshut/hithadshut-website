@@ -172,7 +172,7 @@ export default async function AreaPage({ params }: { params: Params }) {
             <div className="mt-10 grid sm:grid-cols-2 gap-5">
               {area.localCommittee && (
                 <div className="card-premium p-5">
-                  <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                     ועדה מקומית
                   </div>
                   <div className="font-bold text-[var(--color-primary)]">
@@ -185,7 +185,7 @@ export default async function AreaPage({ params }: { params: Params }) {
               )}
               {area.localPlans && area.localPlans.length > 0 && (
                 <div className="card-premium p-5">
-                  <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                     תכניות החלות
                   </div>
                   <ul className="font-bold text-[var(--color-primary)] space-y-0.5">
@@ -240,7 +240,7 @@ export default async function AreaPage({ params }: { params: Params }) {
               href={`/areas/${area.slug}/${s.slug}`}
               className="card-premium p-6 h-full block hover:shadow-[var(--shadow-deep)] transition"
             >
-              <div className="text-[var(--color-accent-dark)] font-extrabold text-xs mb-2">
+              <div className="text-[var(--color-accent-text)] font-extrabold text-xs mb-2">
                 {area.name}
               </div>
               <h3 className="font-black text-lg text-[var(--color-primary)] mb-2">
@@ -311,32 +311,32 @@ export default async function AreaPage({ params }: { params: Params }) {
             </p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
               <li>
-                <Link href="/guides/mamad-cost" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]">
+                <Link href="/guides/mamad-cost" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
                   ← כמה עולה ממ״ד
                 </Link>
               </li>
               <li>
-                <Link href="/guides/mamad-process" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]">
+                <Link href="/guides/mamad-process" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
                   ← איך בונים ממ״ד, שלב אחר שלב
                 </Link>
               </li>
               <li>
-                <Link href="/guides/home-front-command-approval" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]">
+                <Link href="/guides/home-front-command-approval" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
                   ← אישורי פיקוד העורף
                 </Link>
               </li>
               <li>
-                <Link href="/guides/choosing-mamad-contractor" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]">
+                <Link href="/guides/choosing-mamad-contractor" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
                   ← איך בוחרים קבלן ממ״ד
                 </Link>
               </li>
               <li>
-                <Link href="/compare/mamad-vs-miggun-vs-migunit" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]">
+                <Link href="/compare/mamad-vs-miggun-vs-migunit" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
                   ← ממ״ד מול מיגון מול מיגונית: השוואה
                 </Link>
               </li>
               <li>
-                <Link href="/areas" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]">
+                <Link href="/areas" className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)]">
                   ← כל אזורי השירות
                 </Link>
               </li>

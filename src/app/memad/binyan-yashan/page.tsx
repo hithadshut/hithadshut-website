@@ -96,11 +96,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ממ״ד ל
               <Link
                 href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 בניין ישן
               </Link>{" "}
@@ -116,7 +116,7 @@ export default function Page() {
             <p>
               חוק התכנון והבנייה תוקן בשנת 1992 כך שהוא מחייב ממ״ד דירתי בכל דירה חדשה. בניינים שנבנו לפני 1992 לא חויבו בממ״ד, ולכן הם נחשבים &ldquo;ישנים&rdquo; בהקשר זה. אך לא כל בניין ישן זהה.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בניינים מ-1980 עד 1992.</strong> בנויים בסטנדרטים הנדסיים מוקדמים יחסית, אך עדיין סבירים. הוספת ממ״ד בדרך כלל אפשרית עם חיזוק קונסטרוקטיבי מוגבל.
               </li>
@@ -140,7 +140,7 @@ export default function Page() {
             <p>
               ארבעה גורמים מרכזיים שמייקרים את הביצוע ומעמידים אתגרים שלא קיימים בבניינים חדשים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">קונסטרוקציה לא מתוכננת לעומס.</strong> עמודי הבניין הישן תוכננו לעומס המקורי בלבד. תוספת ממ״ד שוקלת 15-25 טון, מה שעלול לדרוש חיזוק עמודים, יסודות, או תקרות.
               </li>
@@ -225,7 +225,7 @@ export default function Page() {
             <p>
               לפני קבלת החלטה על מסלול, בדיקת היתכנות הנדסית מספקת תמונה ברורה. הבדיקה כוללת חמישה שלבים, ועלותה 5,000-15,000 ש&ldquo;ח.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סקירת תיק הבניין.</strong> במשרדי הוועדה המקומית. כולל תוכניות מקוריות, היסטוריית שינויים, וזכויות בנייה זמינות.
               </li>
@@ -252,7 +252,7 @@ export default function Page() {
             <p>
               ממ״ד תקני בבניין ישן עולה ב-25%-50% יותר מבניין חדש. ההפרש נובע מארבעה גורמים נוספים שלא קיימים בבניין חדש.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקטיבי.</strong> 50,000-150,000 ש&ldquo;ח נוספים, תלוי במצב הבניין. כולל חיזוק עמודים, יסודות, ולעיתים תקרות.
               </li>
@@ -270,7 +270,7 @@ export default function Page() {
               למידע מקיף על מבנה המחירים ראו את המדריך על{" "}
               <Link
                 href="/guides/mamad-cost"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מחיר ממ״ד 2026
               </Link>
@@ -290,7 +290,7 @@ export default function Page() {
               <strong className="text-[var(--color-primary)]">פינוי בינוי</strong> מתאים למתחמים של 24 יחידות דיור ומעלה. הדיירים מקבלים דירה חדשה גדולה יותר עם ממ״ד תקני, ללא תשלום ישיר. תהליך ארוך (7-12 שנים) אך התוצאה דירה חדשה מלאה. למידע מפורט ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>
@@ -302,7 +302,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -321,7 +321,7 @@ export default function Page() {
             <p>
               שיפור מיגון לחדר קיים הוא פתרון ביניים. הוא לא תחליף לממ״ד תקני, אך הוא מספק שיפור משמעותי לעומת חוסר הגנה כלשהי. שיפור מיגון מתאים בארבעה מצבים בבניינים ישנים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ממ״ד תקני אינו אפשרי קונסטרוקטיבית.</strong> במצב כזה שיפור מיגון הוא הפתרון העדיף, גם אם רמת ההגנה פחותה.
               </li>
@@ -345,7 +345,7 @@ export default function Page() {
             <p>
               שש שלבים מובנים בקבלת החלטה ובביצוע פרויקט מיגון בבניין ישן. ההיכרות איתם מאפשרת התקדמות מסודרת.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בדיקת היתכנות הנדסית.</strong> 4-8 שבועות, 5,000-15,000 ש&ldquo;ח. תוצאה: דוח שמסכם אפשרויות.
               </li>
@@ -384,7 +384,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               בניין ישן? בדקו את כל האפשרויות לפני שתשקיעו.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מלווים בעלי דירות בבניינים ישנים מבדיקת היתכנות ועד לביצוע, כולל ייעוץ אובייקטיבי על האפשרות של התחדשות עירונית במקום ממ״ד. ייעוץ ראשוני ללא עלות, ללא התחייבות.
             </p>
           </div>

@@ -32,7 +32,7 @@ export default function ReadingTimeBadge(props: Props) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="text-[var(--color-accent-dark)]"
+        className="text-[var(--color-accent-text)]"
       >
         <circle cx="12" cy="12" r="9" />
         <polyline points="12 7 12 12 15 14" />

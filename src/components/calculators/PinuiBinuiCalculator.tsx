@@ -403,7 +403,7 @@ export default function PinuiBinuiCalculator() {
           return (
             <li
               key={label}
-              className={`flex-1 flex flex-col items-center gap-1 ${active ? "text-[var(--color-primary)] font-bold" : done ? "text-[var(--color-accent-dark)]" : "text-[var(--color-muted)]"}`}
+              className={`flex-1 flex flex-col items-center gap-1 ${active ? "text-[var(--color-primary)] font-bold" : done ? "text-[var(--color-accent-text)]" : "text-[var(--color-muted)]"}`}
             >
               <span
                 className={`w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center font-bold text-sm
@@ -426,7 +426,7 @@ export default function PinuiBinuiCalculator() {
             <select
               value={inputs.cityTier}
               onChange={(e) => setInputs({ ...inputs, cityTier: e.target.value as CityTier })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px] bg-white"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base bg-white"
             >
               <option value="">בחרו אזור</option>
               <option value="merkaz-tzafuf">מרכז הארץ צפוף (תל אביב, רמת גן, גבעתיים, גבעת שמואל)</option>
@@ -446,7 +446,7 @@ export default function PinuiBinuiCalculator() {
               placeholder="70"
               value={inputs.apartmentSize}
               onChange={(e) => setInputs({ ...inputs, apartmentSize: e.target.value })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
           </Field>
 
@@ -454,7 +454,7 @@ export default function PinuiBinuiCalculator() {
             <select
               value={inputs.buildingAge}
               onChange={(e) => setInputs({ ...inputs, buildingAge: e.target.value as BuildingAge })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px] bg-white"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base bg-white"
             >
               <option value="">בחרו גיל</option>
               <option value="30-40">30-40 שנה</option>
@@ -472,7 +472,7 @@ export default function PinuiBinuiCalculator() {
               placeholder="50"
               value={inputs.unitsInComplex}
               onChange={(e) => setInputs({ ...inputs, unitsInComplex: e.target.value })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
           </Field>
 
@@ -501,7 +501,7 @@ export default function PinuiBinuiCalculator() {
               placeholder="20"
               value={inputs.addedMeters}
               onChange={(e) => setInputs({ ...inputs, addedMeters: e.target.value })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
           </Field>
 
@@ -540,7 +540,7 @@ export default function PinuiBinuiCalculator() {
               placeholder="ריק אם אין פיצוי כספי"
               value={inputs.cashCompensation}
               onChange={(e) => setInputs({ ...inputs, cashCompensation: e.target.value })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
           </Field>
 
@@ -555,7 +555,7 @@ export default function PinuiBinuiCalculator() {
                   alternativesClause: e.target.value === "under-70" ? "" : inputs.alternativesClause,
                 })
               }
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px] bg-white"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base bg-white"
             >
               <option value="">בחרו טווח גיל</option>
               <option value="under-70">מתחת ל-70</option>
@@ -620,10 +620,10 @@ export default function PinuiBinuiCalculator() {
               autoComplete="name"
               value={lead.name}
               onChange={(e) => setLead({ ...lead, name: e.target.value })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
             {lead.name.trim().length > 1 && (
-              <p className="mt-1 text-xs text-[var(--color-accent-dark)]">✓ תקין</p>
+              <p className="mt-1 text-xs text-[var(--color-accent-text)]">✓ תקין</p>
             )}
           </Field>
 
@@ -635,13 +635,13 @@ export default function PinuiBinuiCalculator() {
               placeholder="05X-XXX-XXXX"
               value={lead.phone}
               onChange={(e) => setLead({ ...lead, phone: formatPhone(e.target.value) })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
             {lead.phone && !isValidPhone(lead.phone) && (
               <p className="mt-1 text-xs text-red-600">מספר נייד ישראלי לא תקין (10 ספרות, מתחיל ב-05)</p>
             )}
             {isValidPhone(lead.phone) && (
-              <p className="mt-1 text-xs text-[var(--color-accent-dark)]">✓ תקין</p>
+              <p className="mt-1 text-xs text-[var(--color-accent-text)]">✓ תקין</p>
             )}
           </Field>
 
@@ -652,13 +652,13 @@ export default function PinuiBinuiCalculator() {
               autoComplete="email"
               value={lead.email}
               onChange={(e) => setLead({ ...lead, email: e.target.value })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
             {lead.email && !isValidEmail(lead.email) && (
               <p className="mt-1 text-xs text-red-600">כתובת אימייל לא תקינה</p>
             )}
             {isValidEmail(lead.email) && (
-              <p className="mt-1 text-xs text-[var(--color-accent-dark)]">✓ תקין</p>
+              <p className="mt-1 text-xs text-[var(--color-accent-text)]">✓ תקין</p>
             )}
           </Field>
 
@@ -667,7 +667,7 @@ export default function PinuiBinuiCalculator() {
               type="text"
               value={lead.projectCity}
               onChange={(e) => setLead({ ...lead, projectCity: e.target.value })}
-              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+              className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
             />
           </Field>
 
@@ -702,7 +702,7 @@ export default function PinuiBinuiCalculator() {
             או{" "}
             <Link
               href="/contact"
-              className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               פנו אלינו ישירות
             </Link>
@@ -739,7 +739,7 @@ export default function PinuiBinuiCalculator() {
           href={site.whatsappUrl}
           target="_blank"
           rel="noopener"
-          className="flex-1 bg-[var(--color-whatsapp)] text-white font-bold py-2.5 rounded-lg text-center text-sm"
+          className="flex-1 bg-[var(--color-whatsapp)] text-[var(--color-primary)] font-bold py-2.5 rounded-lg text-center text-sm"
         >
           וואטסאפ
         </a>
@@ -768,7 +768,7 @@ export default function PinuiBinuiCalculator() {
           <div className="font-extrabold text-[var(--color-primary)] mb-3">צריכים עזרה?</div>
           <a
             href={`tel:${site.phoneDial}`}
-            className="flex items-center gap-2 text-[var(--color-primary)] font-bold text-sm mb-2 hover:text-[var(--color-accent-dark)]"
+            className="flex items-center gap-2 text-[var(--color-primary)] font-bold text-sm mb-2 hover:text-[var(--color-accent-text)]"
           >
             <span>📞</span>
             <span>{site.phone}</span>
@@ -800,7 +800,7 @@ export default function PinuiBinuiCalculator() {
                 placeholder="05X-XXX-XXXX"
                 value={exitPhone}
                 onChange={(e) => setExitPhone(formatPhone(e.target.value))}
-                className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[17px]"
+                className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-base"
               />
               <button
                 type="submit"
@@ -853,7 +853,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-[15px] font-bold text-[var(--color-ink)] mb-1.5">
+      <span className="block text-sm font-bold text-[var(--color-ink)] mb-1.5">
         {label}
         {required && <span className="text-red-600 mr-1">*</span>}
       </span>
@@ -883,7 +883,7 @@ function RadioGroup({
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
-            className={`flex-1 min-w-[100px] py-3 px-4 rounded-lg border font-bold text-[17px] transition ${
+            className={`flex-1 min-w-[100px] py-3 px-4 rounded-lg border font-bold text-base transition ${
               selected
                 ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
                 : "bg-white text-[var(--color-ink)] border-[var(--color-border)] hover:bg-[var(--color-soft)]"
@@ -944,7 +944,7 @@ function Verdict({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <div className="text-sm font-bold uppercase tracking-wider text-[var(--color-muted)] mb-2">תוצאה ראשונית</div>
+        <div className="text-sm font-bold tracking-wider text-[var(--color-muted)] mb-2">תוצאה ראשונית</div>
         <div className="inline-flex items-baseline gap-2 mb-3">
           <span className="text-5xl md:text-6xl font-black text-[var(--color-primary)]">{verdict.score}</span>
           <span className="text-xl text-[var(--color-muted)]">/100</span>
@@ -960,7 +960,7 @@ function Verdict({
           <ul className="space-y-1.5">
             {topPositives.map((p, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="text-[var(--color-accent-dark)] font-black shrink-0">✓</span>
+                <span className="text-[var(--color-accent-text)] font-black shrink-0">✓</span>
                 <span>{p}</span>
               </li>
             ))}
@@ -983,7 +983,7 @@ function Verdict({
       )}
 
       <div className="rounded-xl bg-[var(--color-primary)] text-white p-5 md:p-6">
-        <p className="text-[17px] leading-7 mb-4">{copy.cta}</p>
+        <p className="text-base leading-7 mb-4">{copy.cta}</p>
         <button
           type="button"
           onClick={onRequestFull}
@@ -1019,10 +1019,10 @@ function Verdict({
               <>
                 <h4 className="text-xl font-extrabold text-[var(--color-primary)] mb-3">מעולה! צוות הייעוץ שלנו יחזור אליכם תוך 24 שעות עם:</h4>
                 <ul className="space-y-2 mb-5 text-[var(--color-ink)]">
-                  <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>הניתוח המפורט של ההצעה (כל הפרמטרים, לא רק 3 העליונים)</span></li>
-                  <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>השוואה לטווחים המקובלים באזור</span></li>
-                  <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>המלצות פעולה ספציפיות לפרויקט שלכם</span></li>
-                  <li className="flex gap-2"><span className="text-[var(--color-accent-dark)] font-black shrink-0">•</span><span>מענה לשאלות ספציפיות שיש לכם</span></li>
+                  <li className="flex gap-2"><span className="text-[var(--color-accent-text)] font-black shrink-0">•</span><span>הניתוח המפורט של ההצעה (כל הפרמטרים, לא רק 3 העליונים)</span></li>
+                  <li className="flex gap-2"><span className="text-[var(--color-accent-text)] font-black shrink-0">•</span><span>השוואה לטווחים המקובלים באזור</span></li>
+                  <li className="flex gap-2"><span className="text-[var(--color-accent-text)] font-black shrink-0">•</span><span>המלצות פעולה ספציפיות לפרויקט שלכם</span></li>
+                  <li className="flex gap-2"><span className="text-[var(--color-accent-text)] font-black shrink-0">•</span><span>מענה לשאלות ספציפיות שיש לכם</span></li>
                 </ul>
                 <div className="text-center text-sm text-[var(--color-muted)]">שולח...</div>
               </>

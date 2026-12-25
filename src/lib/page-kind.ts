@@ -5,7 +5,7 @@
 export type PageKind = "urban" | "mamad" | "general";
 
 const MAMAD =
-  /^\/(memad(\/|$)|guides\/|services\/(building-mamad|room-reinforcement|prefab-mamad)(\/|$)|compare\/|areas\/[^/]+\/|madrichim\/(tosefet-mamad-binyan-kayam|matey-shipur-migun-adif)(\/|$))/;
+  /^\/(memad(\/|$)|guides\/|services\/(building-mamad|room-reinforcement|prefab-mamad)(\/|$)|compare\/|areas(\/|$)|madrichim\/(tosefet-mamad-binyan-kayam|matey-shipur-migun-adif)(\/|$))/;
 
 const URBAN =
   /^\/($|pinui-binui|tama-38|chalufat-shaked|hithadshut-ironit|yazamim|mechira|madrichim|hashvaa)/;

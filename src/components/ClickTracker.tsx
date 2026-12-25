@@ -10,6 +10,7 @@ import { track } from "@/lib/analytics";
  *   - any tel: link → phone_click
  *   - any wa.me / whatsapp.com link → whatsapp_click
  *   - any mailto: link → email_click (fired as cta_click with channel=email)
+ *   - any adrk.co.il link → adrk_click, with the path of our page
  *
  * Avoids per-component instrumentation. New phone/whatsapp links anywhere on
  * the site are tracked automatically.
@@ -35,6 +36,10 @@ export default function ClickTracker() {
         track("whatsapp_click", {
           location: a.dataset.gaLocation ?? a.closest("[data-ga-section]")?.getAttribute("data-ga-section") ?? "unknown",
         });
+        return;
+      }
+      if (a.hostname === "adrk.co.il") {
+        track("adrk_click", { page_path: window.location.pathname });
         return;
       }
       if (href.startsWith("mailto:")) {

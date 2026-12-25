@@ -93,13 +93,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="he" dir="rtl" className={`${heebo.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-white text-[var(--color-ink)]">
+      <body className="min-h-full flex flex-col pb-16 lg:pb-0 bg-white text-[var(--color-ink)]">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 bg-[var(--color-accent)] text-[var(--color-primary)] font-bold px-4 py-2 rounded-lg">
           דלגו לתוכן
         </a>
         <Header />
-        <main id="main" className="flex-1 pb-24 lg:pb-0">
+        <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />

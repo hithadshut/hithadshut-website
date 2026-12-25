@@ -23,7 +23,7 @@ export default function ProjectsTeaser() {
         <Reveal>
           <div className="max-w-3xl mb-10 md:mb-14">
             <div className="h-1 w-16 gold-line mb-5" />
-            <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
               פרויקטים שביצענו
             </div>
             <h2
@@ -69,7 +69,7 @@ export default function ProjectsTeaser() {
                         <circle cx="9" cy="9" r="2" />
                         <path d="M21 15l-5-5L5 21" />
                       </svg>
-                      <div className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)]">
+                      <div className="text-xs font-extrabold text-[var(--color-accent-text)]">
                         תיעוד פרויקט
                       </div>
                       <div className="mt-2 text-sm font-bold text-[var(--color-primary)]">
@@ -79,7 +79,7 @@ export default function ProjectsTeaser() {
                   )}
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                     <span>{p.serviceType}</span>
                     <span aria-hidden>·</span>
                     <span>{p.location}</span>
@@ -100,7 +100,7 @@ export default function ProjectsTeaser() {
           <div className="mt-10 text-center">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="inline-flex items-center gap-2 text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               לכל הפרויקטים שלנו ←
             </Link>

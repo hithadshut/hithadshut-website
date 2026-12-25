@@ -96,11 +96,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ממ״ד ב
               <Link
                 href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 דירה בקומה
               </Link>{" "}
@@ -132,7 +132,7 @@ export default function Page() {
             <p>
               לא בכל דירה בקומה אפשר לבנות ממ״ד תקני. ההיתכנות תלויה בכמה תנאים, וצריך לבדוק אותם לפני שמתחילים תכנון מפורט.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מסוגלות קונסטרוקטיבית.</strong> המבנה הקיים חייב להיות מסוגל לשאת את העומס הנוסף. מהנדס קונסטרוקציה מבצע חישוב מקדים. בבניינים שנבנו אחרי 1992 הסיכוי גבוה יותר, מאחר שעמודי המבנה תוכננו עם עתודות עומס.
               </li>
@@ -198,11 +198,11 @@ export default function Page() {
               ]}
               footnote="הטווחים הם הערכות שוק נכון ל-2026 לפרויקטים סטנדרטיים. כל פרויקט נבחן פרטנית לפי תנאי המבנה."
             />
-            <p className="mt-6 text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="mt-6 text-base text-[var(--color-ink)] leading-8">
               לבעלי דירות גג ופנטהאוזים, האפשרות של ממ״ד יביל בגג היא רק אחת משתי דרכים. ראו את המדריך המלא על{" "}
               <Link
                 href="/memad/koma-elyona"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד בקומה עליונה
               </Link>
@@ -234,12 +234,12 @@ export default function Page() {
             <p>
               שלושה אישורים נדרשים לפרויקט ממ״ד בדירה בקומה. כל אחד מהם בעל מסלול נפרד, וצריך להיערך אליהם מראש.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">אישור פיקוד העורף.</strong> כל ממ״ד דורש אישור פיקוד העורף, גם בדירה. ההגשה דיגיטלית, זמן אישור 4-8 שבועות. למידע מקיף ראו את המדריך על{" "}
                 <Link
                   href="/guides/home-front-command-approval"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   אישורי פיקוד העורף
                 </Link>
@@ -258,7 +258,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/building_permits/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 מנהל התכנון
               </a>
@@ -274,7 +274,7 @@ export default function Page() {
             <p>
               בנייה בדירה בקומה משפיעה על המבנה הקיים בארבעה אופנים. ההיכרות איתם מאפשרת להיערך נכון.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">קונסטרוקציה.</strong> תוספת עומס על קירות נושאים ועמודים. במבנים ישנים יותר עלול להידרש חיזוק קונסטרוקטיבי נוסף.
               </li>
@@ -299,7 +299,7 @@ export default function Page() {
               שיפור מיגון לחדר קיים אינו תחליף לממ״ד תקני, אך הוא הפתרון הנכון בכמה מצבים. ההבחנה בין השניים חשובה: ממ״ד תקני מספק הגנה מקסימלית לפי תקן פיקוד העורף, ואילו{" "}
               <Link
                 href="/services/room-reinforcement"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 שיפור מיגון
               </Link>{" "}
@@ -321,7 +321,7 @@ export default function Page() {
             <p>
               ביצוע ממ״ד בדירה בקומה מורכב מ-7 שלבים. סדר השלבים והזמנים שלהם דומים לבית פרטי, אך עם זמן נוסף לאישורים ולתיאומים.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סיור מקדים ובדיקת היתכנות.</strong> מהנדס בודק את המבנה ומחליט אם ממ״ד תקני אפשרי. ללא עלות.
               </li>
@@ -363,7 +363,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               דירה בקומה? בדקו את האפשרות הנכונה לכם.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מתמחים בממ״דים מורכבים בדירות בקומה ובשיפור מיגון. חוזה אחד, אחריות אחת, צוות אחד עד מסירת המפתחות. ייעוץ ראשוני ללא עלות, ללא התחייבות.
             </p>
           </div>

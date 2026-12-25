@@ -227,7 +227,7 @@ export default function Page() {
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="mb-8 text-center">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 מה שלא תמיד אומרים
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -242,7 +242,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
                 aria-labelledby="reinf-warn-substitute"
               >
-                <div className="text-2xl mb-2" aria-hidden>⚠️</div>
                 <h3 id="reinf-warn-substitute" className="font-extrabold text-red-900 text-lg mb-2">
                   קריטי לדעת: שיפור מיגון אינו תחליף לממ״ד
                 </h3>
@@ -260,7 +259,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
                 aria-labelledby="reinf-savings-vs-mamad"
               >
-                <div className="text-2xl mb-2" aria-hidden>💰</div>
                 <h3 id="reinf-savings-vs-mamad" className="font-extrabold text-amber-900 text-lg mb-2">
                   מתי החיסכון אמיתי, ומתי לא
                 </h3>
@@ -286,7 +284,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
                 aria-labelledby="reinf-what-we-do"
               >
-                <div className="text-2xl mb-2" aria-hidden>✓</div>
                 <h3 id="reinf-what-we-do" className="font-extrabold text-emerald-900 text-lg mb-2">
                   מה אנחנו עושים בפועל
                 </h3>
@@ -315,25 +312,25 @@ export default function Page() {
             </p>
             <ul className="space-y-3 text-[var(--color-ink)] mb-6">
               <li className="flex items-start gap-3">
-                <span className="text-[var(--color-accent-dark)] font-black shrink-0 mt-1">•</span>
+                <span className="text-[var(--color-accent-text)] font-black shrink-0 mt-1">•</span>
                 <span>
                   <strong>באזורי קו קדמי וגבול:</strong> הסטנדרט המומלץ בפועל הוא ממ״ד תקני, לא מיגון חדר. מיגון חדר לא עומד בדרישת התקן באזורים אלה.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[var(--color-accent-dark)] font-black shrink-0 mt-1">•</span>
+                <span className="text-[var(--color-accent-text)] font-black shrink-0 mt-1">•</span>
                 <span>
                   <strong>כשהחדר הקיים לא מתאים קונסטרוקטיבית:</strong> קירות גבס חיצוניים, חלונות גדולים, תקרה חלשה. שיפור מיגון לא יתן הגנה בפועל.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[var(--color-accent-dark)] font-black shrink-0 mt-1">•</span>
+                <span className="text-[var(--color-accent-text)] font-black shrink-0 mt-1">•</span>
                 <span>
                   <strong>כשנדרשת הגנה מפני חומרים כימיים:</strong> רק ממ״ד תקני כולל מערכת סינון NBC עם אישור פקע״ר. מיגון חדר לא מספק את אותה רמת הגנה.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[var(--color-accent-dark)] font-black shrink-0 mt-1">•</span>
+                <span className="text-[var(--color-accent-text)] font-black shrink-0 mt-1">•</span>
                 <span>
                   <strong>כשעלויות המיגון מתקרבות לעלות ממ״ד:</strong> הפער בין שיפור מיגון בהיקף מלא (עד 150,000 ₪ + מע״מ) לבין ממ״ד תקני (מ-160,000 ₪ + מע״מ) הוא לעיתים רק עשרות אלפי שקלים בודדות. במקרה כזה עדיף לבחון ממ״ד חדש עם הגנה מלאה ותקנית.
                 </span>
@@ -343,21 +340,21 @@ export default function Page() {
               לפי סוג הבית, בחנו את האפשרויות הספציפיות:{" "}
               <Link
                 href="/memad/dira-bekoma"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד בדירה בקומה
               </Link>
               {" "}לשיקולים על דירות בקומה גבוהה,{" "}
               <Link
                 href="/memad/binyan-yashan"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד לבניין ישן
               </Link>
               {" "}לבניינים מלפני 1992 שלעיתים ממ״ד תקני אינו אפשרי, ו
               <Link
                 href="/memad/binyan-meshutaf"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד בבניין משותף
               </Link>

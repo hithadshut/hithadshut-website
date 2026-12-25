@@ -96,11 +96,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               דיירים ב
               <Link
                 href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 בניין משותף
               </Link>{" "}
@@ -190,7 +190,7 @@ export default function Page() {
             <p>
               ממ״ד משותף, או אפילו תוספת ממ״ד דירתי שמשפיעה על הרכוש המשותף, דורש הסכמת רוב הדיירים. ההליך מורכב מארבעה שלבים מסודרים.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בדיקת התקנון.</strong> תקנון הבית המשותף קובע את רף ההסכמה הנדרש. רף סטנדרטי הוא 60% עד 75% מבעלי הדירות, אך תקנונים ספציפיים יכולים לדרוש יותר. הוועדה המקומית מסייעת בפרשנות.
               </li>
@@ -214,7 +214,7 @@ export default function Page() {
             <p>
               שלושה מודלים מקובלים לחלוקת עלויות. הבחירה תלויה בהרכב הדיירים ובערך הדירות.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">חלוקה לפי גודל הדירות (מ&ldquo;ר נטו).</strong> הנפוצה ביותר. דייר עם דירה של 80 מ&ldquo;ר משלם פחות מדייר עם דירה של 120 מ&ldquo;ר. הוגנת בבניינים מעורבי גדלים.
               </li>
@@ -238,7 +238,7 @@ export default function Page() {
             <p>
               שלוש אופציות מימון לפרויקט ממ״ד משותף. הבחירה תלויה במצב הכלכלי של הדיירים ובהיקף הפרויקט.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מימון עצמי.</strong> כל דייר משלם את חלקו מכספו. מתאים לבניינים שבהם הדיירים בעלי יכולת כלכלית. תשלום מתפצל לתשלומים לאורך הביצוע.
               </li>
@@ -251,7 +251,7 @@ export default function Page() {
                   href="https://www.idf.il/he/minisites/pikud-haoref/"
                   target="_blank"
                   rel="noopener nofollow"
-                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                 >
                   פיקוד העורף
                 </a>
@@ -284,7 +284,7 @@ export default function Page() {
             <p>
               פרויקט ממ״ד משותף דורש ניהול מסודר של ועד הבית. שלוש פעולות מרכזיות שצריכות להיעשות בכתב.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">פרוטוקול אסיפת הדיירים.</strong> תיעוד מלא של הדיון, ההצבעה, וההחלטה. נחתם על ידי כל הנוכחים. שולח לוועדה המקומית כחלק מהבקשה להיתר.
               </li>
@@ -317,7 +317,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/condominiums/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 המפקח על הבתים המשותפים
               </a>
@@ -342,7 +342,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               בניין משותף? עזרו לדיירים להחליט נכון.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מלווים ועדי בית בפרויקטי ממ״ד משותפים: השוואת אפשרויות, חלוקת עלויות וביצוע מקצועי. חוזה אחד, אחריות אחת. ייעוץ ראשוני ללא עלות, ללא התחייבות.
             </p>
           </div>

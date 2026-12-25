@@ -97,11 +97,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ערבות בנקאית רגילה אינה זהה לערבות חוק מכר. ההבחנה הזאת חשובה לכל בעל דירה בפרויקט פינוי בינוי, ולעיתים היא ההבדל בין הסכם תקני להסכם בעייתי. ערבות חוק מכר מבטיחה את שווי הדירה החדשה. ערבות בנקאית רגילה מבטיחה התחייבות ספציפית של היזם. בפרויקט תקני נדרש שילוב של שני סוגי הערבויות. מאמר זה מנתח את ההבדל המהותי, מסביר מתי כל ערבות חלה, ומציג רשימת בדיקה לפני חתימה. למידע מקיף על מסגרת הערבויות הכוללת ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/eravut"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ערבויות בפינוי בינוי
               </Link>
@@ -188,7 +188,7 @@ export default function Page() {
             <p>
               ערבות חוק מכר חלה אוטומטית במצבים מוגדרים בחוק:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">רכישת דירה חדשה מקבלן/יזם.</strong> כל קונה דירה ב&ldquo;עסקת על הנייר&rdquo; זכאי לערבות חוק מכר על שווי הדירה.
               </li>
@@ -208,7 +208,7 @@ export default function Page() {
                 href="https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%95%D7%AA"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 כל זכות
               </a>
@@ -217,7 +217,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/ministry_of_justice/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 משרד המשפטים
               </a>
@@ -233,7 +233,7 @@ export default function Page() {
             <p>
               ערבות בנקאית רגילה משלימה את ערבות חוק מכר במצבים שלא מכוסים בחוק:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">שכר דירה לתקופת הביניים.</strong> בפינוי בינוי וחלופת שקד, תקופת הפינוי 24-48 חודשים. שכר הדירה משולם על ידי היזם, ומוגן בערבות בנקאית רגילה. סכום: שכר דירה צפוי כפול תקופה.
               </li>
@@ -276,7 +276,7 @@ export default function Page() {
             <p>
               שמונה דברים לבדוק בערבויות לפני חתימה על הסכם:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סוג הערבות.</strong> חוק מכר או בנקאית רגילה. כל סוג חל על מצב שונה.
               </li>

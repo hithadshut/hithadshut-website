@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="שירותים">
-          <h3 className="text-sm font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent)] mb-5">
+          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
             מיגון וממ״ד
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">
@@ -79,7 +79,7 @@ export default function Footer() {
             ))}
           </ul>
 
-          <h3 className="text-sm font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent)] mt-6 mb-5">
+          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mt-6 mb-5">
             בנייה ושיפוצים
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">
@@ -94,7 +94,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="מדריכים">
-          <h3 className="text-sm font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent)] mb-5">
+          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
             מדריכים
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">
@@ -114,7 +114,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="אזורים">
-          <h3 className="text-sm font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent)] mb-5">
+          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
             אזורים
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">
@@ -141,7 +141,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="השוואות">
-          <h3 className="text-sm font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent)] mb-5">
+          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mb-5">
             השוואות
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">
@@ -163,7 +163,7 @@ export default function Footer() {
             </li>
           </ul>
 
-          <h3 className="text-sm font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent)] mt-6 mb-5">
+          <h3 className="text-sm font-extrabold text-[var(--color-accent)] mt-6 mb-5">
             החברה
           </h3>
           <ul className="space-y-2.5 text-sm text-white/80">

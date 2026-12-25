@@ -105,7 +105,7 @@ export default function Page() {
               <h2 id="bekitzur-karka" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 קרקע עם היתר בנייה בתוקף מאפשרת לקונה להתחיל בנייה בלי הליך רישוי נוסף, ולכן
                 נחשבת לרוב שווה יותר מקרקע זהה בלי היתר. השווי נקבע לפי מיקום, היקף זכויות
                 הבנייה, תוקף ההיתר הנותר, וייעוד הקרקע. לפני מכירה כדאי לוודא מול הרשות המקומית
@@ -113,26 +113,26 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מדריך זה עוסק במכירת מגרש או חלקת קרקע עם היתר בנייה בתוקף, בבעלות פרטית. אם אתם
               מוכרים בניין קיים ומאוכלס, המדריך המתאים הוא{" "}
               <Link
                 href="/mechira/binyan-shalem"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין שלם
               </Link>
               . אם מדובר במשק חקלאי במושב, המדריך המתאים הוא{" "}
               <Link
                 href="/mechira/nachla"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת נחלה
               </Link>
               . לרשימה מלאה של המסלולים ראו את{" "}
               <Link
                 href="/mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין, נחלה או קרקע
               </Link>
@@ -237,7 +237,7 @@ export default function Page() {
               ארבעה גורמים משפיעים על שווי קרקע עם היתר, ואין ביניהם נוסחה אחידה שמתאימה לכל
               מגרש.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מיקום וביקוש.</strong> עיר,
                 שכונה, ורמת הביקוש הכללית באזור לבנייה חדשה.
@@ -267,7 +267,7 @@ export default function Page() {
               כרגע. הסכום שנשאר בידי המוכר בפועל, בסוף העסקה, יכול להיות נמוך משמעותית, בהתאם
               לכמה גורמים שכדאי לברר לפני קביעת מחיר, לא אחריה.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">היטל השבחה.</strong> אם חלה
                 השבחה בייעוד או בזכויות הבנייה מאז הרכישה המקורית (למשל אישור תוכנית שהגדילה את
@@ -298,7 +298,7 @@ export default function Page() {
             <p>
               סדר פעולות מומלץ לבעל קרקע שמתחיל לשקול מכירה, לפני פנייה לקונה פוטנציאלי.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בדיקת תוקף ההיתר.</strong>{" "}
                 בירור מדויק מול הרשות המקומית של תאריך תפוגת ההיתר הקיים, אם יש.
@@ -349,7 +349,7 @@ export default function Page() {
             <p>
               חמש טעויות שחוזרות אצל בעלי קרקע שממהרים לתמחר בלי בדיקה מספקת.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">אי-בדיקת תאריך תפוגת ההיתר.</strong>{" "}
                 היתר שעומד לפוג בקרוב שווה פחות לקונה מהיתר עם זמן רב שנותר.
@@ -381,7 +381,7 @@ export default function Page() {
             <p>
               שלושה מצבים שבהם כדאי לעצור ולבדוק לעומק לפני מכירת קרקע.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ההיתר עומד לפוג בקרוב.</strong>{" "}
                 אם ניתן להאריך את תוקף ההיתר לפני המכירה, זה עשוי להעלות את השווי לקונה.
@@ -435,7 +435,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שוקלים למכור קרקע עם היתר בנייה?
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               בהתחדשות בינוי ויזמות רוכשים קרקעות עם היתר במסלול ישיר, וגם עובדים מול משקיעים
               המתעניינים בנכסים כאלה. השאירו פרטים ונחזור אליכם עם הערכה ראשונית, ללא עלות
               וללא התחייבות.

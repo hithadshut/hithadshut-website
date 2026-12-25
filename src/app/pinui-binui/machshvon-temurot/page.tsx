@@ -157,11 +157,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מחשבון{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
@@ -201,7 +201,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -215,7 +215,7 @@ export default function Page() {
         <Reveal>
           <div className="max-w-5xl">
             <div className="text-center mb-8">
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-2">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-2">
                 מספרים מ-2026
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -315,7 +315,7 @@ export default function Page() {
               ההערכה: תוספת בטווח הסטנדרט באזור = ציון מלא. תוספת מעל הסטנדרט = ציון מקסימלי + ציון חיובי. תוספת מתחת לסטנדרט בעד 5 מ״ר = ציון חלקי. תוספת נמוכה משמעותית = אפס + סימון לבעיה. למידע על טווחי השוק ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/temurot"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 תמורות בפינוי בינוי
               </Link>
@@ -338,7 +338,7 @@ export default function Page() {
               ההערכה משלבת את גיל הדייר עם נוכחות סעיף החלופות בהסכם. דייר בגיל 70-74 שההסכם שלו כולל סעיף חלופות (חלופה אחת לפחות): אין השפעה שלילית. סעיף חסר כליל בגיל 70+: הציון נחסם בטייר 2 לכל היותר. מגיל 75 היזם חייב להציע בחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה. חוסר ודאות בסעיף בגיל 75+ מפחית 15 נקודות. סעיף חסר כליל בגיל 75+: הציון נחסם בטייר 3 לכל היותר. למידע מקיף ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>
@@ -352,13 +352,13 @@ export default function Page() {
         <Reveal>
           <div className="max-w-5xl">
             <div className="text-center mb-8">
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-2">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-2">
                 דוגמאות להמחשה
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
                 שלוש הצעות, לפני ואחרי משא ומתן
               </h2>
-              <p className="text-[17px] text-[var(--color-muted)] max-w-3xl mx-auto leading-8">
+              <p className="text-base text-[var(--color-muted)] max-w-3xl mx-auto leading-8">
                 הדוגמאות הומצאו כדי להראות איך המחשבון נותן ציון ומה משנה אותו. הן לא פרויקטים שבוצעו.
               </p>
             </div>
@@ -475,7 +475,7 @@ export default function Page() {
             <p>
               התוצאה של המחשבון היא נקודת התחלה. שלושה צעדים מומלצים אחרי קבלת התוצאה:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בחנו את רשימת הנקודות שדורשות תשומת לב.</strong> כל נקודה היא נושא למו״מ. אם המחשבון מסמן שחסר מחסן בהצעה, זה הסעיף הראשון לבקש שיפור.
               </li>
@@ -496,12 +496,12 @@ export default function Page() {
             <p>
               המחשבון בודק 5 פרמטרים. עוד עשרות סעיפים בהסכם לא נכנסים למחשבון, ודורשים בדיקה נפרדת:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ערבויות בנקאיות.</strong> סעיף קריטי שמבטיח את הביטחון הכלכלי. דורש בדיקה משפטית. למידע מקיף ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/eravut"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ערבויות בפינוי בינוי
                 </Link>
@@ -511,7 +511,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">זמני מסירה ופיצוי על איחור.</strong> מועד מסירה מחייב, פיצוי על כל חודש איחור, ערבות נפרדת. ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/temurot"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   תמורות בפינוי בינוי
                 </Link>
@@ -521,7 +521,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">זהות היזם וניסיון.</strong> 12 שאלות שחובה לשאול את היזם, 8 דגלים אדומים. ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/yazam"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   איך בוחרים יזם פינוי בינוי
                 </Link>
@@ -531,7 +531,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">מס שבח והיטל השבחה.</strong> כללי מיסוי, נייר עמדה ליורשים, פטורים. ייעוץ עם רואה חשבון מקרקעין הוא הכרחי. למידע על יורשים ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/yorshim"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ירושה דירה בפינוי בינוי
                 </Link>
@@ -540,7 +540,7 @@ export default function Page() {
                   href="https://www.taxes.gov.il/"
                   target="_blank"
                   rel="noopener nofollow"
-                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                 >
                   רשות המסים
                 </a>
@@ -550,7 +550,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">זכויות גיל מפורטות.</strong> המחשבון מסמן בלבד. הסעיפים המדויקים והחלופות החובה דורשים בדיקה משפטית. ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/kshishim"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   זכויות קשישים בפינוי בינוי
                 </Link>
@@ -560,7 +560,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">סעיף סרבנים.</strong> מה קורה אם דייר במתחם אינו מסכים, חוק 67%, הליך תביעה. ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/sarvan"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   דייר סרבן בפינוי בינוי
                 </Link>
@@ -609,14 +609,14 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
               . למידע מפורט על חוק 67% ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/chok-67"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 חוק 67% בפינוי בינוי
               </Link>
@@ -627,7 +627,7 @@ export default function Page() {
               במרכז הארץ הצפוף (תל אביב, רמת גן, גבעתיים) הסטנדרט הוא תוספת של 20 עד 35 מ״ר. בערי הלוויין המרכזיות (פתח תקווה, ראשון לציון, חולון, בת ים) הטווח הוא 15 עד 25 מ״ר. בגוש דן הרחב (כפר סבא, רעננה, הרצליה) 18 עד 28 מ״ר. בערי פריפריה מרכזיות (נתניה, אשדוד, חדרה, מודיעין) 12 עד 22 מ״ר. בפריפריה רחוקה הטווח הוא 8 עד 18 מ״ר. הצעה מתחת לטווח דורשת מו״מ. לפירוט מלא ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/temurot"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 תמורות בפינוי בינוי
               </Link>
@@ -638,7 +638,7 @@ export default function Page() {
               היזם חייב להציע לו, מלבד דירת התמורה, בחירה בין מעבר לבית הורים, דירה חלופית וכסף לרכישת דירה, בשווי דומה לדירת התמורה. בגיל 70 עד 74 חובה להציע חלופה אחת לפחות, והיזם בוחר איזו. אם ההצעה לא ניתנה, הסירוב לחתום לא ייחשב בלתי סביר. מומלץ להתייעץ עם עו״ד מקרקעין. למידע מקיף ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>

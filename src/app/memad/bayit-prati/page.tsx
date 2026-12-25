@@ -96,11 +96,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ממ״ד ל
               <Link
                 href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 בית פרטי
               </Link>{" "}
@@ -116,7 +116,7 @@ export default function Page() {
             <p>
               בית פרטי מציע גמישות תכנונית שאינה קיימת בדירות בבניין. ארבעה יתרונות מרכזיים שהופכים את בנייית ממ״ד לבית פרטי לפשוטה יותר ולעיתים גם זולה יותר.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">חופש מיקום.</strong> הממ״ד יכול להיות צמוד לבית, חיצוני בחצר, על הגג, או תת-קרקעי. הבחירה תלויה בצרכים, בתקציב, ובמבנה הבית הקיים. בדירה בבניין הבחירה מצומצמת מאוד.
               </li>
@@ -191,11 +191,11 @@ export default function Page() {
               ]}
               footnote="טווחי המחירים הם הערכות שוק נכון ל-2026 לבתים פרטיים סטנדרטיים. כל פרויקט נבחן פרטנית."
             />
-            <p className="mt-6 text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="mt-6 text-base text-[var(--color-ink)] leading-8">
               לפירוט מקיף על תכנון ממ״ד מתחת לפני הקרקע, שיקולי מי תהום, איטום, וניקוז, ראו את המדריך הייעודי על{" "}
               <Link
                 href="/memad/tat-karkai"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד תת-קרקעי
               </Link>
@@ -211,7 +211,7 @@ export default function Page() {
             <p>
               המחיר הכולל מורכב משבעה מרכיבים מרכזיים. הבנת הפירוט מאפשרת השוואה בין הצעות קבלנים שונות.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">תכנון אדריכלי וקונסטרוקטיבי.</strong> 8,000-15,000 ש&ldquo;ח. כולל תוכניות לאישור פיקוד העורף ולוועדה המקומית.
               </li>
@@ -238,7 +238,7 @@ export default function Page() {
               למידע מקיף על מבנה המחיר ראו את המדריך על{" "}
               <Link
                 href="/guides/mamad-cost"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מחיר ממ״ד 2026
               </Link>
@@ -254,14 +254,14 @@ export default function Page() {
             <p>
               הוראת השעה שפטרה תוספת ממ״ד מהיתר בנייה נקבעה עד 26.10.2026. לפני שמתחילים, בדקו בוועדה המקומית או באתר מינהל התכנון אם היא הוארכה ואיזה מסלול חל על הבית שלכם.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">למי היא התאימה.</strong> בתים צמודי קרקע ובניינים עד 2 קומות. כדאי לבדוק את הסטטוס העדכני של ההוראה ב
                 <a
                   href="https://www.gov.il/he/departments/topics/building_permits/"
                   target="_blank"
                   rel="noopener nofollow"
-                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                 >
                   מנהל התכנון
                 </a>
@@ -294,7 +294,7 @@ export default function Page() {
               זמן אישור טיפוסי בבית פרטי הוא 4 עד 8 שבועות. אישור מהיר יותר אפשרי במצבי דחיפות. אם נדרשות תיקונים בתוכנית, פיקוד העורף שולח רשימת הערות והאדריכל מתקן ומגיש מחדש. למידע מקיף על תהליך האישור ראו את המדריך על{" "}
               <Link
                 href="/guides/home-front-command-approval"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 אישורי פיקוד העורף
               </Link>
@@ -303,7 +303,7 @@ export default function Page() {
                 href="https://www.idf.il/he/minisites/pikud-haoref/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 פיקוד העורף
               </a>
@@ -319,7 +319,7 @@ export default function Page() {
             <p>
               ביצוע ממ״ד בבית פרטי מורכב מ-8 שלבים מובחנים. ההיכרות מראש איתם מאפשרת תכנון נכון של זמן וכסף.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סיור ראשוני וייעוץ.</strong> הקבלן או המהנדס מבקרים בבית, בוחנים את האפשרויות, ומציעים סוג ממ״ד מתאים. ללא עלות ברוב הקבלנים.
               </li>
@@ -355,7 +355,7 @@ export default function Page() {
             <p>
               חמש טעויות שעולות לבעלי בתים פרטיים יקר. הימנעות מראש חוסכת כסף וזמן.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בחירת קבלן ללא ניסיון בממ״דים.</strong> קבלן בנייה כללי שלא בנה ממ״דים בעבר עלול לטעות בפרטי תקן פיקוד העורף, מה שגורם לדחייה באישור הסופי. עדיף קבלן עם פרויקטים קודמים מאושרים.
               </li>
@@ -407,7 +407,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               רוצים ממ״ד בבית פרטי? בדקו את האפשרויות לפני שאתם מחליטים.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מבצעים ממ״דים בבתים פרטיים בכל הארץ, מהתכנון ועד מסירת המפתח. חוזה אחד, אחריות אחת, צוות אחד. ייעוץ ראשוני ללא עלות, ללא התחייבות.
             </p>
           </div>

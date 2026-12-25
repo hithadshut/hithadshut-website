@@ -97,7 +97,7 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               שיפור מיגון ופינוי בינוי הם שתי גישות שונות לחלוטין לשיפור הבית: האחת היא חיזוק חדר קיים בדירה לרמת הגנה משופרת, השנייה היא הריסת הבניין כולו ובניית מתחם חדש. הבחירה ביניהן תלויה בגודל המתחם, במצב הבניין, בתקציב הזמין, ובאופק הזמן של הדיירים. מדריך זה משווה בין השניים, מציג מסגרת החלטה לפי גיל ובניין, ומסייע לבעלי דירה להחליט. ההבחנה חשובה במיוחד לבעלי בניינים ישנים שצריכים להחליט בין פתרון מהיר לפתרון ארוך טווח.
             </p>
           </div>
@@ -120,14 +120,14 @@ export default function Page() {
               ההבחנה הזאת קריטית. מי ששואל &ldquo;מה עדיף&rdquo; בין השניים, שואל את השאלה הלא נכונה. השאלה הנכונה: &ldquo;איזה משני הפתרונות מתאים למצב שלי&rdquo;. למידע על{" "}
               <Link
                 href="/services/room-reinforcement"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 שיפור מיגון
               </Link>
               {" "}ראו את עמוד השירות. למידע על{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>
@@ -198,7 +198,7 @@ export default function Page() {
             <p>
               שיפור מיגון הוא הפתרון הנכון בארבעה מצבים מרכזיים:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ממ״ד תקני אינו אפשרי קונסטרוקטיבית.</strong> בבניינים ישנים שלא מסוגלים לשאת את העומס של ממ״ד תקני, שיפור מיגון הוא האלטרנטיבה הריאלית.
               </li>
@@ -222,7 +222,7 @@ export default function Page() {
             <p>
               פינוי בינוי הוא הפתרון הנכון בארבעה מצבים שונים:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מתחם של 24 יחידות ומעלה.</strong> דרישת הסף החוקית לפינוי בינוי.
               </li>
@@ -250,7 +250,7 @@ export default function Page() {
               <strong className="text-[var(--color-primary)]">שיקול לטובת פינוי בינוי לקשישים:</strong> מגיל 70 היזם חייב להציע חלופה נוספת לדירת התמורה, ומגיל 75 בחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה. מי שבוחר בחלופה כזאת לא מחכה לסוף הבנייה. למידע מקיף ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>
@@ -260,7 +260,7 @@ export default function Page() {
               <strong className="text-[var(--color-primary)]">שיקול לטובת שיפור מיגון לקשישים:</strong> פתרון מהיר, ללא צורך לעבור לדיור חלופי, ללא ריב פנימי בין דיירי הבניין על מסלול. התאים לדיירים שרוצים יציבות, לא שינוי. למידע על{" "}
               <Link
                 href="/services/room-reinforcement"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 שיפור מיגון
               </Link>
@@ -279,7 +279,7 @@ export default function Page() {
             <p>
               חמישה דברים לבדוק לפני קבלת החלטה בין שיפור מיגון לפינוי בינוי:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">גודל המתחם.</strong> 24+ יחידות = פינוי בינוי אפשרי. פחות = שיפור מיגון או חלופת שקד.
               </li>
@@ -302,7 +302,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -311,7 +311,7 @@ export default function Page() {
                 href="https://www.idf.il/he/minisites/pikud-haoref/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 פיקוד העורף
               </a>

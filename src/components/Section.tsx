@@ -26,7 +26,7 @@ export default function Section({ id, children, className = "", tone = "white" }
 
 export function Prose({ children }: { children: ReactNode }) {
   return (
-    <article className="prose prose-slate max-w-none prose-headings:text-[var(--color-primary)] prose-a:text-[var(--color-primary)]">
+    <article className="prose prose-slate max-w-[720px] text-base leading-8 text-[var(--color-ink)] prose-headings:text-[var(--color-primary)] prose-a:text-[var(--color-primary)]">
       {children}
     </article>
   );

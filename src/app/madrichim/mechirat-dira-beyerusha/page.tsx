@@ -106,7 +106,7 @@ export default function Page() {
               <h2 id="bekitzur-yerusha" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה: מכירת דירה שירשתם
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 ירושת דירה עצמה אינה עסקת מקרקעין ואינה ממוסה, אך מכירתה בהמשך עשויה
                 לחייב במס שבח, בכפוף לפטור שקיים בתנאים מסוימים. אפשר להתחיל בתהליך
                 המכירה עוד לפני שצו הירושה או צו קיום הצוואה הושלם. כשיש כמה יורשים,
@@ -116,20 +116,20 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               חשוב להבחין בין שלושה סוגי מדריכים שונים באתר. מדריך זה עוסק במכירת{" "}
               <strong className="text-[var(--color-primary)]">כל דירה שעברה בירושה</strong>,
               בכל מצב ובכל בניין. אם הדירה שירשתם נמצאת בבניין במתחם{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
               ואתם שוקלים למכור אותה לפני שהפרויקט מסתיים, המדריך הרלוונטי הוא{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>
@@ -138,7 +138,7 @@ export default function Page() {
               הוא{" "}
               <Link
                 href="/pinui-binui/yorshim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ירושה דירה בפינוי בינוי
               </Link>
@@ -146,13 +146,13 @@ export default function Page() {
               מצב.
             </p>
 
-            <p className="mt-4 text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="mt-4 text-base text-[var(--color-ink)] leading-8">
               שאלה ראשונה שרוב היורשים שואלים: מה עם מס שבח? התשובה הקצרה היא שירושת
               הדירה עצמה אינה עסקה החייבת במס, ומכירה בהמשך עשויה להיות פטורה בתנאים
               מסוימים. כשיש כמה יורשים, אפשר למכור יחד או להסדיר ביניהם{" "}
               <Link
                 href="#kama-yorshim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 הסכם חלוקת עיזבון
               </Link>
@@ -160,12 +160,12 @@ export default function Page() {
               בהמשך המדריך.
             </p>
 
-            <p className="mt-5 text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="mt-5 text-base text-[var(--color-ink)] leading-8">
               רוצים לדעת כמה שווה הדירה שירשתם, או לדבר עם מישהו לפני שמתחילים בתהליך?
               אפשר להתקשר ל
               <a
                 href={`tel:${site.phoneDial}`}
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 {site.phone}
               </a>
@@ -183,7 +183,7 @@ export default function Page() {
               רישום. חלק מהשלבים אפשר להתחיל עוד לפני שההליך המשפטי הושלם, וחלק
               מחייבים להמתין לצו.
             </p>
-            <ol className="mt-2 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-2 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">צו ירושה או צו קיום צוואה.</strong>{" "}
                 אם המוריש הותיר צוואה, פונים לבית המשפט לענייני משפחה או לרשם לענייני
@@ -276,7 +276,7 @@ export default function Page() {
               כשדירה עוברת בירושה למספר יורשים, כל אחד מהם הופך לבעלים משותף בנכס.
               שלוש דרכים אפשריות להתקדם מכאן, ולא תמיד היורשים מסכימים על אותה דרך.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מכירה משותפת.</strong> כל
                 היורשים מוכרים את הדירה יחד לצד שלישי, והתמורה מתחלקת ביניהם לפי
@@ -309,12 +309,12 @@ export default function Page() {
       <Section tone="white">
         <Reveal>
           <div className="max-w-3xl mb-8">
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               רוצים לבדוק כמה שווה דירת הירושה שלכם, או פשוט לשאול שאלה לפני שמתחילים?
               השאירו פרטים או התקשרו ל
               <a
                 href={`tel:${site.phoneDial}`}
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 {site.phone}
               </a>
@@ -337,7 +337,7 @@ export default function Page() {
               אם הבניין נמצא במתחם{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
@@ -345,7 +345,7 @@ export default function Page() {
               עכשיו עם הפוטנציאל שהיא נושאת או לחכות לפרויקט, המדריך{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>{" "}
@@ -358,7 +358,7 @@ export default function Page() {
               אלה מפרט המדריך{" "}
               <Link
                 href="/pinui-binui/yorshim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ירושה דירה בפינוי בינוי
               </Link>
@@ -375,7 +375,7 @@ export default function Page() {
               יורשים שמחליטים למכור נתקלים לא פעם בתהליך מייגע: פרסום מודעה, סיורים עם
               קונים, וחוסר ודאות לגבי מי באמת רציני. בהתחדשות בינוי ויזמות התהליך שונה.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">רכישה ישירה.</strong>{" "}
                 רוכשים דירות, בניינים ומגרשים ישירות, כולל דירות שעברו בירושה,
@@ -422,13 +422,13 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               ירשתם דירה ורוצים למכור? בואו נבדוק יחד מה השווי והאפשרויות.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו רוכשים דירות ירושה במסלול ישיר, ועובדים גם מול משקיעים. בדיקה
               ראשונית ללא עלות, ללא התחייבות.
             </p>
           </div>
           <RevenueNote seller className="mb-6" />
-          <SellerLeadForm defaultPropertyType="דירת ירושה" pageContext="madrichim-mechirat-dira-beyerusha" />
+          <SellerLeadForm id="lead-end" defaultPropertyType="דירת ירושה" pageContext="madrichim-mechirat-dira-beyerusha" />
         </Reveal>
       </Section>
 

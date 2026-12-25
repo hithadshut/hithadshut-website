@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({ title: TITLE, description: DES
 export default function Page() {
   return (
     <>
-      <PageHero title="מדיניות פרטיות" crumbs={[{ name: "מדיניות פרטיות", href: PATH }]} />
+      <PageHero title="מדיניות פרטיות" action={false} crumbs={[{ name: "מדיניות פרטיות", href: PATH }]} />
       <Section>
         <Prose>
           <p>

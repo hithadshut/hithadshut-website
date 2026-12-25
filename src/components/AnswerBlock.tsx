@@ -56,7 +56,7 @@ export default function AnswerBlock({
           className="relative rounded-2xl bg-white border border-[var(--color-border)] shadow-[var(--shadow-card)] p-6 md:p-8"
           style={{ borderInlineStartWidth: 6, borderInlineStartColor: "var(--color-accent)" }}
         >
-          <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+          <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
             {title}
           </div>
 
@@ -68,7 +68,7 @@ export default function AnswerBlock({
           </h2>
 
           {/* Direct answer: the 40-60 word block AI engines quote. */}
-          <p className="text-base md:text-[17px] text-[var(--color-ink)] leading-8">
+          <p className="text-base text-[var(--color-ink)] leading-8">
             {answer}
           </p>
 
@@ -91,7 +91,7 @@ export default function AnswerBlock({
               <dd>
                 <a
                   href={`tel:${site.phoneDial}`}
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   {site.phone}
                 </a>

@@ -18,7 +18,7 @@
   /* Neutrals */
   --color-ink: #111827;
   --color-muted: #4B5563;
-  --color-muted-2: #6B7280;
+  --color-muted-2: #59616E;
   --color-soft: #F7F8FA;
   --color-soft-2: #EEF1F5;
   --color-border: #E5E7EB;
@@ -29,14 +29,36 @@
 
   --font-sans: "Heebo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
+  /* Type scale for readers aged 50 to 80: body 17px, 18px from 768px. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.65;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.75;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.7;
+
+  /* Height of the sticky call bar on mobile, without the safe area. */
+  --sticky-bar: 4rem;
+
   --shadow-card: 0 1px 2px rgba(10,22,40,0.04), 0 10px 30px rgba(10,22,40,0.07);
   --shadow-card-hover: 0 2px 4px rgba(10,22,40,0.06), 0 20px 40px rgba(10,22,40,0.12);
   --shadow-cta: 0 10px 24px rgba(200,169,126,0.35);
   --shadow-deep: 0 24px 48px rgba(10,22,40,0.18);
 }
 
+@media (min-width: 768px) {
+  :root {
+    --text-sm: 1rem;
+    --text-base: 1.125rem;
+    --text-lg: 1.1875rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 html, body {
@@ -56,6 +78,8 @@ html {
 
 body {
   position: relative;
+  font-size: var(--text-base);
+  line-height: 1.75;
   width: 100%;
 }
 
@@ -64,10 +88,30 @@ img, svg, video, canvas, iframe {
   height: auto;
 }
 
+/* Paragraphs are body text wherever they sit, cards included: 17px at least,
+   and lines short enough to read. Centered blocks set their own width. */
+main { overflow-wrap: break-word; }
+main p { overflow-wrap: anywhere; }
+main :is(p, li, dd, td).text-sm { font-size: var(--text-base); }
+main :is(p, li):not(.text-center, .text-center *) { max-width: 45rem; }
+
+/* Dark gold with a white halo: visible on white, on navy and on gold. */
 *:focus-visible {
-  outline: 3px solid #C8A97E;
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--color-accent-text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+/* Floating controls keep clear of the sticky call bar and the cookie bar. */
+.float-control {
+  bottom: calc(var(--sticky-bar) + env(safe-area-inset-bottom) + 0.75rem);
+}
+body:has([data-cookie-bar]) .float-control {
+  bottom: calc(var(--sticky-bar) + env(safe-area-inset-bottom) + 8.25rem);
+}
+@media (min-width: 1024px) {
+  .float-control { bottom: 1.5rem; }
+  body:has([data-cookie-bar]) .float-control { bottom: 7rem; }
 }
 
 /* ===========================================
@@ -135,6 +179,15 @@ img, svg, video, canvas, iframe {
 @media (prefers-reduced-motion: reduce) {
   .bg-hero-animated {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

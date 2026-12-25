@@ -91,7 +91,7 @@ export default function Header() {
     "bg-white rounded-xl shadow-[var(--shadow-deep)] border border-[var(--color-border)] p-2";
 
   const triggerClass =
-    "inline-flex items-center text-[15px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded transition";
+    "inline-flex items-center text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded transition";
 
   return (
     <header
@@ -126,7 +126,7 @@ export default function Header() {
               </button>
               <div className={panelClass(openDropdown === "services")}>
                 <div role="menu" className={panelInnerClass}>
-                  <div className="px-3 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)]">מיגון וממ״ד</div>
+                  <div className="px-3 py-2 text-xs font-extrabold text-[var(--color-accent-text)]">מיגון וממ״ד</div>
                   {protectionLinks.map((c) => (
                     <Link
                       key={c.href}
@@ -138,7 +138,7 @@ export default function Header() {
                       {c.label}
                     </Link>
                   ))}
-                  <div className="px-3 pt-3 pb-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] border-t border-[var(--color-border)] mt-2">בנייה ושיפוצים</div>
+                  <div className="px-3 pt-3 pb-2 text-xs font-extrabold text-[var(--color-accent-text)] border-t border-[var(--color-border)] mt-2">בנייה ושיפוצים</div>
                   {constructionLinks.map((c) => (
                     <Link
                       key={c.href}
@@ -212,7 +212,7 @@ export default function Header() {
                     href="/madrichim"
                     role="menuitem"
                     onClick={() => setOpenDropdown(null)}
-                    className="block px-3 py-2 rounded-lg text-sm font-bold text-[var(--color-accent-dark)] hover:bg-[var(--color-soft)] border-t border-[var(--color-border)] mt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                    className="block px-3 py-2 rounded-lg text-sm font-bold text-[var(--color-accent-text)] hover:bg-[var(--color-soft)] border-t border-[var(--color-border)] mt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                   >
                     כל המדריכים ←
                   </Link>
@@ -220,7 +220,7 @@ export default function Header() {
                     href="/hashvaa"
                     role="menuitem"
                     onClick={() => setOpenDropdown(null)}
-                    className="block px-3 py-2 rounded-lg text-sm font-bold text-[var(--color-accent-dark)] hover:bg-[var(--color-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                    className="block px-3 py-2 rounded-lg text-sm font-bold text-[var(--color-accent-text)] hover:bg-[var(--color-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                   >
                     כל ההשוואות ←
                   </Link>
@@ -236,14 +236,14 @@ export default function Header() {
               </div>
             </div>
 
-            <Link href="/about" className="text-[15px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)]">אודות</Link>
-            <Link href="/contact" className="text-[15px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)]">צור קשר</Link>
+            <Link href="/about" className="text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)]">אודות</Link>
+            <Link href="/contact" className="text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)]">צור קשר</Link>
           </nav>
 
           <div className="flex items-center gap-2">
             <a
               href={`tel:${site.phoneDial}`}
-              className="hidden sm:inline-flex items-center gap-2 text-sm font-extrabold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] transition"
+              className="hidden sm:inline-flex items-center gap-2 text-sm font-extrabold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] transition"
               aria-label={`התקשרו אלינו ${site.phone}`}
             >
               <span className="inline-flex w-8 h-8 rounded-full bg-[var(--color-primary)]/5 items-center justify-center">
@@ -253,12 +253,12 @@ export default function Header() {
               </span>
               {site.phone}
             </a>
-            <CTAButton href="/contact" size="md" className="hidden md:inline-flex">
+            <CTAButton href="/contact" size="md" className="max-md:hidden">
               קבלו הצעת מחיר
             </CTAButton>
             <button
               type="button"
-              className="lg:hidden p-2.5 rounded-lg border border-[var(--color-border)] text-[var(--color-primary)]"
+              className="lg:hidden inline-flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-primary)]"
               onClick={() => setOpen((v) => !v)}
               aria-label="תפריט ניווט"
               aria-expanded={open}
@@ -332,10 +332,10 @@ export default function Header() {
                     {c.label}
                   </Link>
                 ))}
-                <Link href="/madrichim" onClick={() => setOpen(false)} className="block py-2 text-sm font-bold text-[var(--color-accent-dark)]">
+                <Link href="/madrichim" onClick={() => setOpen(false)} className="block py-2 text-sm font-bold text-[var(--color-accent-text)]">
                   כל המדריכים ←
                 </Link>
-                <Link href="/hashvaa" onClick={() => setOpen(false)} className="block py-2 text-sm font-bold text-[var(--color-accent-dark)]">
+                <Link href="/hashvaa" onClick={() => setOpen(false)} className="block py-2 text-sm font-bold text-[var(--color-accent-text)]">
                   כל ההשוואות ←
                 </Link>
                 <Link href={`/compare/${compare.slug}`} onClick={() => setOpen(false)} className="block py-2 text-xs text-[var(--color-muted)]">

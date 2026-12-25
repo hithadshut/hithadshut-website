@@ -96,11 +96,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               שיפור מיגון אינו תחליף לממ״ד תקני. הוא פתרון בפני עצמו שמתאים בנסיבות מסוימות. בעלי בית שעומדים בפני בחירה בין השניים מתבלבלים לעיתים, ובוחרים את הפתרון הלא נכון. מאמר זה מספק מסגרת החלטה ברורה: מתי שיפור מיגון עדיף, מתי לא, ואילו שיקולים נכנסים בכל מצב. למידע מקיף על שיפור מיגון ראו את עמוד{" "}
               <Link
                 href="/services/room-reinforcement"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 שיפור מיגון
               </Link>
@@ -175,12 +175,12 @@ export default function Page() {
             <p>
               במצבים מסוימים, שיפור מיגון הוא הפתרון הנכון יותר מממ״ד תקני. ארבעה תרחישים מרכזיים:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ממ״ד תקני אינו אפשרי קונסטרוקטיבית.</strong> בבניינים ישנים שלא מסוגלים לשאת תוספת ממ״ד תקני, שיפור מיגון הוא האלטרנטיבה. במצב זה, שיפור מיגון מספק הגנה משמעותית למרות שאינו תקני. למידע על אפשרויות בבניין ישן ראו את המדריך על{" "}
                 <Link
                   href="/memad/binyan-yashan"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ממ״ד לבניין ישן
                 </Link>
@@ -206,7 +206,7 @@ export default function Page() {
             <p>
               במצבים אחרים, ממ״ד תקני הוא הפתרון היחיד הראוי. חמישה תרחישים שבהם שיפור מיגון אינו מספיק:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">קו עימות.</strong> גולן, גליל, עוטף עזה, קו הפרידה. באזורים אלה האיומים גבוהים, ושיפור מיגון אינו מספק הגנה הולמת. ממ״ד תקני הוא הסטנדרט המינימלי.
               </li>
@@ -217,7 +217,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">בית פרטי חדש או בנייה חדשה.</strong> בבית חדש, ממ״ד תקני הוא הסטנדרט המקובל וחובה לפי החוק. שיפור מיגון אינו רלוונטי בבנייה חדשה. למידע ראו את המדריך על{" "}
                 <Link
                   href="/memad/bayit-prati"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ממ״ד לבית פרטי
                 </Link>
@@ -240,7 +240,7 @@ export default function Page() {
             <p>
               לפני שמחליטים, ענו על ארבע השאלות הבאות:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">איפה הבית?</strong> קו עימות = ממ״ד תקני. אזור מרכז = שיפור מיגון לרוב מספיק.
               </li>
@@ -260,7 +260,7 @@ export default function Page() {
                 href="https://www.idf.il/he/minisites/pikud-haoref/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 פיקוד העורף
               </a>
@@ -276,7 +276,7 @@ export default function Page() {
             <p>
               חמש טעויות נפוצות בבחירה בין שיפור מיגון לממ״ד תקני:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בחירה לפי מחיר בלבד.</strong> שיפור מיגון זול יותר, אך אם נדרש ממ״ד תקני (קו עימות), השקעה בשיפור מיגון היא הפסד.
               </li>
@@ -312,7 +312,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               מתלבטים בין ממ״ד לשיפור מיגון? בדקו את האפשרויות.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מבצעים ממ״דים תקניים ושיפור מיגון. חוזה אחד, אחריות אחת. ייעוץ ראשוני ללא עלות, ללא התחייבות.
             </p>
           </div>

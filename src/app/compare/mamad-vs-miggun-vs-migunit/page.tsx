@@ -118,7 +118,7 @@ export default function Page() {
 
       <Section>
         <div className="max-w-3xl mb-10">
-          <p className="text-[17px] text-[var(--color-ink)] leading-8">
+          <p className="text-base text-[var(--color-ink)] leading-8">
             לבית פרטי במרכז הארץ, הפתרונות שפיקוד העורף מכיר כמרחב מוגן הם ממ״ד תקני (יצוק באתר או יביל מאושר ספציפית לכתובת) ושיפור מיגון לחדר קיים שלא ניתן להמיר לממ״ד תקני. מיגונית, על אף השם הדומה, היא קטגוריה אחרת לגמרי: יחידה זמנית או חצי קבועה לאזורי גבול, למרחב הציבורי ולמתחמים קהילתיים, ולא לבית פרטי במרכז. בעמוד הזה תמצאו את ההבחנה המלאה, טווחי מחיר עדכניים והנחיות מעשיות לבחירה.
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function Page() {
               }`}
             >
               {o.badge && (
-                <span className="absolute -top-3 right-6 inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] text-[10px] font-extrabold uppercase tracking-[0.18em] px-3 py-1 rounded-full shadow">
+                <span className="absolute -top-3 right-6 inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] text-xs font-extrabold px-3 py-1 rounded-full shadow">
                   {o.badge}
                 </span>
               )}
@@ -149,7 +149,7 @@ export default function Page() {
               <dl className="space-y-3 flex-1">
                 {o.rows.map((r) => (
                   <div key={r.label}>
-                    <dt className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-1">
+                    <dt className="text-xs font-extrabold text-[var(--color-accent-text)] mb-1">
                       {r.label}
                     </dt>
                     <dd className="text-sm text-[var(--color-ink)] leading-relaxed">{r.value}</dd>
@@ -178,13 +178,13 @@ export default function Page() {
           <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-4">
             מיגונית: מה זה באמת ולמה היא לא הפתרון לבית פרטי במרכז
           </h2>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-4">
+          <p className="text-base text-[var(--color-ink)] leading-8 mb-4">
             מיגונית היא יחידת מיגון מתועשת, לרוב טרומית, שפיקוד העורף מאשר בעיקר לאזורי גבול, למתחמים ציבוריים, לגנים ולסביבות קהילתיות שבהן צריך לפרוס פתרון מהיר באזור פתוח. אינה מוגדרת כמרחב מוגן דירתי תקני. ההבחנה בין מיגונית לבין ממ״ד תקני ניכרת בסוג האישורים הנדרשים ובדרישות הטכניות.
           </p>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-4">
+          <p className="text-base text-[var(--color-ink)] leading-8 mb-4">
             הסיבה שהשם בכל זאת חוזר בחיפושים פרטיים היא בעיקר שיווקית: ספקים שמייצרים יחידות חצי-מיגוניות מציעים אותן בעלות נמוכה יחסית, והקונה הסביר מבלבל בין מה שמותר במשרד הביטחון לבין מה שמתאים לחצר הביתית בעיר במרכז. ההבחנה הזאת קריטית. ההבדל בין יחידה תקנית מאושרת פר-כתובת לבין יחידה גנרית הוא ההבדל בין הגנה אמיתית במקרה חירום לבין תחושת ביטחון בלי כיסוי תקני.
           </p>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8">
+          <p className="text-base text-[var(--color-ink)] leading-8">
             הכלל המעשי שאנחנו עובדים לפיו: כשבית פרטי במרכז שואל מיגונית, ב-95 אחוז מהמקרים מה שמתאים בפועל הוא ממ״ד תקני, ובמקרים שבהם ממ״ד תקני לא אפשרי, שיפור מיגון לחדר קיים. ההפניה לפתרון יביל מתאימה כשהיצרן יכול להמציא אישור פיקוד עורף ספציפי לכתובת, לא רק תעודת מוצר.
           </p>
         </div>
@@ -193,17 +193,17 @@ export default function Page() {
           <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-4">
             איך משנה האזור הגאוגרפי את ההמלצה
           </h2>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-4">
+          <p className="text-base text-[var(--color-ink)] leading-8 mb-4">
             במרכז הארץ זמני ההתרעה ארוכים יחסית, הקירות סטנדרטיים, והמטרה היא חדר תקני שאפשר להגיע אליו תוך שניות מתוך הבית. בקו קדמי בדרום (אשדוד, אשקלון, נתיבות) ובצפון (נהריה, שלומי, הקריות הצפוניות) זמני ההתרעה קצרים בהרבה, ופיקוד העורף מחיל דרישות מחמירות יותר על עובי הקירות, על דלת ההדף ועל מסגרות החלון. שם, גם פתרונות יבילים נדרשים לעבור התאמה אזורית.
           </p>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-4">
+          <p className="text-base text-[var(--color-ink)] leading-8 mb-4">
             מיגוניות מאושרות משמשות באזורים אלה לעיתים כתוספת מיגון ציבורי במרחבים פתוחים. גם בישוב גבול, אם בית פרטי שואל פתרון, ההמלצה לרוב היא ממ״ד תקני יצוק או יביל מאושר.
           </p>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8">
+          <p className="text-base text-[var(--color-ink)] leading-8">
             לפני קבלת החלטה ביישוב מסוים, מומלץ לבדוק מול{" "}
             <Link
               href="/guides/home-front-command-approval"
-              className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               אישור פיקוד העורף
             </Link>{" "}
@@ -215,10 +215,10 @@ export default function Page() {
           <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-4">
             איך לבחור בין ממ״ד תקני, ממ״ד יביל ושיפור מיגון
           </h2>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-4">
+          <p className="text-base text-[var(--color-ink)] leading-8 mb-4">
             הבחירה בין שלושת הפתרונות לבית פרטי תלויה בשלושה משתנים: מה אפשרי מבחינה מבנית בבית הקיים, האם יש מקום במגרש ליחידה חיצונית, ואיזה תקציב ולוח זמנים מתאימים. בית עם הרחבה אפשרית או חדר שאפשר להמיר לבטון מוצק מתאים לממ״ד תקני יצוק. מגרש עם גישה לכלי הרמה וללא אפשרות הרחבה פנימה מתאים לממ״ד יביל. בית קטן עם חדר קיים שאפשר לחזק אבל לא להוסיף לו תקרת ממ״ד מתאים לשיפור מיגון.
           </p>
-          <p className="text-[17px] text-[var(--color-ink)] leading-8">
+          <p className="text-base text-[var(--color-ink)] leading-8">
             בכל מקרה, הצעדים הראשונים זהים: סיור בבית, מדידות, בדיקת תכניות קיימות והבנת מגבלות הוועדה המקומית. רק על בסיס המידע הזה אפשר לתת המלצה אמיתית. אנחנו מגיעים לסיור ראשוני ללא עלות וללא התחייבות.
           </p>
         </div>

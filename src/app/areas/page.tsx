@@ -152,13 +152,13 @@ export default function AreasIndexPage() {
             className="relative rounded-2xl bg-white border border-[var(--color-border)] shadow-[var(--shadow-card)] p-6 md:p-8"
             style={{ borderInlineStartWidth: 6, borderInlineStartColor: "var(--color-accent)" }}
           >
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               בקצרה
             </div>
             <h2 className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
               אזור הבית שלכם משפיע על הפרויקט
             </h2>
-            <p className="text-base md:text-[17px] text-[var(--color-ink)] leading-relaxed">
+            <p className="text-base text-[var(--color-ink)] leading-relaxed">
               <strong>ממ״ד באזורי קו קדמי</strong> (אשדוד, אשקלון, נהריה, באר שבע) דורש לרוב עובי קיר
               גדול מהסטנדרט הפנימי, ודרישות מוגברות לדלת ולחלון הדף, תוספת אופיינית של 15-25% במחיר
               ובלוז הביצוע. הוראת השעה לפטור מהיתר נקבעה עד 26.10.2026, ולפני שמתחילים בודקים בוועדה
@@ -208,11 +208,11 @@ export default function AreasIndexPage() {
                       className="card-premium p-5 md:p-6 hover:shadow-[var(--shadow-deep)] transition block flex flex-col"
                     >
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)]">
+                        <div className="text-xs font-extrabold text-[var(--color-accent-text)]">
                           {a.district.replace("מחוז ", "")}
                         </div>
                         {a.isFrontLine && (
-                          <span className="px-2 py-0.5 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent-dark)] text-[10px] font-extrabold">
+                          <span className="px-2 py-0.5 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] text-xs font-extrabold">
                             קו קדמי
                           </span>
                         )}

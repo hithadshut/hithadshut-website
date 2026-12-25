@@ -66,7 +66,7 @@ export default function ArticlePage(p: Props) {
       />
 
       <Section tone="white">
-        <div className="max-w-[720px] space-y-4 text-[17px] md:text-lg leading-8 text-[var(--color-ink)]">
+        <div className="max-w-[720px] space-y-4 text-base leading-8 text-[var(--color-ink)]">
           <Byline author="hithadshut-team" dateModified={p.modified} />
           {p.intro}
         </div>

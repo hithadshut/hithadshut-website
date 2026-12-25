@@ -10,7 +10,7 @@ type Source = {
 /** Sources for the facts above it: name, link and date. */
 export default function SourceNote({ sources, className = "" }: { sources: Source[]; className?: string }) {
   return (
-    <p className={`max-w-[720px] text-[15px] leading-7 text-[var(--color-muted)] ${className}`}>
+    <p className={`max-w-[720px] text-sm leading-7 text-[var(--color-muted)] ${className}`}>
       {sources.length > 1 ? "מקורות: " : "מקור: "}
       {sources.map((s, i) => (
         <span key={s.href}>

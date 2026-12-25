@@ -28,7 +28,8 @@ export type AnalyticsEvent =
   | "service_page_view"
   | "guide_page_view"
   | "cta_click"
-  | "seller_lead_submit";
+  | "seller_lead_submit"
+  | "adrk_click";
 
 type EventParams = Record<string, string | number | boolean | undefined>;
 

@@ -1,4 +1,8 @@
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
+import CTAButton from "./CTAButton";
+import { ADRK_BUTTON_TEXT, ADRK_BUTTON_URL } from "@/lib/adrk";
+import { pageKind } from "@/lib/page-kind";
+import { site } from "@/lib/site";
 
 /** A number or a short fact from the page, with its label. */
 export type HeroFact = { value: string; label: string };
@@ -6,39 +10,64 @@ export type HeroFact = { value: string; label: string };
 type Props = {
   eyebrow?: string;
   title: string;
+  /** One sentence that answers the page's main question. */
   subtitle?: string;
   crumbs: Crumb[];
+  /** Three facts that also appear in the body of the page. */
   facts?: HeroFact[];
+  /**
+   * Primary button. By default it follows the page: the form on the page
+   * (`#lead`) for urban renewal, ADRK for mamad, /contact elsewhere. `false` hides both buttons
+   * (legal pages, and /contact, where the form is the page).
+   */
+  action?: { href: string; label: string } | false;
 };
 
-export default function PageHero({ eyebrow, title, subtitle, crumbs, facts }: Props) {
+function defaultAction(path: string) {
+  switch (pageKind(path)) {
+    case "urban":
+      return { href: "#lead", label: "בדקו את הבניין שלכם" };
+    case "mamad":
+      return { href: ADRK_BUTTON_URL, label: ADRK_BUTTON_TEXT };
+    default:
+      return { href: "/contact", label: "השאירו פרטים" };
+  }
+}
+
+export default function PageHero({ eyebrow, title, subtitle, crumbs, facts, action }: Props) {
+  const primary =
+    action === undefined ? defaultAction(crumbs[crumbs.length - 1]?.href ?? "/") : action;
   return (
-    <section className="bg-hero text-white relative overflow-hidden">
-      <div aria-hidden className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
-      <div aria-hidden className="absolute -top-20 -end-20 w-80 h-80 rounded-full bg-[var(--color-accent)]/10 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="mb-4 text-white/80">
-          <Breadcrumbs items={crumbs} />
-        </div>
+    <section className="bg-hero relative overflow-hidden text-white" data-ga-section="hero">
+      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-3 sm:px-6 md:pb-14 md:pt-6 lg:px-8">
+        <Breadcrumbs items={crumbs} />
         {eyebrow && (
-          <div className="inline-block mb-4 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/40">
-            {eyebrow}
-          </div>
+          <p className="mt-4 hidden text-base font-bold text-[var(--color-accent)] md:block">{eyebrow}</p>
         )}
-        <h1 className="text-3xl md:text-5xl font-black leading-tight max-w-4xl tracking-tight">
+        <h1 className="mt-2 max-w-4xl text-[1.75rem] font-black leading-tight md:text-5xl md:leading-[1.15]">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-5 text-base md:text-lg text-white/80 max-w-3xl leading-relaxed">
+          <p className="mt-3 max-w-[720px] text-base leading-7 text-white/90 md:mt-5 md:text-xl md:leading-9">
             {subtitle}
           </p>
         )}
+        {primary && (
+          <div className="mt-5 flex flex-wrap gap-3 md:mt-8">
+            <CTAButton href={primary.href} size="lg" className="w-full sm:w-auto">
+              {primary.label}
+            </CTAButton>
+            <CTAButton href={`tel:${site.phoneDial}`} size="lg" variant="outline-light" className="w-full sm:w-auto">
+              חייגו {site.phone}
+            </CTAButton>
+          </div>
+        )}
         {facts && (
-          <dl className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-3">
+          <dl className="mt-7 grid max-w-4xl gap-4 border-t border-white/20 pt-6 sm:grid-cols-3 md:mt-10">
             {facts.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse justify-end border-s-2 border-[var(--color-accent)] ps-4">
+              <div key={f.label} className="flex flex-col-reverse justify-end">
                 <dt className="text-base leading-6 text-white/85">{f.label}</dt>
-                <dd className="text-xl font-black">{f.value}</dd>
+                <dd className="text-xl font-black text-[var(--color-accent)] md:text-2xl">{f.value}</dd>
               </div>
             ))}
           </dl>

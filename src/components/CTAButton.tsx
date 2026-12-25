@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ADRK_BUTTON_REL } from "@/lib/adrk";
 
 type Props = {
   href: string;
@@ -11,11 +12,11 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-accent)]";
+  "inline-flex items-center justify-center gap-2 rounded-xl text-center font-bold transition-colors duration-200";
 
 const variants: Record<NonNullable<Props["variant"]>, string> = {
   primary:
-    "bg-[var(--color-accent)] hover:bg-[var(--color-accent-dark)] text-[var(--color-primary)] shadow-[var(--shadow-cta)]",
+    "bg-[var(--color-accent)] hover:bg-[var(--color-accent-light)] text-[var(--color-primary)]",
   secondary:
     "bg-[var(--color-primary)] hover:bg-[var(--color-primary-2)] text-white",
   ghost:
@@ -27,8 +28,8 @@ const variants: Record<NonNullable<Props["variant"]>, string> = {
 };
 
 const sizes: Record<NonNullable<Props["size"]>, string> = {
-  md: "px-5 py-3 text-[15px]",
-  lg: "px-7 py-4 text-base",
+  md: "min-h-12 px-5 py-2.5 text-base",
+  lg: "min-h-14 px-7 py-3 text-lg",
 };
 
 export default function CTAButton({
@@ -45,8 +46,13 @@ export default function CTAButton({
     href.startsWith("mailto:");
   const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
   if (isExternal) {
+    const rel = href.startsWith("https://adrk.co.il")
+      ? ADRK_BUTTON_REL
+      : href.startsWith("http")
+        ? "noopener"
+        : undefined;
     return (
-      <a href={href} className={cls} aria-label={ariaLabel} rel={href.startsWith("http") ? "noopener" : undefined}>
+      <a href={href} className={cls} aria-label={ariaLabel} rel={rel}>
         {children}
       </a>
     );

@@ -15,7 +15,7 @@ type Props = {
 export default function RevenueNote({ lead, seller = false, className = "" }: Props) {
   return (
     <p
-      className={`max-w-[720px] border-s-4 border-[var(--color-accent)] ps-4 text-[17px] leading-8 text-[var(--color-ink)] ${className}`}
+      className={`max-w-[720px] border-s-4 border-[var(--color-accent)] ps-4 text-base leading-8 text-[var(--color-ink)] ${className}`}
     >
       {seller ? (
         <>

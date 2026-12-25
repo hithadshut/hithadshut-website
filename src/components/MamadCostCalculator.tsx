@@ -83,7 +83,7 @@ export default function MamadCostCalculator() {
       className="rounded-2xl border-2 border-[var(--color-primary)] bg-white p-6 md:p-8 shadow-[var(--shadow-card)]"
       aria-labelledby="calc-heading"
     >
-      <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+      <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
         מחשבון מחיר ממ״ד
       </div>
       <h3
@@ -116,7 +116,7 @@ export default function MamadCostCalculator() {
                   onChange={() => setBuildType(b.value)}
                   className="mt-1"
                 />
-                <span className="text-[15px] leading-snug text-[var(--color-ink)]">{b.label}</span>
+                <span className="text-sm leading-snug text-[var(--color-ink)]">{b.label}</span>
               </label>
             ))}
           </div>
@@ -129,7 +129,7 @@ export default function MamadCostCalculator() {
           <select
             value={region}
             onChange={(e) => setRegion(e.target.value as Region)}
-            className="w-full p-3 rounded-lg border border-[var(--color-border)] bg-white text-[15px] focus:border-[var(--color-primary)] focus:outline-none"
+            className="w-full p-3 rounded-lg border border-[var(--color-border)] bg-white text-sm focus:border-[var(--color-primary)] focus:outline-none"
           >
             {REGIONS.map((r) => (
               <option key={r.value} value={r.value}>{r.label}</option>
@@ -140,17 +140,17 @@ export default function MamadCostCalculator() {
 
       {/* Result block */}
       <div className="mt-6 rounded-xl border-2 border-[var(--color-accent)] bg-[var(--color-accent)]/10 p-5">
-        <div className="text-sm font-bold text-[var(--color-accent-dark)] mb-1">
+        <div className="text-sm font-bold text-[var(--color-accent-text)] mb-1">
           טווח מחיר משוער (לא כולל מע״מ)
         </div>
         <div className="text-3xl md:text-4xl font-black text-[var(--color-primary)] mb-2" dir="ltr">
           {fmt(lo)}–{fmt(hi)} ₪
         </div>
-        <p className="text-[14px] text-[var(--color-ink)] leading-relaxed mb-0">
+        <p className="text-sm text-[var(--color-ink)] leading-relaxed mb-0">
           טווח כללי על בסיס נתוני שוק ו-PRICING של התחדשות. המחיר הסופי תלוי בגישת הרכב לאתר, מצב הקרקע, מורכבות חיבורי התשתית, ובמפרט הגמר. הצעת מחיר מחייבת רק אחרי ביקור באתר.
         </p>
         {subsidyHint && (
-          <p className="mt-3 text-[14px] text-[var(--color-primary)] font-bold leading-relaxed mb-0">
+          <p className="mt-3 text-sm text-[var(--color-primary)] font-bold leading-relaxed mb-0">
             {subsidyHint}
           </p>
         )}
@@ -171,7 +171,7 @@ export default function MamadCostCalculator() {
           חיוג ישיר
         </a>
       </div>
-      <p className="mt-3 text-[12px] text-[var(--color-muted)] text-center">
+      <p className="mt-3 text-xs text-[var(--color-muted)] text-center">
         הטווח הוא הערכת שוק. המחיר הסופי נקבע אחרי ביקור בבית.
       </p>
     </div>

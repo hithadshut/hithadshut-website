@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import FAQ from "@/components/FAQ";
+import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
 import SchemaBreadcrumb from "@/components/schema/breadcrumb";
@@ -94,7 +95,7 @@ export default function Page() {
               <h2 id="bekitzur-mechira" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 מכירת בניין שלם, נחלה או קרקע עם היתר בנייה הן שלוש עסקאות שונות מהותית, לא
                 גרסה גדולה יותר של מכירת דירה. לכל אחת יש בדיקות זכויות משלה, קונים אופייניים
                 משלה, ומסמכים שצריך להכין מראש. הצעד הראשון בכל שלושתן זהה: לזהות בדיוק איזה
@@ -102,7 +103,7 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מדריך זה מפנה לשלושה מדריכים ייעודיים, כל אחד למסלול נפרד: מכירת בניין שלם לבעלים
               של בניין בבעלות אחת, מכירת נחלה לבעלי משק חקלאי במושב, ומכירת קרקע עם היתר בנייה
               לבעלי מגרש עם היתר בתוקף. שלושת המדריכים מפורטים בכרטיסים למטה. אם אתם מוכרים דירה
@@ -110,7 +111,7 @@ export default function Page() {
               אחר באתר: ראו{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>
@@ -136,7 +137,7 @@ export default function Page() {
                 נסח טאבו וזכויות בנייה. מדריך{" "}
                 <Link
                   href="/mechira/binyan-shalem"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   מכירת בניין שלם
                 </Link>{" "}
@@ -150,7 +151,7 @@ export default function Page() {
                 ישראל, לא בבעלות פרטית מלאה. מדריך{" "}
                 <Link
                   href="/mechira/nachla"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   מכירת נחלה
                 </Link>{" "}
@@ -164,7 +165,7 @@ export default function Page() {
                 מדריך{" "}
                 <Link
                   href="/mechira/karka-im-heter"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   מכירת קרקע עם היתר בנייה
                 </Link>{" "}
@@ -193,7 +194,7 @@ export default function Page() {
               פינוי בינוי, ולא בניין או נחלה, קיים מדריך ייעודי ב
               <Link
                 href="/pinui-binui/diur-mugan"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה ומעבר לדיור מוגן
               </Link>
@@ -208,6 +209,12 @@ export default function Page() {
           <AboutBuyer variant="full" />
         </Reveal>
       </Section>
+
+      <InlineLeadForm
+        title="יש לכם בניין, נחלה או קרקע?"
+        subtitle="השאירו שם וטלפון. בשיחה הראשונה נבדוק איזה נכס יש לכם ומה מצב הזכויות, ונגיד אם אנחנו קונים או מתווכים."
+        defaultService="building-land"
+      />
 
       <TrustBlock publishedDate={PUBLISHED_DATE} modifiedDate={MODIFIED_DATE} />
 

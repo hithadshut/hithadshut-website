@@ -5,7 +5,6 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
 import SellerLeadForm from "@/components/SellerLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
@@ -102,7 +101,7 @@ export default function Page() {
               <h2 id="bekitzur-mechira" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה: מכירת דירה עם פוטנציאל פינוי בינוי
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 דירה בבניין עם פוטנציאל פינוי בינוי ניתנת למכירה גם לפני חתימת הסכם וגם במהלכו,
                 בדיוק כמו כל דירה אחרת. הקונים מתמחרים את הפוטנציאל לפי שלב הפרויקט, רמת הוודאות
                 שלו, והתמורות הצפויות. המכירה אינה דורשת הסכמה של שאר בעלי הדירות בבניין.
@@ -111,11 +110,11 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               בעלי דירות ויורשים בבניינים ישנים שנכללים במתחם{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
@@ -134,7 +133,7 @@ export default function Page() {
               אין נוסחה אחידה או אחוז קבוע שמתווסף למחיר דירה בגלל פוטנציאל פינוי בינוי. השווי
               נגזר משילוב של כמה גורמים, וכל מקרה נבדק לגופו על ידי הקונה ושמאי מטעמו.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">שלב הפרויקט.</strong> מתחם מוכרז,
                 שלב החתמות דיירים, יזם נבחר, תכנית מאושרת בוועדה המקומית, או היתר בנייה בתוקף.
@@ -149,14 +148,14 @@ export default function Page() {
                 המ״ר, החניה והמחסן שדירת התמורה אמורה לכלול, לפי מה שמפורט במדריך{" "}
                 <Link
                   href="/pinui-binui/temurot"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   תמורות בפינוי בינוי
                 </Link>
                 , ובדיקה ראשונית באמצעות{" "}
                 <Link
                   href="/pinui-binui/machshvon-temurot"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   מחשבון פינוי בינוי
                 </Link>
@@ -177,11 +176,11 @@ export default function Page() {
       <Section tone="white">
         <Reveal>
           <div className="max-w-3xl mb-8">
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               רוצים בדיקה ראשונית של הנכס שלכם? השאירו פרטים או התקשרו ל
               <a
                 href={`tel:${site.phoneDial}`}
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 {site.phone}
               </a>
@@ -211,7 +210,7 @@ export default function Page() {
               במדריך{" "}
               <Link
                 href="/madrichim/luach-zmanim-pinui-binui-2026"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 לוח הזמנים לפינוי בינוי 2026
               </Link>
@@ -222,7 +221,7 @@ export default function Page() {
               עיכוב הפרויקט בשלב התכנוני, החלפת יזם באמצע הדרך, ומצב שבו הפרויקט נתקע בגלל{" "}
               <Link
                 href="/pinui-binui/sarvan"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 דייר סרבן
               </Link>{" "}
@@ -278,7 +277,7 @@ export default function Page() {
               לרכישת דירה. הפירוט המלא של זכויות אלה מופיע במדריך{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>
@@ -302,7 +301,7 @@ export default function Page() {
               משקיעים המתעניינים בנכסים עם פוטנציאל התחדשות עירונית. התהליך מול הצוות שלנו פשוט
               ושקוף:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">פנייה ראשונית.</strong> משאירים
                 פרטים או מתקשרים, ומספרים בקצרה על הנכס ועל מצב הפרויקט אם ידוע.
@@ -339,13 +338,13 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שוקלים למכור דירה בבניין ישן? בואו נבדוק יחד כמה שווה הפוטנציאל.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו רוכשים דירות, בניינים ומגרשים במסלול ישיר, ועובדים גם מול משקיעים. בדיקה
               ראשונית ללא עלות, ללא התחייבות.
             </p>
           </div>
           <RevenueNote seller className="mb-6" />
-          <SellerLeadForm />
+          <SellerLeadForm id="lead-end" />
         </Reveal>
       </Section>
 
@@ -367,12 +366,6 @@ export default function Page() {
         title="שאלות נפוצות על מכירת דירה לפני פינוי בינוי"
         tone="soft"
         includeSchema
-      />
-
-      <ContactCTA
-        title="רוצים בדיקה ראשונית של הנכס שלכם?"
-        subtitle="השאירו פרטים ונחזור אליכם תוך שעות עם התייחסות ראשונית למצב הנכס והפרויקט."
-        defaultService="urban-renewal"
       />
     </>
   );

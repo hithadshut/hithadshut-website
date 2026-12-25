@@ -17,7 +17,7 @@ export default function InlineLeadForm({
 }: Props) {
   const dark = tone === "dark";
   return (
-    <section className={dark ? "bg-dark-section text-white" : "bg-soft"}>
+    <section id="lead" className={dark ? "bg-dark-section text-white" : "bg-soft"}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-start">
         <Reveal variant="right">
           <div className="h-1 w-16 gold-line mb-6" />
@@ -60,7 +60,7 @@ export default function InlineLeadForm({
         <Reveal variant="left">
           <div className="bg-white rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-deep)] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-5">
-              <span className="inline-flex w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-dark)] items-center justify-center">
+              <span className="inline-flex w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] items-center justify-center">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M12 2L15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
               </span>
               <h3 className="text-xl font-extrabold text-[var(--color-primary)]">השאירו פרטים ונחזור אליכם</h3>

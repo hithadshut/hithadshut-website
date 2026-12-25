@@ -33,7 +33,7 @@ export default function ServiceProjectShowcase({ serviceSlug }: { serviceSlug: s
             />
           </div>
           <div className="p-6 md:p-8 flex flex-col justify-center">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
               פרויקט שביצענו · {p.location}
             </div>
             <h3 className="text-xl md:text-2xl font-black text-[var(--color-primary)] leading-tight mb-3">
@@ -45,7 +45,7 @@ export default function ServiceProjectShowcase({ serviceSlug }: { serviceSlug: s
             <div>
               <Link
                 href={`/projects/${p.slug}`}
-                className="inline-flex items-center gap-2 text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="inline-flex items-center gap-2 text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 לפרטי הפרויקט המלאים ←
               </Link>

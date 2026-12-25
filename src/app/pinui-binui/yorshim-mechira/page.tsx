@@ -113,7 +113,7 @@ export default function Page() {
               <h2 id="bekitzur-yorshim-mechira" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 אפשר למכור דירה שירשתם בבניין שנמצא בפינוי בינוי בכל שלב, גם לפני חתימת הסכם
                 וגם אחריו, בלי תלות בהסכמת שאר בעלי הדירות. לפני מכירה כדאי לבדוק שלושה דברים:
                 האם הוצא צו ירושה, האם למוריש היו זכויות מיוחדות (למשל חלופות דיור בגיל 70+/75+)
@@ -122,11 +122,11 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מדריך זה עוסק ספציפית ביורשים ששוקלים למכור דירה שכבר נמצאת{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 בפרויקט פינוי בינוי
               </Link>{" "}
@@ -134,14 +134,14 @@ export default function Page() {
               המתאים הוא{" "}
               <Link
                 href="/pinui-binui/yorshim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ירושה דירה בפינוי בינוי
               </Link>
               . אם אתם בעלים (לא יורשים) ששוקלים למכור דירה בפינוי בינוי, ראו{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>
@@ -205,7 +205,7 @@ export default function Page() {
               לרכישת דירה. הרחבה מלאה על החלופות במדריך{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>
@@ -227,7 +227,7 @@ export default function Page() {
               מוגן, ולא מדובר בדירה שכבר עברה בירושה, המדריך המתאים הוא{" "}
               <Link
                 href="/pinui-binui/diur-mugan"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה ומעבר לדיור מוגן
               </Link>
@@ -292,7 +292,7 @@ export default function Page() {
               על ההליך במדריך{" "}
               <Link
                 href="/pinui-binui/sarvan"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 דייר סרבן בפינוי בינוי
               </Link>
@@ -309,7 +309,7 @@ export default function Page() {
               סדר פעולות מומלץ ליורש שמזהה שהדירה שירש נמצאת בבניין בפינוי בינוי ושוקל למכור,
               עוד לפני פנייה לקונה פוטנציאלי.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בדיקת מסמכי הירושה.</strong>{" "}
                 האם יצא צו ירושה או צו קיום צוואה, והאם היורשים רשומים כבעלים בטאבו. בלי
@@ -357,7 +357,7 @@ export default function Page() {
                 href="https://www.nevo.co.il/law_html/law01/999_144.htm"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 סעיף 49ב(5) לחוק מיסוי מקרקעין
               </a>
@@ -386,7 +386,7 @@ export default function Page() {
               דירה יחידה, ימצאו מדריך נפרד ב
               <Link
                 href="/mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין, נחלה או קרקע
               </Link>
@@ -411,7 +411,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שוקלים למכור דירת ירושה בפינוי בינוי?
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               בהתחדשות בינוי ויזמות רוכשים דירות, בניינים ומגרשים במסלול ישיר, וגם עובדים מול
               משקיעים המתעניינים בנכסים כאלה, כולל דירות ירושה בכל שלב של הבעלות והרישום.
               השאירו פרטים ונחזור אליכם עם הערכה ראשונית של הפוטנציאל, ללא עלות וללא התחייבות.

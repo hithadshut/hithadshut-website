@@ -98,18 +98,18 @@ export default function Page() {
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
             <div className="rounded-2xl border-2 border-[var(--color-accent)]/30 bg-[var(--color-soft)] p-6 md:p-7 mb-6">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 תשובה מהירה
               </div>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 m-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 m-0">
                 <strong>ברוב פרויקטי פינוי בינוי בישראל ב-2026, בעל דירה פטור ממס שבח, ממס רכישה, וממע״מ.</strong> הפטור חל לפי סעיף 49ב&apos; לחוק מיסוי מקרקעין וסעיף 9 לחוק מס רכישה. נייר עמדה של רשות המסים מ-03/2026 מאשר את הפטור גם ליורשים שעוברים פינוי בינוי במהלך הפרויקט. תקבולים נלווים (פיצוי, שכר דירה חלופי) נחשבים תקבול הוני ולא מס הכנסה. הוצאות עורך דין מצטברות לקיזוז מס עתידי. <strong>חשוב:</strong> כל מקרה דורש בדיקה אישית מול רואה חשבון או עורך דין מקרקעין.
               </p>
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מאמר זה אינו ייעוץ משפטי או חשבונאי. הוא מתאר את הקווים הכלליים של מסים בפינוי בינוי לבעלי דירות, מצביע על נקודות שדורשות בדיקה ספציפית, ומפנה למקורות הרשמיים של רשות המסים. <strong>מומלץ להתייעץ עם עורך דין מקרקעין</strong> ועם רואה חשבון לפני חתימה על הסכם פינוי בינוי. למסגרת רחבה ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>
@@ -233,7 +233,7 @@ export default function Page() {
             <p>
               דוגמה להמחשה, לא פרויקט שבוצע. בעל דירה בן 62, דירת מגורים יחידה, 78 מ״ר נטו. תמורה: דירה חדשה 105 מ״ר (תוספת 27 מ״ר), חניה צמודה, מחסן, פיצוי כספי 220,000 ש״ח, שכר דירה חלופי 4,500 ש״ח לחודש למשך 36 חודשים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li><strong className="text-[var(--color-primary)]">מס שבח:</strong> 0 ש״ח. דירה יחידה, פטור מלא לפי סעיף 49ב&apos;.</li>
               <li><strong className="text-[var(--color-primary)]">מס רכישה:</strong> 0 ש״ח. דירה חליפית, פטור מלא לפי סעיף 9.</li>
               <li><strong className="text-[var(--color-primary)]">מס על פיצוי כספי 220,000 ש״ח:</strong> 0 ש״ח. תקבול הוני, חלק מתמורת הדירה.</li>
@@ -250,7 +250,7 @@ export default function Page() {
       <Section tone="white">
         <Reveal>
           <ContentSection id="taoyot" title="חמש טעויות מס נפוצות שעולות יקר">
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">לא לקרוא את ההסכם מבחינת מס.</strong> ההסכם מגדיר מי משלם ארנונה בתקופת הביניים, איך מטופל פיצוי איחור, ומי אחראי על דיווח לרשויות המס. סעיף לקוי = הוצאה לא צפויה של 5,000-30,000 ש״ח.
               </li>
@@ -273,7 +273,7 @@ export default function Page() {
                 href="https://www.taxes.gov.il/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 רשות המסים
               </a>
@@ -282,7 +282,7 @@ export default function Page() {
                 href="https://www.nevo.co.il/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 נבו
               </a>
@@ -307,7 +307,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שאלות מס בפרויקט שלכם? בואו נדבר.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               שיחה ראשונה ללא עלות וללא התחייבות. <strong>חשוב:</strong> בדיקה ספציפית למצבכם דורשת רואה חשבון או עורך דין מקרקעין.
             </p>
           </div>

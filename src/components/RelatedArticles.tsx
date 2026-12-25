@@ -83,7 +83,7 @@ export default function RelatedArticles({
               href={g.href}
               className="card-premium p-5 md:p-6 h-full block group transition hover:-translate-y-0.5"
             >
-              <h3 className="text-base md:text-lg font-black text-[var(--color-primary)] group-hover:text-[var(--color-accent-dark)] transition mb-2 break-words">
+              <h3 className="text-base md:text-lg font-black text-[var(--color-primary)] group-hover:text-[var(--color-accent-text)] transition mb-2 break-words">
                 {g.title}
               </h3>
               <p className="text-sm text-[var(--color-muted)] leading-relaxed break-words">
@@ -91,7 +91,7 @@ export default function RelatedArticles({
               </p>
               <span
                 aria-hidden
-                className="inline-block mt-3 text-sm font-bold text-[var(--color-accent-dark)]"
+                className="inline-block mt-3 text-sm font-bold text-[var(--color-accent-text)]"
               >
                 קראו עוד ←
               </span>

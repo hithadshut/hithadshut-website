@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ADRK_BUTTON_REL, ADRK_BUTTON_TEXT, ADRK_BUTTON_URL } from "@/lib/adrk";
+import { pageKind } from "@/lib/page-kind";
 import { site } from "@/lib/site";
 
 const STORAGE_KEY = "hithadshut_exit_shown_v1";
 
+/** Mamad pages only. Urban-renewal pages never interrupt the visitor. */
 export default function ExitIntentModal() {
+  const active = pageKind(usePathname() || "/") === "mamad";
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!active) return;
     if (window.matchMedia("(max-width: 1024px)").matches) return;
     try {
       if (sessionStorage.getItem(STORAGE_KEY)) return;
@@ -27,7 +31,7 @@ export default function ExitIntentModal() {
     };
     document.addEventListener("mouseout", onMouseOut);
     return () => document.removeEventListener("mouseout", onMouseOut);
-  }, []);
+  }, [active]);
 
   useEffect(() => {
     if (!open) return;
@@ -42,7 +46,7 @@ export default function ExitIntentModal() {
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!open || !active) return null;
 
   return (
     <div
@@ -61,11 +65,11 @@ export default function ExitIntentModal() {
         <div className="bg-dark-section text-white px-8 py-6 relative overflow-hidden">
           <div aria-hidden className="absolute inset-0 grid-pattern opacity-25" />
           <div className="relative">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent)] mb-2">
               רגע לפני שעוזבים
             </div>
             <h2 id="exit-title" className="text-2xl md:text-3xl font-black leading-tight">
-              השאירו פרטים ונחזור אליכם עם הצעה מותאמת
+              בדקו אם אפשר לבנות ממ״ד בבית שלכם
             </h2>
           </div>
           <button
@@ -81,26 +85,24 @@ export default function ExitIntentModal() {
         </div>
         <div className="p-8">
           <p className="text-[var(--color-muted)] leading-relaxed">
-            חברת התחדשות בינוי ויזמות. ייעוץ ראשוני ללא עלות וללא התחייבות.
-            מסבירים לכם בדיוק איך בונים ממ״ד, מה העלויות, ומה אפשר לעשות בבית שלכם.
+            את בדיקת ההיתכנות מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות. הבדיקה מתחילה בכמה פרטים על
+            הבית.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
-            <Link
-              href="/contact"
+            <a
+              href={ADRK_BUTTON_URL}
+              rel={ADRK_BUTTON_REL}
               onClick={() => setOpen(false)}
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-dark)] text-[var(--color-primary)] font-extrabold px-6 py-4 shadow-[var(--shadow-cta)]"
             >
-              לקבלת הצעת מחיר ←
-            </Link>
+              {ADRK_BUTTON_TEXT}
+            </a>
             <a
               href={`tel:${site.phoneDial}`}
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-bold px-6 py-4 hover:bg-[var(--color-primary)] hover:text-white transition"
             >
-              📞 {site.phone}
+              {site.phone}
             </a>
-          </div>
-          <div className="mt-4 text-xs text-[var(--color-muted-2)] text-center">
-            אתם לא מתחייבים לכלום בשיחה הראשונה.
           </div>
         </div>
       </div>

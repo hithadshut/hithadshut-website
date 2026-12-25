@@ -104,7 +104,7 @@ export default function Page() {
               <h2 id="bekitzur-diur-mugan" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 כשמשפחה שוקלת למכור דירה במתחם פינוי בינוי כדי לממן מעבר לדיור מוגן, שלושה
                 דברים משפיעים על ההחלטה: שלב הפרויקט ורמת הוודאות שלו (ככל שמתקדם, כך ברור יותר
                 מה שווה לחכות לו), הזכויות המיוחדות שעשויות להיות למוריש בגיל 70 ומעלה בפרויקט,
@@ -113,11 +113,11 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מדריך זה מיועד למשפחות ששוקלות למכור דירה במתחם{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
@@ -125,21 +125,21 @@ export default function Page() {
               שנשאר בפרויקט ולא מוכר, המדריך המתאים הוא{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>
               . למידע כללי יותר על מכירת דירה במתחם, בלי הקשר ספציפי של דיור מוגן, ראו{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>
               . ואם מדובר בדירה שכבר עברה בירושה, ולא בדירה של הורה בחיים, המדריך המתאים הוא{" "}
               <Link
                 href="/pinui-binui/yorshim-mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירת ירושה בפינוי בינוי
               </Link>
@@ -244,7 +244,7 @@ export default function Page() {
             <p>
               סדר פעולות מומלץ למשפחה שמתחילה לשקול את המהלך.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">שיחה משפחתית פתוחה.</strong>{" "}
                 לוח זמנים רצוי למעבר, תקציב נדרש, והעדפות ההורה עצמו. בלי לחץ ובלי החלטות
@@ -323,14 +323,14 @@ export default function Page() {
               רק עסקה מול הטאבו. למשפחות במצב הזה יש שני מדריכים ייעודיים:{" "}
               <Link
                 href="/mechira/binyan-shalem"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין שלם
               </Link>{" "}
               ו
               <Link
                 href="/mechira/nachla"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת נחלה
               </Link>
@@ -355,7 +355,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שוקלים למכור דירה כדי לממן מעבר לדיור מוגן?
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               בהתחדשות בינוי ויזמות רוכשים דירות, בניינים ומגרשים במסלול ישיר, וגם עובדים מול
               משקיעים המתעניינים בנכסים עם פוטנציאל התחדשות עירונית. השאירו פרטים ונחזור אליכם
               עם הערכה ראשונית, בקצב שלכם, ללא עלות וללא התחייבות.

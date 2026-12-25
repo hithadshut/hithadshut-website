@@ -214,7 +214,7 @@ export default function Page() {
               להשוואה מלאה בין ממ״ד, שיפור מיגון ומיגונית ראו{" "}
               <Link
                 href="/compare/mamad-vs-miggun-vs-migunit"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד, שיפור מיגון או מיגונית
               </Link>
@@ -229,7 +229,7 @@ export default function Page() {
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="mb-8 text-center">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 מה שלא תמיד אומרים מראש
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -244,7 +244,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
                 aria-labelledby="prefab-warn-price"
               >
-                <div className="text-2xl mb-2" aria-hidden>⚠️</div>
                 <h3 id="prefab-warn-price" className="font-extrabold text-red-900 text-lg mb-2">
                   הצעת &ldquo;80,000 ₪ כולל הכל&rdquo; היא דגל אדום
                 </h3>
@@ -262,7 +261,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
                 aria-labelledby="prefab-hidden-foundation"
               >
-                <div className="text-2xl mb-2" aria-hidden>💰</div>
                 <h3 id="prefab-hidden-foundation" className="font-extrabold text-amber-900 text-lg mb-2">
                   עלות נסתרת: הכנת התשתית
                 </h3>
@@ -280,7 +278,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
                 aria-labelledby="prefab-when-yes"
               >
-                <div className="text-2xl mb-2" aria-hidden>✓</div>
                 <h3 id="prefab-when-yes" className="font-extrabold text-emerald-900 text-lg mb-2">
                   מתי ממ״ד יביל הוא הבחירה הנכונה
                 </h3>

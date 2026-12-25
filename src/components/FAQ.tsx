@@ -23,7 +23,7 @@ export default function FAQ({
         <Reveal>
           <div className="mb-10 text-center">
             <div className="h-1 w-16 gold-line mb-5 mx-auto" />
-            <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
               {eyebrow}
             </div>
             <h2 id="faq-heading" className="text-3xl md:text-4xl font-black text-[var(--color-primary)]">
@@ -37,7 +37,7 @@ export default function FAQ({
               <details key={i} className="group">
                 <summary className="flex items-center justify-between gap-4 p-5 md:p-6 cursor-pointer list-none font-bold text-[var(--color-ink)] hover:bg-[var(--color-soft)] transition">
                   <span className="leading-snug">{f.q}</span>
-                  <span className="faq-chevron text-[var(--color-accent-dark)] shrink-0" aria-hidden>▾</span>
+                  <span className="faq-chevron text-[var(--color-accent-text)] shrink-0" aria-hidden>▾</span>
                 </summary>
                 <div className="px-5 md:px-6 pb-6 text-[var(--color-muted)] leading-relaxed whitespace-pre-line">
                   {f.a}

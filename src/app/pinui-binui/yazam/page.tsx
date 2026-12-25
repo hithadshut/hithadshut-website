@@ -129,7 +129,7 @@ export default function Page() {
               <h2 id="bekitzur-yazam" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה: איך בוחרים יזם פינוי בינוי
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 יזם פינוי בינוי הוא הגורם העסקי שמתקשר עם הדיירים, מממן את הבנייה,
                 ולוקח אחריות כוללת על הפרויקט. הבחירה ביזם היא החלטה של הדיירים עצמם,
                 לרוב באמצעות נציגות דיירים והליך הצבעה או חתימה משותפת, ולא החלטה של
@@ -138,11 +138,11 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               בחירת יזם ב
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
@@ -183,7 +183,7 @@ export default function Page() {
               כפי שמפורט במדריך{" "}
               <Link
                 href="/pinui-binui/chok-67"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 חוק 67%
               </Link>
@@ -205,7 +205,7 @@ export default function Page() {
             <p>
               שתים-עשרה שאלות שחובה לשאול כל יזם לפני בחירה. כל שאלה חושפת היבט אחר של היזם ושל ההצעה.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">כמה פרויקטי פינוי בינוי השלמתם בעבר?</strong> ניסיון מוכח הוא לפחות שני פרויקטים שהושלמו במלואם. ניסיון בבנייה כללית אינו זהה.
               </li>
@@ -245,7 +245,7 @@ export default function Page() {
                   href="https://www.gov.il/he/departments/dynamic_collectors/companies-registry/"
                   target="_blank"
                   rel="noopener nofollow"
-                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                  className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
                 >
                   רשם החברות
                 </a>
@@ -256,7 +256,7 @@ export default function Page() {
               לפני המעבר לשאלה הבאה, חשוב לבדוק גם את הסעיף על{" "}
               <Link
                 href="/pinui-binui/eravut"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ערבויות בפינוי בינוי
               </Link>{" "}
@@ -269,7 +269,7 @@ export default function Page() {
               סוגי הערבויות, מה כל אחת מכסה, ומה אסור לקבל במקומה, מרוכז במדריך{" "}
               <Link
                 href="/pinui-binui/eravut"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ערבויות בפינוי בינוי
               </Link>
@@ -286,7 +286,7 @@ export default function Page() {
             <p>
               שמונה סימני אזהרה. אם אחד מהם מופיע, צריך לעצור ולברר. אם שניים או יותר, יש סבירות גבוהה שזה לא היזם הנכון.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">לחץ לחתימה מהירה.</strong> דרישה לחתום תוך ימים, לפני שעורך דין דיירים בודק את ההסכם, היא הדגל האדום הראשון. יזם מקצועי מבין שבדיקה מקצועית היא חלק מהתהליך.
               </li>
@@ -370,7 +370,7 @@ export default function Page() {
             <p>
               חמישה ערוצי בדיקה מקבילים. ככל שיותר ערוצים נבדקים, התמונה ברורה יותר.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">רשם החברות.</strong> וידוא שהחברה רשומה, פעילה, ובעלי התפקידים מזוהים. ניתן לבצע באתר משרד המשפטים בחיפוש לפי שם או מספר ח&ldquo;פ.
               </li>
@@ -393,7 +393,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -409,7 +409,7 @@ export default function Page() {
             <p>
               גם אחרי שהיזם נבחר, סימני אזהרה במהלך המו&ldquo;מ עשויים להעיד על בעיה. ארבעה סימנים עיקריים:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">שינויים בהסכם בין גרסה לגרסה ללא הסבר.</strong> סעיפים שמופיעים, נעלמים, או משתנים בלי שיחה. דגל אדום מהותי.
               </li>

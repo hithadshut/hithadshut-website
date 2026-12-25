@@ -83,7 +83,7 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-32">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.22em] rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/40">
+            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 text-xs font-extrabold rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/40">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
               חברת בינוי ויזמות · כל הארץ
             </div>
@@ -129,7 +129,7 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl mb-14">
               <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
                 השירותים שלנו
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
@@ -141,14 +141,14 @@ export default function Home() {
                 ושיפור מיגון, אנחנו מלווים בעלי דירות במתחמים גם בתהליכי{" "}
                 <Link
                   href="/pinui-binui"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   פינוי בינוי
                 </Link>{" "}
                 במסלול ההתחדשות העירונית, ורוכשים במסלול ישיר{" "}
                 <Link
                   href="/mechira"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   בניינים שלמים, נחלות וקרקעות עם היתר בנייה
                 </Link>
@@ -168,14 +168,14 @@ export default function Home() {
                     <div className="inline-flex w-14 h-14 rounded-xl bg-[var(--color-primary)] text-[var(--color-accent)] items-center justify-center mb-5 group-hover:scale-105 transition-transform">
                       <ServiceIcon name={s.icon as "shield"} size={28} />
                     </div>
-                    <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-2">
+                    <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                       {i === 0 ? "פופולרי" : i === 1 ? "מהיר" : "מיידי"}
                     </div>
                     <h3 className="text-2xl font-black text-[var(--color-primary)] mb-3 leading-tight">
                       {s.title}
                     </h3>
                     <p className="text-[var(--color-muted)] leading-relaxed mb-6">{s.summary}</p>
-                    <div className="inline-flex items-center gap-2 text-[var(--color-accent-dark)] font-extrabold group-hover:gap-3 transition-all">
+                    <div className="inline-flex items-center gap-2 text-[var(--color-accent-text)] font-extrabold group-hover:gap-3 transition-all">
                       למידע נוסף
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </div>
@@ -186,11 +186,11 @@ export default function Home() {
           </div>
           <Reveal>
             <div className="mt-10 text-center">
-              <Link href={`/services/prefab-mamad`} className="text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-dark)]">
+              <Link href={`/services/prefab-mamad`} className="text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]">
                 עוד אפשרות: ממ״ד מוכן / יחידה ממוגנת מהמפעל ←
               </Link>
               {" · "}
-              <Link href={`/compare/${compare.slug}`} className="text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-dark)]">
+              <Link href={`/compare/${compare.slug}`} className="text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]">
                 השוואה בין הפתרונות ←
               </Link>
             </div>
@@ -204,13 +204,13 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl mb-10">
               <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
                 כלים אינטראקטיביים
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight mb-3">
                 בדקו את ההצעה שקיבלתם
               </h2>
-              <p className="text-[17px] text-[var(--color-muted)] leading-8">
+              <p className="text-base text-[var(--color-muted)] leading-8">
                 מחשבון פינוי בינוי שלנו משווה את ההצעה של היזם ל-5 פרמטרים מרכזיים בסטנדרט השוק 2026: תוספת מ״ר, חניה, מחסן, פיצוי כספי, וזכויות גיל. תוצאה ראשונית בתוך 60 שניות.
               </p>
             </div>
@@ -222,7 +222,7 @@ export default function Home() {
                 className="block rounded-2xl border border-[var(--color-border)] bg-white p-6 md:p-8 shadow-[var(--shadow-card)] hover:border-[var(--color-accent-dark)] hover:shadow-[var(--shadow-deep)] transition group"
               >
                 <div className="flex items-start gap-4">
-                  <span className="shrink-0 inline-flex w-12 h-12 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-dark)] items-center justify-center text-2xl font-black">
+                  <span className="shrink-0 inline-flex w-12 h-12 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] items-center justify-center text-2xl font-black">
                     📊
                   </span>
                   <div className="flex-1">
@@ -245,7 +245,7 @@ export default function Home() {
                 </div>
               </Link>
               <div className="rounded-2xl border border-[var(--color-border)] bg-soft p-6 md:p-8 flex flex-col justify-center">
-                <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-2">
+                <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-2">
                   נתוני שוק
                 </div>
                 <div className="text-4xl md:text-5xl font-black text-[var(--color-primary)] mb-1">1.6M</div>
@@ -283,7 +283,7 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl mb-14">
               <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
                 למה התחדשות
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
@@ -316,7 +316,7 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl mb-14">
               <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
                 איך זה עובד
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
@@ -371,7 +371,7 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl mb-14">
               <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent)] mb-3">
+              <div className="text-sm font-extrabold text-[var(--color-accent)] mb-3">
                 לא רק ממ״דים
               </div>
               <h2 className="text-3xl md:text-5xl font-black leading-tight">
@@ -414,7 +414,7 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl mb-12">
               <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
                 מדריכים
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
@@ -429,9 +429,9 @@ export default function Home() {
             {guides.map((g, i) => (
               <Reveal key={g.slug} delay={i * 80}>
                 <Link href={`/guides/${g.slug}`} className="card-premium p-7 h-full block group">
-                  <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-2">מדריך</div>
+                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">מדריך</div>
                   <h3 className="font-black text-lg text-[var(--color-primary)] mb-3 leading-snug">{g.title}</h3>
-                  <div className="text-sm font-bold text-[var(--color-accent-dark)] group-hover:underline">לקריאה ←</div>
+                  <div className="text-sm font-bold text-[var(--color-accent-text)] group-hover:underline">לקריאה ←</div>
                 </Link>
               </Reveal>
             ))}

@@ -273,7 +273,7 @@ export default function Page() {
           <p>
             במקרים שבהם הבניין שלכם נמצא במתחם של 24 יחידות דיור ומעלה, ייתכן שהמסלול הנכון
             אינו בניית ממ״ד דירתי, אלא תהליך{" "}
-            <Link href="/pinui-binui" className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]">
+            <Link href="/pinui-binui" className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]">
               פינוי בינוי
             </Link>{" "}
             שבו הבניין כולו נהרס ונבנה מחדש עם ממ״ד תקני בכל דירה.
@@ -398,7 +398,7 @@ export default function Page() {
               הרישוי וגמר נדרש. לפירוט עלויות ראו{" "}
               <Link
                 href="/guides/mamad-cost"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מדריך מחיר ממ״ד 2026
               </Link>
@@ -415,7 +415,7 @@ export default function Page() {
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="mb-8 text-center">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 מה שלא תמיד אומרים לכם
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -430,9 +430,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
                 aria-labelledby="warn-migunit"
               >
-                <div className="text-2xl mb-2" aria-hidden>
-                  ⚠️
-                </div>
                 <h3
                   id="warn-migunit"
                   className="font-extrabold text-red-900 text-lg mb-2"
@@ -460,9 +457,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
                 aria-labelledby="hidden-filter"
               >
-                <div className="text-2xl mb-2" aria-hidden>
-                  💰
-                </div>
                 <h3
                   id="hidden-filter"
                   className="font-extrabold text-amber-900 text-lg mb-2"
@@ -484,9 +478,6 @@ export default function Page() {
                 className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
                 aria-labelledby="savings-30b"
               >
-                <div className="text-2xl mb-2" aria-hidden>
-                  💡
-                </div>
                 <h3
                   id="savings-30b"
                   className="font-extrabold text-emerald-900 text-lg mb-2"
@@ -529,7 +520,7 @@ export default function Page() {
                     steps: t.howToSteps,
                   })}
                 />
-                <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-2">
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                   סוג ממ״ד
                 </div>
                 <h3 id={`${t.id}-title`} className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
@@ -554,7 +545,7 @@ export default function Page() {
                     <ul className="space-y-1.5">
                       {t.pros.map((p, i) => (
                         <li key={i} className="text-sm text-[var(--color-ink)] flex items-start gap-2">
-                          <span className="text-[var(--color-accent-dark)] font-black shrink-0">✓</span>
+                          <span className="text-[var(--color-accent-text)] font-black shrink-0">✓</span>
                           <span>{p}</span>
                         </li>
                       ))}
@@ -574,7 +565,7 @@ export default function Page() {
                 </div>
 
                 <details className="mt-6 border-t border-[var(--color-border)] pt-4">
-                  <summary className="cursor-pointer font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] transition">
+                  <summary className="flex min-h-12 cursor-pointer items-center font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] transition">
                     איך בונים: שלבי ביצוע
                   </summary>
                   <ol className="mt-4 space-y-2 list-decimal list-inside text-sm text-[var(--color-muted)]">
@@ -605,7 +596,7 @@ export default function Page() {
 
       <Section tone="soft">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+          <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
             מתלבטים
           </div>
           <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-4">
@@ -626,13 +617,13 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
-            <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
               מדריכים מפורטים
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               מדריכי ממ״ד מפורטים: לפי סוג הבית
             </h2>
-            <p className="text-[17px] text-[var(--color-muted)] max-w-3xl mx-auto leading-8">
+            <p className="text-base text-[var(--color-muted)] max-w-3xl mx-auto leading-8">
               לכל סוג בית יש שיקולים ייחודיים: היתכנות, אישורים, ועלויות. בחרו את המסלול שמתאים לבית שלכם.
             </p>
           </div>

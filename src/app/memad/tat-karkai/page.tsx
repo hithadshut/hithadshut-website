@@ -95,11 +95,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ממ״ד{" "}
               <Link
                 href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 תת-קרקעי
               </Link>{" "}
@@ -115,7 +115,7 @@ export default function Page() {
             <p>
               ממ״ד תת-קרקעי אינו הבחירה הסטנדרטית. הוא מתאים בארבעה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">דרישה לרמת הגנה גבוהה במיוחד.</strong> בבתים בקו עימות או באזורים עם איום מוגבר, מסת הקרקע מעל הממ״ד מספקת הגנה נוספת מפני פגיעה ישירה.
               </li>
@@ -139,7 +139,7 @@ export default function Page() {
             <p>
               שני שיקולים גיאולוגיים מכריעים על היתכנות הפרויקט. בדיקתם המקדימה היא הכרחית.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סוג הקרקע.</strong> קרקע יציבה (כורכר, חרסית, טרסה) מאפשרת חפירה פשוטה ותומכת בקירות הממ״ד. קרקע חולית או רוויה דורשת דיפון מקיף ומייקרת את הביצוע. בדיקת קרקע על ידי מהנדס גיאוטכני נעשית בקידוח ניסיון.
               </li>
@@ -160,7 +160,7 @@ export default function Page() {
             <p>
               ממ״ד תת-קרקעי עולה בדרך כלל 230,000-320,000 ש&ldquo;ח. הפירוט הבא מסביר את ההפרש מממ״ד עילי.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בסיס ממ״ד תקני.</strong> 160,000-220,000 ש&ldquo;ח. תכנון, רישוי, יציקת בטון, דלת הדף, חלון, אוורור.
               </li>
@@ -181,7 +181,7 @@ export default function Page() {
               למידע מקיף על מבנה המחירים ראו את המדריך על{" "}
               <Link
                 href="/guides/mamad-cost"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מחיר ממ״ד 2026
               </Link>
@@ -216,12 +216,12 @@ export default function Page() {
             <p>
               ממ״ד תת-קרקעי דורש את האישורים הסטנדרטיים, ולעיתים גם אישורים נוספים בשל מאפייני הפרויקט.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">אישור פיקוד העורף.</strong> נדרש לכל ממ״ד. בממ״ד תת-קרקעי נדרשים פרטים נוספים על מערכת האוורור והניקוז. למידע מקיף ראו את המדריך על{" "}
                 <Link
                   href="/guides/home-front-command-approval"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   אישורי פיקוד העורף
                 </Link>
@@ -243,7 +243,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/building_permits/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 מנהל התכנון
               </a>
@@ -259,7 +259,7 @@ export default function Page() {
             <p>
               שמונה שלבים מובחנים לפרויקט ממ״ד תת-קרקעי. ההיכרות מראש מאפשרת תכנון נכון של זמן ועלות.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בדיקה גיאוטכנית מקדימה.</strong> 2-3 שבועות. קידוח ניסיון, בדיקת מי תהום, סוג קרקע. עלות 5,000-10,000 ש&ldquo;ח.
               </li>
@@ -304,7 +304,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שוקלים ממ״ד תת-קרקעי? בדקו את ההיתכנות לפני שתחליטו.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מבצעים פרויקטים תת-קרקעיים, כולל ממ״דים, עם בדיקת תנאי קרקע ואיטום מקצועי. חוזה אחד, אחריות אחת, צוות אחד עד מסירת המפתחות. ייעוץ ראשוני ללא עלות, ללא התחייבות.
             </p>
           </div>

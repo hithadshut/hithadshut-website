@@ -97,18 +97,18 @@ export default function Page() {
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
             <div className="rounded-2xl border-2 border-[var(--color-accent)]/30 bg-[var(--color-soft)] p-6 md:p-7 mb-6">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 תשובה מהירה
               </div>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 m-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 m-0">
                 <strong>הסכם פינוי בינוי טיפוסי בישראל ב-2026 הוא מסמך של 60-100 עמודים המחולק ל-12 פרקים:</strong> הגדרות (פרק 1), הצדדים (2), המתחם (3), התמורות (4), לוח זמנים (5), חובות הדיירים (6), חובות היזם (7), ערבויות (8), הוראות מיוחדות לקשישים ויורשים (9), הפרת חוזה (10), הוראות כלליות (11), נספחים (12). פרק התמורות (4) ופרק הערבויות (8) הם הקריטיים. בדיקה על ידי עורך דין דיירים: 30-45 ימים, עלות 15,000-30,000 ש״ח לכלל המתחם.
               </p>
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               לכל פרק יש מטרה משפטית, סעיפים סטנדרטיים, ואזורי סיכון. מאמר זה הוא מפה: מה לחפש בכל פרק, מה לדרוש, ומה לסרב. אין תחליף לעורך דין דיירים מנוסה, אבל הבנה של מה הוא בודק היא תנאי לעבודה משותפת יעילה. למסגרת רחבה יותר ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>
@@ -134,7 +134,7 @@ export default function Page() {
       <Section tone="soft">
         <Reveal>
           <ContentSection id="prakim-1-3" title="פרקים 1-3: הגדרות, צדדים, מתחם">
-            <ol className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">פרק 1: הגדרות (5-12 עמודים).</strong> מגדיר 30-60 מונחים: &ldquo;דירה&rdquo;, &ldquo;מתחם&rdquo;, &ldquo;יזם&rdquo;, &ldquo;תוכנית&rdquo;, &ldquo;היתר&rdquo;, &ldquo;מסירה&rdquo;, &ldquo;תקופת ביניים&rdquo;, &ldquo;ערבות&rdquo;. מה לבדוק: כל הגדרה ברורה ולא דו-משמעית. דגל אדום: הגדרות עמומות שמאפשרות פרשנות חד-צדדית של היזם.
               </li>
@@ -155,12 +155,12 @@ export default function Page() {
             <p>
               פרק זה מגדיר מה כל בעל דירה מקבל. סטיות הן יקרות. דרישות מינימליות:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">דירה חדשה.</strong> גודל מוגדר במ״ר נטו (לא ברוטו), בנוסף תוספת של 25-35 מ״ר במרכז הארץ. למסגרת מלאה ראו את{" "}
                 <Link
                   href="/pinui-binui/temurot"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   תמורות בפינוי בינוי
                 </Link>
@@ -192,7 +192,7 @@ export default function Page() {
             <p>
               מגדיר תאריכי יעד ברורים לכל שלב. כולל סנקציות על איחור.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li><strong className="text-[var(--color-primary)]">חתימת הסכם:</strong> תאריך יעד.</li>
               <li><strong className="text-[var(--color-primary)]">קבלת אישור תכנון:</strong> 30-48 חודשים מהחתימה.</li>
               <li><strong className="text-[var(--color-primary)]">הוצאת היתר בנייה:</strong> 12-24 חודשים מהאישור.</li>
@@ -204,7 +204,7 @@ export default function Page() {
               סנקציות על איחור: 5,000-15,000 ש״ח לחודש לדירה, הארכת ערבויות אוטומטית, תוספת לשכר הדירה החלופי. ללא סנקציות, היזם לא נדחק. למידע מקיף על משכי זמן ראו את המדריך על{" "}
               <Link
                 href="/madrichim/luach-zmanim-pinui-binui-2026"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 לוח זמנים פינוי בינוי
               </Link>
@@ -217,7 +217,7 @@ export default function Page() {
       <Section tone="white">
         <Reveal>
           <ContentSection id="prakim-6-7" title="פרקים 6-7: חובות דיירים, חובות יזם (5-15 עמודים)">
-            <ol start={6} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={6} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">פרק 6: חובות הדיירים.</strong> מגדיר מה הדיירים מתחייבים: חתימה על מסמכים נוספים שיידרשו, פינוי הדירה במועד, אי-מכירת הדירה ללא הסכמת היזם, הסכמה לתוכניות בנייה. מה לבדוק: כל חובה מוגבלת בזמן או באירוע. דגל אדום: חובות פתוחות בלי גבולות (&ldquo;כל מה שהיזם יבקש&rdquo;).
               </li>
@@ -235,7 +235,7 @@ export default function Page() {
             <p>
               פרק זה מגן על הדיירים אם היזם נכשל. סעיפים מינימליים:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ערבות חוק מכר.</strong> נדרשת לפי חוק המכר 1973, סעיף 2א. סכום שווה לפיצוי הכספי המובטח. זמן תוקף: עד מסירת הדירה החדשה.
               </li>
@@ -253,7 +253,7 @@ export default function Page() {
               דגל אדום קריטי: ערבויות &ldquo;תאגידיות&rdquo; של חברה בת של היזם במקום ערבויות בנקאיות אמיתיות. למידע על סוגי ערבויות ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/eravut"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ערבויות בפינוי בינוי
               </Link>
@@ -269,12 +269,12 @@ export default function Page() {
             <p>
               סעיפים שמגנים על אוכלוסיות פגיעות.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">קשישים.</strong> מגיל 70 חלופה אחת לפחות מלבד דירת התמורה, ומגיל 75 בחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה. כך קובע סעיף 2 לחוק פינוי ובינוי. ראו את{" "}
                 <Link
                   href="/pinui-binui/kshishim"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   זכויות קשישים בפינוי בינוי
                 </Link>
@@ -284,7 +284,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">יורשים.</strong> זכות העברה ליורשים במקרה של פטירה במהלך הפרויקט. ראו את{" "}
                 <Link
                   href="/pinui-binui/yorshim"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ירושה דירה בפינוי בינוי
                 </Link>
@@ -301,7 +301,7 @@ export default function Page() {
       <Section tone="soft">
         <Reveal>
           <ContentSection id="prakim-10-12" title="פרקים 10-12: הפרה, הוראות כלליות, נספחים">
-            <ol start={10} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={10} className="mt-4 space-y-4 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">פרק 10: הפרת חוזה (3-7 עמודים).</strong> מגדיר מה נחשב הפרה (איחור, אי-תשלום, אי-עמידה בסטנדרט), ומה הסעדים. מה לבדוק: סעדים סימטריים, כלומר היזם והדיירים זוכים לפיצוי דומה במקרה של הפרה הדדית.
               </li>
@@ -335,7 +335,7 @@ export default function Page() {
       <Section tone="soft">
         <Reveal>
           <ContentSection id="checklist" title="צ׳קליסט בדיקת הסכם: 10 שאלות לעורך הדין">
-            <ol className="mt-4 space-y-2 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-2 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>האם כל ההגדרות בפרק 1 חד-משמעיות?</li>
               <li>האם זהות היזם מאומתת ב-data.gov.il / רשם החברות?</li>
               <li>האם המתחם מתועד עם נספח קדסטרי מלא?</li>
@@ -353,7 +353,7 @@ export default function Page() {
                 href="https://www.nevo.co.il/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 נבו
               </a>
@@ -362,7 +362,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>

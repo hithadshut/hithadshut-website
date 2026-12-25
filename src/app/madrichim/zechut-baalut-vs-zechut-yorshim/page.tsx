@@ -97,11 +97,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ההבחנה בין זכות בעלות לזכות יורשים היא יסוד משפטי שמשפיע באופן מהותי על כל החלטה בפרויקט פינוי בינוי. בעלות היא זכות מלאה ועכשווית בנכס. זכות יורשים היא זכות עתידית שתחול רק אחרי הפטירה. ההבחנה הזאת משפיעה על מי יכול לחתום על הסכמים, מי זכאי לתמורה, ומי נושא בחבות מס. מאמר זה מסביר את ההבחנה, מציג את ההשלכות בפרויקט פינוי בינוי, ומפרט מה לעגן בהסכם להגנת היורשים. למידע מקיף על ירושה ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/yorshim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ירושה דירה בפינוי בינוי
               </Link>
@@ -198,7 +198,7 @@ export default function Page() {
               <strong className="text-[var(--color-primary)]">אחרי הריסה, לפני מסירה:</strong> מצב מורכב היסטורית, שנפתר בנייר עמדה של רשות המסים. היורשים נכנסים בנעלי המוריש, ופטור ממס שבח עובר אם המוריש היה זכאי. למידע מקיף ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/yorshim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ירושה דירה בפינוי בינוי
               </Link>
@@ -221,7 +221,7 @@ export default function Page() {
               ההבחנה הזאת משמעותית: זכויות גיל יכולות להיות שווי מאות אלפי שקלים (דיור מוגן באיכות גבוהה, או שתי דירות במקום אחת). אובדן הזכויות בעקבות פטירה ללא סעיף הגנה הוא נזק כלכלי משמעותי. למידע מקיף על זכויות גיל ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>
@@ -237,7 +237,7 @@ export default function Page() {
             <p>
               ארבעה סעיפים מרכזיים שצריכים להופיע בהסכם פינוי בינוי כדי להגן על יורשים:
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סעיף יורשים מקיף.</strong> קובע שכל הזכויות בהסכם עוברות ליורשים אוטומטית, כולל זכויות לדירת תמורה, חניה, מחסן, ושכר דירה לתקופת הביניים.
               </li>
@@ -257,7 +257,7 @@ export default function Page() {
                 href="https://www.kolzchut.org.il/he/%D7%99%D7%A8%D7%95%D7%A9%D7%94"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 כל זכות
               </a>
@@ -266,7 +266,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/ministry_of_justice/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 משרד המשפטים
               </a>
@@ -282,7 +282,7 @@ export default function Page() {
             <p>
               במצבים של מספר יורשים, מחלוקות נפוצות. שלושה תרחישים מרכזיים:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">חלקם רוצים להמשיך, חלקם לא.</strong> אם רוב היורשים רוצים להמשיך, ניתן לרכוש את חלקם של המתנגדים, או למכור לצד שלישי.
               </li>

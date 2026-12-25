@@ -99,18 +99,18 @@ export default function Page() {
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
             <div className="rounded-2xl border-2 border-[var(--color-accent)]/30 bg-[var(--color-soft)] p-6 md:p-7 mb-6">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 תשובה מהירה
               </div>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 m-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 m-0">
                 <strong>פרויקט פינוי בינוי בישראל לוקח 7-12 שנים בממוצע מהחתימה הראשונית עד מסירת המפתח.</strong> הזמן מתחלק ל-7 שלבים: ארגון נציגות (3-6 חודשים), בחירת יזם (4-8 חודשים), חתימת הסכם (3-6 חודשים), אישורי תכנון בוועדה המחוזית (24-48 חודשים), הוצאת היתר בנייה (12-24 חודשים), פינוי והריסה (6-12 חודשים), בנייה ומסירה (24-36 חודשים). מתחמים גדולים מ-100 יחידות דיור יכולים להגיע ל-15 שנים.
               </p>
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               לוח הזמנים נשען על ניתוח של פרויקטים פעילים בתל אביב, רמת גן, חולון, פתח תקווה, ראשון לציון. נתוני הייחוס מגיעים מהרשות הממשלתית להתחדשות עירונית, מינהל התכנון, ופרסומים של רשות מקרקעי ישראל (רמ״י). מאמר זה מפרט כל שלב, מציין סיכונים שמאריכים את הזמן, ומסביר איך נציגות יכולה לקצר במידה המקסימלית האפשרית. לרקע מקיף ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>
@@ -200,7 +200,7 @@ export default function Page() {
               <strong className="text-[var(--color-primary)]">שלב 2 (4-8 חודשים)</strong>: הנציגות פונה ל-3-7 יזמים, מקבלת הצעות ראשוניות (Memorandum of Understanding), משווה תנאים. בדיקת נאותות כוללת: רישום קבלן רשום אצל רשם הקבלנים, היסטוריית פרויקטים, מצב פיננסי, ערבויות שניתנו בעבר. למסגרת בחירה מסודרת ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/yazam"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 איך בוחרים יזם פינוי בינוי
               </Link>
@@ -233,7 +233,7 @@ export default function Page() {
               <strong className="text-[var(--color-primary)]">שלב 6 (6-12 חודשים)</strong>: פינוי הדיירים, הריסת המבנה הישן, חיבורי תשתית חדשים (ביוב, מים, חשמל, גז, תקשורת), עבודות עפר. במהלך השלב, היזם משלם שכר דירה חלופי. בערבויות מסירה מובטחת חזרה לדירה החדשה. למידע על ערבויות ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/eravut"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ערבויות בפינוי בינוי
               </Link>
@@ -254,7 +254,7 @@ export default function Page() {
               שלוש הדוגמאות הן חישוב להמחשה לפי הטווחים שבעמוד הזה, לא פרויקטים שבוצעו. הן מראות איזה
               שלב מאריך את הזמן בכל גודל.
             </p>
-            <ul className="mt-4 space-y-4 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-4 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מתחם של 30 דירות, תוכנית מאושרת.</strong> התארגנות וחתימות כשנה וחצי, היתר כשנה, פינוי ובנייה כשלוש שנים. ביחד 5 עד 6 שנים, כי שלב התכנון כבר מאחור.
               </li>
@@ -275,12 +275,12 @@ export default function Page() {
             <p>
               ניתוח של פרויקטים שעברו את הממוצע מצביע על שישה גורמים חוזרים. הופעת שניים או יותר מהם מאריכה את הפרויקט ב-2-4 שנים.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">דייר סרבן.</strong> תביעה לפי חוק 67% מוסיפה 12-24 חודשים. למידע ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/sarvan"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   דייר סרבן בפינוי בינוי
                 </Link>
@@ -302,7 +302,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">ירושה במהלך הפרויקט.</strong> פטירת בעל דירה ויורשים שלא מסכימים ביניהם, מה שמוסיף 6-18 חודשים. למידע ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/yorshim"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ירושה דירה בפינוי בינוי
                 </Link>
@@ -319,7 +319,7 @@ export default function Page() {
             <p>
               לא כל קיצור הוא ריאלי. שלבים תלויי-רגולטור (4 ו-5) קשים לקיצור. שלבים תלויי-נציגות (1, 2, 3) ניתנים לקיצור משמעותי.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">נציגות מאורגנת מראש.</strong> ועד פעולה רשמי שמתכנס פעם בחודש מהיום הראשון. חוסך 2-4 חודשים בשלב 1.
               </li>
@@ -342,7 +342,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -351,7 +351,7 @@ export default function Page() {
                 href="https://www.nevo.co.il/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 מאגר חוק נבו
               </a>

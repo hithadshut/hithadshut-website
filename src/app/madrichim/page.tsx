@@ -161,12 +161,12 @@ export default function MadrichimHub() {
       <Section tone="white">
         <Reveal>
           <div className="max-w-3xl">
-            <p className="text-[17px] leading-7 text-[var(--color-ink)]">
+            <p className="text-base leading-7 text-[var(--color-ink)]">
               בעמוד הזה ריכזנו 11 מדריכים מקצועיים שנכתבו עבור בעלי דירות
               שנמצאים בתהליך{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
@@ -201,13 +201,13 @@ export default function MadrichimHub() {
                   href={article.href}
                   className="card-premium p-6 h-full flex flex-col group"
                 >
-                  <h3 className="text-lg font-bold text-[var(--color-primary)] group-hover:text-[var(--color-accent-dark)] transition mb-3">
+                  <h3 className="text-lg font-bold text-[var(--color-primary)] group-hover:text-[var(--color-accent-text)] transition mb-3">
                     {article.title}
                   </h3>
-                  <p className="text-[15px] leading-relaxed text-[var(--color-muted)] flex-1">
+                  <p className="text-sm leading-relaxed text-[var(--color-muted)] flex-1">
                     {article.description}
                   </p>
-                  <span className="mt-4 text-sm font-semibold text-[var(--color-accent-dark)] group-hover:underline">
+                  <span className="mt-4 text-sm font-semibold text-[var(--color-accent-text)] group-hover:underline">
                     קראו עוד &larr;
                   </span>
                 </Link>

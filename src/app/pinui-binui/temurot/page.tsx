@@ -117,11 +117,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               תמורה סטנדרטית בפרויקט{" "}
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>
@@ -236,7 +236,7 @@ export default function Page() {
             <p>
               במרכז הארץ ב-2026, חניה תת-קרקעית ומחסן הם הסטנדרט הצפוי בפרויקט פינוי בינוי. אבל סטנדרט אינו אוטומטיות. אם החניה והמחסן אינם רשומים במפורש בהסכם הפינוי, הם פשוט אינם קיימים מבחינה משפטית.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">חניה תת-קרקעית:</strong> כיום סטנדרט במרכז הארץ, אבל לא תמיד אוטומטי. צריך להופיע במפורש בהסכם, כולל מספר החניות והמיקום היחסי בחניון.
               </li>
@@ -263,7 +263,7 @@ export default function Page() {
             <p>
               חלק מהדיירים רוצים דירה חדשה גדולה יותר, בקומה שונה, או בכיוון אחר מהסטנדרט שמוצע בתמורה. השדרוג בדרך כלל אפשרי, אבל הוא בתשלום: הדייר משלם לקבלן את ההפרש בין דירת התמורה לדירה המשודרגת.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">שדרוג בתשלום:</strong> מחיר השדרוג הוא בדרך כלל &ldquo;מחיר עלות&rdquo; + עלויות נלוות, לא מחיר שוק מלא. זה אחד היתרונות הכלכליים של פינוי בינוי.
               </li>
@@ -290,7 +290,7 @@ export default function Page() {
             <p>
               במתחמים מסוימים, ובמיוחד באזורי ביקוש גבוה, היזם משלם פיצוי כספי במזומן בנוסף לדירת התמורה. הפיצוי הזה אינו &ldquo;מתנה&rdquo;: הוא משלים פערים שלא ניתן לסגור באמצעות מטר נוסף בלבד.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">פיצוי שדרוג מבוסס שמאות:</strong> בערים מסוימות הדירה החדשה אף פעם לא תהיה שווה את ערך השוק של &ldquo;דירה דומה במתחם&rdquo;, ולכן השמאי קובע פיצוי כספי משלים. זה נפוץ במתחמים שבהם המעבר לבניין החדש משפר את שווי הקרקע באופן דרמטי.
               </li>
@@ -313,7 +313,7 @@ export default function Page() {
                 href="https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A0%D7%95%D7%99-%D7%91%D7%99%D7%A0%D7%95%D7%99"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 המידע המלא על תמורות לדיירים
               </a>
@@ -329,7 +329,7 @@ export default function Page() {
             <p>
               במהלך הריסת הבניין הישן ובניית המתחם החדש, שאורכת בדרך כלל 24 עד 60 חודשים, הדיירים גרים בדיור חלופי. היזם משלם את שכר הדירה לכל התקופה הזאת. זה אחד הסעיפים המהותיים ביותר בהסכם, והעלות הכוללת ליזם יכולה להגיע למאות אלפי שקלים לדייר.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סכום שכר הדירה:</strong> נקבע בהסכם, מבוסס על שווי שכר דירה לדירה דומה בעיר. שכר דירה לדירת 4 חדרים במרכז הארץ נע בדרך כלל בין 8,000 ל-12,000 ש״ח לחודש.
               </li>
@@ -359,7 +359,7 @@ export default function Page() {
             <p>
               המיסוי בפינוי בינוי הוא מורכב ומתעדכן לעיתים קרובות. בעוד שמסגרת בסיסית קיימת, יש משתנים רבים שיכולים להשפיע על חבות המס בכל פרויקט ספציפי. חובה להתייעץ עם עורך דין מקרקעין לפני חתימה כדי לקבל ייעוץ ממוקד למצבכם.
             </p>
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מס שבח:</strong> הדייר משלם, אך קיים פטור בפינוי בינוי בתנאי סעיף ספציפי לפינוי בינוי בחוק מיסוי מקרקעין (שבח ורכישה). הפטור אינו אוטומטי וכפוף לעמידה בתנאים שמוגדרים בחוק.
               </li>
@@ -373,7 +373,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">נייר עמדה ליורשים:</strong> רשות המסים פרסמה לאחרונה נייר עמדה שמרחיב את הפטור גם ליורשי דירות במתחמי התחדשות עירונית. גם אחרי שהבניין נהרס, היורשים יכולים לקבל פטור ממס שבח. נייר העמדה הזה פתר את &ldquo;מלכוד היורשים&rdquo; שהיה קיים עד 2025. למדריך מפורט על ירושה ראו את{" "}
                 <Link
                   href="/pinui-binui/yorshim"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ירושת דירה בפינוי בינוי
                 </Link>
@@ -384,7 +384,7 @@ export default function Page() {
               המיסוי בפינוי בינוי הוא מורכב ומתעדכן. לקבלת ייעוץ ממוקד מומלץ לפנות אלינו ל
               <Link
                 href="/contact"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ייעוץ ראשוני ללא עלות
               </Link>{" "}
@@ -396,7 +396,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -412,7 +412,7 @@ export default function Page() {
             <p>
               שמונה סעיפים לא-ניתנים-לוויתור צריכים להופיע בכל הסכם פינוי בינוי תקני. אם היזם מסרב לאחד מהם, יש בעיה בעוד לפני החתימה.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">דירת תמורה ממוספרת בקומה ובכיוון מסוימים</strong> (לא &ldquo;דירה במתחם&rdquo;). מספר הדירה הספציפי בתוכנית הפרויקט מוטבע בהסכם.
               </li>
@@ -423,7 +423,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">
                   <Link
                     href="/pinui-binui/eravut"
-                    className="text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                    className="text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                   >
                     ערבות בנקאית או חוק מכר לכל שלב
                   </Link>
@@ -465,7 +465,7 @@ export default function Page() {
               הפרויקט ורמת הוודאות שלו, ולא לפי אחוז קבוע. מדריך{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>{" "}

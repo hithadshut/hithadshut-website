@@ -68,7 +68,7 @@ export default function TrustBlock({
             הוצאה לאור:{" "}
             <Link
               href="/about"
-              className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+              className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
             >
               {site.legalName}
             </Link>
@@ -82,7 +82,7 @@ export default function TrustBlock({
               href={source.url}
               target="_blank"
               rel="noopener nofollow"
-              className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+              className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
             >
               {source.label}
             </a>

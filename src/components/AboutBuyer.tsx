@@ -9,7 +9,7 @@ type Props = {
 };
 
 const link =
-  "font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]";
+  "font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]";
 
 /**
  * Who is on the other side of the deal: direct purchase or brokerage, told in

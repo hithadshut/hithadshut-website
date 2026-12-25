@@ -98,18 +98,18 @@ export default function Page() {
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
             <div className="rounded-2xl border-2 border-[var(--color-accent)]/30 bg-[var(--color-soft)] p-6 md:p-7 mb-6">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 תשובה מהירה
               </div>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 m-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 m-0">
                 <strong>בפינוי בינוי, בעלי דירה יכולים לקבל אחד משני מודלי תמורה:</strong> דירת תמורה, כלומר הדירה החדשה שתיבנה במתחם המחודש, מוסרת בסוף הפרויקט (7-12 שנים). דירה מוקדמת, כלומר דירה קיימת שהיזם רוכש מיד תמורת זכויות הדייר במתחם, מסירה תוך 30-90 ימים. דירת תמורה היא ברירת המחדל ובדרך כלל שווה יותר כספית. דירה מוקדמת מתאימה לקשישים מעל 70 (לפי חוק פינוי ובינוי), ליורשים, ולבעלי אילוצים בריאותיים. דירת התמורה שווה בדרך כלל יותר, וההפרש נקבע בשמאות.
               </p>
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               דירת תמורה היא ברירת המחדל בכל עסקת פינוי ובינוי. דירה מוקדמת תלויה בהסכמה של היזם, אלא אם בעל הדירה קשיש והחוק מחייב להציע לו חלופה. בהמשך יש טבלת השוואה ובחירה לפי מצב. למסגרת רחבה ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/temurot"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 תמורות בפינוי בינוי
               </Link>
@@ -207,7 +207,7 @@ export default function Page() {
               לבעל דירה שמלאו לו 70 ביום שנחתמה העסקה הראשונה בבניין, וגר בה שנתיים לפחות, חוק פינוי
               ובינוי נותן יותר מדירת תמורה. אם לא הוצעה לו חלופה, הסירוב לחתום לא ייחשב בלתי סביר.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li><strong className="text-[var(--color-primary)]">גיל 70 עד 74.</strong> היזם מציע חלופה אחת לפחות, והוא בוחר איזו: בית הורים, דירה אחרת או כסף לרכישתה, שתי דירות קטנות, או דירה קטנה עם תשלומי איזון.</li>
               <li><strong className="text-[var(--color-primary)]">גיל 75 ומעלה.</strong> היזם חייב להציע את הבחירה בין בית הורים, דירה חלופית וכסף לרכישת דירה. בעל הדירה מחליט.</li>
             </ul>
@@ -215,7 +215,7 @@ export default function Page() {
               דירה מוקדמת היא דרך אחת לתת את הדירה החלופית הזאת. הפירוט המלא נמצא בעמוד{" "}
               <Link
                 href="/pinui-binui/kshishim"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 זכויות קשישים בפינוי בינוי
               </Link>
@@ -248,7 +248,7 @@ export default function Page() {
       <Section tone="soft">
         <Reveal>
           <ContentSection id="malkodot" title="ארבע מלכודות בדירה מוקדמת">
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">הערכת שווי לא הוגנת.</strong> היזם מציע דירה מוקדמת ששוויה בשוק נמוך מהדירה המקורית. דרישה: שמאי בלתי תלוי שמעריך את שתי הדירות. ההפרש משולם כפיצוי כספי.
               </li>
@@ -262,7 +262,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">בעיות מס לא צפויות.</strong> דירה מוקדמת באזור שונה מהמקורי עלולה ליצור אירוע מס חלקי. ייעוץ עם רואה חשבון לפני החתימה. ראו את המדריך על{" "}
                 <Link
                   href="/madrichim/tax-meturgam-pinui-binui-2026"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   מסים בפינוי בינוי
                 </Link>
@@ -275,7 +275,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -284,7 +284,7 @@ export default function Page() {
                 href="https://www.nevo.co.il/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 נבו
               </a>

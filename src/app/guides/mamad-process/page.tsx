@@ -231,7 +231,7 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8 text-center">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               מה שכל מי שעשה את זה היה רוצה לדעת מראש
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -243,7 +243,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
               aria-labelledby="proc-warn-pre-approval"
             >
-              <div className="text-2xl mb-2" aria-hidden>⚠️</div>
               <h3 id="proc-warn-pre-approval" className="font-extrabold text-red-900 text-lg mb-2">
                 התחלת ביצוע לפני אישור פקע״ר
               </h3>
@@ -259,7 +258,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
               aria-labelledby="proc-hidden-completion"
             >
-              <div className="text-2xl mb-2" aria-hidden>💰</div>
               <h3 id="proc-hidden-completion" className="font-extrabold text-amber-900 text-lg mb-2">
                 העלות שלא תמיד אומרים: הודעת סיום
               </h3>
@@ -275,7 +273,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
               aria-labelledby="proc-savings-30b"
             >
-              <div className="text-2xl mb-2" aria-hidden>💡</div>
               <h3 id="proc-savings-30b" className="font-extrabold text-emerald-900 text-lg mb-2">
                 פטור מהיתר: בדקו אם ההוראה הוארכה
               </h3>

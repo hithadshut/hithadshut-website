@@ -113,7 +113,7 @@ export default function ProjectsPage() {
                         <circle cx="9" cy="9" r="2" />
                         <path d="M21 15l-5-5L5 21" />
                       </svg>
-                      <div className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)]">
+                      <div className="text-xs font-extrabold text-[var(--color-accent-text)]">
                         תיעוד פרויקט
                       </div>
                       <div className="mt-2 text-sm font-bold text-[var(--color-primary)]">
@@ -123,7 +123,7 @@ export default function ProjectsPage() {
                   )}
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                     <span>{p.serviceType}</span>
                     <span aria-hidden>·</span>
                     <span>{p.location}</span>

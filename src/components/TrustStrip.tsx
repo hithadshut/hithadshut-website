@@ -105,7 +105,7 @@ export default function TrustStrip() {
                   <div className="font-extrabold text-sm md:text-base text-white leading-tight">
                     {p.title}
                   </div>
-                  <div className="mt-1 text-xs md:text-[13px] text-white/70 leading-snug">
+                  <div className="mt-1 text-xs md:text-xs text-white/70 leading-snug">
                     {p.detail}
                   </div>
                 </div>

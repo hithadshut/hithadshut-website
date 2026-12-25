@@ -95,11 +95,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ממ״ד ב
               <Link
                 href="/services/building-mamad"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 קומה עליונה
               </Link>{" "}
@@ -115,7 +115,7 @@ export default function Page() {
             <p>
               ממ״ד בקומה עליונה אינו פתרון אוניברסלי. הוא מתאים בכמה מצבים ספציפיים, ובאחרים פתרונות אחרים עדיפים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">בעל דירת גג עם זכויות בנייה.</strong> כאשר יש זכויות בלעדיות לגג, הביצוע פשוט יחסית: אין צורך בהסכמת דיירים אחרים, ויש שטח זמין לבנייה.
               </li>
@@ -139,7 +139,7 @@ export default function Page() {
             <p>
               שלוש מורכבויות מרכזיות שמייקרות את הביצוע ומאריכות את לוחות הזמנים. ההיכרות איתן מאפשרת תכנון נכון של תקציב ולוח זמנים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">חיזוק קונסטרוקציה של המבנה הנושא.</strong> תוספת ממ״ד שוקלת 15-25 טון. עומס זה מתווסף למבנה הקיים, ועלול לדרוש חיזוק עמודים, יסודות, או תקרות. עלות חיזוק 30,000-100,000 ש&ldquo;ח.
               </li>
@@ -160,7 +160,7 @@ export default function Page() {
             <p>
               ממ״ד בקומה עליונה עולה בדרך כלל 200,000-280,000 ש&ldquo;ח. הפירוט הבא מסביר את ההפרש מקומת קרקע.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">עלות בסיס לממ״ד תקני.</strong> 160,000-220,000 ש&ldquo;ח. כולל תכנון, רישוי, יציקת בטון, דלת הדף, חלון, ומערכת אוורור.
               </li>
@@ -178,7 +178,7 @@ export default function Page() {
               עיון מקיף בכל מבנה העלות זמין במדריך על{" "}
               <Link
                 href="/guides/mamad-cost"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מחיר ממ״ד 2026
               </Link>
@@ -194,7 +194,7 @@ export default function Page() {
             <p>
               ארבעה אישורים מרכזיים לפרויקט ממ״ד בקומה עליונה. כל אחד בעל מסלול נפרד ולוחות זמנים שונים.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">היתר בנייה.</strong> מהוועדה המקומית. במצבים מסוימים מסלול פטור חל, אך בדרך כלל היתר רגיל נדרש. 6-12 שבועות.
               </li>
@@ -202,7 +202,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">אישור פיקוד העורף.</strong> נדרש לכל ממ״ד. 4-8 שבועות. למידע מקיף ראו את המדריך על{" "}
                 <Link
                   href="/guides/home-front-command-approval"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   אישורי פיקוד העורף
                 </Link>
@@ -221,7 +221,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/building_permits/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 מנהל התכנון
               </a>
@@ -241,7 +241,7 @@ export default function Page() {
               <strong className="text-[var(--color-primary)]">ממ״ד דירתי פנימי.</strong> אם הדירה גדולה מספיק להוסיף ממ״ד פנימי (9-12 מ&ldquo;ר), זוהי בדרך כלל האפשרות הפשוטה יותר. אין צורך במשאבת בטון בגובה, חיזוק קונסטרוקציה מצומצם, ולוגיסטיקה פשוטה. ראו את המדריך על{" "}
               <Link
                 href="/memad/dira-bekoma"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 ממ״ד בדירה בקומה
               </Link>
@@ -260,7 +260,7 @@ export default function Page() {
             <p>
               שבעה שלבים מובנים לביצוע ממ״ד בקומה עליונה. ההיכרות מראש איתם מאפשרת תכנון נכון.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">סיור ראשוני וייעוץ.</strong> מהנדס וקבלן מבקרים בבניין, בוחנים את האפשרויות.
               </li>
@@ -302,7 +302,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               דירת גג או פנטהאוז? בדקו את האפשרות הנכונה.
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מבצעים ממ״דים בקומות עליונות, כולל בדירות גג ופנטהאוזים. חוזה אחד, אחריות אחת, צוות אחד עד מסירת המפתחות. ייעוץ ראשוני ללא עלות, ללא התחייבות.
             </p>
           </div>

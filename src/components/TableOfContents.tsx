@@ -55,15 +55,15 @@ export default function TableOfContents({ items, title = "תוכן ענייני�
           <li key={it.id} className="leading-snug break-words">
             <a
               href={`#${it.id}`}
-              className={`flex gap-3 items-start text-sm md:text-[15px] transition rounded-md px-2 py-1.5 ${
+              className={`flex gap-3 items-start text-sm transition rounded-md px-2 py-2.5 ${
                 isActive
-                  ? "text-[var(--color-accent-dark)] font-extrabold bg-[var(--color-accent)]/10"
-                  : "text-[var(--color-ink)] hover:text-[var(--color-accent-dark)] hover:bg-[var(--color-soft)]"
+                  ? "text-[var(--color-accent-text)] font-extrabold bg-[var(--color-accent)]/10"
+                  : "text-[var(--color-ink)] hover:text-[var(--color-accent-text)] hover:bg-[var(--color-soft)]"
               }`}
             >
               <span
                 aria-hidden
-                className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--color-primary)]/5 text-[var(--color-primary)] text-[11px] font-black"
+                className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--color-primary)]/5 text-[var(--color-primary)] text-xs font-black"
               >
                 {i + 1}
               </span>
@@ -79,11 +79,11 @@ export default function TableOfContents({ items, title = "תוכן ענייני�
     <nav aria-label="תוכן עניינים" className="w-full">
       {/* Mobile: collapsible */}
       <details
-        className="lg:hidden card-premium p-5"
+        className="lg:hidden card-premium px-5 py-2"
         style={{ borderInlineStartWidth: 4, borderInlineStartColor: "var(--color-accent)" }}
       >
-        <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)]">
+        <summary className="cursor-pointer list-none flex min-h-12 items-center justify-between gap-3">
+          <span className="text-xs font-extrabold text-[var(--color-accent-text)]">
             {title}
           </span>
           <span
@@ -101,7 +101,7 @@ export default function TableOfContents({ items, title = "תוכן ענייני�
         className="hidden lg:block sticky top-24 card-premium p-5"
         style={{ borderInlineStartWidth: 4, borderInlineStartColor: "var(--color-accent)" }}
       >
-        <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+        <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
           {title}
         </div>
         <div className="h-px bg-[var(--color-border)] mb-3" />

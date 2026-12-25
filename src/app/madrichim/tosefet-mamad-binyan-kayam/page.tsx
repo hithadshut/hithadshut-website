@@ -32,7 +32,7 @@ const IFORM_TOSEFET_BINYAN = "https://iform.co.il/mamad/tosefet-binyan/";
 const IFORM_GIVAT_SHMUEL = "https://iform.co.il/projects/givat-shmuel/";
 
 const linkClass =
-  "font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]";
+  "font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -103,7 +103,7 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               אחת השאלות הראשונות שעולות בוועד בית ששוקל להוסיף מרחב מוגן (ממ״ד){" "}
               <Link href="/memad/binyan-meshutaf" className={linkClass}>
                 לבניין מגורים קיים

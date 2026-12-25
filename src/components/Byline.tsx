@@ -14,7 +14,7 @@ type BylineProps = {
 const AUTHORS = {
   "hithadshut-team": {
     name: "צוות התחדשות",
-    role: "מומחי ממ״ד והתחדשות עירונית",
+    role: "התחדשות עירונית, מכירת נכסים וממ״ד",
     href: "/about",
   },
 } as const;
@@ -45,7 +45,7 @@ export default function Byline({ author, dateModified }: BylineProps) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-[var(--color-accent-dark)]"
+      className="text-[var(--color-accent-text)]"
     >
       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
       <circle cx="9" cy="7" r="4" />
@@ -66,7 +66,7 @@ export default function Byline({ author, dateModified }: BylineProps) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-[var(--color-accent-dark)]"
+      className="text-[var(--color-accent-text)]"
     >
       <rect x="3" y="4" width="18" height="18" rx="2" />
       <path d="M16 2v4M8 2v4M3 10h18" />
@@ -113,14 +113,14 @@ export default function Byline({ author, dateModified }: BylineProps) {
     <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
       <span
         role="note"
-        aria-label={`מאת צוות המומחים של ${site.legalName}`}
+        aria-label={`מאת ${site.legalName}`}
         className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white/80 px-3 py-1 text-[var(--color-muted)] font-medium"
       >
         {personIcon}
         <span>
           מאת:{" "}
           <strong className="font-extrabold text-[var(--color-primary)]">
-            צוות המומחים של {site.legalName}
+            {site.legalName}
           </strong>
         </span>
       </span>

@@ -105,7 +105,7 @@ export default function Page() {
               <h2 id="bekitzur-binyan" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 מכירת בניין שלם היא עסקת מקרקעין על נכס בבעלות אחת, ולא מכירת דירה בודדת בבניין
                 משותף. שווי הבניין נקבע לפי מיקום, זכויות בנייה שנותרו, מצב פיזי, וייעוד הקרקע.
                 קונים אופייניים הם חברות רכישה ישירה, משקיעים ויזמים. לפני פנייה לכל קונה כדאי
@@ -114,26 +114,26 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מדריך זה עוסק במכירת בניין שלם בבעלות אחת, לא במכירת דירה בודדת. אם אתם מוכרים
               דירה בבניין עם פוטנציאל התחדשות עירונית, המדריך המתאים הוא{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>
               . אם מדובר במשק חקלאי במושב, המדריך המתאים הוא{" "}
               <Link
                 href="/mechira/nachla"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת נחלה
               </Link>
               . לרשימה מלאה של המסלולים ראו את{" "}
               <Link
                 href="/mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין, נחלה או קרקע
               </Link>
@@ -158,14 +158,14 @@ export default function Page() {
               ישן ובעל פוטנציאל התחדשות עירונית. לאותו מצב מיועדים המדריכים על{" "}
               <Link
                 href="/pinui-binui/mechirat-dira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה לפני פינוי בינוי
               </Link>{" "}
               ו
               <Link
                 href="/pinui-binui/yorshim-mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירת ירושה בפינוי בינוי
               </Link>
@@ -203,7 +203,7 @@ export default function Page() {
               לפני פנייה לכל קונה, שישה מסמכים וסוגי בדיקה נדרשים כדי שהצעת מחיר תהיה מבוססת
               על מידע מלא, ולא על הערכה גסה.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">נסח טאבו עדכני.</strong> מציג את
                 הבעלות הרשומה, שעבודים, עיקולים, והערות אזהרה שקיימות על הנכס. נסח ישן עלול
@@ -250,7 +250,7 @@ export default function Page() {
               גדולים. במקום זה, שישה גורמים משפיעים ביחד על השווי, וכל אחד מהם צריך להיבדק
               לגופו.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מיקום ורמת ביקוש.</strong> עיר,
                 שכונה, וקרבה לתחבורה ציבורית ולמוקדי תעסוקה משפיעים ישירות על הביקוש מצד קונים
@@ -362,7 +362,7 @@ export default function Page() {
               סדר פעולות מומלץ לבעל בניין שמתחיל לשקול מכירה, עוד לפני יצירת קשר עם קונה
               פוטנציאלי.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">הפקת נסח טאבו עדכני.</strong>{" "}
                 בדיקת הבעלות הרשומה, שעבודים, עיקולים והערות אזהרה.
@@ -417,7 +417,7 @@ export default function Page() {
             <p>
               חמש טעויות שחוזרות אצל מוכרים שממהרים לתמחר בניין שלם בלי בדיקה מספקת.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">תמחור לפי מ״ר בנוי בלבד.</strong>{" "}
                 מתעלם מזכויות בנייה שלא נוצלו, שלעיתים שוות יותר מהמבנה הקיים עצמו.
@@ -452,7 +452,7 @@ export default function Page() {
               מכירה מהירה אינה תמיד הבחירה הנכונה. שלושה מצבים שבהם כדאי לעצור ולבדוק לעומק
               לפני שממשיכים.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">זכויות בנייה שלא מוצו.</strong> אם
                 נותר פוטנציאל בנייה משמעותי שלא נבדק, ייתכן שהערכת שווי ראשונית לא משקפת את
@@ -501,7 +501,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               שוקלים למכור בניין שלם?
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               בהתחדשות בינוי ויזמות רוכשים בניינים שלמים במסלול ישיר, וגם עובדים מול משקיעים
               המתעניינים בנכסים כאלה. השאירו פרטים ונחזור אליכם עם הערכה ראשונית, ללא עלות
               וללא התחייבות.

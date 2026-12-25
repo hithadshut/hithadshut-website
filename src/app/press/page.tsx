@@ -163,7 +163,7 @@ export default function Page() {
                 href={`tel:${site.phoneDial}`}
                 className="card-premium p-5 hover:shadow-lg transition"
               >
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-1">טלפון</div>
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-1">טלפון</div>
                 <div className="font-bold text-[var(--color-primary)]">{site.phone}</div>
                 <div className="text-sm text-[var(--color-muted)] mt-1">זמין עד 19:00, ימים א׳-ה׳</div>
               </a>
@@ -171,7 +171,7 @@ export default function Page() {
                 href={`mailto:${site.email}`}
                 className="card-premium p-5 hover:shadow-lg transition"
               >
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-1">אימייל</div>
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-1">אימייל</div>
                 <div className="font-bold text-[var(--color-primary)] break-all">{site.email}</div>
                 <div className="text-sm text-[var(--color-muted)] mt-1">תגובה תוך 4 שעות בשעות העבודה</div>
               </a>
@@ -181,7 +181,7 @@ export default function Page() {
                 rel="noopener"
                 className="card-premium p-5 hover:shadow-lg transition"
               >
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-1">WhatsApp</div>
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-1">WhatsApp</div>
                 <div className="font-bold text-[var(--color-primary)]">{site.phone}</div>
                 <div className="text-sm text-[var(--color-muted)] mt-1">לתיאום ראיון מהיר</div>
               </a>
@@ -251,7 +251,7 @@ export default function Page() {
           <div className="grid md:grid-cols-2 gap-5">
             <Reveal>
               <article className="card-premium p-6">
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                   הליבה
                 </div>
                 <h3 className="text-xl font-black text-[var(--color-primary)] mb-2">
@@ -265,7 +265,7 @@ export default function Page() {
             </Reveal>
             <Reveal>
               <article className="card-premium p-6">
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                   התחדשות עירונית
                 </div>
                 <h3 className="text-xl font-black text-[var(--color-primary)] mb-2">
@@ -278,7 +278,7 @@ export default function Page() {
             </Reveal>
             <Reveal>
               <article className="card-premium p-6">
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                   תוכנית שפקעה
                 </div>
                 <h3 className="text-xl font-black text-[var(--color-primary)] mb-2">
@@ -292,7 +292,7 @@ export default function Page() {
             </Reveal>
             <Reveal>
               <article className="card-premium p-6">
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+                <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                   המסלול החדש
                 </div>
                 <h3 className="text-xl font-black text-[var(--color-primary)] mb-2">
@@ -326,7 +326,7 @@ export default function Page() {
             {QUOTES.map((q, i) => (
               <Reveal key={i}>
                 <article className="card-premium p-6 md:p-7">
-                  <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-3">
+                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                     {q.topic}
                   </div>
                   <blockquote className="text-[var(--color-ink)] leading-8 italic border-r-4 border-[var(--color-accent)] pr-4">
@@ -437,7 +437,7 @@ export default function Page() {
           <div className="mt-8 text-center">
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="inline-flex items-center gap-2 text-[var(--color-primary)] font-bold underline underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               קראו עוד על התחדשות ←
             </Link>

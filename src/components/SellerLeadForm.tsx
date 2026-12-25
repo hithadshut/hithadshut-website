@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
@@ -31,6 +31,8 @@ type Props = {
   defaultPropertyType?: string;
   /** Tags the seller_lead_submit GA4 event so conversions are attributable per source page. Omitted = identical payload to the original form. */
   pageContext?: string;
+  /** Anchor of the form. The hero button points to "lead"; a second form on the page needs another id. */
+  id?: string;
 };
 
 /**
@@ -40,7 +42,8 @@ type Props = {
  * context in the email, and fires a distinct GA4 event so this page's
  * conversion can be measured apart from the general contact form.
  */
-export default function SellerLeadForm({ defaultPropertyType, pageContext }: Props = {}) {
+export default function SellerLeadForm({ defaultPropertyType, pageContext, id = "lead" }: Props = {}) {
+  const uid = useId();
   const pathname = usePathname() || "/";
   const [propertyType, setPropertyType] = useState<string>(defaultPropertyType ?? "");
   const [stage, setStage] = useState<string>("");
@@ -132,9 +135,9 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext }: Pro
 
   return (
     <Reveal variant="left">
-      <div className="bg-white rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-deep)] p-6 md:p-8" data-ga-section="seller-lead-form">
+      <div id={id} className="max-w-[720px] bg-white rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-deep)] p-6 md:p-8" data-ga-section="seller-lead-form">
         <div className="flex items-center gap-3 mb-5">
-          <span className="inline-flex w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-dark)] items-center justify-center">
+          <span className="inline-flex w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] items-center justify-center">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>
           </span>
           <h3 className="text-xl font-extrabold text-[var(--color-primary)]">בדקו כמה שווה הנכס שלכם</h3>
@@ -142,18 +145,18 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext }: Pro
         <p className="text-sm text-[var(--color-muted)] mb-5">
           נחזור אליכם תוך שעות ספורות. אין התחייבות.
         </p>
-        <form onSubmit={onSubmit} className="grid gap-3" noValidate aria-describedby={hasError ? "slf-error" : undefined}>
+        <form onSubmit={onSubmit} className="grid gap-3" noValidate aria-describedby={hasError ? `${uid}-error` : undefined}>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
           <div>
-            <label htmlFor="slf-name" className="block text-sm font-bold mb-1.5">שם מלא *</label>
-            <input id="slf-name" name="name" required autoComplete="name" className={inputCls} placeholder="ישראל ישראלי" />
+            <label htmlFor={`${uid}-name`} className="block text-sm font-bold mb-1.5">שם מלא *</label>
+            <input id={`${uid}-name`} name="name" required autoComplete="name" className={inputCls} placeholder="ישראל ישראלי" />
           </div>
 
           <div>
-            <label htmlFor="slf-phone" className="block text-sm font-bold mb-1.5">טלפון *</label>
+            <label htmlFor={`${uid}-phone`} className="block text-sm font-bold mb-1.5">טלפון *</label>
             <input
-              id="slf-phone"
+              id={`${uid}-phone`}
               name="phone"
               required
               type="tel"
@@ -166,8 +169,8 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext }: Pro
           </div>
 
           <div>
-            <label htmlFor="slf-city" className="block text-sm font-bold mb-1.5">עיר</label>
-            <input id="slf-city" name="city" autoComplete="address-level2" className={inputCls} placeholder="לדוגמה: בת ים" />
+            <label htmlFor={`${uid}-city`} className="block text-sm font-bold mb-1.5">עיר</label>
+            <input id={`${uid}-city`} name="city" autoComplete="address-level2" className={inputCls} placeholder="לדוגמה: בת ים" />
           </div>
 
           <fieldset>
@@ -195,11 +198,11 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext }: Pro
           </fieldset>
 
           <div>
-            <label htmlFor="slf-stage" className="block text-sm font-bold mb-1.5">
+            <label htmlFor={`${uid}-stage`} className="block text-sm font-bold mb-1.5">
               שלב הפרויקט (אם ידוע)
             </label>
             <select
-              id="slf-stage"
+              id={`${uid}-stage`}
               value={stage}
               onChange={(e) => setStage(e.target.value)}
               className={inputCls}
@@ -213,7 +216,7 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext }: Pro
           </div>
 
           {errorMsg && (
-            <div id="slf-error" role="alert" aria-live="polite" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            <div id={`${uid}-error`} role="alert" aria-live="polite" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
               {errorMsg}
             </div>
           )}

@@ -30,9 +30,9 @@ export default function ContentSection({
       ? "text-2xl md:text-3xl font-black text-[var(--color-primary)] leading-tight mb-4"
       : "text-xl md:text-2xl font-extrabold text-[var(--color-primary)] leading-snug mb-3";
   return (
-    <section id={id} className={`max-w-3xl ${className}`}>
+    <section id={id} className={`max-w-[720px] ${className}`}>
       <Heading className={headingClass}>{title}</Heading>
-      <div className="space-y-4 text-[17px] text-[var(--color-ink)] leading-8">{children}</div>
+      <div className="space-y-4 text-base text-[var(--color-ink)] leading-8">{children}</div>
     </section>
   );
 }

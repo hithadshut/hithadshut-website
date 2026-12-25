@@ -21,7 +21,7 @@ export default function HomeQuickAnswer() {
           className="relative rounded-2xl bg-white border border-[var(--color-border)] shadow-[var(--shadow-card)] p-6 md:p-8"
           style={{ borderInlineStartWidth: 6, borderInlineStartColor: "var(--color-accent)" }}
         >
-          <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+          <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
             בקצרה
           </div>
           <h2
@@ -30,7 +30,7 @@ export default function HomeQuickAnswer() {
           >
             בניית ממ״ד בישראל 2026: תמונה מהירה
           </h2>
-          <p className="text-base md:text-[17px] text-[var(--color-ink)] leading-relaxed mb-3">
+          <p className="text-base text-[var(--color-ink)] leading-relaxed mb-3">
             <strong>בנייה של ממ״ד תקני לבית פרטי בישראל ב-2026 עולה {PRICING.mamadStandard.min.toLocaleString("en-US")}–{PRICING.mamadStandard.max.toLocaleString("en-US")} ₪ + מע״מ ולוקחת 2–4 חודשים</strong>{" "}
             מתכנון ועד מסירה. {" "}
             <Link href="/guides/mamad-permit-exemption-2026" className="font-bold text-[var(--color-primary)] underline">

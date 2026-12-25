@@ -18,6 +18,7 @@ export default function Page() {
   return (
     <>
       <PageHero
+        action={false}
         eyebrow="צור קשר"
         title="בואו נדבר"
         subtitle="ייעוץ ראשוני ללא התחייבות. אפשר להתקשר, לשלוח הודעה בוואטסאפ, או להשאיר פרטים כאן. נחזור אליכם באותו יום עסקים."
@@ -39,29 +40,29 @@ export default function Page() {
               <h2 className="text-xl font-bold mb-3">פרטי יצירת קשר</h2>
               <ul className="space-y-3 text-white/90">
                 <li>
-                  <div className="text-xs uppercase tracking-wide text-white/60">טלפון</div>
+                  <div className="text-xs tracking-wide text-white/60">טלפון</div>
                   <a href={`tel:${site.phoneDial}`} className="text-lg font-bold hover:text-[var(--color-accent)]">
                     {site.phone}
                   </a>
                 </li>
                 <li>
-                  <div className="text-xs uppercase tracking-wide text-white/60">וואטסאפ</div>
+                  <div className="text-xs tracking-wide text-white/60">וואטסאפ</div>
                   <a href={site.whatsappUrl} target="_blank" rel="noopener" className="text-lg font-bold hover:text-[var(--color-accent)]">
                     שליחת הודעה
                   </a>
                 </li>
                 <li>
-                  <div className="text-xs uppercase tracking-wide text-white/60">אימייל</div>
+                  <div className="text-xs tracking-wide text-white/60">אימייל</div>
                   <a href={`mailto:${site.email}`} className="text-lg font-bold hover:text-[var(--color-accent)]" dir="ltr">
                     {site.email}
                   </a>
                 </li>
                 <li>
-                  <div className="text-xs uppercase tracking-wide text-white/60">אזור שירות</div>
+                  <div className="text-xs tracking-wide text-white/60">אזור שירות</div>
                   <div>{site.serviceArea}</div>
                 </li>
                 <li>
-                  <div className="text-xs uppercase tracking-wide text-white/60">שעות פעילות</div>
+                  <div className="text-xs tracking-wide text-white/60">שעות פעילות</div>
                   <div>{site.hours}</div>
                 </li>
               </ul>

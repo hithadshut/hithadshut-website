@@ -37,7 +37,7 @@ export default function FounderSection() {
           <Reveal delay={120}>
             <div>
               <div className="h-1 w-16 gold-line mb-5" />
-              <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
                 מי אנחנו
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-[var(--color-primary)] leading-tight">
@@ -77,7 +77,7 @@ export default function FounderSection() {
                   רוצים לדבר עם המומחים שלנו? חייגו{" "}
                   <a
                     href={`tel:${site.phoneDial}`}
-                    className="text-[var(--color-accent-dark)] underline underline-offset-4 hover:text-[var(--color-accent)]"
+                    className="text-[var(--color-accent-text)] underline underline-offset-4 hover:text-[var(--color-accent)]"
                   >
                     {site.phone}
                   </a>
@@ -87,7 +87,7 @@ export default function FounderSection() {
               <div className="mt-5 text-sm">
                 <Link
                   href="/about"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   קראו עוד על התחדשות ←
                 </Link>

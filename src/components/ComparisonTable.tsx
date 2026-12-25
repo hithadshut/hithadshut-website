@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export type ComparisonColumn = {
   /** Column key, used to look up the cell value on each row. */
@@ -17,18 +17,19 @@ export type ComparisonRow = {
 };
 
 type ComparisonTableProps = {
-  /** Optional small caption rendered above the table. */
+  /** Optional caption, read together with the table. */
   caption?: string;
   columns: ComparisonColumn[];
   rows: ComparisonRow[];
-  /** Optional fine-print footnote (e.g. "מחירים אינם כוללים מע״מ"). */
-  footnote?: string;
+  /** Optional note under the table (e.g. "מחירים אינם כוללים מע״מ"). */
+  footnote?: ReactNode;
   className?: string;
 };
 
 /**
- * Canonical comparison table for /new-page money + comparison pages.
- * AI extractors prefer tabular data; this is the standard table shape.
+ * Standard comparison table. From 768px it is a table. Below that every row
+ * becomes a card with the column name next to each value, so nothing scrolls
+ * sideways. The markup is one real <table> in both cases.
  */
 export default function ComparisonTable({
   caption,
@@ -39,63 +40,61 @@ export default function ComparisonTable({
 }: ComparisonTableProps) {
   return (
     <div className={`w-full ${className}`}>
-      {caption && (
-        <p className="text-sm font-medium text-[var(--color-muted)] mb-3">{caption}</p>
-      )}
-      <div className="overflow-x-auto rounded-xl border border-[var(--color-border)]">
-        <table className="w-full border-collapse text-sm">
-          <thead className="bg-[var(--color-soft)]">
-            <tr>
+      <table className="block w-full border-collapse text-base md:table md:bg-white md:shadow-[var(--shadow-card)]">
+        {caption && (
+          <caption className="mb-3 block text-start text-base font-bold text-[var(--color-primary)] md:table-caption">
+            {caption}
+          </caption>
+        )}
+        <thead className="hidden md:table-header-group">
+          <tr className="bg-[var(--color-primary)] text-white">
+            <th scope="col" className="px-4 py-3 text-start">
+              <span className="sr-only">קטגוריה</span>
+            </th>
+            {columns.map((col) => (
               <th
+                key={col.key}
                 scope="col"
-                className="text-right py-3 px-4 font-extrabold text-[var(--color-primary)] border-b-2 border-[var(--color-border)]"
+                className={`px-4 py-3 text-start align-bottom font-extrabold leading-snug ${
+                  col.highlight ? "text-[var(--color-accent)]" : ""
+                }`}
               >
-                <span className="sr-only">קטגוריה</span>
+                {col.header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="block space-y-4 md:table-row-group">
+          {rows.map((row) => (
+            <tr
+              key={row.label}
+              className="block overflow-hidden rounded-xl border border-[var(--color-border)] bg-white md:table-row md:rounded-none md:border-0"
+            >
+              <th
+                scope="row"
+                className="block bg-[var(--color-soft-2)] px-4 py-3 text-start font-extrabold leading-snug text-[var(--color-primary)] md:table-cell md:border-b md:border-[var(--color-border)] md:bg-[var(--color-soft)] md:align-top"
+              >
+                {row.label}
               </th>
               {columns.map((col) => (
-                <th
+                <td
                   key={col.key}
-                  scope="col"
-                  className={`text-right py-3 px-4 font-extrabold border-b-2 border-[var(--color-border)] ${
-                    col.highlight
-                      ? "text-[var(--color-accent-dark)] bg-[var(--color-accent)]/10"
-                      : "text-[var(--color-primary)]"
+                  className={`block border-t border-[var(--color-border)] px-4 py-3 leading-7 text-[var(--color-ink)] md:table-cell md:border-b md:border-t-0 md:align-top ${
+                    col.highlight ? "md:bg-[var(--color-accent)]/10" : ""
                   }`}
                 >
-                  {col.header}
-                </th>
+                  <span className="block text-sm font-bold text-[var(--color-muted)] md:hidden">
+                    {col.header}
+                  </span>
+                  {row.cells[col.key]}
+                </td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, idx) => (
-              <tr
-                key={row.label}
-                className={idx % 2 === 0 ? "bg-white" : "bg-[var(--color-soft)]/50"}
-              >
-                <th
-                  scope="row"
-                  className="text-right py-3 px-4 font-bold text-[var(--color-primary)] align-top border-b border-[var(--color-border)]"
-                >
-                  {row.label}
-                </th>
-                {columns.map((col) => (
-                  <td
-                    key={col.key}
-                    className={`py-3 px-4 align-top text-[var(--color-ink)] leading-relaxed border-b border-[var(--color-border)] ${
-                      col.highlight ? "bg-[var(--color-accent)]/5" : ""
-                    }`}
-                  >
-                    {row.cells[col.key]}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
       {footnote && (
-        <p className="mt-3 text-xs text-[var(--color-muted)] leading-relaxed">{footnote}</p>
+        <p className="mt-3 max-w-[720px] text-sm leading-7 text-[var(--color-muted)]">{footnote}</p>
       )}
     </div>
   );

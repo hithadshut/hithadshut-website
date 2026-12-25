@@ -104,7 +104,7 @@ export default function Page() {
               <h2 id="bekitzur-yerusha" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 בקצרה
               </h2>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
                 יורשים של בניין שלם, נחלה או קרקע עם היתר צריכים קודם כל צו ירושה או צו קיום
                 צוואה, ובנחלה גם קביעת בן ממשיך מול רמ״י. כשכל היורשים מסכימים למכור יחד, אפשר
                 לפעול ישירות מול קונה אחד. כשאין הסכמה, האפשרות היא הסכם חלוקה בין היורשים או
@@ -113,19 +113,19 @@ export default function Page() {
               </p>
             </div>
 
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               מדריך זה עוסק ביורשים שקיבלו בירושה נכס גדול: בניין שלם, נחלה במושב, או קרקע עם
               היתר בנייה, ולא דירה בודדת. אם ירשתם דירה, המדריך המתאים הוא{" "}
               <Link
                 href="/madrichim/mechirat-dira-beyerusha"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירה בירושה
               </Link>
               , ואם מדובר בדירה שכבר נמצאת בבניין בפרויקט פינוי בינוי פעיל, המדריך המתאים הוא{" "}
               <Link
                 href="/pinui-binui/yorshim-mechira"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת דירת ירושה בפינוי בינוי
               </Link>
@@ -210,7 +210,7 @@ export default function Page() {
               פירוט מלא של מה צריך להכין ומה קובע את השווי במדריך{" "}
               <Link
                 href="/mechira/binyan-shalem"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת בניין שלם
               </Link>
@@ -235,7 +235,7 @@ export default function Page() {
               רק הסכמה משפחתית. הפירוט המלא, כולל פיצול נחלה והיוון, במדריך{" "}
               <Link
                 href="/mechira/nachla"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת נחלה
               </Link>
@@ -255,7 +255,7 @@ export default function Page() {
               לקונה. הפירוט המלא במדריך{" "}
               <Link
                 href="/mechira/karka-im-heter"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 מכירת קרקע עם היתר בנייה
               </Link>
@@ -291,7 +291,7 @@ export default function Page() {
               סדר פעולות מומלץ ליורשים שמתחילים לשקול מכירה משותפת של נכס גדול, לפני כל פנייה
               לקונה פוטנציאלי.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">הסדרת צו ירושה או צו קיום צוואה.</strong>{" "}
                 השלב הראשון וההכרחי, ללא תלות בסוג הנכס.
@@ -324,7 +324,7 @@ export default function Page() {
       <Section tone="soft">
         <Reveal>
           <ContentSection id="taoyot" title="טעויות נפוצות של יורשים לפני מכירה">
-            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-2 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">התחלת מכירה לפני שהצו מוכן.</strong>{" "}
                 אפשר לבצע בדיקות מקדימות, אבל השלמת עסקה תלויה בצו ירושה או צו קיום צוואה
@@ -391,7 +391,7 @@ export default function Page() {
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
               ירשתם בניין, נחלה או קרקע ורוצים למכור?
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-6">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
               בהתחדשות בינוי ויזמות רוכשים ישירות מכל היורשים יחד, במסלול אחד ומרוכז. השאירו
               פרטים ונחזור אליכם עם הערכה ראשונית, ללא עלות וללא התחייבות.
             </p>

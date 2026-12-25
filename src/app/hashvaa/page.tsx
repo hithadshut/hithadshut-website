@@ -108,7 +108,7 @@ export default function HashvaaHubPage() {
                   <p className="text-[var(--color-muted)] leading-relaxed flex-1">
                     {c.description}
                   </p>
-                  <span className="text-sm font-semibold text-[var(--color-accent-dark)]">
+                  <span className="text-sm font-semibold text-[var(--color-accent-text)]">
                     קראו את ההשוואה &larr;
                   </span>
                 </Link>

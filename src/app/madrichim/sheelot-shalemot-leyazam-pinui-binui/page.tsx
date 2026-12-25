@@ -99,25 +99,25 @@ export default function Page() {
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
             <div className="rounded-2xl border-2 border-[var(--color-accent)]/30 bg-[var(--color-soft)] p-6 md:p-7 mb-6">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 תשובה מהירה
               </div>
-              <p className="text-[17px] text-[var(--color-ink)] leading-8 m-0">
+              <p className="text-base text-[var(--color-ink)] leading-8 m-0">
                 <strong>בדיקת נאותות מלאה ליזם פינוי בינוי בישראל ב-2026 כוללת 25 שאלות מסודרות בחמש קטגוריות:</strong> רקע חברה (5 שאלות), איתנות פיננסית (5), ניסיון בביצוע (5), תנאי חוזה (5), ותקשורת ותהליך (5). הרשימה נשלחת בכתב, היזם מכין תשובות עם מסמכים תומכים, ועורך דין דיירים מאמת. זמן בדיקה: 3-4 שבועות. עלות יועץ דיירים: 8,000-15,000 ש״ח. שווה את ההשקעה, כי טעות בבחירת יזם עולה לפעמים מאות אלפי שקלים לכל בעל דירה.
               </p>
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               25 השאלות אינן תחליף לרשימת 10 השאלות הקריטיות שנשאלות בפגישה הראשונה. הן הצעד הבא, אחרי שצומצמו המועמדים ל-2-3 יזמים. למסגרת הקצרה של בחירת יזם ראו את{" "}
               <Link
                 href="/madrichim/10-shealot-le-yazam"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 10 השאלות שכל דייר חייב לשאול יזם
               </Link>
               . למידע מקיף על תהליך הבחירה ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/yazam"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 איך בוחרים יזם פינוי בינוי
               </Link>
@@ -147,7 +147,7 @@ export default function Page() {
             <p>
               חמש שאלות שמטרתן לאשר שהיזם הוא ישות עסקית רצינית עם היסטוריה ניתנת למעקב.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מה מספר הח״פ של החברה ומתי נרשמה?</strong> תשובה רצויה: חברה רשומה לפחות 5 שנים. מסמך תומך: תדפיס מרשם החברות (data.gov.il / רשם החברות). דגל אדום: חברה חדשה או חברה שהוקמה במיוחד לפרויקט.
               </li>
@@ -174,7 +174,7 @@ export default function Page() {
             <p>
               חמש שאלות שמטרתן לאמת שהיזם יכול ממש לבצע את הפרויקט מבחינה פיננסית.
             </p>
-            <ol start={6} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={6} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">האם תוכלו להציג מאזן מבוקר אחרון?</strong> תשובה רצויה: כן, מאזן 2024 או 2025 מבוקר על ידי רואה חשבון. מסמך תומך: מאזן מלא. בדיקה: יחס נזילות (Current Ratio) מעל 1.5, יחס חוב להון מתחת ל-3.
               </li>
@@ -188,7 +188,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">איזה ערבויות אתם מספקים בכל שלב?</strong> תשובה רצויה: ערבות חוק מכר (לא בנקאית) לפי חוק המכר 1973, סעיף 2א. ערבויות בנקאיות לכל שלב: כניסה לחוזה, פינוי, מסירה. ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/eravut"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   ערבויות בפינוי בינוי
                 </Link>
@@ -208,7 +208,7 @@ export default function Page() {
             <p>
               חמש שאלות שמטרתן לאמת שהחברה לא רק יודעת איך לדבר על פרויקטים, אלא גם איך לסיים אותם.
             </p>
-            <ol start={11} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={11} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">תוכלו להציג רשימת 5 פרויקטים שהסתיימו עם פרטי קשר של נציגויות?</strong> תשובה רצויה: כן, רשימה מלאה עם 1-2 אנשי קשר לכל פרויקט. בדיקה: התקשרות לפחות ל-3 מתוך 5 לשמיעת חוויה אמיתית.
               </li>
@@ -216,7 +216,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">מה היה לוח הזמנים בפועל בפרויקטים האחרונים?</strong> תשובה רצויה: 7-12 שנים (טווח סביר). דגל אדום: 13+ שנים בכמה פרויקטים. דגל אדום נוסף: יזם שמבטיח 5-6 שנים בפרויקט סטנדרטי, מה שלא ריאלי. ראו את המדריך על{" "}
                 <Link
                   href="/madrichim/luach-zmanim-pinui-binui-2026"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   לוח זמנים פינוי בינוי
                 </Link>
@@ -242,12 +242,12 @@ export default function Page() {
             <p>
               חמש שאלות שמטרתן לאמת שתנאי החוזה הוגנים, ושהיזם פתוח לתיקונים.
             </p>
-            <ol start={16} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={16} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מה התמורה המוצעת לכל בעל דירה?</strong> תשובה רצויה: דירה חדשה גדולה ב-25-35 מ״ר במרכז הארץ, חניה צמודה, מחסן, פיצוי כספי 100,000-300,000 ש״ח. שכר דירה חלופי לתקופת הביניים. למסגרת ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/temurot"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   תמורות בפינוי בינוי
                 </Link>
@@ -257,7 +257,7 @@ export default function Page() {
                 <strong className="text-[var(--color-primary)]">מה התנאים לקשישים?</strong> תשובה רצויה: רשימה כתובה של החלופות לגיל 70 ולגיל 75 לפי חוק פינוי ובינוי, עם השווי של כל אחת, וגם עזרה במעבר. ראו את המדריך על{" "}
                 <Link
                   href="/pinui-binui/kshishim"
-                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                  className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                 >
                   זכויות קשישים בפינוי בינוי
                 </Link>
@@ -283,7 +283,7 @@ export default function Page() {
             <p>
               חמש שאלות שמטרתן לאמת שהיזם יודע לעבוד עם נציגות דיירים לאורך שנים, ולא רק לסגור עסקה.
             </p>
-            <ol start={21} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol start={21} className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">מי איש הקשר היחיד מהחברה לאורך הפרויקט?</strong> תשובה רצויה: מנהל פרויקט אישי, זמינות 5 ימים בשבוע, טלפון ישיר. דגל אדום: צוות שמתחלף, אין נקודת קשר ברורה, או רק אימייל.
               </li>
@@ -306,7 +306,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/topics/urban_renewal/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 הרשות הממשלתית להתחדשות עירונית
               </a>
@@ -315,7 +315,7 @@ export default function Page() {
                 href="https://www.nevo.co.il/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 מאגר חוק נבו
               </a>
@@ -333,7 +333,7 @@ export default function Page() {
               תשובה של יזם שווה משהו רק אם אפשר לבדוק אותה. אלה ארבע בדיקות שנציגות יכולה לעשות לבד,
               לפני שמשלמים ליועץ:
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li><strong className="text-[var(--color-primary)]">נסח חברה מרשם החברות.</strong> שעבודים, בעלי מניות והתראות. בודקים את החברה שחותמת על ההסכם, לא את חברת האם.</li>
               <li><strong className="text-[var(--color-primary)]">שיחה עם נציגות של פרויקט שנמסר.</strong> שואלים מתי הובטחה המסירה, מתי היא הייתה, ומי שילם את שכר הדירה בזמן האיחור.</li>
               <li><strong className="text-[var(--color-primary)]">אישור מרואה חשבון.</strong> אם היזם לא מוסר מאזן, מבקשים אישור רואה חשבון על הון עצמי ועל היעדר הערת עסק חי.</li>

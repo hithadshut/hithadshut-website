@@ -49,7 +49,7 @@ export default function RelatedLinks({
                 href={item.href}
                 className="card-premium p-5 md:p-6 h-full block group transition hover:-translate-y-0.5"
               >
-                <div className="text-base md:text-lg font-black text-[var(--color-primary)] group-hover:text-[var(--color-accent-dark)] transition mb-2 break-words">
+                <div className="text-base md:text-lg font-black text-[var(--color-primary)] group-hover:text-[var(--color-accent-text)] transition mb-2 break-words">
                   {item.anchor}
                 </div>
                 <p className="text-sm text-[var(--color-muted)] leading-relaxed break-words">
@@ -57,7 +57,7 @@ export default function RelatedLinks({
                 </p>
                 <span
                   aria-hidden
-                  className="inline-block mt-3 text-sm font-bold text-[var(--color-accent-dark)]"
+                  className="inline-block mt-3 text-sm font-bold text-[var(--color-accent-text)]"
                 >
                   קראו עוד ←
                 </span>
@@ -71,7 +71,7 @@ export default function RelatedLinks({
             <li key={item.target} className="leading-relaxed break-words">
               <Link
                 href={item.href}
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline-offset-4 hover:underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline-offset-4 hover:underline"
               >
                 {item.anchor}
               </Link>

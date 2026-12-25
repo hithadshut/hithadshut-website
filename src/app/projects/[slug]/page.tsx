@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                     <circle cx="9" cy="9" r="2" />
                     <path d="M21 15l-5-5L5 21" />
                   </svg>
-                  <div className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-1">
+                  <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-1">
                     תיעוד פרויקט
                   </div>
                   <div className="font-bold text-[var(--color-primary)]">תמונה מתעדכנת בקרוב</div>
@@ -172,15 +172,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
           <aside className="space-y-6">
             <div className="card-premium p-6">
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                 סוג פרויקט
               </div>
               <div className="font-bold text-[var(--color-primary)] mb-4">{p.serviceType}</div>
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                 מיקום
               </div>
               <div className="font-bold text-[var(--color-primary)] mb-4">{p.location}</div>
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--color-accent-dark)] mb-2">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
                 תיעוד מ-
               </div>
               <div className="font-bold text-[var(--color-primary)] mb-6">{p.capturedAt}</div>
@@ -202,7 +202,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                     <li key={o.slug}>
                       <Link
                         href={`/projects/${o.slug}`}
-                        className="text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] hover:underline"
+                        className="text-[var(--color-primary)] hover:text-[var(--color-accent-text)] hover:underline"
                       >
                         {o.title}
                       </Link>

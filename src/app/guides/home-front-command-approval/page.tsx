@@ -212,7 +212,7 @@ export default function Page() {
               href="https://www.oref.org.il/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               פיקוד העורף (oref.org.il)
             </a>
@@ -221,7 +221,7 @@ export default function Page() {
               href="https://www.gov.il/he/departments/topics/planning_and_building/govil-landing-page"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               מינהל התכנון (gov.il)
             </a>
@@ -325,7 +325,7 @@ export default function Page() {
               href="https://www.oref-rishuy.org.il"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               oref-rishuy.org.il
             </a>
@@ -337,7 +337,7 @@ export default function Page() {
               href="https://www.oref.org.il/heb/contact-page/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-dark)]"
+              className="underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-text)]"
             >
               יצירת קשר של פיקוד העורף (oref.org.il)
             </a>
@@ -418,7 +418,7 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8 text-center">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               למה בקשות נדחות
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -430,7 +430,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
               aria-labelledby="hfc-warn-uncertified"
             >
-              <div className="text-2xl mb-2" aria-hidden>⚠️</div>
               <h3 id="hfc-warn-uncertified" className="font-extrabold text-red-900 text-lg mb-2">
                 פריט אחד לא מאושר מחזיר את כל הבקשה
               </h3>
@@ -446,7 +445,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
               aria-labelledby="hfc-hidden-static"
             >
-              <div className="text-2xl mb-2" aria-hidden>💰</div>
               <h3 id="hfc-hidden-static" className="font-extrabold text-amber-900 text-lg mb-2">
                 לא כל קונסטרוקטור יודע ממ״ד
               </h3>
@@ -462,7 +460,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
               aria-labelledby="hfc-savings-electronic"
             >
-              <div className="text-2xl mb-2" aria-hidden>💡</div>
               <h3 id="hfc-savings-electronic" className="font-extrabold text-emerald-900 text-lg mb-2">
                 הגשה אלקטרונית מקצרת בשבועיים
               </h3>

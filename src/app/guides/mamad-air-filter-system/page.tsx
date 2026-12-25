@@ -266,7 +266,7 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8 text-center">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               מה שלא תמיד אומרים על המערכת
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -278,7 +278,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
               aria-labelledby="filter-warn-uncertified"
             >
-              <div className="text-2xl mb-2" aria-hidden>⚠️</div>
               <h3 id="filter-warn-uncertified" className="font-extrabold text-red-900 text-lg mb-2">
                 מערכת ללא אישור פקע״ר אינה מערכת
               </h3>
@@ -294,7 +293,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
               aria-labelledby="filter-hidden-cost"
             >
-              <div className="text-2xl mb-2" aria-hidden>💰</div>
               <h3 id="filter-hidden-cost" className="font-extrabold text-amber-900 text-lg mb-2">
                 העלות האמיתית: 8,000-15,000 ₪
               </h3>
@@ -310,7 +308,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
               aria-labelledby="filter-savings-maintenance"
             >
-              <div className="text-2xl mb-2" aria-hidden>💡</div>
               <h3 id="filter-savings-maintenance" className="font-extrabold text-emerald-900 text-lg mb-2">
                 החלפת פילטר: לפי לוח היצרן
               </h3>

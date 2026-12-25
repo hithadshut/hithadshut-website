@@ -218,7 +218,7 @@ export default function Page() {
                 }`}
               >
                 {o.badge && (
-                  <span className="absolute -top-3 right-6 inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] text-[10px] font-extrabold uppercase tracking-[0.18em] px-3 py-1 rounded-full shadow">
+                  <span className="absolute -top-3 right-6 inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] text-xs font-extrabold px-3 py-1 rounded-full shadow">
                     {o.badge}
                   </span>
                 )}
@@ -231,7 +231,7 @@ export default function Page() {
                 <dl className="space-y-4 flex-1">
                   {o.rows.map((r) => (
                     <div key={r.label}>
-                      <dt className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-1">
+                      <dt className="text-xs font-extrabold text-[var(--color-accent-text)] mb-1">
                         {r.label}
                       </dt>
                       <dd className="text-sm text-[var(--color-ink)] leading-relaxed">
@@ -255,7 +255,7 @@ export default function Page() {
         <Reveal>
           <div className="max-w-3xl mx-auto text-center mb-10">
             <div className="h-1 w-16 gold-line mb-5 mx-auto" />
-            <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
               מה ההבדל בפועל
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -267,7 +267,7 @@ export default function Page() {
           {callouts.map((c, i) => (
             <Reveal key={c.title} delay={i * 80}>
               <div className="card-premium p-6 h-full">
-                <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-dark)] flex items-center justify-center text-lg font-black mb-4">
+                <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] flex items-center justify-center text-lg font-black mb-4">
                   {i + 1}
                 </div>
                 <h3 className="font-black text-[var(--color-primary)] mb-2">{c.title}</h3>
@@ -281,7 +281,7 @@ export default function Page() {
       <Section>
         <Reveal>
           <div className="max-w-3xl mx-auto text-center mb-8">
-            <div className="text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-sm font-extrabold text-[var(--color-accent-text)] mb-3">
               להעמיק
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -294,7 +294,7 @@ export default function Page() {
             href="/services/building-mamad"
             className="card-premium p-5 hover:bg-[var(--color-soft)] transition"
           >
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
               שירות
             </div>
             <div className="font-bold text-[var(--color-primary)]">בניית ממ״ד תקני ←</div>
@@ -303,7 +303,7 @@ export default function Page() {
             href="/guides/mamad-cost"
             className="card-premium p-5 hover:bg-[var(--color-soft)] transition"
           >
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
               מדריך
             </div>
             <div className="font-bold text-[var(--color-primary)]">כמה עולה ממ״ד ←</div>
@@ -312,7 +312,7 @@ export default function Page() {
             href="/guides/mamad-process"
             className="card-premium p-5 hover:bg-[var(--color-soft)] transition"
           >
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
               מדריך
             </div>
             <div className="font-bold text-[var(--color-primary)]">תהליך בניית ממ״ד ←</div>
@@ -321,7 +321,7 @@ export default function Page() {
             href="/compare/mamad-vs-miggun-vs-migunit"
             className="card-premium p-5 hover:bg-[var(--color-soft)] transition"
           >
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
               השוואה נוספת
             </div>
             <div className="font-bold text-[var(--color-primary)]">מיגונית מול ממ״ד מוכן ←</div>
@@ -330,7 +330,7 @@ export default function Page() {
             href="/compare/mamad-vs-miggun-vs-migunit"
             className="card-premium p-5 hover:bg-[var(--color-soft)] transition"
           >
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
               השוואה נוספת
             </div>
             <div className="font-bold text-[var(--color-primary)]">ממ״ד מול מיגון מול מיגונית ←</div>
@@ -339,7 +339,7 @@ export default function Page() {
             href="/compare/katlan-rashum-vs-hafer"
             className="card-premium p-5 hover:bg-[var(--color-soft)] transition"
           >
-            <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--color-accent-dark)] mb-2">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
               השוואה נוספת
             </div>
             <div className="font-bold text-[var(--color-primary)]">קבלן רשום מול חאפר ←</div>
@@ -359,7 +359,7 @@ export default function Page() {
             )}`}
             target="_blank"
             rel="noopener"
-            className="inline-flex items-center justify-center gap-2 bg-[var(--color-whatsapp)] text-white font-extrabold px-6 py-4 rounded-xl hover:brightness-95 transition shadow-lg text-center"
+            className="inline-flex items-center justify-center gap-2 bg-[var(--color-whatsapp)] text-[var(--color-primary)] font-extrabold px-6 py-4 rounded-xl hover:brightness-95 transition shadow-lg text-center"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M.057 24l1.687-6.163A11.867 11.867 0 010 11.5C0 5.149 5.373 0 12 0s12 5.149 12 11.5c0 6.35-5.373 11.5-12 11.5a12.39 12.39 0 01-5.896-1.486L.057 24z" />

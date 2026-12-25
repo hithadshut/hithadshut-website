@@ -116,11 +116,11 @@ export default function Page() {
             <div className="mb-5">
               <Byline author="hithadshut-team" dateModified={MODIFIED_DATE} />
             </div>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8">
+            <p className="text-base text-[var(--color-ink)] leading-8">
               ערבויות ב
               <Link
                 href="/pinui-binui"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 פינוי בינוי
               </Link>{" "}
@@ -192,7 +192,7 @@ export default function Page() {
               הערבות מכסה כשל יזם: אם היזם נכנס להליכי פירוק, חדלות פירעון, או מפסיק את הבנייה לפני סיום, הדייר יכול לפנות לבנק שהנפיק את הערבות ולקבל את שווי הדירה. ההגנה אינה אוטומטית, ויש להגיש פנייה לפי תנאי הערבות, אבל הביטחון המהותי קיים. למידע על מבנה התמורות ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/temurot"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 תמורות בפינוי בינוי
               </Link>
@@ -201,7 +201,7 @@ export default function Page() {
                 href="https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%95%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A8%D7%95%D7%9B%D7%A9%D7%99_%D7%93%D7%99%D7%A8%D7%95%D7%AA"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 חוק המכר (דירות)
               </a>
@@ -217,7 +217,7 @@ export default function Page() {
             <p>
               מעבר לערבות חוק מכר על הדירה כולה, פרויקט תקני כולל ערבויות נפרדות שמתאימות לכל שלב משמעותי של הביצוע. ארבעה שלבי ערבות מקובלים, וכל אחד מכסה סיכון שונה.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ערבות התחלת ביצוע.</strong> נכנסת לתוקף ביום הפינוי הראשון של דייר מהבניין הישן, ומכסה את התקופה עד תחילת בנייה ממשית של הבניין החדש. תקופה זו עלולה להגיע ל-12 עד 18 חודשים, ובמהלכה הסיכון של דחייה מתמשכת או נטישת הפרויקט גבוה במיוחד.
               </li>
@@ -313,7 +313,7 @@ export default function Page() {
             <p>
               לא די שערבות קיימת בהסכם. יש לבדוק את התנאים הספציפיים שלה. שש בדיקות הכרחיות לפני קבלת ההסכם.
             </p>
-            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-dark)]">
+            <ol className="mt-4 space-y-3 list-decimal pr-6 marker:font-bold marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">זהות הבנק המנפיק.</strong> לוודא שהמנפיק הוא בנק מפוקח, מוכר, ובעל דירוג אשראי גבוה. בנקים גדולים בישראל הם הסטנדרט. בנקים קטנים או חברות ביטוח שאינן מוכרות מצריכות בדיקה נוספת.
               </li>
@@ -343,7 +343,7 @@ export default function Page() {
             <p>
               חמישה סוגי ערבות שאינם מספיקים, גם אם היזם מציע אותם בתום לב. קבלת ערבות מהסוגים האלה כתחליף לערבות בנקאית תקנית מחזירה את הדיירים לעמדת חולשה.
             </p>
-            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-dark)]">
+            <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
                 <strong className="text-[var(--color-primary)]">ערבות אישית של בעל החברה.</strong> תלויה ביכולת הכלכלית של אדם פרטי. במקרה כשל, מימוש קשה ואיטי. סבירה רק כתוספת לערבות בנקאית, לא כתחליף.
               </li>
@@ -366,7 +366,7 @@ export default function Page() {
                 href="https://www.gov.il/he/departments/ministry_of_justice/"
                 target="_blank"
                 rel="noopener nofollow"
-                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-dark)] underline"
+                className="font-bold text-[var(--color-primary)] hover:text-[var(--color-accent-text)] underline"
               >
                 משרד המשפטים
               </a>
@@ -386,7 +386,7 @@ export default function Page() {
               צעדים מעשיים: לבקש בכתב את כל הערבויות הנדרשות. לקבל את הסירוב בכתב. להתייעץ עם עורך דין דיירים בלתי תלוי. לשקול החלפת היזם או דחיית הפרויקט עד שיציע ערבויות תקניות. נציגות דיירים שמנהלת מו&ldquo;מ עם מספר יזמים במקביל מקבלת בדרך כלל הצעות טובות יותר על בסיס תחרות. לעניין בחירת יזם מקצועי, ראו את המדריך על{" "}
               <Link
                 href="/pinui-binui/yazam"
-                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
               >
                 איך בוחרים יזם פינוי בינוי
               </Link>

@@ -21,7 +21,7 @@ export default function ProcessTimeline({ steps }: { steps: TimelineStep[] }) {
           </span>
           <h3 className="text-xl font-extrabold leading-snug text-[var(--color-primary)]">{s.title}</h3>
           {s.time && <p className="mt-1 text-base font-bold text-[var(--color-accent-text)]">{s.time}</p>}
-          <div className="mt-2 text-[17px] leading-8 text-[var(--color-ink)]">{s.text}</div>
+          <div className="mt-2 text-base leading-8 text-[var(--color-ink)]">{s.text}</div>
         </li>
       ))}
     </ol>

@@ -109,13 +109,13 @@ export default function ServicePageLayout({
               className="relative rounded-2xl bg-white border border-[var(--color-border)] shadow-[var(--shadow-card)] p-6 md:p-8"
               style={{ borderInlineStartWidth: 6, borderInlineStartColor: "var(--color-accent)" }}
             >
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 בקצרה
               </div>
               <h2 className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
                 התשובה בקצרה
               </h2>
-              <div className="text-base md:text-[17px] text-[var(--color-ink)] leading-relaxed">
+              <div className="text-base text-[var(--color-ink)] leading-relaxed">
                 {quickAnswer}
               </div>
             </div>
@@ -135,7 +135,7 @@ export default function ServicePageLayout({
             <ul className="mt-6 grid sm:grid-cols-2 gap-3">
               {includes.map((it, i) => (
                 <li key={i} className="flex items-start gap-3 text-[var(--color-ink)]">
-                  <span className="mt-0.5 inline-flex w-6 h-6 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent-dark)] items-center justify-center text-xs font-black shrink-0">✓</span>
+                  <span className="mt-0.5 inline-flex w-6 h-6 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent-text)] items-center justify-center text-xs font-black shrink-0">✓</span>
                   <span className="leading-relaxed">{it}</span>
                 </li>
               ))}
@@ -143,8 +143,8 @@ export default function ServicePageLayout({
           </Reveal>
           <Reveal variant="left">
             <div className="card-premium p-6 md:p-7">
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
-                אמון ואיכות
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
+                לפני שחותמים עם קבלן
               </div>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
@@ -152,8 +152,8 @@ export default function ServicePageLayout({
                     <ServiceIcon name="certificate" size={22} />
                   </span>
                   <div>
-                    <div className="font-bold text-[var(--color-primary)]">קבלנים רשומים</div>
-                    <div className="text-sm text-[var(--color-muted)]">רישום בפנקס הקבלנים, סיווג מתאים, ביטוח בתוקף.</div>
+                    <div className="font-bold text-[var(--color-primary)]">רישום וביטוח</div>
+                    <div className="text-sm text-[var(--color-muted)]">בקשו מספר רישום בפנקס הקבלנים, סיווג מתאים וביטוח בתוקף.</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -162,7 +162,7 @@ export default function ServicePageLayout({
                   </span>
                   <div>
                     <div className="font-bold text-[var(--color-primary)]">אישור פיקוד העורף</div>
-                    <div className="text-sm text-[var(--color-muted)]">עבודה לפי תקן 4422 והנחיות פקע״ר העדכניות.</div>
+                    <div className="text-sm text-[var(--color-muted)]">בממ״ד לא מתחילים לבנות לפני שהאישור ביד.</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -170,8 +170,8 @@ export default function ServicePageLayout({
                     <ServiceIcon name="key" size={22} />
                   </span>
                   <div>
-                    <div className="font-bold text-[var(--color-primary)]">אחריות על העבודה</div>
-                    <div className="text-sm text-[var(--color-muted)]">אחריות קבלן על פי חוק, שירות גם אחרי המסירה.</div>
+                    <div className="font-bold text-[var(--color-primary)]">אחריות בכתב</div>
+                    <div className="text-sm text-[var(--color-muted)]">החוזה צריך לפרט על מה האחריות ולכמה זמן.</div>
                   </div>
                 </li>
               </ul>
@@ -195,7 +195,7 @@ export default function ServicePageLayout({
             {subtypes.map((s, i) => (
               <Reveal key={s.title} delay={i * 80}>
                 <div className="card-premium p-7 h-full">
-                  <div className="text-[var(--color-accent-dark)] font-extrabold text-sm mb-2">
+                  <div className="text-[var(--color-accent-text)] font-extrabold text-sm mb-2">
                     0{i + 1}
                   </div>
                   <h3 className="font-black text-lg text-[var(--color-primary)] mb-3">{s.title}</h3>
@@ -216,7 +216,7 @@ export default function ServicePageLayout({
               שלבי התהליך
             </h2>
             <p className="mt-3 text-[var(--color-muted)]">
-              כל שלב מוגדר, מתועד ומאושר מולכם לפני המעבר הלאה. בלי הפתעות.
+              אלה השלבים לפי הסדר. עוברים הלאה רק אחרי שהשלב הקודם הסתיים.
             </p>
           </div>
         </Reveal>
@@ -265,7 +265,7 @@ export default function ServicePageLayout({
           <div className="grid md:grid-cols-2 gap-10">
             {timeline && (
               <Reveal variant="right">
-                <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent)] mb-3">
+                <div className="text-xs font-extrabold text-[var(--color-accent)] mb-3">
                   לו״ז משוער
                 </div>
                 <h3 className="text-xl md:text-2xl font-black mb-3">זמני ביצוע</h3>
@@ -277,7 +277,7 @@ export default function ServicePageLayout({
             )}
             {pricing && (
               <Reveal variant="left">
-                <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent)] mb-3">
+                <div className="text-xs font-extrabold text-[var(--color-accent)] mb-3">
                   עלויות
                 </div>
                 <h3 className="text-xl md:text-2xl font-black mb-3">טווחי מחיר</h3>

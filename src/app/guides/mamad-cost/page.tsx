@@ -142,7 +142,7 @@ export default function Page() {
       <Section tone="soft">
         <div className="max-w-4xl mx-auto">
           <div className="card-premium p-6 md:p-8">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               בקצרה
             </div>
             <h2 id="tldr" className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-4">
@@ -170,7 +170,7 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-8">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               מה שלא תמיד אומרים מראש
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -182,7 +182,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
               aria-labelledby="cost-warn-migunit"
             >
-              <div className="text-2xl mb-2" aria-hidden>⚠️</div>
               <h3 id="cost-warn-migunit" className="font-extrabold text-red-900 text-lg mb-2">
                 הצעות &ldquo;מיגונית&rdquo; לבית פרטי במרכז
               </h3>
@@ -205,7 +204,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
               aria-labelledby="cost-hidden-filter"
             >
-              <div className="text-2xl mb-2" aria-hidden>💰</div>
               <h3 id="cost-hidden-filter" className="font-extrabold text-amber-900 text-lg mb-2">
                 העלות שלא תמיד מציינים: סינון אב״כ
               </h3>
@@ -221,7 +219,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
               aria-labelledby="cost-savings-30b"
             >
-              <div className="text-2xl mb-2" aria-hidden>💡</div>
               <h3 id="cost-savings-30b" className="font-extrabold text-emerald-900 text-lg mb-2">
                 פטור מהיתר: בדקו אם ההוראה הוארכה
               </h3>
@@ -261,7 +258,7 @@ export default function Page() {
             <h2 id="answer-first-heading" className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-3">
               בקצרה: כמה עולה ממ״ד בישראל 2026
             </h2>
-            <p className="text-[17px] text-[var(--color-ink)] leading-8 mb-0">
+            <p className="text-base text-[var(--color-ink)] leading-8 mb-0">
               מחיר בניית ממ״ד תקני 9 מ״ר בבית פרטי בישראל ב-2026 נע בין 160,000 ל-220,000 ש״ח בתוספת מע״מ.
               ממ״ד יביל unit-only (יציאה מהמפעל בלבד): 90,000-130,000 ש״ח. ממ״ד יביל all-in
               (כולל יסודות, הובלה, הנפה, חיבורי תשתית, אטימה ואישור פיקוד העורף): 180,000-250,000 ש״ח.
@@ -324,7 +321,7 @@ export default function Page() {
             </Prose>
 
             <KeyStats
-              eyebrow="נתונים מאומתים · 2026"
+              eyebrow="מספרים והערכות · 2026"
               title="מספרי מחיר וזמן בתמצית"
               stats={[
                 {
@@ -444,14 +441,14 @@ export default function Page() {
                   <strong>מיקום הממ״ד בבית.</strong> ממ״ד בקומת קרקע עם גישה ישירה זול משמעותית מ
                   <Link
                     href="/memad/bayit-prati"
-                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                   >
                     ממ״ד בבית פרטי
                   </Link>
                   {" "}עם תכנון פנימי, ממ״ד בקומה שנייה עם מעלית שירות מוגבלת, או{" "}
                   <Link
                     href="/memad/tat-karkai"
-                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-dark)]"
+                    className="font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)]"
                   >
                     ממ״ד תת-קרקעי
                   </Link>
@@ -719,12 +716,12 @@ export default function Page() {
               <TableOfContents items={TOC_ITEMS} />
             </div>
             <div className="card-premium p-6 sticky top-24">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+              <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 לקריאה נוספת
               </div>
               <h3 className="text-lg font-black text-[var(--color-primary)] mb-4">קישורים פנימיים</h3>
 
-              <div className="text-xs font-extrabold text-[var(--color-muted)] uppercase tracking-wider mb-2">שירותים</div>
+              <div className="text-xs font-extrabold text-[var(--color-muted)] tracking-wider mb-2">שירותים</div>
               <ul className="space-y-1.5 mb-5 text-sm">
                 <li><Link href="/services/building-mamad" className="text-[var(--color-primary)] hover:underline">בניית ממ״ד</Link></li>
                 <li><Link href="/services/room-reinforcement" className="text-[var(--color-primary)] hover:underline">מיגון חדר קיים</Link></li>
@@ -732,7 +729,7 @@ export default function Page() {
                 <li><Link href="/services/prefab-mamad" className="text-[var(--color-primary)] hover:underline">ממ״ד מוכן</Link></li>
               </ul>
 
-              <div className="text-xs font-extrabold text-[var(--color-muted)] uppercase tracking-wider mb-2">מדריכים</div>
+              <div className="text-xs font-extrabold text-[var(--color-muted)] tracking-wider mb-2">מדריכים</div>
               <ul className="space-y-1.5 mb-5 text-sm">
                 <li><Link href="/guides/mamad-process" className="text-[var(--color-primary)] hover:underline">תהליך בניית ממ״ד</Link></li>
                 <li><Link href="/guides/home-front-command-approval" className="text-[var(--color-primary)] hover:underline">אישורי פיקוד העורף</Link></li>
@@ -741,7 +738,7 @@ export default function Page() {
                 <li><Link href="/guides/mamad-cost" className="text-[var(--color-primary)] hover:underline">מחיר ממ״ד (עמוד זה)</Link></li>
               </ul>
 
-              <div className="text-xs font-extrabold text-[var(--color-muted)] uppercase tracking-wider mb-2">השוואות</div>
+              <div className="text-xs font-extrabold text-[var(--color-muted)] tracking-wider mb-2">השוואות</div>
               <ul className="space-y-1.5 mb-5 text-sm">
                 <li><Link href="/compare/mamad-vs-miggun-vs-migunit" className="text-[var(--color-primary)] hover:underline">ממ״ד / מיגון / מיגונית</Link></li>
                 <li><Link href="/compare/mamad-tzamud-vs-hitzoni" className="text-[var(--color-primary)] hover:underline">ממ״ד צמוד vs חיצוני</Link></li>
@@ -749,7 +746,7 @@ export default function Page() {
                 <li><Link href="/compare/katlan-rashum-vs-hafer" className="text-[var(--color-primary)] hover:underline">קבלן רשום vs חאפר</Link></li>
               </ul>
 
-              <div className="text-xs font-extrabold text-[var(--color-muted)] uppercase tracking-wider mb-2">אזורי שירות</div>
+              <div className="text-xs font-extrabold text-[var(--color-muted)] tracking-wider mb-2">אזורי שירות</div>
               <ul className="space-y-1.5 mb-5 text-sm">
                 <li><Link href="/areas/tel-aviv" className="text-[var(--color-primary)] hover:underline">בניית ממ״ד בתל אביב</Link></li>
                 <li><Link href="/areas/jerusalem" className="text-[var(--color-primary)] hover:underline">בניית ממ״ד בירושלים</Link></li>

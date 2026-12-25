@@ -174,7 +174,7 @@ export default function Page() {
         <ol className="mt-6 space-y-4">
           {mistakes.map((m, i) => (
             <li key={i} className="flex gap-4 bg-white rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-card)] p-5">
-              <div className="shrink-0 w-10 h-10 rounded-full bg-[var(--color-accent)]/20 text-[var(--color-accent-dark)] font-extrabold flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-full bg-[var(--color-accent)]/20 text-[var(--color-accent-text)] font-extrabold flex items-center justify-center">
                 {i + 1}
               </div>
               <div>
@@ -208,7 +208,7 @@ export default function Page() {
       <Section tone="white">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8 text-center">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--color-accent-dark)] mb-3">
+            <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
               שלוש הטעויות הכי יקרות
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)]">
@@ -220,7 +220,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-red-200 bg-red-50/40"
               aria-labelledby="mistake-warn-migunit"
             >
-              <div className="text-2xl mb-2" aria-hidden>⚠️</div>
               <h3 id="mistake-warn-migunit" className="font-extrabold text-red-900 text-lg mb-2">
                 לקבל הצעה ל&ldquo;מיגונית&rdquo; כפתרון לבית פרטי במרכז
               </h3>
@@ -243,7 +242,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-amber-200 bg-amber-50/40"
               aria-labelledby="mistake-hidden-filter"
             >
-              <div className="text-2xl mb-2" aria-hidden>💰</div>
               <h3 id="mistake-hidden-filter" className="font-extrabold text-amber-900 text-lg mb-2">
                 להסכים ל&ldquo;כולל הכל&rdquo; בלי לראות פירוט
               </h3>
@@ -259,7 +257,6 @@ export default function Page() {
               className="h-full p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40"
               aria-labelledby="mistake-savings-static"
             >
-              <div className="text-2xl mb-2" aria-hidden>💡</div>
               <h3 id="mistake-savings-static" className="font-extrabold text-emerald-900 text-lg mb-2">
                 לבחור קונסטרוקטור שלא מתמחה בממ״ד
               </h3>
