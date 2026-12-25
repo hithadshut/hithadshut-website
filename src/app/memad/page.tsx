@@ -102,7 +102,7 @@ export default function Page() {
       h1="ממ״ד: סוגים, מחירים, אישורים ומי בונה"
       eyebrow="מדריך הממ״ד"
       answer="שלושה פתרונות לבית קיים. לפני שמשווים מחירים בודקים מה אפשר לבנות אצלכם."
-      heroVisual={<MamadPhoto slug="mamad-walls-cast" dark />}
+      heroVisual={<MamadPhoto slug="mamad-walls-cast" dark eager />}
       facts={[
         { value: "9 מ״ר", label: "השטח המינימלי של ממ״ד דירתי" },
         { value: "14 ימי עבודה", label: "תשובה של פיקוד העורף, בדרך כלל, לתיק מלא" },

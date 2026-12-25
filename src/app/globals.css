@@ -58,7 +58,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 7.5rem;
 }
 
 html, body {
@@ -67,7 +67,9 @@ html, body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* clip, not hidden: hidden makes body a scroll container and turns off every position: sticky. */
   overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -391,13 +393,15 @@ main > .trust-block { max-width: 80rem; margin-inline: auto; padding-inline: 1re
 @media (min-width: 1024px) { main > .trust-block { padding-inline: 2rem; } }
 .rail { display: none; }
 /* A long list scrolls inside the card, so the buttons under it always show. */
-.rail-card > nav { min-height: 0; overflow-y: auto; }
+.rail-card > nav, .toc-card > ol { min-height: 0; overflow-y: auto; }
+/* The end of the card stays above the round button at the bottom of the window. */
+.toc-card { flex-direction: column; max-height: calc(100vh - 13.5rem); }
 @media (min-width: 1024px) {
   .with-rail { position: relative; }
   .with-rail > section > .max-w-7xl, .with-rail > section.max-w-7xl { padding-inline-end: calc(2rem + 17rem + 2.5rem); }
   .with-rail > section > .key-stats { max-width: 80rem; padding-inline: 2rem calc(2rem + 17rem + 2.5rem); }
   .rail { display: block; position: absolute; inset-block: 0; inset-inline: 0; max-width: 80rem; margin-inline: auto; padding: 5rem 2rem 3rem; pointer-events: none; z-index: 5; }
-  .rail-card { position: sticky; top: 6rem; width: 17rem; margin-inline-start: auto; padding: 1.25rem 1rem; display: flex; flex-direction: column; max-height: calc(100vh - 7.5rem); pointer-events: auto; background: #fff; border: 1px solid var(--color-border); border-radius: 1rem; box-shadow: var(--shadow-card); }
+  .rail-card { position: sticky; top: 7.25rem; width: 17rem; margin-inline-start: auto; padding: 1.25rem 1rem; display: flex; flex-direction: column; max-height: calc(100vh - 13.5rem); pointer-events: auto; background: #fff; border: 1px solid var(--color-border); border-radius: 1rem; box-shadow: var(--shadow-card); }
 }
 @media (min-width: 1280px) {
   .with-rail > section > .max-w-7xl, .with-rail > section.max-w-7xl { padding-inline-end: calc(2rem + 18rem + 3.5rem); }

@@ -15,7 +15,7 @@ import {
   serviceJsonLd,
 } from "@/lib/schema";
 import { site } from "@/lib/site";
-import { areas, getArea } from "@/content/areas";
+import { areas, getArea, inArea } from "@/content/areas";
 import { renewalCity } from "@/content/renewal-cities";
 import { AREA_NEIGHBOURS } from "@/content/area-neighbours";
 import { isGeoPairIndexable } from "@/content/indexable-geo";
@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const area = getArea(city);
   if (!area) return {};
   const meta = buildMetadata({
-    title: `בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`,
-    description: `ממ״ד, שיפור מיגון וממ״ד יביל ב${area.name}: מה אפשר לבנות בבית קיים, טווחי מחירים, אישור פיקוד העורף ומה בודקים בוועדה המקומית.`,
+    title: `בניית ממ״ד ${inArea(area.name)}: מחיר, אישורים וזמנים`,
+    description: `ממ״ד, שיפור מיגון וממ״ד יביל ${inArea(area.name)}: מה אפשר לבנות בבית קיים, טווחי מחירים, אישור פיקוד העורף ומה בודקים בוועדה המקומית.`,
     path: `/areas/${area.slug}`,
     ogImage: VISUALS.memad.src,
   });
@@ -51,25 +51,25 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 const baseFaqs = (cityName: string, isFrontLine = false) => [
   {
-    q: `כמה עולה לבנות ממ״ד ב${cityName}?`,
+    q: `כמה עולה לבנות ממ״ד ${inArea(cityName)}?`,
     a: isFrontLine
-      ? `ממ״ד 9 מ״ר ב${cityName}: 180,000-230,000 ₪ + מע״מ. ממ״ד 12 מ״ר: 230,000-270,000 ₪ + מע״מ. ${cityName} מסווגת כאזור בדרישות פקע״ר מחמירות יותר, מה שמוסיף 15%-25% לעלות הבסיסית לעומת ערי פנים הארץ, בעיקר בשל עובי קירות גדול יותר ודרישות מוגברות לדלת ולחלון הדף.`
-      : `ממ״ד 9 מ״ר בבית פרטי ב${cityName}: טווח כללי של 160,000-200,000 ₪ + מע״מ. ממ״ד 12 מ״ר: 200,000-220,000 ₪ + מע״מ. ההצעה הסופית מותאמת לנכס ולדרישות פקע״ר באזור.`,
+      ? `ממ״ד 9 מ״ר ${inArea(cityName)}: 180,000-230,000 ₪ + מע״מ. ממ״ד 12 מ״ר: 230,000-270,000 ₪ + מע״מ. ${cityName} מסווגת כאזור בדרישות פקע״ר מחמירות יותר, מה שמוסיף 15%-25% לעלות הבסיסית לעומת ערי פנים הארץ, בעיקר בשל עובי קירות גדול יותר ודרישות מוגברות לדלת ולחלון הדף.`
+      : `ממ״ד 9 מ״ר בבית פרטי ${inArea(cityName)}: טווח כללי של 160,000-200,000 ₪ + מע״מ. ממ״ד 12 מ״ר: 200,000-220,000 ₪ + מע״מ. ההצעה הסופית מותאמת לנכס ולדרישות פקע״ר באזור.`,
   },
   {
-    q: `כמה זמן לוקח לבנות ממ״ד ב${cityName}?`,
-    a: `אישור פיקוד העורף: לרוב עד 14 ימי עבודה מהגשה מלאה. ביצוע: 6-10 שבועות לממ״ד סטנדרטי. אם נדרש היתר בנייה, הזמן מתארך לפי קצב הוועדה המקומית ב${cityName}.`,
+    q: `כמה זמן לוקח לבנות ממ״ד ${inArea(cityName)}?`,
+    a: `אישור פיקוד העורף: לרוב עד 14 ימי עבודה מהגשה מלאה. ביצוע: 6-10 שבועות לממ״ד סטנדרטי. אם נדרש היתר בנייה, הזמן מתארך לפי קצב הוועדה המקומית ${inArea(cityName)}.`,
   },
   {
-    q: `אילו אישורים נדרשים לבניית ממ״ד ב${cityName}?`,
-    a: `אישור פיקוד העורף (חובה), ורישוי מהוועדה המקומית ב${cityName}. הוראת השעה שפטרה תוספת ממ״ד מהיתר נקבעה עד 26.10.2026, ולפני שמתחילים בודקים בוועדה אם היא הוארכה.`,
+    q: `אילו אישורים נדרשים לבניית ממ״ד ${inArea(cityName)}?`,
+    a: `אישור פיקוד העורף (חובה), ורישוי מהוועדה המקומית ${inArea(cityName)}. הוראת השעה שפטרה תוספת ממ״ד מהיתר נקבעה עד 26.10.2026, ולפני שמתחילים בודקים בוועדה אם היא הוארכה.`,
   },
   {
     q: "מי בודק ומי בונה את הממ״ד?",
     a: "ע.ד.ר.כ בנייה, עסק אחות של התחדשות. היא מבצעת את בדיקת ההיתכנות ואת הבנייה. לפני שחותמים עם כל קבלן, גם איתה, בקשו מספר רישום בפנקס הקבלנים, ביטוח בתוקף ומפרט כנספח לחוזה.",
   },
   {
-    q: `האם יש הבדל בעובי קירות הממ״ד ב${cityName} לעומת אזורים אחרים?`,
+    q: `האם יש הבדל בעובי קירות הממ״ד ${inArea(cityName)} לעומת אזורים אחרים?`,
     a: isFrontLine
       ? `כן. ${cityName} מסווגת באזור קו קדמי, ופקע״ר מחייב עובי קירות גדול יותר מ-25 ס״מ הסטנדרטי. גם רכיבי הדלת והחלון נבדקים לעמידות גבוהה יותר, וזמני ההתרעה הקצרים מחייבים שהמרחב המוגן יהיה במרחק שניות מחדרי השינה.`
       : `הדרישות נקבעות לפי הנחיות פקע״ר לאזור. באזורי קו קדמי או חזית דרומית או צפונית ייתכן שיידרש עובי קירות גדול יותר מ-25 ס״מ הסטנדרטי. מתכנן הממ״ד בודק את הדרישה ל${cityName} לפני ההגשה.`,
@@ -96,8 +96,8 @@ export default async function AreaPage({ params }: { params: Params }) {
   ]);
 
   const service = serviceJsonLd({
-    name: `בניית ממ״ד ב${area.name}`,
-    description: `שירותי בניית ממ״ד, שיפור מיגון וממ״ד יביל ב${area.name}: מחירים, אישורים וזמנים.`,
+    name: `בניית ממ״ד ${inArea(area.name)}`,
+    description: `שירותי בניית ממ״ד, שיפור מיגון וממ״ד יביל ${inArea(area.name)}: מחירים, אישורים וזמנים.`,
     url: areaUrl,
     serviceType: "בניית ממ״ד",
   });
@@ -106,8 +106,8 @@ export default async function AreaPage({ params }: { params: Params }) {
     <>
       <PageHero
         eyebrow={`אזור שירות · ${area.district}`}
-        title={`בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`}
-        subtitle={`מה אפשר לבנות בבית קיים ב${area.name}, כמה זה עולה ומי מאשר.`}
+        title={`בניית ממ״ד ${inArea(area.name)}: מחיר, אישורים וזמנים`}
+        subtitle={`מה אפשר לבנות בבית קיים ${inArea(area.name)}, כמה זה עולה ומי מאשר.`}
         crumbs={[
           { name: "אזורי שירות", href: "/areas" },
           { name: area.name, href: areaUrl },
@@ -122,11 +122,11 @@ export default async function AreaPage({ params }: { params: Params }) {
             <div className="max-w-3xl">
               <div className="h-1 w-16 gold-line mb-5" />
               <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-                מה מיוחד בבנייה ב{area.name}
+                מה מיוחד בבנייה {inArea(area.name)}
               </h2>
               <p className="text-[var(--color-muted)] leading-relaxed">
                 {area.localNote ??
-                  `ב${area.name} יש שלושה פתרונות לבית בלי ממ״ד: ממ״ד תקני, ממ״ד יביל ושיפור מיגון.`}{" "}
+                  `${inArea(area.name)} יש שלושה פתרונות לבית בלי ממ״ד: ממ״ד תקני, ממ״ד יביל ושיפור מיגון.`}{" "}
                 מה מתאים אצלכם תלוי בסוג הבית ובדרישות של פיקוד העורף ל{area.district}.
               </p>
               <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
@@ -138,7 +138,7 @@ export default async function AreaPage({ params }: { params: Params }) {
                   גרים בבניין משותף ישן? לפני שמשקיעים בממ״ד בדקו אם הבניין נמצא באחד מ-{renewal.f.n}{" "}
                   המתחמים שרשומים בעיר. הרשימה המלאה בעמוד{" "}
                   <Link href={`/pinui-binui/${area.slug}`} className="font-bold text-[var(--color-primary)] underline underline-offset-4">
-                    פינוי בינוי ב{area.name}
+                    פינוי בינוי {inArea(area.name)}
                   </Link>
                   .
                 </p>
@@ -150,7 +150,7 @@ export default async function AreaPage({ params }: { params: Params }) {
             <Reveal>
               <div className="mt-10">
                 <h3 className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-4">
-                  שכונות ב{area.name}
+                  שכונות {inArea(area.name)}
                 </h3>
                 <ul className="flex flex-wrap gap-2">
                   {area.neighborhoods.map((n) => (
@@ -211,7 +211,7 @@ export default async function AreaPage({ params }: { params: Params }) {
               <div className="max-w-3xl">
                 <div className="h-1 w-16 gold-line mb-5" />
                 <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-                  מה כדאי לדעת על בנייה ומיגון ב{area.name}
+                  מה כדאי לדעת על בנייה ומיגון {inArea(area.name)}
                 </h2>
                 <div className="space-y-4 text-[var(--color-muted)] leading-relaxed">
                   {area.extendedNotes.map((para, i) => (
@@ -228,7 +228,7 @@ export default async function AreaPage({ params }: { params: Params }) {
             <div className="max-w-3xl mb-10">
               <div className="h-1 w-16 gold-line mb-5" />
               <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-                הפתרונות ב{area.name}
+                הפתרונות {inArea(area.name)}
               </h2>
               <p className="mt-3 text-[var(--color-muted)]">
                 שלושה פתרונות, וההבדל ביניהם הוא ברמת ההגנה, במחיר ובאישור.
@@ -246,7 +246,7 @@ export default async function AreaPage({ params }: { params: Params }) {
                   {area.name}
                 </div>
                 <h3 className="font-black text-lg text-[var(--color-primary)] mb-2">
-                  {s.name} ב{area.name}
+                  {s.name} {inArea(area.name)}
                 </h3>
                 <p className="text-sm text-[var(--color-muted)] leading-relaxed">{s.blurb}</p>
                 <div className="mt-4 text-sm font-bold text-[var(--color-primary)]">
@@ -262,7 +262,7 @@ export default async function AreaPage({ params }: { params: Params }) {
             <div className="max-w-3xl mb-10">
               <div className="h-1 w-16 gold-line mb-5" />
               <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-                התהליך ב{area.name}: ארבעה שלבים
+                התהליך {inArea(area.name)}: ארבעה שלבים
               </h2>
             </div>
           </Reveal>
@@ -270,7 +270,7 @@ export default async function AreaPage({ params }: { params: Params }) {
             {[
               {
                 t: "בדיקת היתכנות",
-                d: `מהנדס בודק איפה אפשר לבנות בבית שלכם ב${area.name} ומה המבנה נושא.`,
+                d: `מהנדס בודק איפה אפשר לבנות בבית שלכם ${inArea(area.name)} ומה המבנה נושא.`,
               },
               {
                 t: "תכנון ואישורים",
@@ -308,7 +308,7 @@ export default async function AreaPage({ params }: { params: Params }) {
                 עוד על בניית ממ״ד: מדריכים מקצועיים
               </h2>
               <p className="text-[var(--color-muted)] leading-relaxed">
-                לפני שמבקשים הצעות מחיר ב{area.name}, קראו על עלויות, תהליך ומסלולי רישוי. כל
+                לפני שמבקשים הצעות מחיר {inArea(area.name)}, קראו על עלויות, תהליך ומסלולי רישוי. כל
                 המדריכים מרוכזים בעמוד{" "}
                 <Link href="/memad" className="font-bold text-[var(--color-primary)] underline underline-offset-4">
                   ממ״ד: סוגים, מחירים ואישורים
@@ -354,15 +354,15 @@ export default async function AreaPage({ params }: { params: Params }) {
           <div className="max-w-3xl">
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">ממ״ד בערים סמוכות</h2>
             <p className="mt-3 text-[17px] leading-8 text-[var(--color-ink)]">
-              אלה ארבע ערים קרובות ל{area.name} שיש להן עמוד באתר. הוועדה המקומית והבניינים שונים מעיר לעיר, ולכן גם התשובה.
+              מתוך הערים שיש להן עמוד באתר, אלה ארבע מהקרובות אליכם. הוועדה המקומית והבניינים שונים מעיר לעיר, ולכן גם התשובה.
             </p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {neighbours.map((n) => (
                 <li key={n.slug} className="rounded-2xl border border-[var(--color-border)] bg-white px-5 py-4 text-[17px] leading-8">
-                  <TextLink href={`/areas/${n.slug}`}>{`ממ״ד ב${n.name}`}</TextLink>
+                  <TextLink href={`/areas/${n.slug}`}>{`ממ״ד ${inArea(n.name)}`}</TextLink>
                   {n.pairs.map((s) => (
                     <span key={s.slug} className="block">
-                      <TextLink href={`/areas/${n.slug}/${s.slug}`}>{`${s.name} ב${n.name}`}</TextLink>
+                      <TextLink href={`/areas/${n.slug}/${s.slug}`}>{`${s.name} ${inArea(n.name)}`}</TextLink>
                     </span>
                   ))}
                 </li>
@@ -373,8 +373,8 @@ export default async function AreaPage({ params }: { params: Params }) {
       </WithRail>
 
       <MamadPartnerCTA
-        title={`רוצים ממ״ד ב${area.name}?`}
-        text={`מתחילים בבדיקה מה אפשר לבנות בבית שלכם ומה הוועדה המקומית ב${area.name} דורשת.`}
+        title={`רוצים ממ״ד ${inArea(area.name)}?`}
+        text={`מתחילים בבדיקה מה אפשר לבנות בבית שלכם ומה הוועדה המקומית ${inArea(area.name)} דורשת.`}
       />
 
       <RelatedLinks

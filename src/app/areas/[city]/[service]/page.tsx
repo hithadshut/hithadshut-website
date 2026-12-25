@@ -12,7 +12,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
-import { areas, getArea } from "@/content/areas";
+import { areas, getArea, inArea } from "@/content/areas";
 import { serviceMatrix, getServiceMeta, type GeoServiceSlug } from "@/content/services";
 import { isGeoPairIndexable } from "@/content/indexable-geo";
 import type { LinkTarget } from "@/lib/anchors";
@@ -47,15 +47,15 @@ function introTemplate(idx: number, city: string, svcName: string, blurb: string
   // Same facts, different order. No claim about who works in the city.
   const templates = [
     [
-      `${svcName} ב${city}: מתחילים בבדיקה מה אפשר לבנות בבית שלכם. ${blurb}`,
-      `מהנדס בודק את המבנה ואת הגישה, אדריכל מגיש את התוכנית לפיקוד העורף, והוועדה המקומית ב${city} קובעת את מסלול הרישוי. רק אחרי שלושת אלה מבקשים הצעת מחיר סופית.`,
+      `${svcName} ${inArea(city)}: מתחילים בבדיקה מה אפשר לבנות בבית שלכם. ${blurb}`,
+      `מהנדס בודק את המבנה ואת הגישה, אדריכל מגיש את התוכנית לפיקוד העורף, והוועדה המקומית ${inArea(city)} קובעת את מסלול הרישוי. רק אחרי שלושת אלה מבקשים הצעת מחיר סופית.`,
     ],
     [
-      `לפני שמזמינים ${svcName} ב${city}, בודקים שלושה דברים: מקום, מבנה ומסלול רישוי. ${blurb}`,
+      `לפני שמזמינים ${svcName} ${inArea(city)}, בודקים שלושה דברים: מקום, מבנה ומסלול רישוי. ${blurb}`,
       `הצעת מחיר בלי ביקור בבית היא הערכה. בקשו הצעה לפי סעיפים, עם שם המהנדס ועם אישורי היצרן לדלת ולחלון.`,
     ],
     [
-      `${blurb} כך זה עובד ב${city}.`,
+      `${blurb} כך זה עובד ${inArea(city)}.`,
       `קודם בדיקת היתכנות, אחריה תכנון, ואז הגשה לפיקוד העורף ולוועדה המקומית. מתחילים לעבוד רק כשהאישור ביד.`,
     ],
   ];
@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const svc = getServiceMeta(service);
   if (!area || !svc) return {};
   // keep title <=60
-  const title = `${svc.shortName} ב${area.name}`;
-  const description = `${svc.shortName} ב${area.name}: מה אפשר לבנות בבית קיים, מי מאשר, כמה זמן זה לוקח ומה טווח המחירים. בדיקת היתכנות דרך ע.ד.ר.כ בנייה.`;
+  const title = `${svc.shortName} ${inArea(area.name)}`;
+  const description = `${svc.shortName} ${inArea(area.name)}: מה אפשר לבנות בבית קיים, מי מאשר, כמה זמן זה לוקח ומה טווח המחירים. בדיקת היתכנות דרך ע.ד.ר.כ בנייה.`;
   const base = buildMetadata({
     title,
     description,
@@ -110,21 +110,21 @@ export default async function GeoServicePage({ params }: { params: Params }) {
 
   const faqs = [
     {
-      q: `כמה עולה ${svc.name} ב${area.name}?`,
+      q: `כמה עולה ${svc.name} ${inArea(area.name)}?`,
       a: area.isFrontLine
         ? `${area.name} מסווגת באזור בדרישות פקע״ר מחמירות, ולכן ממ״ד סטנדרטי של 9 מ״ר נע בטווח 180,000-230,000 ₪ + מע״מ ו-12 מ״ר סביב 230,000-270,000 ₪ + מע״מ. התוספת לעומת ערי פנים הארץ נובעת מעובי קירות גדול יותר ודרישות מחמירות לדלת ולחלון הדף. שיפור מיגון חדר זול יותר. ההצעה הסופית ניתנת אחרי סיור ומדידה.`
-        : `העלות של ${svc.name} ב${area.name} משתנה לפי סוג הנכס, גודל ומיקום מדויק. בבניית ממ״ד טיפוסי טווחי המחיר נעים בין 160,000 ל-220,000 ₪ + מע״מ. שיפור מיגון חדר קיים זול יותר. ההצעה הסופית ניתנת אחרי סיור ומדידה.`,
+        : `העלות של ${svc.name} ${inArea(area.name)} משתנה לפי סוג הנכס, גודל ומיקום מדויק. בבניית ממ״ד טיפוסי טווחי המחיר נעים בין 160,000 ל-220,000 ₪ + מע״מ. שיפור מיגון חדר קיים זול יותר. ההצעה הסופית ניתנת אחרי סיור ומדידה.`,
     },
     {
-      q: `כמה זמן לוקח פרויקט ${svc.shortName} ב${area.name}?`,
+      q: `כמה זמן לוקח פרויקט ${svc.shortName} ${inArea(area.name)}?`,
       a: `לוח הזמנים תלוי בסוג השירות ובאישורים הנדרשים. בממ״ד חדש: אישור פקע״ר לרוב עד 14 ימי עבודה, ביצוע 6-10 שבועות. במיגון חדר קיים: לרוב 2-5 שבועות. את לוח הזמנים כותבים בחוזה, עם אבני דרך.`,
     },
     {
-      q: `האם ${svc.shortName} ב${area.name} דורש היתר בנייה?`,
+      q: `האם ${svc.shortName} ${inArea(area.name)} דורש היתר בנייה?`,
       a: `תלוי בשירות ובסוג הנכס. הוראת השעה שפטרה תוספת ממ״ד מהיתר נקבעה עד 26.10.2026, וצריך לבדוק בוועדה אם היא הוארכה. מיגון חדר קיים בדרך כלל לא דורש היתר. מתחילים רק אחרי שהאישורים ביד.`,
     },
     {
-      q: `מי מבצע ${svc.shortName} ב${area.name}?`,
+      q: `מי מבצע ${svc.shortName} ${inArea(area.name)}?`,
       a: `ע.ד.ר.כ בנייה, עסק אחות של התחדשות, מבצעת את בדיקת ההיתכנות ואת העבודה. בקשו ממנה, כמו מכל קבלן, מספר רישום בפנקס הקבלנים, ביטוח בתוקף ומפרט כנספח לחוזה.`,
     },
   ];
@@ -145,7 +145,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
     telephone: site.phoneE164,
     email: site.email,
     image: `${site.url}${site.ogImage}`,
-    description: `${svc.name} ב${area.name}: חברת בינוי ויזמות עם ליווי מלא ואישורי פקע״ר.`,
+    description: `${svc.name} ${inArea(area.name)}: חברת בינוי ויזמות עם ליווי מלא ואישורי פקע״ר.`,
     areaServed: { "@type": "City", name: area.name },
     address: {
       "@type": "PostalAddress",
@@ -156,8 +156,8 @@ export default async function GeoServicePage({ params }: { params: Params }) {
   };
 
   const service2 = serviceJsonLd({
-    name: `${svc.name} ב${area.name}`,
-    description: `${svc.blurb} שירות ב${area.name} וסביבתה.`,
+    name: `${svc.name} ${inArea(area.name)}`,
+    description: `${svc.blurb} שירות ${inArea(area.name)} וסביבתה.`,
     url: pagePath,
     serviceType: svc.name,
   });
@@ -166,8 +166,8 @@ export default async function GeoServicePage({ params }: { params: Params }) {
     <>
       <PageHero
         eyebrow={`${svc.shortName} · ${area.name}`}
-        title={`${svc.name} ב${area.name}`}
-        subtitle={`חברת התחדשות בינוי ויזמות מבצעת ${svc.shortName} ב${area.name} עם ליווי הנדסי מלא, אישורי פיקוד העורף ואחריות קבלן.`}
+        title={`${svc.name} ${inArea(area.name)}`}
+        subtitle={`חברת התחדשות בינוי ויזמות מבצעת ${svc.shortName} ${inArea(area.name)} עם ליווי הנדסי מלא, אישורי פיקוד העורף ואחריות קבלן.`}
         crumbs={[
           { name: "אזורי שירות", href: "/areas" },
           { name: area.name, href: `/areas/${area.slug}` },
@@ -182,7 +182,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
           <div className="max-w-3xl">
             <div className="h-1 w-16 gold-line mb-5" />
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-              {svc.name} ב{area.name}: מה חשוב לדעת
+              {svc.name} {inArea(area.name)}: מה חשוב לדעת
             </h2>
             <p className="text-[var(--color-muted)] leading-relaxed">{p1}</p>
             <p className="mt-4 text-[var(--color-muted)] leading-relaxed">{p2}</p>
@@ -201,7 +201,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
           <div className="max-w-3xl mb-10">
             <div className="h-1 w-16 gold-line mb-5" />
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-              מה כוללת העבודה ב{area.name}
+              מה כוללת העבודה {inArea(area.name)}
             </h2>
           </div>
         </Reveal>
@@ -209,7 +209,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
           {[
             {
               t: "בדיקת היתכנות",
-              d: `ביקור בבית ב${area.name}, מדידות ובדיקה של המבנה והגישה.`,
+              d: `ביקור בבית ${inArea(area.name)}, מדידות ובדיקה של המבנה והגישה.`,
             },
             {
               t: "תכנון הנדסי",
@@ -217,7 +217,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
             },
             {
               t: "רישוי ואישורי פקע״ר",
-              d: `טיפול מול פיקוד העורף ומול הוועדה המקומית ב${area.name} עד קבלת אישור.`,
+              d: `טיפול מול פיקוד העורף ומול הוועדה המקומית ${inArea(area.name)} עד קבלת אישור.`,
             },
             {
               t: "חוזה",
@@ -253,7 +253,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
               מידע נוסף וקישורים מקצועיים
             </h2>
             <p className="text-[var(--color-muted)] leading-relaxed">
-              בדף זה סיכמנו את עיקרי השירות של {svc.name} ב{area.name}. למידע טכני מעמיק על השירות
+              בדף זה סיכמנו את עיקרי השירות של {svc.name} {inArea(area.name)}. למידע טכני מעמיק על השירות
               עצמו, לפני ההגעה להצעת מחיר, מומלץ להיכנס לעמוד השירות הכללי שלנו. שם תמצאו מפרט
               מקצועי, סוגי פתרונות, תהליך מלא ו-FAQ מקיף.
             </p>
@@ -268,7 +268,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
                 href={`/areas/${area.slug}`}
                 className="card-premium p-4 font-bold text-[var(--color-primary)] hover:shadow-[var(--shadow-deep)]"
               >
-                ← כל השירותים ב{area.name}
+                ← כל השירותים {inArea(area.name)}
               </Link>
               <Link
                 href="/guides/mamad-cost"
@@ -290,7 +290,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
               </Link>
             </div>
             <p className="mt-5 text-sm text-[var(--color-muted)]">
-              שירותים אחרים ב{area.name}:{" "}
+              שירותים אחרים {inArea(area.name)}:{" "}
               {serviceMatrix
                 .filter((s) => s.slug !== svc.slug)
                 .map((s, i, arr) => (
@@ -312,7 +312,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
       {showExtendedNotes && (
         <Section tone="soft">
           <Reveal>
-            <ContentSection title={`${svc.name} ב${area.name}: מה ייחודי לאזור`}>
+            <ContentSection title={`${svc.name} ${inArea(area.name)}: מה ייחודי לאזור`}>
               {area.extendedNotes!.map((note, i) => (
                 <p key={i}>{note}</p>
               ))}
@@ -322,7 +322,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
       )}
 
       <MamadPartnerCTA
-        title={`${svc.name} ב${area.name}: בדיקת היתכנות`}
+        title={`${svc.name} ${inArea(area.name)}: בדיקת היתכנות`}
         text="לפני שמשלמים על תכנון, בודקים מה אפשר לבנות ואיזה מסלול רישוי חל על הבית."
       />
 
@@ -339,7 +339,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
       <FAQ
         items={faqs}
         eyebrow="שאלות ותשובות"
-        title={`${svc.shortName} ב${area.name}: שאלות נפוצות`}
+        title={`${svc.shortName} ${inArea(area.name)}: שאלות נפוצות`}
         tone="soft"
         includeSchema={false}
       />

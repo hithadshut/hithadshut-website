@@ -24,7 +24,7 @@ const TITLE = "מכירת דירה לפני פינוי בינוי: כמה שוו
 const DESCRIPTION =
   "אפשר למכור דירה בבניין עם פוטנציאל פינוי בינוי גם לפני חתימת הסכם, בלי הסכמת שכנים. כמה שווה הפוטנציאל, למי מוכרים, ומתי עדיף למכור במקום לחכות. ייעוץ ראשוני חינם.";
 const PUBLISHED_DATE = "2026-07-14";
-const MODIFIED_DATE = "2026-07-14";
+const MODIFIED_DATE = "2026-12-25";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -261,7 +261,7 @@ export default function Page() {
                   (מקור: סעיף 49ב(5) לחוק מיסוי מקרקעין (שבח ורכישה), תשכ״ג-1963, נבו.)
                 </span>{" "}
                 בדיקת הזכאות לפטור היא פרטנית, ודורשת ליווי של עורך דין מקרקעין או רואה חשבון.{" "}
-              ההסבר המלא נמצא ב<TextLink href="/madrichim/tax-meturgam-pinui-binui-2026">מדריך המיסים</TextLink>.
+              על המסים בעסקת פינוי בינוי עצמה קראו ב<TextLink href="/madrichim/tax-meturgam-pinui-binui-2026">מדריך המיסים</TextLink>.
             </p>
               <p>
                 כאשר דירה עוברת בירושה למספר יורשים, הם יכולים למכור אותה יחד כמכירה משותפת, או

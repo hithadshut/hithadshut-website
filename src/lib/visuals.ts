@@ -1,5 +1,6 @@
 import { national, renewalCities, renewalCity } from "@/content/renewal-cities";
 import { fmt } from "@/lib/urban-renewal";
+import { homesBuildings } from "@/lib/window-grid";
 import { totals } from "@/lib/urban-renewal-stats";
 
 /**
@@ -19,7 +20,7 @@ export const VISUALS = {
   home: {
     src: file("dirot-hayom-mul-tochnit"),
     alt: `דירות במתחמי פינוי בינוי בישראל: ${fmt(national.homes.today)} דירות היום מול ${fmt(national.homes.planned)} דירות לפי התוכניות`,
-    caption: `הדירות הקיימות בזהב, והדירות שנוספות בלבן. החישוב לפי ${national.homes.compounds} מתחמים שבהם רשומים שני המספרים. ${DATA}`,
+    caption: `כל חלון הוא כ-${fmt(homesBuildings(national.homes.today, national.homes.planned).per)} דירות. הדירות הקיימות בזהב, והדירות שנוספות בלבן. החישוב לפי ${national.homes.compounds} מתחמים שבהם רשומים שני המספרים. ${DATA}`,
   },
   ironit: {
     src: file("mitchamim-lefi-shalav"),
@@ -39,7 +40,7 @@ export const VISUALS = {
   pinui: {
     src: file("11-shlavim-pinui-binui"),
     alt: "11 השלבים של פינוי בינוי על ציר זמן, מההתארגנות ועד מסירת המפתח",
-    caption: "11 השלבים לפי הסדר. הזמן של כל שלב כתוב ברשימה שמתחת, לפי הערכת שוק.",
+    caption: "11 השלבים לפי הסדר, עם הזמן של כל שלב לפי הערכת שוק. חלק מהשלבים חופפים, ולכן לא מחברים את הזמנים.",
   },
   temurot: {
     src: file("tosefet-shetach"),
@@ -58,8 +59,8 @@ export const VISUALS = {
   },
   yazam: {
     src: file("3-hatzaot-al-oto-daf"),
-    alt: "איך משווים שלוש הצעות של יזמים על אותו דף: שטח הדירה, חניה, ערבויות, מועדים ופרויקטים שנמסרו",
-    caption: "חלון ריק הוא שאלה שעוד לא קיבלתם עליה תשובה בכתב. התרשים להמחשה.",
+    alt: "דוגמה: שלוש הצעות של יזמים על אותו דף. ליזם ג׳ תוספת השטח הגדולה ביותר, 30 מ״ר, אבל אין ערבות על הדירה",
+    caption: "חלון מלא הוא כן, חצי חלון הוא חלקי, וחלון ריק הוא לא. אותה דוגמה, בפירוט, בטבלה שמתחת. המספרים להמחשה.",
   },
   kshishim: {
     src: file("gil-70-gil-75"),

@@ -85,7 +85,7 @@ const meters = (n, label) => building({ windows: n, lit: n, cols: 5, value: `${n
 const homes = homesBuildings(national.homes.today, national.homes.planned);
 
 const drawings = {
-  home: ["דירות במתחמי פינוי בינוי בישראל", buildings(homes.buildings) + legend("דירות קיימות", "דירות שנוספות")],
+  home: ["דירות במתחמי פינוי בינוי בישראל", buildings(homes.buildings, 270) + legend("דירות קיימות", "דירות שנוספות").replace("</p>", `<span style="margin-inline-start:36px">כל חלון: כ-${fmt(homes.per)} דירות</span></p>`)],
   ironit: ["990 מתחמים בישראל, לפי שלב".replace("990", national.n), stages(national, 10)],
   mapa: ["מתחמי פינוי בינוי, לפי עיר", `<div class="maps">${mapPanel(map.countryPanel, "כל הארץ", { "ירושלים": "under", "חיפה": "left", "באר שבע": "left", "אילת": "right" })}${mapPanel(map.metroPanel, "המרכז, בהגדלה", { "נתניה": "left", "תל אביב יפו": "left", "בת ים": "left", "פתח תקוה": "right" })}<ol>${topCities}</ol></div>`],
   check: ["כמה דירות יש בבניין?", buildings([
@@ -93,13 +93,15 @@ const drawings = {
     { windows: 8, lit: 8, cols: 2, value: "4 עד 23", label: "חלופת שקד" },
     { windows: 24, lit: 24, cols: 6, value: "24 ומעלה", label: "פינוי בינוי" },
   ], 260)],
-  pinui: ["11 השלבים של פינוי בינוי", `<ol class="steps">${PINUI_STAGES.map((s, i) => `<li class="${i === 10 ? "on" : ""}"><b>${i + 1}</b>${s.title}</li>`).join("")}</ol>`],
+  pinui: ["11 השלבים של פינוי בינוי", `<div class="axis">${[PINUI_STAGES.slice(0, 6), PINUI_STAGES.slice(6)].map((col, c) => `<ol>${col.map((s, i) => `<li><b>${c * 6 + i + 1}</b><span>${s.title}<small>${s.time}</small></span></li>`).join("")}</ol>`).join("")}</div>`],
   temurot: ["כמה מטרים מוסיפים לדירה", `<div class="row">${meters(15, "הצד הנמוך")}${meters(25, "הממוצע")}${meters(35, "הצד הגבוה")}</div><p class="legend"><i style="background:${GOLD}"></i>כל ריבוע הוא מ״ר אחד. הערכת שוק, מרכז הארץ</p>`],
   chok67: ["צריך 40 מתוך 60 דירות", buildings(SIGNATURES, 250) + `<p class="legend"><i style="background:${GOLD}"></i>בעלים שהסכימו. בכל בניין צריך 12 לפחות</p>`],
   sarvan: ["7 מצבים שבהם החוק מגן על המסרב", `<ol class="steps wide">${["העסקה לא כדאית", "אין דיור חלופי", "אין ערבויות", "נסיבות אישיות", "מוגבלות בלי התאמה", "גיל 70, בלי חלופה", "גיל 75, בלי בחירה"].map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join("")}</ol>`],
   yazam: ["שלוש הצעות, אותו דף", (() => {
-    const rows = [["שטח הדירה", 1, 1, 1], ["חניה", 1, 0, 1], ["ערבויות", 1, 0, 1], ["מועדים", 1, 1, 0], ["פרויקטים שנמסרו", 1, 0, 0]];
-    return `<table><tr><td></td>${["יזם א׳", "יזם ב׳", "יזם ג׳"].map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map(([t, ...v]) => `<tr><th class="t">${t}</th>${v.map((x) => `<td><i class="${x ? "on" : ""}"></i></td>`).join("")}</tr>`).join("")}</table>${legend("תשובה בכתב", "אין תשובה").replace('class="legend"', 'class="legend light"')}`;
+    // The same example as the table on /pinui-binui/yazam. Change both together.
+    const rows = [["פרויקטים שנמסרו", "4", "1", "3"], ["מכתב מבנק מלווה", 1, 0, 1], ["ערבות על הדירה החדשה", 1, 0.5, 0], ["פיצוי קבוע על איחור", 1, 0, 1], ["תוספת שטח, מ״ר", "25", "20", "30"]];
+    const cell = (x) => typeof x === "string" ? `<b>${x}</b>` : `<i class="${{ 1: "on", 0.5: "half", 0: "" }[x]}"></i>`;
+    return `<table><tr><td></td>${["יזם א׳", "יזם ב׳", "יזם ג׳"].map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map(([t, ...v]) => `<tr><th class="t">${t}</th>${v.map((x) => `<td>${cell(x)}</td>`).join("")}</tr>`).join("")}</table><p class="legend"><i class="on" style="background:${GOLD}"></i>כן<i class="half" style="margin-inline-start:36px"></i>חלקי<i class="w"></i>לא</p>`;
   })()],
   kshishim: ["הזכויות משתנות לפי הגיל", `<div class="cards"><div><b>גיל 70 עד 74</b><p>דירה חדשה</p><p>ועוד חלופה אחת לפחות</p><strong>היזם בוחר איזו</strong></div><div class="on"><b>גיל 75 ומעלה</b><p>דירה חדשה, או:</p><p>בית הורים, דירה אחרת, או כסף לדירה</p><strong>אתם בוחרים</strong></div></div>`],
   mechiratDira: ["הוודאות עולה עם השלבים", buildings([
@@ -139,8 +141,10 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;p
 .stages{display:grid;grid-template-columns:1fr auto 110px;row-gap:8px;align-items:center}.stages .l{font-size:31px;font-weight:700;line-height:1.1}.stages .w{background:${NAVY2};border-radius:6px;display:flex;flex-wrap:wrap;align-content:center;height:84px;padding:0 8px;box-sizing:content-box}.stages .w i{display:block}.stages .n{font-size:46px;font-weight:900;text-align:center}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 20px}.steps li{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:700;line-height:1.1;border:3px solid ${LINE};border-radius:12px;padding:14px 16px;min-height:104px}.steps.wide{grid-template-columns:repeat(2,1fr)}
 .steps b,.plan b{flex:none;width:58px;height:58px;border-radius:8px;background:${GOLD};color:${NAVY};font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center}.steps li.on{background:${NAVY2};color:#fff;border-color:${NAVY2}}
-table{border-collapse:collapse;width:100%}th{font-size:38px;font-weight:800;padding:8px}th.t{text-align:start;font-size:36px;font-weight:700}td{text-align:center;padding:7px}tr+tr{border-top:3px solid ${LINE}}td i{display:inline-block;width:50px;height:50px;border:5px solid ${NAVY2};background:#fff;vertical-align:middle}td i.on{background:${GOLD}}
+table{border-collapse:collapse;width:100%}th{font-size:38px;font-weight:800;padding:8px}th.t{text-align:start;font-size:36px;font-weight:700}td{text-align:center;padding:7px}tr+tr{border-top:3px solid ${LINE}}td i{display:inline-block;width:50px;height:50px;border:5px solid ${NAVY2};background:#fff;vertical-align:middle}td i.on{background:${GOLD}}i.half{background:linear-gradient(to top,${GOLD} 50%,#fff 50%)!important}td b{font-size:44px;font-weight:900;line-height:50px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:32px}.cards>div{border:4px solid ${LINE};border-radius:16px;padding:30px 32px;font-size:40px;line-height:1.25;font-weight:500;display:flex;flex-direction:column;gap:14px;min-height:420px}.cards b{font-size:50px;font-weight:900}.cards strong{margin-top:auto;font-size:46px;font-weight:900;color:${GOLD_TEXT}}.cards .on{background:${NAVY2};color:#fff;border-color:${NAVY2}}.cards .on strong{color:${GOLD}}
+.axis{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.axis ol{list-style:none;position:relative}.axis ol::before{content:"";position:absolute;inset-block:40px;inset-inline-start:26px;width:6px;background:${GOLD}}
+.axis li{display:flex;align-items:center;gap:20px;height:88px;position:relative}.axis b{flex:none;width:58px;height:58px;border-radius:8px;background:${NAVY2};color:#fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}.axis span{font-size:36px;font-weight:800;line-height:1.1}.axis small{display:block;font-size:29px;font-weight:500;color:${GOLD_TEXT}}
 .maps{display:flex;justify-content:space-between;align-items:center;padding-inline:70px 0}.maps ol{list-style:none;width:300px}.maps li{display:flex;justify-content:space-between;font-size:36px;font-weight:700;line-height:1.2;padding:10px 0;border-top:3px solid ${LINE}}.maps b{font-weight:900}.panel{text-align:center}.panel p{font-size:32px;font-weight:800;line-height:1;margin-bottom:6px}.panel svg{overflow:visible}
 .plan{display:flex;align-items:center;justify-content:space-between}.plan ol{list-style:none;display:grid;gap:20px;font-size:46px;font-weight:800}.plan li{display:flex;align-items:center;gap:22px}`;
 

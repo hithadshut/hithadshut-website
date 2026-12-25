@@ -20,7 +20,7 @@ const TITLE = "מערכת אוורור וסינון לממ״ד | איך זה ע�
 const DESCRIPTION =
   "מערכת אוורור וסינון בממ״ד: מה כוללת, איך עובדת, איך לתחזק, מתי להחליף פילטר, וההבדל בין סינון סטנדרטי ל-NBC. מדריך טכני של התחדשות בינוי ויזמות.";
 const DATE_PUBLISHED = "2026-04-30";
-const DATE_MODIFIED = "2026-04-30";
+const DATE_MODIFIED = "2026-12-25";
 const WORD_COUNT = 1500;
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });

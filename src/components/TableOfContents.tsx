@@ -88,7 +88,7 @@ export default function TableOfContents({ items, title = "תוכן ענייני�
     );
 
   return (
-    <nav aria-label="תוכן עניינים" className="w-full">
+    <nav aria-label="תוכן עניינים" className="w-full lg:sticky lg:top-[7.25rem]">
       {/* Mobile: collapsible */}
       <details
         className="lg:hidden card-premium px-5 py-2"
@@ -108,9 +108,9 @@ export default function TableOfContents({ items, title = "תוכן ענייני�
         <div className="mt-4">{list}</div>
       </details>
 
-      {/* Desktop: sticky sidebar */}
+      {/* Desktop: the nav above is the sticky element, so the card has room to move */}
       <div
-        className="hidden lg:block sticky top-24 card-premium p-5"
+        className="toc-card hidden lg:flex card-premium p-5"
         style={{ borderInlineStartWidth: 4, borderInlineStartColor: "var(--color-accent)" }}
       >
         <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">

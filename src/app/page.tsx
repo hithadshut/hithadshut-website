@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     type: "website", locale: "he_IL", siteName: site.name, url: site.url, title: site.homeTitle, description: site.description,
     images: [{ url: VISUALS.home.src, width: 1200, height: 675, alt: VISUALS.home.alt }],
   },
+  twitter: { card: "summary_large_image", title: site.homeTitle, description: site.description, images: [VISUALS.home.src] },
 };
 
 const faqs = [

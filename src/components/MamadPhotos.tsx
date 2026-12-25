@@ -8,7 +8,7 @@ const CAPTIONS = {
 } as const;
 type Slug = keyof typeof CAPTIONS;
 
-export function MamadPhoto({ slug, dark = false, className = "" }: { slug: Slug; dark?: boolean; className?: string }) {
+export function MamadPhoto({ slug, dark = false, eager = false, className = "" }: { slug: Slug; dark?: boolean; eager?: boolean; className?: string }) {
   const p = getProject(slug);
   if (!p) throw new Error(`MamadPhoto: no project ${slug}`);
   return (
@@ -18,6 +18,8 @@ export function MamadPhoto({ slug, dark = false, className = "" }: { slug: Slug;
         alt={p.alt}
         width={p.width}
         height={p.height}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         sizes="(min-width: 1024px) 430px, 100vw"
         className="aspect-[4/3] w-full rounded-2xl object-cover"
       />

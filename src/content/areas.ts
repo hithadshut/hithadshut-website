@@ -414,3 +414,6 @@ export function getArea(slug: string): Area | undefined {
 }
 
 export const areaSlugs = areas.map((a) => a.slug);
+
+/** "in <city>": the name הקריות loses its article after ב. */
+export const inArea = (name: string) => `ב${name === "הקריות" ? "קריות" : name}`;

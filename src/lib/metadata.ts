@@ -7,6 +7,8 @@ type BuildMeta = {
   path: string; // e.g. "/services/building-mamad"
   /** A file in /public/visuals, 1200x675. Default: the site image, 1200x630. */
   ogImage?: string;
+  /** Width and height, when ogImage is not from /public/visuals. */
+  ogSize?: [number, number];
 };
 
 export function buildMetadata({
@@ -14,6 +16,7 @@ export function buildMetadata({
   description,
   path,
   ogImage,
+  ogSize = ogImage ? [1200, 675] : [1200, 630],
 }: BuildMeta): Metadata {
   const url = `${site.url}${path}`;
   const image = ogImage ?? site.ogImage;
@@ -37,8 +40,8 @@ export function buildMetadata({
       images: [
         {
           url: image,
-          width: 1200,
-          height: ogImage ? 675 : 630,
+          width: ogSize[0],
+          height: ogSize[1],
           alt: title,
         },
       ],

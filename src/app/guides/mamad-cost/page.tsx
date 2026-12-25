@@ -723,11 +723,7 @@ export default function Page() {
 
           {/* Sidebar */}
           <aside className="space-y-6">
-            {/* Desktop TOC (hidden on mobile: mobile gets the accordion version above) */}
-            <div className="hidden lg:block">
-              <TableOfContents items={TOC_ITEMS} actions={<RailActions path="/guides/mamad-cost" />} />
-            </div>
-            <div className="card-premium p-6 sticky top-24">
+            <div className="card-premium p-6">
               <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-3">
                 לקריאה נוספת
               </div>
@@ -771,6 +767,10 @@ export default function Page() {
               >
                 לבדיקת היתכנות
               </a>
+            </div>
+            {/* Desktop TOC, last so that it can stay in view (mobile gets the accordion version above) */}
+            <div className="hidden lg:contents">
+              <TableOfContents items={TOC_ITEMS} actions={<RailActions path="/guides/mamad-cost" />} />
             </div>
           </aside>
         </div>

@@ -216,7 +216,7 @@ export default function Page() {
                   <strong className="text-[var(--color-primary)]">איזו דירת תמורה אקבל בדיוק?</strong>
                   <p className="mt-2 leading-7">
                     בקשו קומה, כיוונים, שטח במ״ר ושיטת מדידה. אם התכנון עוד לא הסתיים ואי אפשר לסמן דירה, בקשו בכתב את השיטה שלפיה יחלקו את הדירות, ושטח שלא יורדים ממנו. &ldquo;דירה במתחם&rdquo; או &ldquo;דירה דומה&rdquo; לא מספיקות. במרכז הארץ מקובלת תוספת של 15 עד 35 מ״ר, לפי הערכת שוק. זו לא זכות בחוק, ולכן קובע מה שכתוב בהסכם.{" "}
-              כדאי לדעת מה ההבדל בין <TextLink href="/madrichim/dirot-temura-vs-dirot-mukdamot">הדירה שלכם לדירות שהיזם מוכר</TextLink>.
+              אם היזם מציע במקומה דירה שכבר קיימת, קראו על <TextLink href="/madrichim/dirot-temura-vs-dirot-mukdamot">ההבדל בין דירת תמורה לדירה מוקדמת</TextLink>.
             </p>
                 </li>
                 <li>
@@ -242,8 +242,7 @@ export default function Page() {
             <ContentSection id="degalim-adumim" title="דגלים אדומים בתשובות">
               <p>
                 חמש תשובות שמצדיקות לעצור ולברר. הן לא מוכיחות שהיזם בעייתי, אבל כדאי לסגור אותן לפני
-                החתימה:{" "}
-              רוצים להתכונן לעומק? יש גם <TextLink href="/madrichim/sheelot-shalemot-leyazam-pinui-binui">רשימה מורחבת של שאלות ליזם</TextLink>.
+                החתימה:
             </p>
               <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
                 <li>
@@ -262,6 +261,10 @@ export default function Page() {
                   <strong className="text-[var(--color-primary)]">תשובות סותרות.</strong> בפגישה נאמר דבר אחד, ובנוסח כתוב דבר אחר. בקשו שכל שינוי בין הגרסאות יסומן, ושעורך הדין שלכם יאשר אותו.
                 </li>
               </ul>
+              <p>
+                להכנה מעמיקה יותר לפגישה יש{" "}
+                <TextLink href="/madrichim/sheelot-shalemot-leyazam-pinui-binui">רשימה מורחבת של שאלות ליזם</TextLink>.
+              </p>
               <p>
                 הסבר כללי על התהליך ועל הזכויות של בעלי הדירות יש בעמוד{" "}
                 <a

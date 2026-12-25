@@ -15,7 +15,7 @@
  */
 
 import { AREA_NEIGHBOURS } from "@/content/area-neighbours";
-import { getArea } from "@/content/areas";
+import { getArea, inArea } from "@/content/areas";
 import { isGeoPairIndexable } from "@/content/indexable-geo";
 import { renewalCities } from "@/content/renewal-cities";
 import { serviceMatrix } from "@/content/services";
@@ -43,10 +43,6 @@ export type InternalLink = {
   note?: string;
 };
 
-/**
- * The graph itself. Empty seed; entries are appended as pages ship.
- * Reading helpers below operate on this single array.
- */
 /** From, to, anchor. */
 const BODY_LINKS: [string, string, string][] = [
   ["/guides/choosing-mamad-contractor", "/memad", "סוגי הממ״ד וההבדלים ביניהם"],
@@ -55,7 +51,7 @@ const BODY_LINKS: [string, string, string][] = [
   ["/guides/mamad-cost", "/memad", "הממ״ד: איזה פתרון מתאים לכם"],
   ["/guides/mamad-mistakes", "/memad", "שלושת הפתרונות לבית קיים"],
   ["/guides/mamad-permit-exemption-2026", "/memad", "מה זה ממ״ד ואילו סוגים יש"],
-  ["/guides/mamad-process", "/memad", "הממ״ד"],
+  ["/guides/mamad-process", "/memad", "סוגי הממ״ד והמחירים"],
   ["/guides/mamad-specifications-2026", "/memad", "ממ״ד על כל חלקיו"],
   ["/guides/mamad-vs-shelter", "/memad", "ממ״ד לבית קיים"],
   ["/guides/migun-solutions", "/memad", "ממ״ד תקני"],
@@ -74,7 +70,7 @@ const BODY_LINKS: [string, string, string][] = [
   ["/services/private-construction", "/memad", "הממ״ד לבית פרטי ולדירה"],
   ["/compare/katlan-rashum-vs-hafer", "/memad", "החדר לפי מפרט פיקוד העורף"],
   ["/compare/mamad-tzamud-vs-hitzoni", "/memad", "על ממ״ד, סוגים ומחירים"],
-  ["/compare/mamad-vs-hamad", "/memad", "ממ״ד תקני"],
+  ["/compare/mamad-vs-hamad", "/memad", "מה נחשב ממ״ד לפי התקן"],
   ["/compare/mamad-vs-miggun-vs-migunit", "/memad", "מה זה ממ״ד ומה הוא כולל"],
   ["/services/building-mamad", "/guides/mamad-air-filter-system", "מערכת סינון לממ״ד"],
   ["/services/building-mamad", "/guides/mamad-specifications-2026", "מפרט ממ״ד תקני"],
@@ -102,13 +98,17 @@ const BODY_LINKS: [string, string, string][] = [
   ["/madrichim/heskem-pinui-binui-shel-2-amudim", "/madrichim/eravut-bankait-vs-chok-mehor", "שני סוגי הערבויות"],
   ["/pinui-binui/yazam", "/madrichim/sheelot-shalemot-leyazam-pinui-binui", "השאלות עם התשובות המלאות"],
   ["/madrichim/10-shealot-le-yazam", "/madrichim/sheelot-shalemot-leyazam-pinui-binui", "רשימה מורחבת של שאלות ליזם"],
-  ["/pinui-binui/temurot", "/madrichim/dirot-temura-vs-dirot-mukdamot", "דירות תמורה מול דירות של היזם"],
+  ["/pinui-binui/temurot", "/madrichim/dirot-temura-vs-dirot-mukdamot", "דירת תמורה מול דירה מוקדמת"],
   ["/pinui-binui/kshishim", "/madrichim/dirot-temura-vs-dirot-mukdamot", "דירת תמורה"],
-  ["/madrichim/10-shealot-le-yazam", "/madrichim/dirot-temura-vs-dirot-mukdamot", "הדירה שלכם לדירות שהיזם מוכר"],
+  ["/madrichim/10-shealot-le-yazam", "/madrichim/dirot-temura-vs-dirot-mukdamot", "ההבדל בין דירת תמורה לדירה מוקדמת"],
   ["/services/extensions", "/services/renovations", "שיפוצים"],
   ["/about", "/press", "ערכת התקשורת"],
 ];
 
+/**
+ * The graph itself. Empty seed; entries are appended as pages ship.
+ * Reading helpers below operate on this single array.
+ */
 export const internalLinks: InternalLink[] = [
   // 2026-05-03: inbound links to /pinui-binui pillar from the 3
   // existing pages content-lead approved per brief B §11.
@@ -2028,16 +2028,15 @@ export const internalLinks: InternalLink[] = [
   { fromUrl: "/hithadshut-ironit/bdikat-binyan", toUrl: "/hithadshut-ironit/mapa", anchorText: "לרשימת המתחמים", context: "inline" },
   { fromUrl: "/hithadshut-ironit/bdikat-binyan", toUrl: "/mechira/binyan-shalem", anchorText: "מכירה של בניין שלם", context: "inline" },
 
-  // City pages (/pinui-binui/[city]), 12 cities with 14 or more compounds
   // Links inside sentences, added 2026-12-25: every memad page to the pillar,
   // and the pages that had fewer than 3 links from page bodies.
   ...BODY_LINKS.map(([fromUrl, toUrl, anchorText]): InternalLink => ({ fromUrl, toUrl, anchorText, context: "inline" })),
   // Four nearby cities on each memad city page, with their indexed service pages.
   ...Object.entries(AREA_NEIGHBOURS).flatMap(([from, slugs]) =>
     slugs.flatMap((slug): InternalLink[] => [
-      { fromUrl: `/areas/${from}`, toUrl: `/areas/${slug}`, anchorText: `ממ״ד ב${getArea(slug)?.name}`, context: "inline" },
+      { fromUrl: `/areas/${from}`, toUrl: `/areas/${slug}`, anchorText: `ממ״ד ${inArea(getArea(slug)?.name ?? "")}`, context: "inline" },
       ...serviceMatrix.filter((x) => isGeoPairIndexable(slug, x.slug)).map((x): InternalLink => ({
-        fromUrl: `/areas/${from}`, toUrl: `/areas/${slug}/${x.slug}`, anchorText: `${x.name} ב${getArea(slug)?.name}`, context: "inline",
+        fromUrl: `/areas/${from}`, toUrl: `/areas/${slug}/${x.slug}`, anchorText: `${x.name} ${inArea(getArea(slug)?.name ?? "")}`, context: "inline",
       })),
     ]),
   ),

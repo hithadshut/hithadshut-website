@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: p.slug === "migunit-backyard-finished" ? p.title : `${p.title} | ${p.serviceType}`,
     description: p.description,
     path: `/projects/${slug}`,
-    ogImage: p.hasRealImage ? p.image : undefined,
+    ...(p.hasRealImage && { ogImage: p.image, ogSize: [p.width, p.height] as [number, number] }),
   });
 }
 

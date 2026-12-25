@@ -217,7 +217,7 @@ export default function Page() {
             של התחדשות. קראו גם{" "}
             <Link href="/guides/choosing-mamad-contractor">איך בוחרים קבלן ממ״ד</Link>{" "}
             ו<Link href="/guides/home-front-command-approval">אישורי פיקוד העורף</Link>.{" "}
-              איך נראים היסוד והקירות באתר אפשר לראות בתמונות שבעמוד <TextLink href="/memad">הממ״ד</TextLink>.
+              עוד לא החלטתם מה לבנות? השוו קודם בין <TextLink href="/memad">סוגי הממ״ד והמחירים</TextLink>.
             </p>
           <p>
             לעיון בתהליך הספציפי לפי סוג הבית: 8 השלבים המפורטים זמינים במדריך על{" "}

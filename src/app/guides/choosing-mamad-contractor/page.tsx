@@ -19,7 +19,7 @@ import { RailActions } from "@/components/WithRail";
 import TextLink from "@/components/TextLink";
 
 const DATE_PUBLISHED = "2026-04-15";
-const DATE_MODIFIED = "2026-04-30";
+const DATE_MODIFIED = "2026-12-25";
 
 // Word count estimated from prose + checklist + red-flags sections.
 const WORD_COUNT = 540;
