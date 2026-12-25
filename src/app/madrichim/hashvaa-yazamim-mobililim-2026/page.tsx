@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/hashvaa-yazamim-mobililim-2026";
-const TITLE = "השוואת יזמי פינוי בינוי בישראל 2026: מסגרת הערכה | התחדשות";
+const TITLE = "השוואת יזמי פינוי בינוי בישראל 2026: מסגרת הערכה";
 const DESCRIPTION =
   "מסגרת מקצועית להערכת יזמי פינוי בינוי ב-2026: 8 קריטריונים שונאי, השוואה בין סוגי יזמים, ואיך לבחור בלי תלות בשם המותג.";
 const PUBLISHED_DATE = "2026-05-04";

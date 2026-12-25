@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/memad/binyan-meshutaf";
-const TITLE = "ממ״ד בבניין משותף 2026: דירתי או משותף | התחדשות";
+const TITLE = "ממ״ד בבניין משותף 2026: דירתי או משותף";
 const DESCRIPTION =
   "ממ״ד בבניין משותף של 2-8 יחידות: ממ״ד דירתי לכל דירה או ממ״ד משותף שישרת את כל הבניין. מדריך 2026 להשוואה, הסכמת דיירים, חלוקת עלויות, ומימון.";
 const PUBLISHED_DATE = "2026-05-04";

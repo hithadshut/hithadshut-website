@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/memad/binyan-yashan";
-const TITLE = "ממ״ד לבניין ישן 2026: היתכנות ואלטרנטיבות | התחדשות";
+const TITLE = "ממ״ד לבניין ישן 2026: היתכנות ואלטרנטיבות";
 const DESCRIPTION =
   "ממ״ד לבניין ישן הוא דילמה: בניינים מלפני 1992 דורשים בדיקת היתכנות. מדריך 2026 לארבעה פתרונות (ממ״ד, שיפור מיגון, ממ״ד יביל, התחדשות עירונית) ולמסלול הנכון.";
 const PUBLISHED_DATE = "2026-05-04";

@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/luach-zmanim-pinui-binui-2026";
-const TITLE = "לוח זמנים פינוי בינוי 2026: 7 שלבים, 7-12 שנים | התחדשות";
+const TITLE = "לוח זמנים פינוי בינוי 2026: 7 שלבים, 7-12 שנים";
 const DESCRIPTION =
   "כמה זמן לוקח פינוי בינוי? פירוט שלבים, חודשים וזמני המתנה, דוגמאות חישוב לפי גודל המתחם, גורמים שמאריכים, ואיך מקצרים את הפרויקט.";
 const PUBLISHED_DATE = "2026-05-04";

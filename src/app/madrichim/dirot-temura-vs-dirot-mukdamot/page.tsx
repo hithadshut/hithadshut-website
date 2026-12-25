@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/dirot-temura-vs-dirot-mukdamot";
-const TITLE = "דירת תמורה מול דירה מוקדמת בפינוי בינוי | התחדשות";
+const TITLE = "דירת תמורה מול דירה מוקדמת בפינוי בינוי";
 const DESCRIPTION =
   "שני מודלי תמורה בפינוי בינוי: דירת תמורה (דירה חדשה במקום) או דירה מוקדמת (דירה אחרת מיד). השוואה, מי מתאים לכל מודל, ומלכודות שצריך להכיר.";
 const PUBLISHED_DATE = "2026-05-05";

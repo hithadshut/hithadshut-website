@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 const PATH = "/privacy";
-const TITLE = "מדיניות פרטיות | התחדשות בינוי ויזמות";
+const TITLE = "מדיניות פרטיות";
 const DESCRIPTION =
   "מדיניות הפרטיות של התחדשות בינוי ויזמות: מנהל המאגר, איזה מידע אישי נאסף, הבסיס החוקי, עוגיות, וזכויותיכם לפי חוק הגנת הפרטיות, התשמ״א-1981 ותיקון 13.";
 

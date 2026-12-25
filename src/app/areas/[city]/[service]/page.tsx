@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const svc = getServiceMeta(service);
   if (!area || !svc) return {};
   // keep title <=60
-  const title = `${svc.shortName} ב${area.name} | התחדשות בינוי ויזמות`;
+  const title = `${svc.shortName} ב${area.name}`;
   const description = `${svc.shortName} ב${area.name}: חברת בינוי ויזמות עם ליווי מלא, אישורי פקע״ר ואחריות קבלן. קבלו הצעת מחיר מותאמת.`;
   const base = buildMetadata({
     title,

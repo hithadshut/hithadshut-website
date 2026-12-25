@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/hashvaa/migun-vs-pinui";
-const TITLE = "מיגון מול פינוי בינוי 2026: מתי מה מתאים | התחדשות";
+const TITLE = "מיגון מול פינוי בינוי 2026: מתי מה מתאים";
 const DESCRIPTION =
   "שיפור מיגון מול פינוי בינוי: שתי גישות שונות לחלוטין, שתי תקציבים שונים, ושתי לוחות זמנים. מדריך 2026 להחלטה מבוססת לפי מצב הבניין והדיירים.";
 const PUBLISHED_DATE = "2026-05-04";

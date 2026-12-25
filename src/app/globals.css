@@ -138,18 +138,6 @@ img, svg, video, canvas, iframe {
   }
 }
 
-/* Hero entrance: staggered */
-@keyframes heroIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
-}
-.hero-in { animation: heroIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.hero-in-1 { animation-delay: 0.05s; }
-.hero-in-2 { animation-delay: 0.20s; }
-.hero-in-3 { animation-delay: 0.35s; }
-.hero-in-4 { animation-delay: 0.50s; }
-.hero-in-5 { animation-delay: 0.65s; }
-
 /* Shine on hover for premium cards */
 .shine {
   position: relative;

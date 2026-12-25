@@ -83,20 +83,20 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-32">
           <div className="max-w-3xl">
-            <div className="hero-in hero-in-1 inline-flex items-center gap-2 mb-6 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.22em] rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/40">
+            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.22em] rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/40">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
               חברת בינוי ויזמות · כל הארץ
             </div>
-            <h1 className="hero-in hero-in-2 text-4xl sm:text-5xl md:text-7xl font-black leading-[1.05] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black leading-[1.05] tracking-tight">
               בונים לכם ממ״ד
               <br />
               <span className="text-[var(--color-accent)]">מהתכנון ועד המפתח</span>
             </h1>
-            <p className="hero-in hero-in-3 mt-7 text-lg md:text-xl text-white/85 max-w-2xl leading-relaxed">
+            <p className="mt-7 text-lg md:text-xl text-white/85 max-w-2xl leading-relaxed">
               חברת התחדשות בינוי ויזמות. בניית ממ״דים, מיגון חדרים וממ״ד מוכן לפי תקן פקע״ר, עם מהנדס קונסטרוקציה רשום.
               תכנון, ביצוע ואישורי פיקוד העורף. הכל אצלנו, תחת גג אחד.
             </p>
-            <div className="hero-in hero-in-4 mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-3">
               <CTAButton href="/contact" size="lg">
                 לקבלת הצעת מחיר ←
               </CTAButton>
@@ -104,7 +104,7 @@ export default function Home() {
                 📞 דברו עם מומחה: {site.phone}
               </CTAButton>
             </div>
-            <ul className="hero-in hero-in-5 mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/75">
+            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/75">
               <li className="flex items-center gap-2"><span className="text-[var(--color-accent)]">✓</span> קבלנים רשומים</li>
               <li className="flex items-center gap-2"><span className="text-[var(--color-accent)]">✓</span> אישור פיקוד העורף</li>
               <li className="flex items-center gap-2"><span className="text-[var(--color-accent)]">✓</span> עמידה בלו״ז</li>

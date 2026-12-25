@@ -14,7 +14,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/memad/koma-elyona";
-const TITLE = "ממ״ד בקומה עליונה 2026: ממ״ד על הגג, פנטהאוז | התחדשות";
+const TITLE = "ממ״ד בקומה עליונה 2026: ממ״ד על הגג, פנטהאוז";
 const DESCRIPTION =
   "ממ״ד בקומה עליונה לדירות גג ופנטהאוזים: חיזוק מבנה ומשאבת בטון. עלות 200,000-280,000 ש״ח. מדריך 2026: מתי מתאים, איך עושים ומה האלטרנטיבות.";
 const PUBLISHED_DATE = "2026-05-04";

@@ -8,7 +8,7 @@ import { localBusinessJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 const PATH = "/contact";
-const TITLE = "צור קשר | התחדשות בינוי ויזמות | קבלו הצעת מחיר";
+const TITLE = "צור קשר: בדיקת בניין, מכירת נכס או ממ״ד";
 const DESCRIPTION =
   `צרו קשר עם התחדשות בינוי ויזמות: בניית ממ״ד, מיגון ובנייה פרטית. ייעוץ ראשוני ללא עלות, חזרה באותו יום. ${site.phone} או WhatsApp.`;
 

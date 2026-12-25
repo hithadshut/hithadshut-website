@@ -12,7 +12,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim";
-const TITLE = "מדריכי התחדשות עירונית וממ״ד 2026 | התחדשות בינוי ויזמות";
+const TITLE = "מדריכי התחדשות עירונית וממ״ד 2026";
 const DESCRIPTION =
   "מדריכים מקצועיים לבעלי דירות: פינוי בינוי, תמ״א 38, ערבויות, מיסוי, בחירת יזם, ממ״ד ומיגון. מידע עדכני 2026 מצוות התחדשות בינוי ויזמות.";
 const MODIFIED_DATE = "2026-05-11";

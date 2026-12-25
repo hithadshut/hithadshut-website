@@ -4,7 +4,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/services/renovations";
-const TITLE = "שיפוצים מקיפים לבתים ודירות | התחדשות בינוי ויזמות";
+const TITLE = "שיפוצים מקיפים לבתים ודירות";
 const DESCRIPTION =
   "שיפוצים מקיפים לדירות ובתים: מטבחים, חדרי רחצה, ריצוף, חשמל, אינסטלציה ומיזוג. אפשרות לשלב ממ״ד או מיגון חדר במסגרת השיפוץ. חוזה, מפרט טכני ואחריות לפי חוק.";
 

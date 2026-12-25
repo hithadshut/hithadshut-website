@@ -14,7 +14,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/memad/tat-karkai";
-const TITLE = "ממ״ד תת-קרקעי 2026: מתי כדאי, איך בונים | התחדשות";
+const TITLE = "ממ״ד תת-קרקעי 2026: מתי כדאי, איך בונים";
 const DESCRIPTION =
   "ממ״ד תת-קרקעי במרתף או בחצר: רמת הגנה גבוהה במיוחד אך עלויות חפירה ואיטום מוסיפות 25%-40%. מדריך 2026 למתי כדאי, איך בונים, ולשיקולי תנאי קרקע ואוורור.";
 const PUBLISHED_DATE = "2026-05-04";

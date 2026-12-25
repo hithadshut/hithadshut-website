@@ -11,7 +11,7 @@ import { howToJsonLd } from "@/lib/schema";
 import { PRICING } from "@/lib/data/pricing";
 
 const PATH = "/services/building-mamad";
-const TITLE = "בניית ממ״ד | מחיר, תהליך ואישורים | התחדשות בינוי ויזמות";
+const TITLE = "בניית ממ״ד | מחיר, תהליך ואישורים";
 const DESCRIPTION =
   `בניית ממ״ד תקני לבית פרטי מ-${PRICING.mamadStandard.min.toLocaleString("en-US")} ₪. ממ״ד צמוד, חיצוני או על הגג. תכנון, אישורי פקע״ר וביצוע מלא עד מסירה. קבלני ממ״ד רשומים.`;
 

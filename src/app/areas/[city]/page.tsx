@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const area = getArea(city);
   if (!area) return {};
   const meta = buildMetadata({
-    title: `בניית ממ״ד ב${area.name} | קבלן מורשה פקע״ר | התחדשות`,
+    title: `בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`,
     description: `בניית ממ״ד ב${area.name}: חברת בינוי ויזמות, ליווי מלא מתכנון ועד אישור פיקוד העורף. הצעת מחיר תוך 24 שעות.`,
     path: `/areas/${area.slug}`,
   });

@@ -4,7 +4,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/services/extensions";
-const TITLE = "הרחבות ותוספות בנייה | התחדשות בינוי ויזמות";
+const TITLE = "הרחבות ותוספות בנייה";
 const DESCRIPTION =
   "הרחבות ותוספות בנייה לבתים קיימים: חדרים, תוספת קומה, מרפסות, יחידות דיור וממ״ד בתוך התוספת. תכנון, רישוי וביצוע מלא עד מסירה.";
 

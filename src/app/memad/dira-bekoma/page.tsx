@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/memad/dira-bekoma";
-const TITLE = "ממ״ד בדירה בקומה 2026: עלויות, אישורים, פתרונות | התחדשות";
+const TITLE = "ממ״ד בדירה בקומה 2026: עלויות, אישורים, פתרונות";
 const DESCRIPTION =
   "ממ״ד בדירה בקומה דורש חישוב קונסטרוקטיבי, אישור ועדה ולעיתים הסכמת שכנים. עלות גבוהה ב-30%-50% מבית פרטי. מדריך 2026 לפתרונות ובחירה נכונה.";
 const PUBLISHED_DATE = "2026-05-04";

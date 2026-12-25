@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 const PATH = "/accessibility";
-const TITLE = "הצהרת נגישות | התחדשות בינוי ויזמות";
+const TITLE = "הצהרת נגישות";
 const DESCRIPTION =
   "הצהרת הנגישות של התחדשות בינוי ויזמות. האתר הונגש לפי תקן ישראלי ת״י 5568 והנחיות WCAG 2.0 ברמה AA. התאמות נגישות, החרגות, ופרטי רכז נגישות.";
 

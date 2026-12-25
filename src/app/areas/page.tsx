@@ -11,7 +11,7 @@ import { localBusinessJsonLd } from "@/lib/schema";
 import { areas } from "@/content/areas";
 
 const PATH = "/areas";
-const TITLE = "אזורי שירות | בניית ממ״ד בכל הארץ | התחדשות";
+const TITLE = "אזורי שירות | בניית ממ״ד בכל הארץ";
 const DESCRIPTION =
   "התחדשות בינוי ויזמות בונה ממ״דים ומיגון בכל הארץ. מידע אזורי לפי עיר: ועדה מקומית, אופי בנייה ודרישות פקע״ר. הצעת מחיר תוך 24 שעות.";
 

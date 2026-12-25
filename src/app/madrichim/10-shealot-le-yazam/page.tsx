@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/10-shealot-le-yazam";
-const TITLE = "10 שאלות שכל דייר חייב לשאול יזם פינוי בינוי | התחדשות";
+const TITLE = "10 שאלות שכל דייר חייב לשאול יזם פינוי בינוי";
 const DESCRIPTION =
   "10 שאלות חיוניות לשאול יזם פינוי בינוי לפני חתימה. כל שאלה מנותחת לעומק עם הסבר על מה התשובה הראויה ואילו דגלים אדומים לחפש.";
 const PUBLISHED_DATE = "2026-05-04";

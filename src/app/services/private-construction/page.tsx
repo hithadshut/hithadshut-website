@@ -4,7 +4,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/services/private-construction";
-const TITLE = "בנייה פרטית ווילות | התחדשות בינוי ויזמות";
+const TITLE = "בנייה פרטית ווילות";
 const DESCRIPTION =
   "בנייה פרטית של בתי מגורים ווילות: תכנון אדריכלי, רישוי, ביצוע מלא ומסירת מפתח. חוזה עם מפרט טכני ולוח זמנים מחייב. התחדשות בינוי ויזמות.";
 

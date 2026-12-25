@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/zechut-baalut-vs-zechut-yorshim";
-const TITLE = "זכות בעלות מול זכות יורשים בפינוי בינוי | התחדשות";
+const TITLE = "זכות בעלות מול זכות יורשים בפינוי בינוי";
 const DESCRIPTION =
   "ההבחנה בין זכות בעלות לזכות יורשים בפינוי בינוי קריטית להחלטות משפטיות וכלכליות. מאמר מעמיק 2026: ההבדל המשפטי, השלכות, ומה לעגן בהסכם.";
 const PUBLISHED_DATE = "2026-05-04";

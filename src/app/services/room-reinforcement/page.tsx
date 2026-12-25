@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { PRICING } from "@/lib/data/pricing";
 
 const PATH = "/services/room-reinforcement";
-const TITLE = "מיגון חדר קיים מחיר 2026 | שיפור מיגון תקני | התחדשות";
+const TITLE = "מיגון חדר קיים מחיר 2026 | שיפור מיגון תקני";
 const DESCRIPTION =
   `מיגון חדר קיים: חיזוק קונסטרוקטיבי, דלת הדף, חלון ממ״ד ואטימה. ${PRICING.migunImprovement.min.toLocaleString("en-US")}-${PRICING.migunImprovement.max.toLocaleString("en-US")} ₪ + מע״מ, ביצוע של 2-8 שבועות. פתרון מהיר ומשתלם כשבניית ממ״ד חדש לא אפשרית.`;
 

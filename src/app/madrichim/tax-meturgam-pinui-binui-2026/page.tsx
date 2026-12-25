@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/tax-meturgam-pinui-binui-2026";
-const TITLE = "מסים בפינוי בינוי 2026: מדריך מתורגם | התחדשות";
+const TITLE = "מסים בפינוי בינוי 2026: מדריך מתורגם";
 const DESCRIPTION =
   "5 סוגי מס שבעלי דירה צריכים להכיר בפינוי בינוי: מס שבח, מס רכישה, מע״מ, ארנונה, מס הכנסה. הסבר ברור, פטורים, ונקודות עיקריות לבדיקה עם רואה חשבון.";
 const PUBLISHED_DATE = "2026-05-04";

@@ -18,7 +18,7 @@ import { buildMetadata } from "@/lib/metadata";
 import PinuiBinuiCalculator from "@/components/calculators/PinuiBinuiCalculator";
 
 const PATH = "/pinui-binui/machshvon-temurot";
-const TITLE = "מחשבון פינוי בינוי 2026: בדקו אם ההצעה הוגנת | התחדשות";
+const TITLE = "מחשבון פינוי בינוי 2026: בדקו אם ההצעה הוגנת";
 const DESCRIPTION =
   "מחשבון פינוי בינוי 2026: הזינו את פרטי הדירה הישנה ואת ההצעה של היזם, וקבלו הערכה מקצועית האם ההצעה תואמת סטנדרט השוק. ייעוץ ראשוני ללא עלות.";
 const PUBLISHED_DATE = "2026-05-04";

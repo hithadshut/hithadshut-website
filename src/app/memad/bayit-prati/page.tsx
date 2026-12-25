@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/memad/bayit-prati";
-const TITLE = "ממ״ד לבית פרטי 2026: סוגים, מחירים, פיקוד העורף | התחדשות";
+const TITLE = "ממ״ד לבית פרטי 2026: סוגים, מחירים, פיקוד העורף";
 const DESCRIPTION =
   "ממ״ד לבית פרטי 2026: צמוד, חיצוני, על הגג או תת-קרקעי. עלויות 160,000-280,000 ש״ח. אישור פיקוד העורף, מסלולי הרישוי ומה בודקים לפני שמתחילים.";
 const PUBLISHED_DATE = "2026-05-04";

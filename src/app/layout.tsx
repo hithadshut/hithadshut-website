@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `התחדשות בינוי ויזמות | בניית ממ״ד, מיגון ופינוי בינוי בכל הארץ`,
-    template: `%s | התחדשות בינוי ויזמות`,
+    template: `%s | התחדשות`,
   },
   description: site.description,
   applicationName: site.name,

@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/matey-shipur-migun-adif";
-const TITLE = "מתי שיפור מיגון עדיף על בניית ממ״ד חדש | התחדשות";
+const TITLE = "מתי שיפור מיגון עדיף על בניית ממ״ד חדש";
 const DESCRIPTION =
   "שיפור מיגון אינו תחליף לממ״ד, אך הוא הפתרון הנכון בנסיבות מסוימות. מסגרת החלטה: מתי שיפור מיגון עדיף, מתי לא, ואיך להחליט.";
 const PUBLISHED_DATE = "2026-05-04";

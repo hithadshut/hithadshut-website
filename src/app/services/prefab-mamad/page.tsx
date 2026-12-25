@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { PRICING } from "@/lib/data/pricing";
 
 const PATH = "/services/prefab-mamad";
-const TITLE = "ממ״ד מוכן | יחידה ממוגנת מהמפעל | התחדשות בינוי ויזמות";
+const TITLE = "ממ״ד מוכן | יחידה ממוגנת מהמפעל";
 const DESCRIPTION =
   "ממ״ד מוכן מהמפעל: יחידה ממוגנת מתועשת שמגיעה עם אישור פקע״ר ומתחברת לבית. 180,000-250,000 ₪ + מע״מ. יתרונות, חסרונות ומתי זו בחירה נכונה מול ממ״ד בנוי.";
 

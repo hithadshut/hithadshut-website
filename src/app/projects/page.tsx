@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 import { projects } from "@/content/projects";
 
 const PATH = "/projects";
-const TITLE = "פרויקטים שביצענו | התחדשות בינוי ויזמות";
+const TITLE = "פרויקטים שביצענו";
 const DESCRIPTION =
   "פרויקטי בנייה אמיתיים של התחדשות בינוי ויזמות: ממ״דים, מיגון חדרים, מיגוניות, וילות פרטיות, תוספות בנייה. תיעוד פרויקטים שאנחנו מבצעים בשטח.";
 

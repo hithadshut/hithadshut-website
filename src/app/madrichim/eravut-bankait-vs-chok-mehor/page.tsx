@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/eravut-bankait-vs-chok-mehor";
-const TITLE = "ערבות בנקאית מול ערבות חוק מכר: ההבדל הקריטי | התחדשות";
+const TITLE = "ערבות בנקאית מול ערבות חוק מכר: ההבדל הקריטי";
 const DESCRIPTION =
   "ערבות בנקאית רגילה אינה זהה לערבות חוק מכר. ההבדל יכול להגדיר את הביטחון הכלכלי של דייר בפרויקט פינוי בינוי. מדריך מעמיק 2026.";
 const PUBLISHED_DATE = "2026-05-04";

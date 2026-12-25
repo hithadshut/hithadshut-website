@@ -5,7 +5,7 @@ import Section, { Prose } from "@/components/Section";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/terms";
-const TITLE = "תנאי שימוש | התחדשות בינוי ויזמות";
+const TITLE = "תנאי שימוש";
 const DESCRIPTION =
   "תנאי השימוש באתר התחדשות בינוי ויזמות: מהות האתר, אופן השימוש המותר, כלים אינטראקטיביים, קניין רוחני, הגבלת אחריות, דין וסמכות שיפוט.";
 

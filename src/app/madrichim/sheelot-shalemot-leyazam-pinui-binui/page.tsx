@@ -16,7 +16,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/sheelot-shalemot-leyazam-pinui-binui";
-const TITLE = "25 שאלות שלמות ליזם פינוי בינוי 2026 | התחדשות";
+const TITLE = "25 שאלות שלמות ליזם פינוי בינוי 2026";
 const DESCRIPTION =
   "רשימה מלאה של 25 שאלות בדיקת נאותות ליזם פינוי בינוי: רקע חברה, איתנות פיננסית, ביצוע, חוזה, תקשורת. מה התשובה הנכונה לכל שאלה ודגלים אדומים.";
 const PUBLISHED_DATE = "2026-05-04";

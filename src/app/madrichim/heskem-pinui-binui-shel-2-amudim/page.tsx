@@ -15,7 +15,7 @@ import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/madrichim/heskem-pinui-binui-shel-2-amudim";
-const TITLE = "הסכם פינוי בינוי: מפה ל-12 פרקים | התחדשות";
+const TITLE = "הסכם פינוי בינוי: מפה ל-12 פרקים";
 const DESCRIPTION =
   "הסכם פינוי בינוי הוא מסמך 60-100 עמודים. מדריך זה הופך אותו לשקוף: 12 פרקים, מה כל פרק עושה, סעיפים שלא מוותרים עליהם, וסעיפים שמסכנים אתכם.";
 const PUBLISHED_DATE = "2026-05-04";

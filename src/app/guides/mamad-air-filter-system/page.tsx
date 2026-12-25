@@ -14,7 +14,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
 
 const PATH = "/guides/mamad-air-filter-system";
-const TITLE = "מערכת אוורור וסינון לממ״ד | איך זה עובד | התחדשות";
+const TITLE = "מערכת אוורור וסינון לממ״ד | איך זה עובד";
 const DESCRIPTION =
   "מערכת אוורור וסינון בממ״ד: מה כוללת, איך עובדת, איך לתחזק, מתי להחליף פילטר, וההבדל בין סינון סטנדרטי ל-NBC. מדריך טכני של התחדשות בינוי ויזמות.";
 const DATE_PUBLISHED = "2026-04-30";

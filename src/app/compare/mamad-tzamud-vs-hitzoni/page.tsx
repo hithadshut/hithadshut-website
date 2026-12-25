@@ -12,7 +12,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 const PATH = "/compare/mamad-tzamud-vs-hitzoni";
-const TITLE = "ממ״ד צמוד מול ממ״ד חיצוני | השוואה | התחדשות";
+const TITLE = "ממ״ד צמוד מול ממ״ד חיצוני | השוואה";
 const DESCRIPTION =
   "ממ״ד צמוד או ממ״ד חיצוני? השוואה מפורטת: עלויות בנייה, מסלולי רישוי, השפעה על שטח הבית, זמן ביצוע ומתי כדאי לבחור בכל פתרון. מדריך מלא להחלטה.";
 
