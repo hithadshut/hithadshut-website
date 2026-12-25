@@ -55,4 +55,34 @@ export const SOURCES = {
     href: "https://www.gov.il/he/pages/adding_protected_space?chapterIndex=3",
     date: CHECKED,
   },
+  landTaxLaw: {
+    name: "חוק מיסוי מקרקעין, פרק חמישי 4, סעיפים 49יט עד 49ל, נבו",
+    href: "https://www.nevo.co.il/law_html/law01/276_002.htm",
+    date: CHECKED,
+  },
+  shevachKolzchut: {
+    name: "פטור ממס שבח בפינוי-בינוי, כל-זכות",
+    href: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A9%D7%91%D7%97_%D7%91%D7%A4%D7%99%D7%A0%D7%95%D7%99-%D7%91%D7%99%D7%A0%D7%95%D7%99",
+    date: "עודכן 8.12.2026",
+  },
+  heirsTaxPaper: {
+    name: "נייר עמדה 10/2026, רשות המסים",
+    href: "https://www.gov.il/BlobFolder/policy/procedures-091126-1/he/realestate_procedures-091126-1.pdf",
+    date: "8.11.2026",
+  },
+  planningLaw: {
+    name: "חוק התכנון והבנייה, התוספת השלישית, סעיף 3א, נבו",
+    href: "https://www.nevo.co.il/law_html/law01/044_001.htm",
+    date: CHECKED,
+  },
+  shelterRegulations: {
+    name: "תקנות ההתגוננות האזרחית (מפרטים לבניית מקלטים), gov.il",
+    href: "https://www.gov.il/BlobFolder/legalinfo/helters_specifications_regulations/he/sitedocs_shelters_specifications_regulations.pdf",
+    date: CHECKED,
+  },
+  mamadStandards: {
+    name: "הנחיות להוספת ממ״ד, עיריית עכו",
+    href: "https://www.akko.muni.il/uploads/n/1702971636.4554.pdf",
+    date: CHECKED,
+  },
 } as const;
