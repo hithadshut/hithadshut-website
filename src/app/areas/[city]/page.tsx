@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const area = getArea(city);
   if (!area) return {};
   const meta = buildMetadata({
-    title: `בניית ממ״ד ${inArea(area.name)}: מחיר, אישורים וזמנים`,
+    title: `בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`,
     description: `ממ״ד, שיפור מיגון וממ״ד יביל ${inArea(area.name)}: מה אפשר לבנות בבית קיים, טווחי מחירים, אישור פיקוד העורף ומה בודקים בוועדה המקומית.`,
     path: `/areas/${area.slug}`,
     ogImage: VISUALS.memad.src,
@@ -106,7 +106,7 @@ export default async function AreaPage({ params }: { params: Params }) {
     <>
       <PageHero
         eyebrow={`אזור שירות · ${area.district}`}
-        title={`בניית ממ״ד ${inArea(area.name)}: מחיר, אישורים וזמנים`}
+        title={`בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`}
         subtitle={`מה אפשר לבנות בבית קיים ${inArea(area.name)}, כמה זה עולה ומי מאשר.`}
         crumbs={[
           { name: "אזורי שירות", href: "/areas" },
