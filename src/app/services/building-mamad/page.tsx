@@ -383,7 +383,7 @@ export default function Page() {
                   </tr>
                   <tr className="border-t border-[var(--color-border)]">
                     <td className="px-4 py-3 font-bold text-[var(--color-ink)]">ממ״ד טרומי / יביל</td>
-                    <td className="px-4 py-3">90,000-180,000 ₪ + הובלה</td>
+                    <td className="px-4 py-3">180,000 עד 250,000 ₪ + מע״מ, מותקן</td>
                     <td className="px-4 py-3">יום-ימים בודדים להתקנה</td>
                     <td className="px-4 py-3 text-[var(--color-muted)]">יש גישה לעגורן, רוצים פתרון מהיר</td>
                   </tr>

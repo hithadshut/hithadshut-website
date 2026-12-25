@@ -73,13 +73,6 @@ export const internalLinks: InternalLink[] = [
     context: "inline",
     note: "Mandatory back-link from sub-page to pillar (technical.md §6).",
   },
-  {
-    fromUrl: "/pinui-binui/temurot",
-    toUrl: "/contact",
-    anchorText: "ייעוץ ראשוני ללא עלות",
-    context: "inline",
-    note: "Tax section CTA inline link.",
-  },
   // 2026-05-03: /pinui-binui/chok-67/ sub-page launch.
   {
     fromUrl: "/pinui-binui/chok-67",
@@ -257,7 +250,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/pinui-binui/temurot",
     toUrl: "/pinui-binui/eravut",
-    anchorText: "ערבות בנקאית או חוק מכר לכל שלב",
+    anchorText: "ערבויות בפינוי בינוי",
     context: "inline",
     note: "Inline link in chova section item 3 (non-waivable clauses).",
   },
@@ -1953,6 +1946,10 @@ export const internalLinks: InternalLink[] = [
   { fromUrl: "/memad", toUrl: "/memad/koma-elyona", anchorText: "קומה עליונה וגג", context: "inline" },
   { fromUrl: "/memad", toUrl: "/memad/tat-karkai", anchorText: "מרתף ומתחת לקרקע", context: "inline" },
   { fromUrl: "/memad", toUrl: "/pinui-binui", anchorText: "לפינוי בינוי", context: "inline" },
+  { fromUrl: "/pinui-binui/temurot", toUrl: "/pinui-binui/kshishim", anchorText: "קשישים בפינוי בינוי", context: "inline" },
+  { fromUrl: "/pinui-binui/yazam", toUrl: "/pinui-binui/temurot", anchorText: "תמורות בפינוי בינוי", context: "inline" },
+  { fromUrl: "/pinui-binui/yazam", toUrl: "/pinui-binui/sarvan", anchorText: "דייר סרבן", context: "inline" },
+  { fromUrl: "/pinui-binui/temurot", toUrl: "/hithadshut-ironit/mapa", anchorText: "רשימת המתחמים לפי עיר", context: "inline" },
 ];
 
 /** All internal links pointing FROM a given URL. */

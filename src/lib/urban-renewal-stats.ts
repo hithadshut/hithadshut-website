@@ -56,3 +56,13 @@ export const totals = {
 
 export const asOf = data.asOf;
 export const sourceUrl = data.source;
+
+/** New units planned for every existing unit, over compounds with usable numbers. */
+export const unitRatio = (() => {
+  const r = data.compounds
+    .filter((c) => !c.conflict && (c.units ?? 0) > 0 && (c.added ?? 0) > 0)
+    .map((c) => ((c.units ?? 0) + (c.added ?? 0)) / (c.units ?? 1))
+    .sort((a, b) => a - b);
+  const at = (q: number) => r[Math.floor((r.length - 1) * q)].toFixed(1);
+  return { compounds: r.length, low: at(0.25), median: at(0.5), high: at(0.75) };
+})();

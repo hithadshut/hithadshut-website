@@ -18,7 +18,7 @@ const TITLE = "ממ״ד בקומה עליונה 2026: ממ״ד על הגג, פנ
 const DESCRIPTION =
   "ממ״ד בקומה עליונה לדירות גג ופנטהאוזים: חיזוק מבנה ומשאבת בטון. עלות 200,000-280,000 ש״ח. מדריך 2026: מתי מתאים, איך עושים ומה האלטרנטיבות.";
 const PUBLISHED_DATE = "2026-05-04";
-const MODIFIED_DATE = "2026-05-04";
+const MODIFIED_DATE = "2026-12-25";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -158,7 +158,7 @@ export default function Page() {
         <Reveal>
           <ContentSection id="aluyot" title="עלויות מפורטות">
             <p>
-              ממ״ד בקומה עליונה עולה בדרך כלל 200,000-280,000 ש&ldquo;ח. הפירוט הבא מסביר את ההפרש מקומת קרקע.
+              ממ״ד בקומה עליונה עולה 200,000 עד 280,000 ש״ח, לפי הערכת שוק. הפירוט הבא מסביר את ההפרש מקומת קרקע.
             </p>
             <ul className="mt-4 space-y-3 list-disc pr-6 marker:text-[var(--color-accent-text)]">
               <li>
@@ -248,7 +248,7 @@ export default function Page() {
               .
             </p>
             <p>
-              <strong className="text-[var(--color-primary)]">שיפור מיגון לחדר קיים.</strong> במצבים בהם ממ״ד תקני אינו אפשרי, או כאשר התקציב מוגבל, שיפור מיגון לחדר קיים מספק הגנה חלקית בעלות נמוכה יותר. עלות 80,000-150,000 ש&ldquo;ח לעומת 200,000-280,000 ש&ldquo;ח לממ״ד עליון.
+              <strong className="text-[var(--color-primary)]">שיפור מיגון לחדר קיים.</strong> במצבים בהם ממ״ד תקני אינו אפשרי, או כאשר התקציב מוגבל, שיפור מיגון לחדר קיים מספק הגנה חלקית בעלות נמוכה יותר. עלות 120,000 עד 150,000 ש״ח לעומת 200,000 עד 280,000 ש״ח לממ״ד עליון.
             </p>
           </ContentSection>
         </Reveal>

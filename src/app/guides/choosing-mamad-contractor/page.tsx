@@ -164,7 +164,7 @@ export default function Page() {
               note: "סיווג תואם להיקף הפרויקט.",
               source: {
                 label: "רשם הקבלנים",
-                href: "https://www.gov.il/he/departments/units/contractors_registrar",
+                href: "https://www.gov.il/he/departments/topics/registered_contractors",
               },
             },
             {
