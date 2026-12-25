@@ -18,6 +18,7 @@ export const URBAN_LINKS: readonly NavItem[] = [
 
 export const RENEWAL_LINKS: readonly NavItem[] = [
   { href: "/hithadshut-ironit", label: "התחדשות עירונית: המסלולים" },
+  { href: "/hithadshut-ironit/bdikat-binyan", label: "בדיקת הבניין: 4 שאלות" },
   { href: "/hithadshut-ironit/mapa", label: "מפת המתחמים" },
   { href: "/hithadshut-ironit/mapa#tavla", label: "פינוי בינוי לפי עיר" },
   { href: "/chalufat-shaked", label: "חלופת שקד" },

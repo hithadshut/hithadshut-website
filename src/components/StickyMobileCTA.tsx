@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ADRK_BUTTON_REL, ADRK_BUTTON_URL } from "@/lib/adrk";
-import { pageKind } from "@/lib/page-kind";
+import { CHECK_PATH } from "@/lib/building-check";
+import { opensBuildingCheck, pageKind } from "@/lib/page-kind";
 import { site } from "@/lib/site";
 
 const item =
@@ -11,7 +12,9 @@ const item =
 
 /** Call bar on mobile: phone, WhatsApp, and the action that fits the page. */
 export default function StickyMobileCTA() {
-  const kind = pageKind(usePathname() || "/");
+  const path = usePathname() || "/";
+  const kind = pageKind(path);
+  const check = opensBuildingCheck(path);
   const main = `${item} flex-1 bg-[var(--color-accent)] text-[var(--color-primary)]`;
   return (
     <div
@@ -43,8 +46,8 @@ export default function StickyMobileCTA() {
             בדיקת היתכנות
           </a>
         ) : (
-          <Link href="/contact" className={main}>
-            {kind === "urban" ? "בדקו את הבניין" : "השאירו פרטים"}
+          <Link href={check ? CHECK_PATH : path === CHECK_PATH ? "#lead" : "/contact"} className={main}>
+            {check ? "בדקו את הבניין" : "השאירו פרטים"}
           </Link>
         )}
       </div>

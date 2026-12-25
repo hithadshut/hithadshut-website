@@ -1,7 +1,8 @@
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
 import CTAButton from "./CTAButton";
 import { ADRK_BUTTON_TEXT, ADRK_BUTTON_URL } from "@/lib/adrk";
-import { pageKind } from "@/lib/page-kind";
+import { CHECK_PATH } from "@/lib/building-check";
+import { opensBuildingCheck, pageKind } from "@/lib/page-kind";
 import { site } from "@/lib/site";
 
 /** A number or a short fact from the page, with its label. */
@@ -16,8 +17,9 @@ type Props = {
   /** Three facts that also appear in the body of the page. */
   facts?: HeroFact[];
   /**
-   * Primary button. By default it follows the page: the form on the page
-   * (`#lead`) for urban renewal, ADRK for mamad, /contact elsewhere. `false` hides both buttons
+   * Primary button. By default it follows the page: the building check for
+   * urban renewal, the form on the page (`#lead`) for sellers and developers, ADRK for
+   * mamad, /contact elsewhere. `false` hides both buttons
    * (legal pages, and /contact, where the form is the page).
    */
   action?: { href: string; label: string } | false;
@@ -26,7 +28,9 @@ type Props = {
 function defaultAction(path: string) {
   switch (pageKind(path)) {
     case "urban":
-      return { href: "#lead", label: "בדקו את הבניין שלכם" };
+      return opensBuildingCheck(path)
+        ? { href: CHECK_PATH, label: "בדקו את הבניין שלכם" }
+        : { href: "#lead", label: "השאירו פרטים" };
     case "mamad":
       return { href: ADRK_BUTTON_URL, label: ADRK_BUTTON_TEXT };
     default:

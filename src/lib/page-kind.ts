@@ -15,3 +15,13 @@ export function pageKind(path: string): PageKind {
   if (URBAN.test(path)) return "urban";
   return "general";
 }
+
+/**
+ * Urban-renewal pages whose button leads to the form and not to the building
+ * check: developers, sellers, and the check itself.
+ */
+const FORM_FIRST = /^\/(yazamim|mechira|hithadshut-ironit\/bdikat-binyan)(\/|$)/;
+
+export function opensBuildingCheck(path: string): boolean {
+  return pageKind(path) === "urban" && !FORM_FIRST.test(path);
+}

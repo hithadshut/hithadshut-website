@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AudienceCards from "@/components/AudienceCards";
+import BuildingCheckStart from "@/components/BuildingCheckStart";
 import CityPicker from "@/components/CityPicker";
 import CompoundDiagram from "@/components/CompoundDiagram";
 import CTAButton from "@/components/CTAButton";
@@ -78,7 +79,8 @@ export default function Home() {
       <JsonLd data={localBusinessJsonLd()} />
 
       <section className="bg-hero text-white" data-ga-section="hero">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-10 pt-8 sm:px-6 md:pb-20 md:pt-16 lg:grid-cols-[1.25fr_1fr] lg:px-8">
+        {/* On mobile the check comes right after the opening text. From lg it fills the left side. */}
+        <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-6 px-4 pb-10 pt-8 sm:px-6 md:pb-20 md:pt-16 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_1fr] lg:px-8">
           <div>
             <h1 className="text-[1.75rem] font-black leading-tight md:text-5xl md:leading-[1.15]">
               {site.headline}
@@ -87,9 +89,14 @@ export default function Home() {
               הבניין ישן, יזם כבר דפק בדלת, או שאתם שוקלים למכור? נבדוק באיזה מסלול הבניין יכול
               להתקדם, מה מקובל לקבל, ומה כדאי לברר לפני שחותמים.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3 md:mt-9">
-              <CTAButton href="#lead" size="lg" className="w-full sm:w-auto">
-                בדקו את הבניין שלכם
+          </div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <BuildingCheckStart />
+          </div>
+          <div className="lg:col-start-1 lg:row-start-2">
+            <div className="flex flex-wrap gap-3 md:mt-3">
+              <CTAButton href="#lead" size="lg" variant="outline-light" className="w-full sm:w-auto">
+                השאירו פרטים
               </CTAButton>
               <CTAButton href={`tel:${site.phoneDial}`} size="lg" variant="outline-light" className="w-full sm:w-auto">
                 חייגו {site.phone}
@@ -101,9 +108,6 @@ export default function Home() {
                 איך אנחנו מרוויחים
               </Link>
             </p>
-          </div>
-          <div className="hidden rounded-2xl bg-white p-6 lg:block">
-            <CompoundDiagram />
           </div>
         </div>
       </section>
@@ -165,6 +169,9 @@ export default function Home() {
           מספר הדירות קובע. מ-24 דירות בכמה בניינים בודקים פינוי בינוי, ומ-4 דירות בבניין אחד בודקים
           חלופת שקד. תמ״א 38 כבר לא פתוחה לבקשות חדשות.
         </p>
+        <div className="mb-8 max-w-xl rounded-2xl border border-[var(--color-border)] bg-white p-5 md:p-6">
+          <CompoundDiagram />
+        </div>
         <TrackTable caption="המסלולים זה מול זה" />
         <SourceNote className="mt-4" sources={[SOURCES.pinuiLawText, SOURCES.strengtheningLaw]} />
       </Section>

@@ -29,7 +29,13 @@ export type AnalyticsEvent =
   | "guide_page_view"
   | "cta_click"
   | "seller_lead_submit"
-  | "adrk_click";
+  | "adrk_click"
+  /** First answer in the building check. */
+  | "building_check_start"
+  /** `result` (one of six ids) and `city`. */
+  | "building_check_result"
+  /** "Ask about this compound", with `city`. */
+  | "compound_ask";
 
 type EventParams = Record<string, string | number | boolean | undefined>;
 

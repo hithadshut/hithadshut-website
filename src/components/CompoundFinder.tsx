@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { track } from "@/lib/analytics";
 import {
   LEAD_TOPIC_EVENT,
   STATUS_LABEL,
@@ -68,6 +69,7 @@ export default function CompoundFinder({
 
   function ask(c: Compound) {
     const detail: LeadTopic = { city: c.city, topic: `מתחם ${c.name}, ${c.city}` };
+    track("compound_ask", { city: c.city });
     window.dispatchEvent(new CustomEvent<LeadTopic>(LEAD_TOPIC_EVENT, { detail }));
   }
 

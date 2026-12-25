@@ -1953,6 +1953,15 @@ export const internalLinks: InternalLink[] = [
   { fromUrl: "/pinui-binui/yazam", toUrl: "/pinui-binui/sarvan", anchorText: "דייר סרבן", context: "inline" },
   { fromUrl: "/pinui-binui/temurot", toUrl: "/hithadshut-ironit/mapa", anchorText: "רשימת המתחמים לפי עיר", context: "inline" },
 
+  // Building check. The hero button of every urban-renewal page leads to it too.
+  { fromUrl: "/", toUrl: "/hithadshut-ironit/bdikat-binyan", anchorText: "בדקו את הבניין עכשיו", context: "inline" },
+  { fromUrl: "/contact", toUrl: "/hithadshut-ironit/bdikat-binyan", anchorText: "4 שאלות על הבניין", context: "inline" },
+  { fromUrl: "/hithadshut-ironit", toUrl: "/hithadshut-ironit/bdikat-binyan", anchorText: "בדיקת הבניין ב-4 שאלות", context: "inline" },
+  { fromUrl: "/hithadshut-ironit/bdikat-binyan", toUrl: "/chalufat-shaked", anchorText: "חלופת שקד לבניין אחד", context: "inline" },
+  { fromUrl: "/hithadshut-ironit/bdikat-binyan", toUrl: "/pinui-binui", anchorText: "פינוי בינוי, התהליך והסיכונים", context: "inline" },
+  { fromUrl: "/hithadshut-ironit/bdikat-binyan", toUrl: "/hithadshut-ironit/mapa", anchorText: "לרשימת המתחמים", context: "inline" },
+  { fromUrl: "/hithadshut-ironit/bdikat-binyan", toUrl: "/mechira/binyan-shalem", anchorText: "מכירה של בניין שלם", context: "inline" },
+
   // City pages (/pinui-binui/[city]), 12 cities with 14 or more compounds
   ...renewalCities.flatMap((c): InternalLink[] => {
     const url = `/pinui-binui/${c.slug}`;

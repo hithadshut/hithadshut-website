@@ -94,6 +94,12 @@ export const llmsManifest: LlmsManifest = {
           description:
             "טבלת כל היישובים והמתחמים ממאגר משרד הבינוי והשיכון, עם שלב התכנון, הדירות הקיימות והתוספת, ותאריך הנתונים.",
         },
+        {
+          url: "/hithadshut-ironit/bdikat-binyan",
+          label: "בדיקת בניין: 4 שאלות ותשובה",
+          description:
+            "איזה מסלול לבדוק לפי מספר הדירות, בניינים סמוכים ושנת ההיתר: פינוי בינוי, חלופת שקד או תוכנית עירונית. שישה מצבים בטבלה.",
+        },
         ...renewalCities.map((c) => {
           const { f } = renewalCity(c.slug)!;
           return {

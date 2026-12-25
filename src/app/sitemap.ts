@@ -94,6 +94,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${site.url}/hithadshut-ironit/bdikat-binyan`,
+      lastModified: lastModifiedFor("src/app/hithadshut-ironit/bdikat-binyan/page.tsx", "src/lib/building-check.ts"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${site.url}/hithadshut-ironit/mapa`,
       lastModified: lastModifiedFor("src/app/hithadshut-ironit/mapa/page.tsx", "src/data/urban-renewal.json"),
       changeFrequency: "weekly",

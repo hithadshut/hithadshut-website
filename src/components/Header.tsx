@@ -1,5 +1,6 @@
 "use client";
 
+import { CHECK_PATH } from "@/lib/building-check";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
@@ -92,7 +93,7 @@ export default function Header() {
             >
               {site.phone}
             </a>
-            <CTAButton href="/contact" className="whitespace-nowrap max-md:hidden">
+            <CTAButton href={CHECK_PATH} className="whitespace-nowrap max-md:hidden">
               בדקו את הבניין שלכם
             </CTAButton>
             <button
@@ -141,7 +142,7 @@ export default function Header() {
                 </Link>
               ),
             )}
-            <CTAButton href="/contact" size="lg" className="mt-4 w-full md:hidden">
+            <CTAButton href={CHECK_PATH} size="lg" className="mt-4 w-full md:hidden">
               בדקו את הבניין שלכם
             </CTAButton>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import { LEAD_TOPIC_EVENT, type LeadTopic } from "@/lib/urban-renewal";
 
 const plain = (s: string) => s.replace(/["'״׳`]/g, "").replace(/\s+/g, " ").trim();
@@ -19,6 +20,7 @@ export default function CompoundTableTools({ listId, city, total, search }: { li
       const name = (e.target as Element).closest<HTMLElement>("[data-ask]")?.dataset.ask;
       if (!name) return;
       const detail: LeadTopic = { city, topic: `מתחם ${name}, ${city}` };
+      track("compound_ask", { city });
       window.dispatchEvent(new CustomEvent<LeadTopic>(LEAD_TOPIC_EVENT, { detail }));
     };
     list?.addEventListener("click", onClick);
