@@ -5,7 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
 import SchemaBreadcrumb from "@/components/schema/breadcrumb";
@@ -336,23 +336,10 @@ export default function Page() {
         }}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
-              בניין משותף? עזרו לדיירים להחליט נכון.
-            </h2>
-            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מלווים ועדי בית בפרויקטי ממ״ד משותפים: השוואת אפשרויות, חלוקת עלויות וביצוע מקצועי. חוזה אחד, אחריות אחת. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
-          </div>
-          <InlineLeadForm
-            title="ממ״ד בבניין משותף: בואו נדבר"
-            subtitle="השאירו שם וטלפון. נציג בפני ועד הבית את האפשרויות בצורה מסודרת."
-            defaultService="mamad"
-          />
-        </Reveal>
-      </Section>
+      <MamadPartnerCTA
+        title="רוצים להביא הצעה לאסיפת הדיירים?"
+        text="בדיקת היתכנות אומרת אם אפשר לבנות חדר לכל דירה או מרחב אחד לכולם. עם התשובה הזאת קל יותר להצביע."
+      />
 
       <RelatedLinks
         seed="memad/binyan-meshutaf"

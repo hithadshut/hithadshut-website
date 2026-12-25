@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import TldrBlock from "@/components/TldrBlock";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -166,8 +166,7 @@ export default function Page() {
           <p>
             הבעיה הגדולה בבניית ממ״ד היא לא שיש טעויות, אלא שאותן טעויות חוזרות.
             הן לא בגלל שהאנשים לא חכמים, אלא בגלל שאין מסורת ברורה של איך בעל בית
-            מתנהל מול קבלנים, קונסטרוקטורים ופיקוד העורף. הנה העשר שאנחנו רואים שוב
-            ושוב.
+            מתנהל מול קבלנים, קונסטרוקטורים ופיקוד העורף. אלה העשר הנפוצות.
           </p>
         </Prose>
         <h2 id="mistakes-list" className="sr-only">10 הטעויות הנפוצות</h2>
@@ -189,8 +188,7 @@ export default function Page() {
             <h2 id="how-to-avoid">איך להימנע מרוב הטעויות האלו</h2>
             <p>
               הרוב מתחיל מארבעה דברים: תכנון לפני מחיר, קבלן עם ניסיון ספציפי בממ״דים, חוזה
-              ברור, ומישהו לצידכם שלא מוכר ולא קונה, אלא מייעץ ומלווה. זה בדיוק מה שאנחנו
-              עושים. קראו גם{" "}
+              ברור, ומפקח שלא עובד בשביל הקבלן. קראו גם{" "}
               <Link href="/guides/choosing-mamad-contractor">בחירת קבלן ממ״ד</Link>,{" "}
               <Link href="/guides/mamad-process">תהליך בניית ממ״ד</Link>.
             </p>
@@ -286,7 +284,7 @@ export default function Page() {
         ]}
       />
 
-      <ContactCTA />
+      <MamadPartnerCTA />
     </>
   );
 }

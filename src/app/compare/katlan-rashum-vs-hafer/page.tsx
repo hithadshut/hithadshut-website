@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -248,14 +248,14 @@ export default function Page() {
           <div className="max-w-4xl mx-auto mb-10">
             <div className="border-r-4 border-[var(--color-accent)] ps-4 md:ps-0 md:pr-6 mb-6">
               <p className="text-lg md:text-xl text-[var(--color-ink)] leading-relaxed font-semibold mb-4">
-                אנחנו בהתחדשות בינוי ויזמות קבלנים רשומים. זה מה שאנחנו עושים, ולכן נכתוב את העמוד הזה מהזווית שלנו, בלי להתחבא: ממ״ד הוא לא חדר רגיל. זו מעטפת בטון מזוין שנבנית לפי תקן הנדסי מחמיר (תקן 4422), עם מטרה אחת: להציל חיים בזמן אמת.
+                ממ״ד הוא לא חדר רגיל. זו מעטפת בטון מזוין שנבנית לפי תקן הנדסי מחמיר (תקן 4422), עם מטרה אחת: להציל חיים בזמן אמת.
               </p>
               <p className="text-base text-[var(--color-muted)] leading-relaxed">
-                כל פרויקט שנעשה לא לפי הספר הוא סיכון ממשי, לא רק כלכלי, אלא פיזי. חאפר שחוסך ברזל, מטיח על קיר לא מספיק חזק, או לא מוציא את הפרויקט לאישור פקע״ר, בונה לכם משהו שנראה כמו ממ״ד אבל לא מגן כמוהו. בעמוד הזה אנחנו שמים על השולחן את כל ההבדלים, את 8 הדגלים האדומים שחובה להכיר, ואת 3 השאלות שצריך לשאול כל קבלן שמגיע לבית.
+                כל פרויקט שנעשה לא לפי הספר הוא סיכון ממשי, לא רק כלכלי, אלא פיזי. חאפר שחוסך ברזל, מטיח על קיר לא מספיק חזק, או לא מוציא את הפרויקט לאישור פקע״ר, בונה לכם משהו שנראה כמו ממ״ד אבל לא מגן כמוהו. בעמוד הזה ההבדלים, 8 הדגלים האדומים שחובה להכיר, ואת 3 השאלות שצריך לשאול כל קבלן שמגיע לבית.
               </p>
             </div>
             <p className="text-sm text-[var(--color-muted)] leading-relaxed">
-              המטרה כאן לא למכור לכם. המטרה שתדעו לשאול את השאלות הנכונות, לזהות סימני אזהרה, ולא להתפתות למחיר שנראה טוב מדי מכדי להיות אמיתי. אם בסוף החלטתם לא לעבוד איתנו, זה בסדר, העיקר שתעבדו עם קבלן רשום ומבוטח.
+              גילוי: הכפתור בסוף העמוד מוביל לע.ד.ר.כ בנייה, עסק אחות של התחדשות שבונה ממ״דים. בדקו גם אותה לפי אותן שאלות: מספר רישום בפנקס הקבלנים, סיווג וביטוח בתוקף.
             </p>
           </div>
         </Reveal>
@@ -442,33 +442,6 @@ export default function Page() {
           </Link>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] font-extrabold px-6 py-4 rounded-xl hover:brightness-95 transition shadow-lg text-center"
-          >
-            קבלו הצעת מחיר מקבלן רשום ←
-          </Link>
-          <a
-            href={`https://wa.me/${site.phoneE164.replace("+", "")}?text=${encodeURIComponent(
-              "היי, הגעתי מעמוד קבלן רשום מול חאפר"
-            )}`}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex items-center justify-center gap-2 bg-[var(--color-whatsapp)] text-[var(--color-primary)] font-extrabold px-6 py-4 rounded-xl hover:brightness-95 transition shadow-lg text-center"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-              <path d="M.057 24l1.687-6.163A11.867 11.867 0 010 11.5C0 5.149 5.373 0 12 0s12 5.149 12 11.5c0 6.35-5.373 11.5-12 11.5a12.39 12.39 0 01-5.896-1.486L.057 24z" />
-            </svg>
-            דברו איתנו בוואטסאפ
-          </a>
-        </div>
-        <p className="text-center text-xs text-[var(--color-muted)] mt-4">
-          או חייגו ישירות:{" "}
-          <a href={`tel:${site.phoneDial}`} className="font-bold text-[var(--color-primary)]">
-            {site.phone}
-          </a>
-        </p>
       </Section>
 
       <FAQ items={faqs} includeSchema={false} />
@@ -483,10 +456,9 @@ export default function Page() {
         ]}
       />
 
-      <InlineLeadForm
-        title="רוצים לעבוד עם קבלן רשום?"
-        subtitle="התחדשות בינוי ויזמות רשומים בפנקס הקבלנים, ביטוח מלא, חוזה מסודר, אחריות לפי חוק. השאירו פרטים, נחזור תוך שעות."
-        defaultService="mamad"
+      <MamadPartnerCTA
+        title="רוצים לדעת מה אפשר לבנות אצלכם?"
+        text="בקשו מכל קבלן, גם מאיתנו, מספר רישום וביטוח בתוקף לפני שחותמים."
       />
     </>
   );

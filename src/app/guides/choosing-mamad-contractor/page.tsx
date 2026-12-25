@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import AnswerBlock from "@/components/AnswerBlock";
 import TldrBlock from "@/components/TldrBlock";
@@ -25,7 +25,7 @@ const WORD_COUNT = 540;
 const TOC_ITEMS = [
   { id: "why-different", label: "למה בחירת קבלן ממ״ד שונה" },
   { id: "checklist", label: "רשימת בדיקה לפני חתימה" },
-  { id: "our-approach", label: "איך אנחנו עוזרים" },
+  { id: "our-approach", label: "גילוי: הקשר שלנו לקבלן" },
 ];
 
 const PATH = "/guides/choosing-mamad-contractor";
@@ -140,7 +140,7 @@ export default function Page() {
 
       <Section tone="white">
         <KeyStats
-          eyebrow="נתונים מאומתים"
+          eyebrow="מספרים והערכות"
           title="לפני שחותמים: המספרים החשובים"
           stats={[
             {
@@ -230,12 +230,10 @@ export default function Page() {
             <li>&quot;אנחנו עושים הכל, לא צריך מפקח&quot;: אדום בוהק.</li>
           </ul>
 
-          <h2 id="our-approach">איך אנחנו עוזרים</h2>
+          <h2 id="our-approach">גילוי: הקשר שלנו לקבלן</h2>
           <p>
-            אנחנו מחזיקים רשימה של קבלנים שעבדו איתנו בעבר, קבלנים שאנחנו יודעים שהם
-            מגיעים בזמן, מתחייבים למחיר, ומטפלים נכון אחרי המסירה. אנחנו לא מחויבים
-            לאף אחד מהם. ההמלצה שלנו מותנית במה שנכון לפרויקט הספציפי שלכם. לחוסר
-            תלות זו יש משמעות: אם צריך להגיד לא למישהו, אנחנו אומרים לא.
+            הכפתורים בעמוד הזה מובילים לע.ד.ר.כ בנייה, עסק אחות של התחדשות שבונה ממ״דים. אנחנו לא
+            גורם ניטרלי. בדקו גם אותה לפי הרשימה שלמעלה, ובקשו עוד שתי הצעות לפני שאתם מחליטים.
           </p>
           <p>
             מדריכים נוספים שכדאי לקרוא:{" "}
@@ -348,7 +346,10 @@ export default function Page() {
         ]}
       />
 
-      <ContactCTA />
+      <MamadPartnerCTA
+        title="רוצים לבדוק היתכנות לפני שבוחרים קבלן?"
+        text="כשיודעים מה אפשר לבנות ואיפה, כל הקבלנים מתמחרים את אותה עבודה."
+      />
     </>
   );
 }

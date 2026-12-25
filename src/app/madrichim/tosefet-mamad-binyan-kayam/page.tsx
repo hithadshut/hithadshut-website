@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import TldrBlock from "@/components/TldrBlock";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
@@ -195,7 +195,7 @@ export default function Page() {
 
       <TrustBlock publishedDate={PUBLISHED_DATE} modifiedDate={MODIFIED_DATE} />
 
-      <ContactCTA />
+      <MamadPartnerCTA />
     </>
   );
 }

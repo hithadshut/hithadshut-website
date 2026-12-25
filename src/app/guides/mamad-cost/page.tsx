@@ -3,7 +3,8 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadCostCalculator from "@/components/MamadCostCalculator";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import AnswerBlock from "@/components/AnswerBlock";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -37,7 +38,7 @@ const TOC_ITEMS = [
   { id: "payment-schedule", label: "חוזה תשלומים: איך זה עובד" },
   { id: "mistakes", label: "טעויות שמייקרות את הפרויקט" },
   { id: "how-to-compare", label: "איך משווים הצעות מחיר" },
-  { id: "our-approach", label: "הצעת מחיר אצלנו בהתחדשות" },
+  { id: "our-approach", label: "איך נראית הצעת מחיר טובה" },
 ];
 
 const PATH = "/guides/mamad-cost";
@@ -155,11 +156,11 @@ export default function Page() {
               באזורי קו קדמי או עובי קירות 40 ס״מ יש תוספת של 15%-25%. ממ״ד בדירה בקומה, בגישה קשה או בגמר יוקרתי יגיע לצד הגבוה של הטווח. המחיר תלוי בגודל, סוג, עובי קירות, גמר פנים, דלת הדף, מערכת סינון ותנאי הגישה לאתר.
             </p>
             <p className="text-[var(--color-muted)] leading-relaxed">
-              להצעת מחיר מדויקת לבית שלכם,{" "}
-              <Link href="/contact" className="font-bold text-[var(--color-primary)] underline">
-                צרו קשר עם התחדשות
-              </Link>
-              . נגיע לסיור ונוציא לכם פירוט מלא פריט-פריט.
+              מחיר מדויק לבית שלכם מקבלים אחרי ביקור.{" "}
+              <a href="#lead" className="font-bold text-[var(--color-primary)] underline underline-offset-4">
+                בדיקת היתכנות
+              </a>{" "}
+              מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
             </p>
           </div>
         </div>
@@ -272,6 +273,12 @@ export default function Page() {
 
       {/* Citeable entity block: NAP single-source (site.ts) + liftable price answer for AI engines.
           includeFaqSchema omitted (default false) so the single FAQPage stays on the bottom FAQ. */}
+      <Section tone="white">
+        <div className="mx-auto max-w-4xl">
+          <MamadCostCalculator />
+        </div>
+      </Section>
+
       <AnswerBlock
         service="בניית ממ״ד תקני ותמחור שקוף בכל הארץ"
         process="סיור ומדידה, הצעת מחיר פריט-פריט, ביצוע ומסירה"
@@ -699,12 +706,12 @@ export default function Page() {
                 </li>
               </ol>
 
-              <h2 id="our-approach">הצעת מחיר אצלנו בהתחדשות</h2>
+              <h2 id="our-approach">איך נראית הצעת מחיר טובה</h2>
               <p>
-                בהתחדשות ההצעה פריט-פריט: כל מרכיב של הממ״ד במחיר נפרד, ברור ומנומק. אין &quot;כולל הכל&quot; עם מספר אחד, ואין תוספות מפתיעות באמצע. המחיר הסגור בחוזה הוא המחיר שתשלמו. ליווי אחד מתחילת הפרויקט ועד קבלת תיק הפרויקט הסופי עם כל התעודות והאישורים.
+                כל מרכיב בשורה נפרדת: תכנון, יסוד, בטון, דלת, חלון, סינון וגמר. ליד כל שורה כמות ומחיר. הצעה עם מספר אחד ל״הכול כלול״ לא מאפשרת להשוות, ולא מראה מה חסר בה.
               </p>
               <p>
-                בהתחדשות מבצעים את העבודה בצוותים שלנו, עם אחריות מלאה על כל סעיף בחוזה. כל פרויקט נבדק פרטנית: ביקור באתר, בדיקת אפשרויות הנדסיות, ייעוץ ראשוני ללא עלות.
+                בקשו שההצעה תכתוב מה קורה אם צריך חיזוק יסודות או מנוף, ומי משלם. אלה שני הסעיפים שמייקרים ממ״ד באמצע העבודה.
               </p>
             </Prose>
           </div>
@@ -753,21 +760,20 @@ export default function Page() {
                 <li><Link href="/areas/haifa" className="text-[var(--color-primary)] hover:underline">בניית ממ״ד בחיפה</Link></li>
               </ul>
 
-              <Link
-                href="/contact"
+              <a
+                href="#lead"
                 className="block w-full text-center bg-[var(--color-primary)] text-white font-extrabold px-5 py-3 rounded-xl hover:brightness-110 transition"
               >
-                קבלו הצעת מחיר →
-              </Link>
+                לבדיקת היתכנות
+              </a>
             </div>
           </aside>
         </div>
       </Section>
 
-      <InlineLeadForm
-        title="רוצים הצעת מחיר מדויקת לממ״ד שלכם?"
-        subtitle="השאירו פרטים. נגיע לסיור, נבדוק אפשרויות ונחזור אליכם עם הצעה מפורטת פריט-פריט."
-        defaultService="mamad"
+      <MamadPartnerCTA
+        title="רוצים מחיר לבית שלכם?"
+        text="הטווחים בעמוד הם הערכת שוק. מחיר מדויק נותנים אחרי שבודקים את הגישה, הקרקע והמבנה."
       />
 
       <FAQ items={faqs} title="שאלות נפוצות: מחיר ממ״ד" eyebrow="שאלות ותשובות" includeSchema={false} />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import TldrBlock from "@/components/TldrBlock";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -234,19 +234,18 @@ export default function Page() {
             <Link href="/compare/mamad-vs-miggun-vs-migunit">ממ״ד מול מיגון חדר מול מיגונית</Link>.
           </p>
 
-          <h2 id="our-approach">איך אנחנו עוזרים בהחלטה</h2>
+          <h2 id="our-approach">איך מחליטים</h2>
           <p>
-            הייעוץ הראשוני שלנו (ללא עלות) כולל סיור בבית, בדיקת מצב המקלט בבניין אם יש,
-            הערכת זמני ההתרעה באזור, ופירוט הפתרונות הפתוחים. אנחנו לא דוחפים ללקוח את
-            הפתרון היקר ביותר אם הוא לא מתאים: לעיתים מסתפקים במיגון חדר קיים, לעיתים
-            ההחלטה היא להמשיך להסתמך על המקלט. השיחה ראשונה אישית, ואנחנו עונים בטלפון.
+            מדדו כמה זמן לוקח להגיע מהמיטה למקלט, עם הילדים או עם אדם מבוגר, והשוו לזמן ההתרעה
+            באזור שלכם. אם אתם לא מספיקים, המקלט לא פותר את הבעיה גם אם הוא במצב מצוין. אז בודקים
+            ממ״ד, ואם אי אפשר לבנות אותו, שיפור מיגון של חדר קיים.
           </p>
         </Prose>
       </Section>
 
-      <ContactCTA
-        title="לא בטוחים אם אתם צריכים ממ״ד או מסתפקים במקלט?"
-        subtitle="השאירו פרטים. נגיע לסיור בבית ונעזור לבחור את הפתרון הנכון לכם."
+      <MamadPartnerCTA
+        title="המקלט רחוק מדי מהדירה?"
+        text="בודקים אם אפשר להוסיף ממ״ד בדירה, ואם לא, אם אפשר לחזק חדר קיים."
       />
 
       {/* Trust differentiators: three sharp angles for mamad vs shelter. */}

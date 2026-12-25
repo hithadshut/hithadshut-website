@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
 import SchemaBreadcrumb from "@/components/schema/breadcrumb";
@@ -298,23 +298,10 @@ export default function Page() {
         }}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
-              שוקלים ממ״ד תת-קרקעי? בדקו את ההיתכנות לפני שתחליטו.
-            </h2>
-            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מבצעים פרויקטים תת-קרקעיים, כולל ממ״דים, עם בדיקת תנאי קרקע ואיטום מקצועי. חוזה אחד, אחריות אחת, צוות אחד עד מסירת המפתחות. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
-          </div>
-          <InlineLeadForm
-            title="ממ״ד תת-קרקעי: בואו נדבר"
-            subtitle="השאירו שם וטלפון. נבחן את תנאי הקרקע באתר ונציג הצעה מותאמת."
-            defaultService="mamad"
-          />
-        </Reveal>
-      </Section>
+      <MamadPartnerCTA
+        title="אפשר לחפור אצלכם?"
+        text="בודקים קרקע ומי תהום לפני שמחליטים. אם מי התהום גבוהים, ממ״ד מעל הקרקע יעלה פחות."
+      />
 
       <RelatedLinks
         seed="memad/tat-karkai"

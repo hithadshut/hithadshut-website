@@ -1,28 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import { PRICING } from "@/lib/data/pricing";
 
 /**
- * Interactive mamad cost estimator for /guides/mamad-cost.
- *
- * V8 B.2.C: lets a visitor pick (size, build type, region) and receive a
- * specific NIS range plus a CTA prefilled with their selection. In-memory
- * state only (no localStorage, no DB, no analytics ping). All numbers
- * source from PRICING (single source of truth).
- *
- * Region multipliers applied to the base range:
- *   center / Gush Dan: 1.00 (baseline)
- *   Sharon:            0.95
- *   Jerusalem:         1.075
- *   North (kav rishon 1-5km): 1.20 (subsidy disclosed separately)
- *   North (regular):   1.20
- *   South:             0.875
- *
- * Multipliers are illustrative ranges drawn from internal field data and
- * cross-checked against midrag.co.il regional surveys. They are a starting
- * point for a quote, not a binding number; the CTA always sends to /contact.
+ * Mamad cost estimate for /guides/mamad-cost. The base ranges come from
+ * PRICING and the regional factors are market estimates. The result leads to
+ * ADRK, which gives the real quote after a visit.
  */
 
 type BuildType = "standard" | "yavil-unit" | "yavil-allin" | "improvement";
@@ -35,9 +20,9 @@ type Region =
   | "darom";
 
 const BUILD_TYPES: { value: BuildType; label: string; pricingKey: keyof typeof PRICING }[] = [
-  { value: "standard", label: "ממ״ד תקני בנייה רגילה (9-12 מ״ר)", pricingKey: "mamadStandard" },
-  { value: "yavil-unit", label: "ממ״ד יביל Unit-Only (יחידה מהמפעל בלבד)", pricingKey: "mamadYavilUnitOnly" },
-  { value: "yavil-allin", label: "ממ״ד יביל All-In (כולל יסודות, הובלה, חיבורים, אטימה ואישור)", pricingKey: "mamadYavilAllIn" },
+  { value: "standard", label: "ממ״ד תקני, 9 עד 12 מ״ר", pricingKey: "mamadStandard" },
+  { value: "yavil-unit", label: "ממ״ד יביל, היחידה בלבד", pricingKey: "mamadYavilUnitOnly" },
+  { value: "yavil-allin", label: "ממ״ד יביל מותקן, כולל יסוד, הובלה, חיבורים ואישור", pricingKey: "mamadYavilAllIn" },
   { value: "improvement", label: "שיפור מיגון לחדר קיים", pricingKey: "migunImprovement" },
 ];
 
@@ -48,7 +33,7 @@ const REGIONS: { value: Region; label: string; multiplier: number; subsidyHint?:
   { value: "tzafon", label: "צפון (מעל 5 ק״מ מהגבול)", multiplier: 1.2 },
   {
     value: "tzafon-kav-rishon",
-    label: "צפון, קו ראשון (1-5 ק״מ מהגבול)",
+    label: "צפון, קו ראשון (1 עד 5 ק״מ מהגבול)",
     multiplier: 1.2,
     subsidyHint: "ביישובי קו ראשון בצפון המדינה מסבסדת עד 132,000 ש״ח במסלול \"מימוש עצמי\". הסכום העצמי בפועל נמוך משמעותית.",
   },
@@ -61,37 +46,33 @@ export default function MamadCostCalculator() {
   const [buildType, setBuildType] = useState<BuildType>("standard");
   const [region, setRegion] = useState<Region>("merkaz");
 
-  const { lo, hi, subsidyHint, prefillSummary } = useMemo(() => {
+  const { lo, hi, subsidyHint } = useMemo(() => {
     const bt = BUILD_TYPES.find((b) => b.value === buildType)!;
     const base = PRICING[bt.pricingKey];
     const rg = REGIONS.find((r) => r.value === region)!;
     const loVal = Math.round((base.min * rg.multiplier) / 1000) * 1000;
     const hiVal = Math.round((base.max * rg.multiplier) / 1000) * 1000;
-    const summary = `${bt.label} | אזור: ${rg.label} | טווח משוער: ${fmt(loVal)}-${fmt(hiVal)} ש״ח`;
     return {
       lo: loVal,
       hi: hiVal,
       subsidyHint: rg.subsidyHint,
-      prefillSummary: summary,
     };
   }, [buildType, region]);
-
-  const contactHref = `/contact?utm_source=mamad-cost-calculator&utm_medium=in-page&utm_campaign=memad-domination&note=${encodeURIComponent(prefillSummary)}`;
 
   return (
     <div
       className="rounded-2xl border-2 border-[var(--color-primary)] bg-white p-6 md:p-8 shadow-[var(--shadow-card)]"
       aria-labelledby="calc-heading"
     >
-      <div className="text-xs font-extrabold text-[var(--color-accent-text)] mb-2">
+      <div className="text-base font-extrabold text-[var(--color-accent-text)] mb-2">
         מחשבון מחיר ממ״ד
       </div>
-      <h3
+      <h2
         id="calc-heading"
         className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-5"
       >
-        כמה זה יעלה לכם? חישוב מהיר
-      </h3>
+        כמה יעלה הממ״ד שלכם
+      </h2>
 
       <div className="space-y-5">
         <fieldset>
@@ -116,7 +97,7 @@ export default function MamadCostCalculator() {
                   onChange={() => setBuildType(b.value)}
                   className="mt-1"
                 />
-                <span className="text-sm leading-snug text-[var(--color-ink)]">{b.label}</span>
+                <span className="text-base leading-7 text-[var(--color-ink)]">{b.label}</span>
               </label>
             ))}
           </div>
@@ -129,7 +110,7 @@ export default function MamadCostCalculator() {
           <select
             value={region}
             onChange={(e) => setRegion(e.target.value as Region)}
-            className="w-full p-3 rounded-lg border border-[var(--color-border)] bg-white text-sm focus:border-[var(--color-primary)] focus:outline-none"
+            className="w-full p-3 rounded-lg border border-[var(--color-border)] bg-white text-base focus:border-[var(--color-primary)] focus:outline-none"
           >
             {REGIONS.map((r) => (
               <option key={r.value} value={r.value}>{r.label}</option>
@@ -143,11 +124,11 @@ export default function MamadCostCalculator() {
         <div className="text-sm font-bold text-[var(--color-accent-text)] mb-1">
           טווח מחיר משוער (לא כולל מע״מ)
         </div>
-        <div className="text-3xl md:text-4xl font-black text-[var(--color-primary)] mb-2" dir="ltr">
-          {fmt(lo)}–{fmt(hi)} ₪
+        <div className="text-3xl md:text-4xl font-black text-[var(--color-primary)] mb-2" >
+          {fmt(lo)} עד {fmt(hi)} ₪
         </div>
         <p className="text-sm text-[var(--color-ink)] leading-relaxed mb-0">
-          טווח כללי על בסיס נתוני שוק ו-PRICING של התחדשות. המחיר הסופי תלוי בגישת הרכב לאתר, מצב הקרקע, מורכבות חיבורי התשתית, ובמפרט הגמר. הצעת מחיר מחייבת רק אחרי ביקור באתר.
+          הערכת שוק. המחיר הסופי תלוי בגישה לאתר, בקרקע, בחיבורי התשתית ובגמר, ונקבע אחרי ביקור בבית.
         </p>
         {subsidyHint && (
           <p className="mt-3 text-sm text-[var(--color-primary)] font-bold leading-relaxed mb-0">
@@ -156,24 +137,9 @@ export default function MamadCostCalculator() {
         )}
       </div>
 
-      {/* CTA */}
-      <div className="mt-6 flex flex-col sm:flex-row gap-3">
-        <Link
-          href={contactHref}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[var(--color-primary)] text-white font-bold text-lg shadow-[var(--shadow-cta)] hover:bg-[var(--color-primary-2)] transition"
-        >
-          קבלו הצעת מחיר מותאמת
-        </Link>
-        <a
-          href="tel:+97283006068"
-          className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-bold text-lg hover:bg-[var(--color-soft)] transition"
-        >
-          חיוג ישיר
-        </a>
+      <div className="mt-6">
+        <MamadPartnerCTA compact title="רוצים מחיר לבית שלכם?" />
       </div>
-      <p className="mt-3 text-xs text-[var(--color-muted)] text-center">
-        הטווח הוא הערכת שוק. המחיר הסופי נקבע אחרי ביקור בבית.
-      </p>
     </div>
   );
 }

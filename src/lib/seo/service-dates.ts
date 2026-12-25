@@ -24,15 +24,15 @@ export type ServiceDates = {
 export const SERVICE_DATES: Record<ServiceSlug, ServiceDates> = {
   "building-mamad": {
     datePublished: "2026-04-15T10:51:59+03:00",
-    dateModified: "2026-05-13T15:28:04+03:00",
+    dateModified: "2026-12-25T00:00:00+02:00",
   },
   "room-reinforcement": {
     datePublished: "2026-04-15T10:51:59+03:00",
-    dateModified: "2026-05-13T15:28:04+03:00",
+    dateModified: "2026-12-25T00:00:00+02:00",
   },
   "prefab-mamad": {
     datePublished: "2026-04-15T10:51:59+03:00",
-    dateModified: "2026-05-13T15:28:04+03:00",
+    dateModified: "2026-12-25T00:00:00+02:00",
   },
   "private-construction": {
     datePublished: "2026-04-15T13:11:25+03:00",

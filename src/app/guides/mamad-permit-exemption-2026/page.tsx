@@ -4,7 +4,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import TldrBlock from "@/components/TldrBlock";
 import AnswerBlock from "@/components/AnswerBlock";
@@ -347,9 +347,9 @@ export default function Page() {
         </Prose>
       </Section>
 
-      <ContactCTA
-        title="בודקים מסלול פטור לבניית ממ״ד?"
-        subtitle="השאירו פרטים ונחזור אליכם תוך שעות עם בדיקת התאמה ראשונית והערכת מסלול."
+      <MamadPartnerCTA
+        title="איזה מסלול רישוי חל על הבית שלכם?"
+        text="זה תלוי בתאריך ההגשה, במספר הקומות ובוועדה המקומית. בודקים את זה לפני שמשלמים על תכנון."
       />
 
       {/* Trust differentiators: three sharp angles for permit exemption. */}

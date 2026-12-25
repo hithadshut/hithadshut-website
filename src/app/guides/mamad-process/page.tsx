@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import TldrBlock from "@/components/TldrBlock";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -28,7 +28,7 @@ const TOC_ITEMS = [
   { id: "overview", label: "מבט על: 7 שלבי התהליך" },
   { id: "permit-tracks", label: "מסלולי רישוי: מה ההבדל" },
   { id: "failures", label: "איפה נכשלים פרויקטים" },
-  { id: "our-approach", label: "איך אנחנו עושים את זה" },
+  { id: "our-approach", label: "מי מבצע" },
 ];
 
 const PATH = "/guides/mamad-process";
@@ -67,7 +67,7 @@ const faqs = [
   },
   {
     q: "מי אחראי על מה?",
-    a: "אדריכל: תכנון הכללי. קונסטרוקטור: חישוב סטטי וחיזוקים. עורך בקשה (לרוב האדריכל): ניהול מול פקע\"ר והוועדה. קבלן: ביצוע. מפקח (מומלץ): בקרת איכות באתר. אנחנו: ליווי הלקוח ותיאום כל הגורמים.",
+    a: "אדריכל: תכנון הכללי. קונסטרוקטור: חישוב סטטי וחיזוקים. עורך בקשה (לרוב האדריכל): ניהול מול פקע\"ר והוועדה. קבלן: ביצוע. מפקח (מומלץ): בקרת איכות באתר. את כולם צריך לתאם גורם אחד, ורצוי שזה ייכתב בחוזה.",
   },
   {
     q: "מה קורה ברישוי מקוצר מול רישוי רגיל?",
@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: "מי משלם על מה?",
-    a: "אתם משלמים על תכנון (אדריכל, קונסטרוקטור, יועצים), על אגרות והיטלים, ועל הביצוע. הליווי שלנו אינו עמלה מקבלן, יש הסדר ישיר איתכם.",
+    a: "אתם משלמים על תכנון (אדריכל, קונסטרוקטור, יועצים), על אגרות והיטלים, ועל הביצוע. בקשו מראש רשימה של כל התשלומים, ומי משלם כל אחד מהם.",
   },
 ];
 
@@ -124,7 +124,7 @@ export default function Page() {
 
       <Section tone="white">
         <KeyStats
-          eyebrow="נתונים מאומתים · תהליך 2026"
+          eyebrow="מספרים והערכות · תהליך 2026"
           title="המספרים החשובים"
           stats={[
             {
@@ -206,12 +206,13 @@ export default function Page() {
             <li>לא עושים בדיקות בזמן, ומקבלים ממ״ד שלא עובר.</li>
           </ul>
 
-          <h2 id="our-approach">איך אנחנו עושים את זה</h2>
+          <h2 id="our-approach">מי מבצע את התהליך</h2>
           <p>
-            בהתחדשות אנחנו מבצעים את כל התהליך בעצמנו: תכנון, רישוי, בנייה, גמר ואישור פקע״ר.
-            חברה אחת, חוזה אחד, מנהל פרויקט אחד שמלווה אתכם מהסיור הראשון ועד מסירת המפתח. קראו גם{" "}
+            תכנון, רישוי ובנייה יכולים להיות אצל גורם אחד או אצל שלושה. גורם אחד חוסך תיאומים, ושלושה
+            נותנים לכם פיקוח של אחד על השני. את בדיקת ההיתכנות והבנייה מבצעת ע.ד.ר.כ בנייה, עסק אחות
+            של התחדשות. קראו גם{" "}
             <Link href="/guides/choosing-mamad-contractor">איך בוחרים קבלן ממ״ד</Link>{" "}
-            ו-<Link href="/guides/home-front-command-approval">אישורי פיקוד העורף</Link>.
+            ו<Link href="/guides/home-front-command-approval">אישורי פיקוד העורף</Link>.
           </p>
           <p>
             לעיון בתהליך הספציפי לפי סוג הבית: 8 השלבים המפורטים זמינים במדריך על{" "}
@@ -309,7 +310,7 @@ export default function Page() {
         ]}
       />
 
-      <ContactCTA />
+      <MamadPartnerCTA />
     </>
   );
 }

@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import RelatedLinks from "@/components/RelatedLinks";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
@@ -378,13 +378,7 @@ export default function Page() {
                   מה מסלול הרישוי (פטור / מקוצר / רגיל)? מי מגיש לפיקוד העורף ומה
                   מספר האישור הצפוי? תשובה ברורה לארבעתם בכתב, וההצעה תקנית.
                   גמגום באחת מהן? לפני חתימה דרשו{" "}
-                  <Link
-                    href="/contact"
-                    className="font-bold text-emerald-900 underline underline-offset-4"
-                  >
-                    חוות דעת שנייה
-                  </Link>
-                  .
+                  חוות דעת של מהנדס שלא עובד אצל הספק.
                 </p>
               </article>
             </Reveal>
@@ -500,9 +494,9 @@ export default function Page() {
         source={{ label: "פיקוד העורף, תקן 4422", url: "https://www.oref.org.il" }}
       />
 
-      <ContactCTA
-        title="לא בטוחים אם ההצעה שלכם מתארת ממ״ד תקני או חמ״ד שיווקי?"
-        subtitle="השאירו פרטים. נעבור על ההצעה ונאמר בכתב מה הסיווג הפורמלי בפועל."
+      <MamadPartnerCTA
+        title="ההצעה שקיבלתם היא לממ״ד או לחמ״ד?"
+        text="הסימן הוא אישור פיקוד העורף. בדיקת היתכנות אומרת אם אפשר לקבל אותו בבית שלכם."
       />
 
       <RelatedLinks

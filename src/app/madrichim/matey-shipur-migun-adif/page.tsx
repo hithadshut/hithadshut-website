@@ -5,7 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
 import SchemaBreadcrumb from "@/components/schema/breadcrumb";
@@ -306,23 +306,10 @@ export default function Page() {
         }}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
-              מתלבטים בין ממ״ד לשיפור מיגון? בדקו את האפשרויות.
-            </h2>
-            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מבצעים ממ״דים תקניים ושיפור מיגון. חוזה אחד, אחריות אחת. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
-          </div>
-          <InlineLeadForm
-            title="ממ״ד או שיפור מיגון: בואו נדבר"
-            subtitle="השאירו שם וטלפון. נבחן את המצב הספציפי."
-            defaultService="mamad"
-          />
-        </Reveal>
-      </Section>
+      <MamadPartnerCTA
+        title="ממ״ד או שיפור מיגון?"
+        text="בודקים קודם אם אפשר לבנות ממ״ד. שיפור מיגון הוא הפתרון כשהתשובה היא לא."
+      />
 
       <RelatedLinks
         seed="madrichim/shipur-migun"

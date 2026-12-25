@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import AnswerBlock from "@/components/AnswerBlock";
 import TldrBlock from "@/components/TldrBlock";
@@ -121,7 +121,7 @@ export default function Page() {
       </Section>
 
       <KeyStats
-        title="מפרט ממ״ד תקני: המספרים המאומתים"
+        title="מפרט ממ״ד תקני במספרים"
         stats={[
           {
             value: "9 מ״ר",
@@ -214,21 +214,19 @@ export default function Page() {
             . מומלץ לאמת כל נתון מול המקור הרשמי לפני הסתמכות.
           </p>
 
-          <h2 id="our-approach">איך אנחנו מבצעים לפי המפרט</h2>
+          <h2 id="our-approach">איך מוודאים שהמפרט נשמר בביצוע</h2>
           <p>
-            בהתחדשות בינוי ויזמות מתכננים ומבצעים את הממ״ד לפי המפרט המלא, מקצה לקצה: בחירת
-            המסלול, חישוב סטטי קונסטרוקטיבי, בחירת דלת, חלון ומערכת סינון מיצרן מאושר, הגשה
-            לפיקוד העורף, ומעקב עד האישור הסופי. הביצוע נעשה בשירות{" "}
-            <Link href="/services/building-mamad">בניית ממ״ד תקני</Link>, והכל חלק מחבילה אחת
-            תחת חוזה אחד. שוקלים מסלול התחדשות עירונית במקום ממ״ד פרטני? ראו את{" "}
-            <Link href="/chalufat-shaked">חלופת שקד</Link>.
+            מצרפים את המפרט לחוזה כנספח, ומסמנים בו את יצרן הדלת, החלון ומערכת הסינון. מצלמים את
+            הזיון לפני היציקה, כי אחריה אי אפשר לבדוק אותו. מה כוללת העבודה כתוב בעמוד{" "}
+            <Link href="/services/building-mamad">בניית ממ״ד תקני</Link>. אם הבניין מועמד להריסה,
+            בדקו קודם את <Link href="/chalufat-shaked">חלופת שקד</Link>.
           </p>
         </Prose>
       </Section>
 
       <FAQ items={faqs} title="שאלות נפוצות: מפרט ודרישות ממ״ד" eyebrow="שאלות ותשובות" />
 
-      <ContactCTA />
+      <MamadPartnerCTA />
     </>
   );
 }

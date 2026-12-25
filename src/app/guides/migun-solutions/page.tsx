@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import TldrBlock from "@/components/TldrBlock";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -219,12 +219,11 @@ export default function Page() {
               , ולא דרך פנייה טלפונית בלבד.
             </p>
 
-            <h2 id="our-approach">איך אנחנו עוזרים בבחירה</h2>
+            <h2 id="our-approach">באיזה סדר בודקים</h2>
             <p>
-              הייעוץ הראשוני שלנו כולל סיור בבית, בדיקת מה אפשרי מבחינה מבנית, והמלצה על
-              הפתרון שמתאים בפועל, לא בהכרח היקר ביותר. אנחנו מבצעים בעצמנו ממ״ד תקני, ממ״ד
-              יביל ושיפור מיגון, ומפנים למקורות רשמיים בכל מה שקשור למקלט משותף ולמיגונית
-              ציבורית.
+              קודם ממ״ד תקני, כי רק הוא נותן הגנה מלאה. אם המהנדס פוסל אותו, בודקים ממ״ד יביל,
+              ואחריו שיפור מיגון. מקלט משותף ומיגונית ציבורית הם באחריות הרשות המקומית או ועד
+              הבית. את בדיקת ההיתכנות מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
             </p>
           </Prose>
         </div>
@@ -243,9 +242,9 @@ export default function Page() {
         ]}
       />
 
-      <ContactCTA
-        title="לא בטוחים איזה פתרון מיגון מתאים לבית שלכם?"
-        subtitle="השאירו פרטים. נגיע לסיור בבית ונמליץ על הפתרון הנכון, לא בהכרח היקר ביותר."
+      <MamadPartnerCTA
+        title="לא בטוחים איזה פתרון אפשרי אצלכם?"
+        text="מתחילים בבדיקה אם אפשר לבנות ממ״ד תקני. רק אם לא, עוברים לשיפור מיגון."
       />
     </>
   );

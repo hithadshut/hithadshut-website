@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import FAQ from "@/components/FAQ";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!area) return {};
   const meta = buildMetadata({
     title: `בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`,
-    description: `בניית ממ״ד ב${area.name}: חברת בינוי ויזמות, ליווי מלא מתכנון ועד אישור פיקוד העורף. הצעת מחיר תוך 24 שעות.`,
+    description: `ממ״ד, שיפור מיגון וממ״ד יביל ב${area.name}: מה אפשר לבנות בבית קיים, טווחי מחירים, אישור פיקוד העורף ומה בודקים בוועדה המקומית.`,
     path: `/areas/${area.slug}`,
   });
   // Cities flagged with noindexReason fail the doorway-pages quality bar
@@ -58,14 +58,14 @@ const baseFaqs = (cityName: string, isFrontLine = false) => [
     a: `אישור פיקוד העורף (חובה), ורישוי מהוועדה המקומית ב${cityName}. הוראת השעה שפטרה תוספת ממ״ד מהיתר נקבעה עד 26.10.2026, ולפני שמתחילים בודקים בוועדה אם היא הוארכה.`,
   },
   {
-    q: "האם אתם עובדים עם קבלן משנה או מבצעים בעצמכם?",
-    a: "התחדשות היא חברת בינוי ויזמות. אנחנו הקבלנים המבצעים. חוזה אחד, חברה אחת, אחריות מלאה על כל הפרויקט.",
+    q: "מי בודק ומי בונה את הממ״ד?",
+    a: "ע.ד.ר.כ בנייה, עסק אחות של התחדשות. היא מבצעת את בדיקת ההיתכנות ואת הבנייה. לפני שחותמים עם כל קבלן, גם איתה, בקשו מספר רישום בפנקס הקבלנים, ביטוח בתוקף ומפרט כנספח לחוזה.",
   },
   {
     q: `האם יש הבדל בעובי קירות הממ״ד ב${cityName} לעומת אזורים אחרים?`,
     a: isFrontLine
       ? `כן. ${cityName} מסווגת באזור קו קדמי, ופקע״ר מחייב עובי קירות גדול יותר מ-25 ס״מ הסטנדרטי. גם רכיבי הדלת והחלון נבדקים לעמידות גבוהה יותר, וזמני ההתרעה הקצרים מחייבים שהמרחב המוגן יהיה במרחק שניות מחדרי השינה.`
-      : `הדרישות נקבעות לפי הנחיות פקע״ר לאזור. באזורי קו קדמי או חזית דרומית או צפונית ייתכן שיידרש עובי קירות גדול יותר מ-25 ס״מ הסטנדרטי. אנחנו בודקים את הדרישות הספציפיות ל${cityName} כחלק מהתכנון.`,
+      : `הדרישות נקבעות לפי הנחיות פקע״ר לאזור. באזורי קו קדמי או חזית דרומית או צפונית ייתכן שיידרש עובי קירות גדול יותר מ-25 ס״מ הסטנדרטי. מתכנן הממ״ד בודק את הדרישה ל${cityName} לפני ההגשה.`,
   },
 ];
 
@@ -83,29 +83,9 @@ export default async function AreaPage({ params }: { params: Params }) {
     { name: area.name, url: areaUrl },
   ]);
 
-  const localBusiness = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "GeneralContractor"],
-    "@id": `${site.url}${areaUrl}#localbusiness`,
-    name: `${site.name} - ${area.name}`,
-    url: `${site.url}${areaUrl}`,
-    telephone: site.phoneE164,
-    email: site.email,
-    image: `${site.url}${site.ogImage}`,
-    description: `בניית ממ״ד, מיגון חדר וממ״ד מוכן ב${area.name}: חברת בינוי ויזמות, ליווי מלא.`,
-    priceRange: "₪₪₪",
-    areaServed: { "@type": "City", name: area.name },
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "IL",
-      addressLocality: area.name,
-      addressRegion: area.district,
-    },
-  };
-
   const service = serviceJsonLd({
     name: `בניית ממ״ד ב${area.name}`,
-    description: `שירותי בניית ממ״ד, מיגון חדר, מיגונית וממ״ד מוכן ב${area.name} וסביבתה. ליווי הנדסי מלא ואישורי פקע״ר.`,
+    description: `שירותי בניית ממ״ד, שיפור מיגון וממ״ד יביל ב${area.name}: מחירים, אישורים וזמנים.`,
     url: areaUrl,
     serviceType: "בניית ממ״ד",
   });
@@ -114,32 +94,31 @@ export default async function AreaPage({ params }: { params: Params }) {
     <>
       <PageHero
         eyebrow={`אזור שירות · ${area.district}`}
-        title={`בניית ממ״ד ב${area.name}: חברת התחדשות`}
-        subtitle={`חברת בינוי ויזמות ב${area.name}: בניית ממ״דים, מיגון חדרים וממ״דים מוכנים. ליווי מלא, אישורי פקע״ר, עבודה מקצועית.`}
+        title={`בניית ממ״ד ב${area.name}: מחיר, אישורים וזמנים`}
+        subtitle={`מה אפשר לבנות בבית קיים ב${area.name}, כמה זה עולה ומי מאשר.`}
         crumbs={[
           { name: "אזורי שירות", href: "/areas" },
           { name: area.name, href: areaUrl },
         ]}
       />
 
-      <JsonLd data={[breadcrumb, localBusiness, service, faqJsonLd(faqs)]} />
+      <JsonLd data={[breadcrumb, service, faqJsonLd(faqs)]} />
 
       <Section tone="white">
         <Reveal>
           <div className="max-w-3xl">
             <div className="h-1 w-16 gold-line mb-5" />
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-              למה לבחור בהתחדשות ב{area.name}
+              מה מיוחד בבנייה ב{area.name}
             </h2>
             <p className="text-[var(--color-muted)] leading-relaxed">
               {area.localNote ??
-                `אנחנו מבצעים פרויקטים של בניית ממ״ד ומיגון ב${area.name} וסביבתה. חברת בינוי ויזמות עם קבלנים רשומים, מהנדסים ואדריכלים שפועלים תחת חוזה אחד ואחריות אחת, מהתכנון ועד מסירת המפתח.`}{" "}
-              כל פרויקט נבחן פרטנית מול סוג הבית, רמת האיום באזור והדרישות של פיקוד העורף לאזור {area.district}.
+                `ב${area.name} יש שלושה פתרונות לבית בלי ממ״ד: ממ״ד תקני, ממ״ד יביל ושיפור מיגון.`}{" "}
+              מה מתאים אצלכם תלוי בסוג הבית ובדרישות של פיקוד העורף ל{area.district}.
             </p>
             <p className="mt-4 text-[var(--color-muted)] leading-relaxed">
-              ההתמחות המרכזית שלנו היא ממ״דים. זה הליבה של החברה. בנוסף אנחנו מבצעים מיגון חדרים
-              קיימים ותכנון ממ״דים מוכנים מאושרי פקע״ר. לכל פתרון פרופיל עלות, לוח זמנים ורמת
-              הגנה שונה, ובעמוד הזה תמצאו את ההבדלים והפתרון שמתאים לכם ב{area.name}.
+              מתחילים בממ״ד תקני, כי הוא נותן הגנה מלאה. אם אי אפשר לבנות אותו, בודקים ממ״ד יביל
+              ואחריו שיפור מיגון. את בדיקת ההיתכנות והבנייה מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.
             </p>
           </div>
         </Reveal>
@@ -148,7 +127,7 @@ export default async function AreaPage({ params }: { params: Params }) {
           <Reveal>
             <div className="mt-10">
               <h3 className="text-xl md:text-2xl font-black text-[var(--color-primary)] mb-4">
-                שכונות שאנחנו מכסים ב{area.name}
+                שכונות ב{area.name}
               </h3>
               <ul className="flex flex-wrap gap-2">
                 {area.neighborhoods.map((n) => (
@@ -161,7 +140,7 @@ export default async function AreaPage({ params }: { params: Params }) {
                 ))}
               </ul>
               <p className="mt-3 text-sm text-[var(--color-muted)]">
-                * רשימה חלקית. אנחנו עובדים בכל רחבי {area.name} והסביבה.
+                רשימה חלקית.
               </p>
             </div>
           </Reveal>
@@ -179,7 +158,7 @@ export default async function AreaPage({ params }: { params: Params }) {
                     {area.localCommittee}
                   </div>
                   <p className="mt-1 text-sm text-[var(--color-muted)] leading-snug">
-                    אנחנו מגישים בקשות, מטפלים בהערות ומקבלים אישורים מול הוועדה.
+                    כאן בודקים איזה מסלול רישוי חל על הבית.
                   </p>
                 </div>
               )}
@@ -226,10 +205,10 @@ export default async function AreaPage({ params }: { params: Params }) {
           <div className="max-w-3xl mb-10">
             <div className="h-1 w-16 gold-line mb-5" />
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-              השירותים שלנו ב{area.name}
+              הפתרונות ב{area.name}
             </h2>
             <p className="mt-3 text-[var(--color-muted)]">
-              ארבעה פתרונות מיגון עיקריים, את כולם אנחנו מבצעים בעצמנו. ליווי הנדסי ואישור פקע״ר נכללים בכל אחד.
+              שלושה פתרונות, וההבדל ביניהם הוא ברמת ההגנה, במחיר ובאישור.
             </p>
           </div>
         </Reveal>
@@ -267,20 +246,20 @@ export default async function AreaPage({ params }: { params: Params }) {
         <ol className="grid md:grid-cols-2 gap-5">
           {[
             {
-              t: "פנייה וסיור",
-              d: `אתם משאירים פרטים, אנחנו מתאמים סיור ב${area.name} ללא עלות, ללא התחייבות.`,
+              t: "בדיקת היתכנות",
+              d: `מהנדס בודק איפה אפשר לבנות בבית שלכם ב${area.name} ומה המבנה נושא.`,
             },
             {
               t: "תכנון ואישורים",
-              d: `אדריכל וקונסטרוקטור מכינים תכניות, אנחנו מטפלים מול פקע״ר והוועדה ב${area.district}.`,
+              d: "אדריכל וקונסטרוקטור מכינים תוכניות ומגישים לפיקוד העורף ולוועדה המקומית.",
             },
             {
               t: "חוזה וביצוע",
-              d: "חוזה עם מפרט ולוח זמנים, חפירה, יציקה, מערכות וגמר. הכל על ידי צוותים שלנו.",
+              d: "חוזה עם מפרט ולוח זמנים, ואחריו יסוד, יציקה, דלת, חלון, סינון וגמר.",
             },
             {
               t: "בדיקות ומסירה",
-              d: "בדיקות אטימות, אישור גמר, מסירה עם תיק פרויקט ואחריות קבלן לפי חוק המכר.",
+              d: "בדיקת אטימות, הודעה על סיום העבודה ותיק עם כל האישורים.",
             },
           ].map((s, i) => (
             <Reveal key={s.t} delay={i * 60}>
@@ -306,8 +285,12 @@ export default async function AreaPage({ params }: { params: Params }) {
               עוד על בניית ממ״ד: מדריכים מקצועיים
             </h2>
             <p className="text-[var(--color-muted)] leading-relaxed">
-              לפני שמתחילים פרויקט ב{area.name}, שווה לקרוא את המדריכים שלנו על עלויות, תהליך ומסלולי
-              הרישוי. גם אם תבחרו שלא לעבוד איתנו, המידע יעזור לכם לקבל החלטה מושכלת.
+              לפני שמבקשים הצעות מחיר ב{area.name}, קראו על עלויות, תהליך ומסלולי רישוי. כל
+              המדריכים מרוכזים בעמוד{" "}
+              <Link href="/memad" className="font-bold text-[var(--color-primary)] underline underline-offset-4">
+                ממ״ד: סוגים, מחירים ואישורים
+              </Link>
+              .
             </p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
               <li>
@@ -345,10 +328,9 @@ export default async function AreaPage({ params }: { params: Params }) {
         </Reveal>
       </Section>
 
-      <InlineLeadForm
-        title={`מעוניינים בממ״ד ב${area.name}?`}
-        subtitle="השאירו פרטים ונחזור אליכם תוך שעות עם הצעה מותאמת לבית ולאזור שלכם."
-        defaultService="mamad"
+      <MamadPartnerCTA
+        title={`רוצים ממ״ד ב${area.name}?`}
+        text={`מתחילים בבדיקה מה אפשר לבנות בבית שלכם ומה הוועדה המקומית ב${area.name} דורשת.`}
       />
 
       <RelatedLinks

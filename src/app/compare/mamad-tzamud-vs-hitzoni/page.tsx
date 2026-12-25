@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -167,11 +167,11 @@ const faqs = [
   },
   {
     q: "האם ממ״ד צמוד עולה פחות תמיד?",
-    a: "ממ״ד צמוד זול יותר ברוב המקרים, אך לא בכולם. אם יש קיר נושא שצריך לחזק, או שהוועדה דורשת חישוב סטטי מחודש לכל הבית, ממ״ד צמוד יכול להתייקר משמעותית. אצלנו כל פרויקט נבחן פרטנית עם מהנדס קונסטרוקציה, ולפני שמתחייבים למסלול אנחנו מציגים את העלות הריאלית לשני הפתרונות.",
+    a: "ממ״ד צמוד זול יותר ברוב המקרים, אך לא בכולם. אם יש קיר נושא שצריך לחזק, או שהוועדה דורשת חישוב סטטי מחודש לכל הבית, ממ״ד צמוד יכול להתייקר משמעותית. בקשו מהמהנדס חישוב לשני הפתרונות לפני שאתם בוחרים.",
   },
   {
-    q: "אתם בונים גם ממ״ד צמוד וגם ממ״ד חיצוני?",
-    a: "כן. התחדשות בינוי ויזמות מבצעת את שני הסוגים: יצוק באתר או טרומי, פנימי או חיצוני. אנחנו מגיעים לבית, בודקים עם מהנדס קונסטרוקציה מה אפשרי מבחינה מבנית ותכנונית, ומציגים את הפתרון שנכון באמת לבית שלכם, לא מה שנוח לנו.",
+    q: "מי בודק איזה ממ״ד אפשרי אצלי?",
+    a: "מהנדס קונסטרוקציה, אחרי ביקור. הוא בודק את היסודות, את קווי הבניין ואת הגישה לחצר, ואומר אם אפשר להצמיד את הממ״ד לבית או שצריך לבנות בחצר. בדיקת היתכנות כזאת מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות. בקשו את התשובה בכתב, כי היא הבסיס לכל הצעת מחיר.",
   },
 ];
 
@@ -204,7 +204,7 @@ export default function Page() {
               כשמתכננים ממ״ד, אחת ההחלטות הראשונות היא <strong>האם לבנות אותו כחלק מהבית (ממ״ד צמוד) או כיחידה עצמאית בחצר (ממ״ד חיצוני)</strong>. שתי הגרסאות הן ממ״ד תקני לכל דבר, מקבלות אישור פיקוד העורף לפי תקן 4422, ומעניקות הגנה מלאה, אבל הן מתנהגות אחרת לגמרי בביצוע, בעלות ובחיים היום-יומיים.
             </p>
             <p className="text-base text-[var(--color-muted)] leading-relaxed">
-              בעמוד הזה אנחנו פורסים את ההבדלים בשקיפות מלאה: מה כל אחד מהם, למי הוא מתאים, כמה הוא עולה (במחירי 2026, טווחים אמיתיים, בלי הטעיות), איזה מסלול רישוי הוא דורש, וכיצד הוא משפיע על הבית שלכם ועל שגרת החיים. בסוף העמוד יש דוגמה לשאלות שאנחנו שואלים בסיור ראשוני, ואיך מגיעים להחלטה הנכונה באמת.
+              בעמוד הזה ההבדלים: מה כל אחד מהם, למי הוא מתאים, כמה הוא עולה לפי הערכת שוק ל-2026, איזה מסלול רישוי הוא דורש ואיך הוא משפיע על הבית. בסוף העמוד יש שאלות שכדאי לשאול בסיור הראשון.
             </p>
           </div>
         </Reveal>
@@ -346,33 +346,6 @@ export default function Page() {
           </Link>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] font-extrabold px-6 py-4 rounded-xl hover:brightness-95 transition shadow-lg text-center"
-          >
-            קבלו הצעת מחיר ←
-          </Link>
-          <a
-            href={`https://wa.me/${site.phoneE164.replace("+", "")}?text=${encodeURIComponent(
-              "היי, הגעתי מעמוד ההשוואה ממ״ד צמוד מול חיצוני"
-            )}`}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex items-center justify-center gap-2 bg-[var(--color-whatsapp)] text-[var(--color-primary)] font-extrabold px-6 py-4 rounded-xl hover:brightness-95 transition shadow-lg text-center"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-              <path d="M.057 24l1.687-6.163A11.867 11.867 0 010 11.5C0 5.149 5.373 0 12 0s12 5.149 12 11.5c0 6.35-5.373 11.5-12 11.5a12.39 12.39 0 01-5.896-1.486L.057 24z" />
-            </svg>
-            דברו איתנו בוואטסאפ
-          </a>
-        </div>
-        <p className="text-center text-xs text-[var(--color-muted)] mt-4">
-          או חייגו ישירות:{" "}
-          <a href={`tel:${site.phoneDial}`} className="font-bold text-[var(--color-primary)]">
-            {site.phone}
-          </a>
-        </p>
       </Section>
 
       <FAQ items={faqs} includeSchema={false} />
@@ -387,10 +360,9 @@ export default function Page() {
         ]}
       />
 
-      <InlineLeadForm
-        title="לא בטוחים איזה ממ״ד מתאים לבית?"
-        subtitle="מהנדס מטעמנו מגיע לבית, בוחן את האפשרויות ומציג את הפתרון הנכון, ללא עלות, ללא התחייבות."
-        defaultService="mamad"
+      <MamadPartnerCTA
+        title="צמוד לבית או בחצר?"
+        text="המגרש, קווי הבניין והמבנה הקיים מחליטים. בדיקת היתכנות עונה על זה לפני שמשלמים על תכנון."
       />
     </>
   );

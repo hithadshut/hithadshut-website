@@ -5,7 +5,7 @@ import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQ from "@/components/FAQ";
-import InlineLeadForm from "@/components/InlineLeadForm";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
 import SchemaBreadcrumb from "@/components/schema/breadcrumb";
@@ -38,10 +38,10 @@ const faqs = [
   },
   {
     q: "האם יש פתרון אם לא ניתן לבנות ממ״ד תקני?",
-    a: "כן. שלוש אלטרנטיבות עיקריות: שיפור מיגון לחדר קיים (חיזוק לרמת הגנה חלקית), ממ״ד יביל בחצר או בגג (יחידה ממוגנת ממפעל), או הצטרפות לפרויקט התחדשות עירונית (תמ״א 38 אם עדיין רלוונטי, או פינוי בינוי). הבחירה תלויה במצב הספציפי של הבניין, בגיל, ובאופי המתחם.",
+    a: "כן. שלוש אלטרנטיבות עיקריות: שיפור מיגון לחדר קיים (חיזוק לרמת הגנה חלקית), ממ״ד יביל בחצר או בגג (יחידה ממוגנת ממפעל), או הצטרפות לפרויקט התחדשות עירונית (פינוי בינוי במתחם, או חלופת שקד בבניין בודד). הבחירה תלויה במצב הספציפי של הבניין, בגיל, ובאופי המתחם.",
   },
   {
-    q: "מתי תמ״א 38 או פינוי בינוי הם הפתרון הנכון?",
+    q: "מתי התחדשות עירונית עדיפה על ממ״ד?",
     a: "אם הבניין שלכם בן 40 שנה ומעלה ובמתחם של 24 יחידות דיור ומעלה, פינוי בינוי הוא לעיתים הפתרון הכלכלי. במסגרת התחדשות עירונית מקבלים דירה חדשה גדולה יותר עם ממ״ד תקני, ללא תשלום ישיר. תמ״א 38 פקעה, ואי אפשר להגיש בה בקשות חדשות. לבניין בודד קיימת חלופת שקד.",
   },
   {
@@ -282,7 +282,7 @@ export default function Page() {
 
       <Section tone="soft">
         <Reveal>
-          <ContentSection id="metay-hitchadshut" title="מתי תמ״א 38 או פינוי בינוי הם הפתרון הנכון?">
+          <ContentSection id="metay-hitchadshut" title="מתי התחדשות עירונית עדיפה על ממ״ד?">
             <p>
               במקום השקעה גדולה בממ״ד בבניין ישן, התחדשות עירונית עשויה להיות הפתרון הכלכלי. ההחלטה תלויה במספר גורמים.
             </p>
@@ -378,23 +378,10 @@ export default function Page() {
         }}
       />
 
-      <Section tone="white">
-        <Reveal>
-          <div className="max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-black text-[var(--color-primary)] mb-3">
-              בניין ישן? בדקו את כל האפשרויות לפני שתשקיעו.
-            </h2>
-            <p className="text-base text-[var(--color-ink)] leading-8 mb-6">
-              אנחנו חברת בנייה. תכנון, היתרים, ביצוע, הכל אצלנו. מלווים בעלי דירות בבניינים ישנים מבדיקת היתכנות ועד לביצוע, כולל ייעוץ אובייקטיבי על האפשרות של התחדשות עירונית במקום ממ״ד. ייעוץ ראשוני ללא עלות, ללא התחייבות.
-            </p>
-          </div>
-          <InlineLeadForm
-            title="ממ״ד לבניין ישן: בואו נדבר"
-            subtitle="השאירו שם וטלפון. נבחן את המצב הספציפי של הבניין שלכם ונציע את הפתרון המתאים."
-            defaultService="mamad"
-          />
-        </Reveal>
-      </Section>
+      <MamadPartnerCTA
+        title="הבניין מלפני 1992?"
+        text="בדיקת היתכנות מראה אם המבנה נושא חדר נוסף. אם לא, מקבלים את החלופות."
+      />
 
       <RelatedLinks
         seed="memad/binyan-yashan"

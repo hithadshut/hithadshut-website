@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
-import ContactCTA from "@/components/ContactCTA";
+import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import TldrBlock from "@/components/TldrBlock";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -239,13 +239,11 @@ export default function Page() {
               אחרת הוא לא יעיל.</li>
           </ul>
 
-          <h2 id="our-approach">איך אנחנו מתקינים</h2>
+          <h2 id="our-approach">מה לבקש מהמתקין</h2>
           <p>
-            בהתחדשות אנחנו מתקינים מערכות מאושרות פקע״ר בלבד, מיצרנים מוכרים בשוק. בהצעת
-            המחיר מופיע במפורש: דגם הסינון, מספר אישור פקע״ר, אחריות יצרן. אחרי המסירה
-            אנחנו מספקים לכם תיק פרויקט עם כל התעודות והוראות התחזוקה. בכל בקשה לשירות
-            בעתיד (בדיקה תקופתית, החלפת פילטר, או טיפול אחר), אנחנו זמינים גם אחרי
-            סיום העבודה. בכל פנייה אתם מקבלים מענה מקצועי מצוות התחזוקה שלנו.
+            שלושה דברים בכתב, עוד בהצעת המחיר: דגם המערכת, מספר האישור של פיקוד העורף ואחריות היצרן.
+            אחרי ההתקנה בקשו את תעודת הבדיקה ואת הוראות התחזוקה, ושמרו אותן בתיק של הדירה. בלי
+            מספר אישור אי אפשר לדעת אם המערכת תתקבל בבדיקה.
           </p>
           <p>
             לקריאה נוספת:{" "}
@@ -257,9 +255,9 @@ export default function Page() {
         </Prose>
       </Section>
 
-      <ContactCTA
-        title="שאלה על מערכת הסינון בממ״ד שלכם?"
-        subtitle="השאירו פרטים. נחזור אליכם עם תשובה ספציפית או נתאם בדיקה."
+      <MamadPartnerCTA
+        title="בונים ממ״ד ושואלים על הסינון?"
+        text="מערכת הסינון היא חלק מהתיק שמוגש לפיקוד העורף, ולכן קובעים אותה כבר בתכנון."
       />
 
       {/* Trust differentiators: three sharp angles for filter system. */}

@@ -2,6 +2,7 @@ import PageHero from "./PageHero";
 import Section, { Prose } from "./Section";
 import FAQ from "./FAQ";
 import InlineLeadForm from "./InlineLeadForm";
+import MamadPartnerCTA from "./MamadPartnerCTA";
 import JsonLd from "./JsonLd";
 import SchemaArticle from "./schema/article";
 import SchemaBreadcrumb from "./schema/breadcrumb";
@@ -9,6 +10,7 @@ import Reveal from "./Reveal";
 import ServiceIcon from "./ServiceIcon";
 import ServiceProjectShowcase from "./ServiceProjectShowcase";
 import { serviceJsonLd, type FaqItem } from "@/lib/schema";
+import { pageKind } from "@/lib/page-kind";
 import { getServiceDates } from "@/lib/seo/service-dates";
 import type { ReactNode } from "react";
 
@@ -129,7 +131,7 @@ export default function ServicePageLayout({
           <Reveal variant="right" className="lg:col-span-2">
             <div className="h-1 w-16 gold-line mb-5" />
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight mb-5">
-              מה כולל השירות שלנו
+              {pageKind(path) === "mamad" ? "מה כוללת העבודה" : "מה כולל השירות שלנו"}
             </h2>
             <Prose>{intro}</Prose>
             <ul className="mt-6 grid sm:grid-cols-2 gap-3">
@@ -243,7 +245,7 @@ export default function ServicePageLayout({
           <div className="max-w-3xl mb-10">
             <div className="h-1 w-16 gold-line mb-5" />
             <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-              מה מקבלים מאיתנו
+              {pageKind(path) === "mamad" ? "מה לדרוש בכתב לפני שחותמים" : "מה מקבלים מאיתנו"}
             </h2>
           </div>
         </Reveal>
@@ -298,11 +300,15 @@ export default function ServicePageLayout({
 
       {children}
 
-      <InlineLeadForm
-        title="מתעניינים בפרויקט? בואו נדבר."
-        subtitle="השאירו פרטים ונחזור אליכם תוך שעות ספורות עם שיחת ייעוץ ראשונית, ללא עלות."
-        defaultService={defaultService}
-      />
+      {pageKind(path) === "mamad" ? (
+        <MamadPartnerCTA />
+      ) : (
+        <InlineLeadForm
+          title="מתעניינים בפרויקט? בואו נדבר."
+          subtitle="השאירו שם וטלפון. נחזור אליכם לשיחה ראשונה ללא עלות."
+          defaultService={defaultService}
+        />
+      )}
 
       <FAQ items={faqs} eyebrow="שאלות ותשובות" title="שאלות נפוצות" tone="soft" />
     </>
