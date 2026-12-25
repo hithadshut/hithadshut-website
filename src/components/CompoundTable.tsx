@@ -5,33 +5,16 @@ const STAGES: CompoundStatus[] = ["building", "permitted", "approved", "statutor
 const SEARCH_FROM = 21;
 const HEADERS = ["מתחם", "דירות היום", "תוספת מתוכננת", "מפה", "תוכנית", "פנייה"];
 
-const td = "block py-1 md:table-cell md:border-t md:border-[var(--color-border)] md:px-3 md:py-3 md:align-top";
-const link = "inline-flex min-h-11 items-center font-bold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-accent-text)] md:min-h-0";
-const mobileLabel = "block text-sm leading-6 text-[var(--color-muted)] md:hidden";
-
+/** Plain cells: the look is in `.compound-table` (globals.css), because Jerusalem has 211 rows. */
 function Row({ c }: { c: Compound }) {
   return (
-    <tr data-search={`${c.name} ${c.plan ?? ""}`} className="grid grid-cols-2 gap-x-4 border-t border-[var(--color-border)] py-4 md:table-row md:py-0">
-      <th scope="row" className={`${td} col-span-2 text-start text-lg font-extrabold leading-snug text-[var(--color-primary)] md:text-base`}>{c.name}</th>
-      <td className={`${td} tabular-nums`}><span className={mobileLabel}>דירות היום</span>{c.units ? fmt(c.units) : "לא נרשם"}</td>
-      <td className={`${td} tabular-nums`}><span className={mobileLabel}>תוספת מתוכננת</span>{c.added ? fmt(c.added) : c.conflict ? "סותר במאגר" : "לא נרשם"}</td>
-      <td className={td}>
-        <span className={mobileLabel}>המתחם במפה</span>
-        <a href={c.mapUrl} target="_blank" rel="noopener" className={link}>מפה<span className="sr-only"> של {c.name}</span></a>
-      </td>
-      <td className={td}>
-        {c.plan ? (
-          <>
-            <span className={mobileLabel}>תוכנית</span>
-            {c.planUrl
-              ? <a href={c.planUrl} target="_blank" rel="noopener" className={link}><span className="sr-only">תוכנית </span><bdi dir="ltr">{c.plan}</bdi></a>
-              : <bdi dir="ltr">{c.plan}</bdi>}
-          </>
-        ) : <><span className={mobileLabel}>תוכנית</span>לא נרשמה</>}
-      </td>
-      <td className={`${td} col-span-2`}>
-        <a href="#lead" data-ask={c.name} className={link}>שאלו על המתחם<span className="sr-only"> {c.name}</span></a>
-      </td>
+    <tr data-search={c.plan ? `${c.name} ${c.plan}` : c.name}>
+      <th scope="row">{c.name}</th>
+      <td>{c.units ? fmt(c.units) : "לא נרשם"}</td>
+      <td>{c.added ? fmt(c.added) : c.conflict ? "סותר במאגר" : "לא נרשם"}</td>
+      <td><a href={c.mapUrl} target="_blank" aria-label={`מפה של ${c.name}`}>מפה</a></td>
+      <td>{c.plan ? (c.planUrl ? <a href={c.planUrl} target="_blank" dir="ltr">{c.plan}</a> : <bdi dir="ltr">{c.plan}</bdi>) : "לא נרשמה"}</td>
+      <td><a href="#lead" data-ask={c.name}>שאלו על המתחם</a></td>
     </tr>
   );
 }
@@ -54,15 +37,11 @@ export default function CompoundTable({ city, compounds }: { city: string; compo
               <summary className="cursor-pointer py-1 text-xl font-black text-[var(--color-primary)]">
                 <h3 className="inline">{`${STATUS_LABEL[s]} (${list.length})`}</h3>
               </summary>
-              <table className="mt-3 block w-full text-base leading-7 md:table">
-                <thead className="hidden md:table-header-group">
-                  <tr>
-                    {HEADERS.map((h, k) => (
-                      <th key={h} scope="col" className={`bg-[var(--color-soft-2)] px-3 py-2 text-start text-sm font-bold text-[var(--color-primary)] ${k === 0 ? "w-[32%]" : ""}`}>{h}</th>
-                    ))}
-                  </tr>
+              <table className="compound-table">
+                <thead>
+                  <tr>{HEADERS.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
                 </thead>
-                <tbody className="block md:table-row-group">{list.map((x) => <Row key={x.id} c={x} />)}</tbody>
+                <tbody>{list.map((x) => <Row key={x.id} c={x} />)}</tbody>
               </table>
             </details>
           );

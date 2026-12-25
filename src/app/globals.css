@@ -352,3 +352,33 @@ body.a11y-big-cursor,
 body.a11y-big-cursor * {
   cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M4 4 L4 36 L14 26 L20 40 L28 36 L22 22 L36 22 Z' fill='black' stroke='white' stroke-width='2'/></svg>") 4 4, auto !important;
 }
+
+/* Compound list of a city page: a table from 768px, cards below it. */
+.compound-table { display: block; width: 100%; margin-top: 0.75rem; font-size: 1rem; line-height: 1.75rem; font-variant-numeric: tabular-nums; }
+.compound-table tbody { display: block; }
+.compound-table thead { display: none; }
+.compound-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--color-border); }
+.compound-table tr[hidden] { display: none; }
+.compound-table tbody th { grid-column: 1 / -1; padding: 0.25rem 0; text-align: start; font-size: 1.125rem; font-weight: 800; color: var(--color-primary); }
+.compound-table td { display: block; padding: 0.25rem 0; }
+.compound-table td:last-child { grid-column: 1 / -1; }
+.compound-table td::before { display: block; font-size: 0.875rem; line-height: 1.5rem; color: var(--color-muted); }
+.compound-table td:nth-child(2)::before { content: "דירות היום"; }
+.compound-table td:nth-child(3)::before { content: "תוספת מתוכננת"; }
+.compound-table td:nth-child(4)::before { content: "המתחם במפה"; }
+.compound-table td:nth-child(5)::before { content: "תוכנית"; }
+.compound-table a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 700; color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+.compound-table a:hover { color: var(--color-accent-text); }
+@media (min-width: 768px) {
+  .compound-table { display: table; }
+  .compound-table thead { display: table-header-group; }
+  .compound-table tbody { display: table-row-group; }
+  .compound-table tbody tr { display: table-row; }
+  .compound-table tr[hidden] { display: none; }
+  .compound-table thead th { padding: 0.5rem 0.75rem; text-align: start; font-size: 0.875rem; font-weight: 700; color: var(--color-primary); background: var(--color-soft-2); }
+  .compound-table thead th:first-child { width: 32%; }
+  .compound-table tbody th, .compound-table td { display: table-cell; padding: 0.75rem; vertical-align: top; border-top: 1px solid var(--color-border); }
+  .compound-table tbody th { font-size: 1rem; }
+  .compound-table td::before { display: none; }
+  .compound-table a { min-height: 0; }
+}
