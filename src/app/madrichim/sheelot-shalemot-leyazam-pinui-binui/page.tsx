@@ -407,7 +407,6 @@ export default function Page() {
             title="בדיקת נאותות ליזם פינוי בינוי"
             subtitle="השאירו שם וטלפון. נחזור אליכם עם רשימת בדיקות מותאמת לפרויקט שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

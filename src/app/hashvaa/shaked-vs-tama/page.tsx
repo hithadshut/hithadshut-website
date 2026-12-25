@@ -289,7 +289,6 @@ export default function Page() {
             title="חלופת שקד או תמ״א 38: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המצב של הבניין שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

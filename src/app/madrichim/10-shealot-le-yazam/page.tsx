@@ -290,7 +290,6 @@ export default function Page() {
             title="בחירת יזם: בואו נדבר"
             subtitle="השאירו שם וטלפון. נעזור להעריך את ההצעה שקיבלתם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

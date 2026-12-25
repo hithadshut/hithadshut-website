@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import Reveal from "./Reveal";
@@ -40,6 +41,7 @@ type Props = {
  * conversion can be measured apart from the general contact form.
  */
 export default function SellerLeadForm({ defaultPropertyType, pageContext }: Props = {}) {
+  const pathname = usePathname() || "/";
   const [propertyType, setPropertyType] = useState<string>(defaultPropertyType ?? "");
   const [stage, setStage] = useState<string>("");
   const [status, setStatus] = useState<Status>("idle");
@@ -82,6 +84,8 @@ export default function SellerLeadForm({ defaultPropertyType, pageContext }: Pro
           city,
           service: "seller-lead",
           notes,
+          page: pathname,
+          audience: `אני רוצה למכור: ${propertyType}`,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };

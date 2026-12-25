@@ -421,7 +421,6 @@ export default function Page() {
             title="ערבויות בפינוי בינוי: בואו נדבר"
             subtitle="השאירו שם וטלפון. נעבור על הערבויות בהסכם שלכם בליווי מקצועי."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

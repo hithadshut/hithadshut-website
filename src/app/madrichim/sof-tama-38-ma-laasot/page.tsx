@@ -298,7 +298,6 @@ export default function Page() {
             title="סוף תמ״א 38: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המצב הספציפי של הפרויקט שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

@@ -328,7 +328,6 @@ export default function Page() {
             title="פינוי בינוי או תמ״א 38: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המצב הספציפי של הבניין או המתחם שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

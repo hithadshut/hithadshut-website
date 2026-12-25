@@ -382,7 +382,6 @@ export default function Page() {
             title="לוח זמנים פינוי בינוי: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המתחם שלכם ונחזור עם הערכה מסודרת."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

@@ -464,7 +464,6 @@ export default function Page() {
             title="דייר סרבן בפינוי בינוי: בואו נדבר"
             subtitle="השאירו שם וטלפון. נעבור על המצב המשפטי שלכם בליווי מקצועי."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

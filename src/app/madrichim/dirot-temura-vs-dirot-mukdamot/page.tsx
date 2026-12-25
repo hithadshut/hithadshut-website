@@ -321,7 +321,6 @@ export default function Page() {
             title="דירת תמורה או דירה מוקדמת?"
             subtitle="השאירו שם וטלפון. נחזור אליכם עם השוואה מותאמת למצבכם הספציפי."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

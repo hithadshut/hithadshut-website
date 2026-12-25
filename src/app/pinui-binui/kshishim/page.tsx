@@ -424,7 +424,6 @@ export default function Page() {
             title="זכויות קשישים בפינוי בינוי: בואו נדבר"
             subtitle="השאירו שם וטלפון. נחזור אליכם תוך שעות עם ייעוץ ממוקד למצב המשפחתי שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

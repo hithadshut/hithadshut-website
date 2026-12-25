@@ -322,7 +322,6 @@ export default function Page() {
             title="זכויות יורשים: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המצב המשפטי של הירושה."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

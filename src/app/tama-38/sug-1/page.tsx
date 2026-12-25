@@ -339,7 +339,6 @@ export default function Page() {
             title="תמ״א 38/1: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המצב של הבניין שלכם ונציג את האפשרויות."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

@@ -593,7 +593,6 @@ export default function Page() {
             title="בדיקה מקצועית של ההצעה: בואו נדבר"
             subtitle="השאירו שם וטלפון. נחזור אליכם תוך שעות עם בדיקה ראשונית של ההצעה שקיבלתם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

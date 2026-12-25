@@ -371,7 +371,6 @@ export default function Page() {
         title="רוצים בדיקה ראשונית של הנכס שלכם?"
         subtitle="השאירו פרטים ונחזור אליכם תוך שעות עם התייחסות ראשונית למצב הנכס והפרויקט."
         defaultService="urban-renewal"
-        prioritizeUrbanRenewal
       />
     </>
   );

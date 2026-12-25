@@ -343,7 +343,6 @@ export default function Page() {
             title="השוואת יזמים: בואו נדבר"
             subtitle="השאירו שם וטלפון. נעזור להעריך את ההצעות שקיבלתם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

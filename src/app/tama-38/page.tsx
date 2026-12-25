@@ -374,7 +374,6 @@ export default function Page() {
             title="תמ״א 38 ב-2026: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המצב של הפרויקט שלכם ונציג את האפשרויות."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

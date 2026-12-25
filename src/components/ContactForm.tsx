@@ -2,47 +2,52 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
+import { pageKind } from "@/lib/page-kind";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const SERVICE_OPTIONS = [
-  { value: "mamad", label: "בניית ממ״ד" },
-  { value: "reinforcement", label: "שיפור מיגון" },
-  { value: "urban-renewal", label: "התחדשות עירונית" },
-  { value: "other", label: "אחר" },
+/** Who is asking. On urban-renewal pages these four are the only options. */
+const AUDIENCE_OPTIONS = [
+  { value: "owner", label: "יש לי דירה בבניין" },
+  { value: "seller", label: "אני רוצה למכור" },
+  { value: "building-land", label: "בניין או קרקע" },
+  { value: "developer", label: "יזם או קבלן" },
 ] as const;
 
-type ServiceValue = (typeof SERVICE_OPTIONS)[number]["value"];
+/** Extra options outside the urban-renewal pages. */
+const GENERAL_OPTIONS = [
+  { value: "mamad", label: "ממ״ד או מיגון" },
+  { value: "other", label: "בנייה, שיפוץ או אחר" },
+] as const;
 
-function isValidService(v: string | undefined): v is ServiceValue {
-  return !!v && SERVICE_OPTIONS.some((o) => o.value === v);
+type AudienceValue =
+  | (typeof AUDIENCE_OPTIONS)[number]["value"]
+  | (typeof GENERAL_OPTIONS)[number]["value"];
+
+const ALL_OPTIONS = [...AUDIENCE_OPTIONS, ...GENERAL_OPTIONS];
+
+function isAudience(v: string | undefined): v is AudienceValue {
+  return !!v && ALL_OPTIONS.some((o) => o.value === v);
 }
 
 export default function ContactForm({
   defaultService,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  prioritizeUrbanRenewal = false,
 }: {
   /**
-   * Pre-selects a service segment for the lead. Accepts the canonical
-   * keys "mamad" | "reinforcement" | "urban-renewal" | "other", or any
-   * legacy string (which will be sent as-is on submit but not pre-selected
-   * visually).
+   * Either an audience key ("owner", "seller", "building-land", "developer",
+   * "mamad", "other"), which pre-selects its button, or a free topic string
+   * that is sent with the lead as is.
    */
   defaultService?: string;
-  /**
-   * Legacy prop - kept for backward compatibility with existing pages.
-   * The simplified 3-field form no longer renders a service dropdown,
-   * so this prop is a no-op. Pages on the urban-renewal track should
-   * pass `defaultService="urban-renewal"` instead.
-   */
-  prioritizeUrbanRenewal?: boolean;
 }) {
-  const initialService: ServiceValue | "" = isValidService(defaultService)
-    ? defaultService
-    : "";
-  const [service, setService] = useState<ServiceValue | "">(initialService);
+  const pathname = usePathname() || "/";
+  const options =
+    pageKind(pathname) === "urban" ? AUDIENCE_OPTIONS : ALL_OPTIONS;
+  const [audience, setAudience] = useState<AudienceValue | "">(
+    isAudience(defaultService) ? defaultService : "",
+  );
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
 
@@ -55,16 +60,14 @@ export default function ContactForm({
       setStatus("success");
       return;
     }
-    // The service segmented control writes its selection into a hidden
-    // input via React state below. Legacy values from `defaultService`
-    // that don't map to a button are still propagated through.
-    const serviceValue = service || defaultService || "";
     const payload = {
       name: String(fd.get("name") || "").trim(),
       phone: String(fd.get("phone") || "").trim(),
       city: "",
-      service: serviceValue,
+      service: defaultService || "",
       notes: "",
+      page: pathname,
+      audience: ALL_OPTIONS.find((o) => o.value === audience)?.label ?? "",
     };
     if (!payload.name || !payload.phone) {
       setStatus("error");
@@ -92,6 +95,8 @@ export default function ContactForm({
         if (typeof w.gtag === "function") {
           w.gtag("event", "lead_form_submit", {
             service: payload.service || "general",
+            audience: audience || "unknown",
+            page_path: pathname,
             city: "unknown",
           });
           w.gtag("event", "generate_lead", {
@@ -157,22 +162,20 @@ export default function ContactForm({
         />
       </div>
 
-      {/* Segmented service selector. Visual buttons (not a dropdown)
-          keep cognitive load low for the 50-80+ audience and let the user
-          tap once on a touch screen to commit. Hidden input mirrors the
-          state so it lands in FormData on submit. */}
+      {/* Optional. Buttons, not a dropdown: one tap for the 50-80 audience.
+          A second tap clears the choice. */}
       <fieldset className="mt-1">
-        <legend className="block text-sm font-bold mb-1.5">במה אנחנו יכולים לעזור?</legend>
+        <legend className="block text-sm font-bold mb-1.5">מה מתאר אתכם? (לא חובה)</legend>
         <div className="grid grid-cols-2 gap-2">
-          {SERVICE_OPTIONS.map((opt) => {
-            const selected = service === opt.value;
+          {options.map((opt) => {
+            const selected = audience === opt.value;
             return (
               <button
                 key={opt.value}
                 type="button"
-                onClick={() => setService(opt.value)}
+                onClick={() => setAudience(selected ? "" : opt.value)}
                 aria-pressed={selected}
-                className={`py-3 px-3 rounded-xl border-2 text-sm font-bold transition ${
+                className={`min-h-12 py-3 px-3 rounded-xl border-2 text-[15px] font-bold transition ${
                   selected
                     ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5 text-[var(--color-primary)]"
                     : "border-[var(--color-border)] bg-white text-[var(--color-muted)] hover:border-[var(--color-accent)]"
@@ -184,7 +187,6 @@ export default function ContactForm({
           })}
         </div>
       </fieldset>
-      <input type="hidden" name="service" value={service || defaultService || ""} />
 
       {errorMsg && (
         <div id="cf-error" role="alert" aria-live="polite" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">

@@ -314,7 +314,6 @@ export default function Page() {
             title="שאלות על מסים בפינוי בינוי"
             subtitle="השאירו שם וטלפון. נחזור אליכם עם הפניה למומחה מתאים."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

@@ -375,7 +375,6 @@ export default function Page() {
             title="ירושה דירה בפינוי בינוי: בואו נדבר"
             subtitle="השאירו שם וטלפון. נחזור אליכם תוך שעות עם ייעוץ ממוקד לסיטואציה המשפחתית שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

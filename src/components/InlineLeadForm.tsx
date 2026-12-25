@@ -7,19 +7,13 @@ type Props = {
   subtitle?: string;
   defaultService?: string;
   tone?: "light" | "dark";
-  /**
-   * Forwarded to ContactForm. When true, the urban-renewal service
-   * option appears first in the dropdown (used on /pinui-binui pages).
-   */
-  prioritizeUrbanRenewal?: boolean;
 };
 
 export default function InlineLeadForm({
-  title = "רוצים ממ״ד? בואו נדבר.",
-  subtitle = "השאירו פרטים ונחזור אליכם תוך שעות עם הצעה מותאמת.",
+  title = "ספרו לנו מה הנכס ומה השאלה",
+  subtitle = "השאירו שם וטלפון. נחזור אליכם לשיחה ראשונה ללא עלות.",
   defaultService,
   tone = "light",
-  prioritizeUrbanRenewal = false,
 }: Props) {
   const dark = tone === "dark";
   return (
@@ -58,10 +52,9 @@ export default function InlineLeadForm({
             </a>
           </div>
           <ul className={`mt-8 space-y-2 text-sm ${dark ? "text-white/70" : "text-[var(--color-muted)]"}`}>
-            <li>✔ חברת בינוי ויזמות. תכנון וביצוע תחת חוזה אחד</li>
-            <li>✔ ליווי מלא: תכנון, רישוי, ביצוע, אישורים</li>
-            <li>✔ צוות מקצועי מורשה: קבלנים, מהנדסים, אדריכלים</li>
-            <li>✔ שקיפות מלאה: מחיר סופי, לו״ז ברור</li>
+            <li>✔ שיחה ראשונה ללא עלות</li>
+            <li>✔ אומרים מראש, ובכתב, מי משלם לנו</li>
+            <li>✔ לפני חתימה: עורך דין ושמאי משלכם</li>
           </ul>
         </Reveal>
         <Reveal variant="left">
@@ -70,15 +63,12 @@ export default function InlineLeadForm({
               <span className="inline-flex w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 text-[var(--color-accent-dark)] items-center justify-center">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M12 2L15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
               </span>
-              <h3 className="text-xl font-extrabold text-[var(--color-primary)]">קבלו הצעת מחיר</h3>
+              <h3 className="text-xl font-extrabold text-[var(--color-primary)]">השאירו פרטים ונחזור אליכם</h3>
             </div>
             <p className="text-sm text-[var(--color-muted)] mb-5">
-              נחזור אליכם תוך שעות ספורות. אין התחייבות.
+              שם וטלפון מספיקים. הפנייה לא מחייבת אתכם לכלום.
             </p>
-            <ContactForm
-              defaultService={defaultService}
-              prioritizeUrbanRenewal={prioritizeUrbanRenewal}
-            />
+            <ContactForm defaultService={defaultService} />
           </div>
         </Reveal>
       </div>

@@ -402,7 +402,6 @@ export default function Page() {
             title="חלופת שקד: בואו נדבר"
             subtitle="השאירו שם וטלפון. נבחן את המצב של הבניין שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

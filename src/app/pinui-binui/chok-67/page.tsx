@@ -442,7 +442,6 @@ export default function Page() {
             title="חוק 67%: בואו נדבר על המתחם שלכם"
             subtitle="השאירו שם וטלפון. נחזור אליכם תוך שעות עם ייעוץ ראשוני ממוקד."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

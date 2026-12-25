@@ -465,7 +465,6 @@ export default function Page() {
             title="בחירת יזם פינוי בינוי: בואו נדבר"
             subtitle="השאירו שם וטלפון. נעבור על ההצעות שקיבלתם בליווי מקצועי."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

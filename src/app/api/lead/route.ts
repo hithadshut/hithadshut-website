@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { site } from "@/lib/site";
+import { leadsEmail, site } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,6 +10,10 @@ type LeadPayload = {
   city?: string;
   service?: string;
   notes?: string;
+  /** Path of the page the form was sent from, e.g. "/pinui-binui". */
+  page?: string;
+  /** The audience button the visitor chose, e.g. "אני רוצה למכור". */
+  audience?: string;
 };
 
 function sanitize(v: unknown, max = 500): string {
@@ -20,6 +24,14 @@ function sanitize(v: unknown, max = 500): string {
 function isValidPhone(p: string): boolean {
   const cleaned = p.replace(/[\s-]/g, "");
   return /^0\d{8,9}$/.test(cleaned) || /^\+972\d{8,9}$/.test(cleaned);
+}
+
+function maskPhone(p: string): string {
+  return p.length <= 4 ? "****" : `${"*".repeat(p.length - 3)}${p.slice(-3)}`;
+}
+
+function maskName(n: string): string {
+  return n ? `${n.slice(0, 1)}***` : "";
 }
 
 function escapeHtml(s: string): string {
@@ -62,11 +74,13 @@ function buildEmailHtml(args: {
   city: string;
   service: string;
   notes: string;
+  page: string;
+  audience: string;
   ts: string;
   ip: string;
   userAgent: string;
 }): string {
-  const { name, phone, phoneClean, city, service, notes, ts, ip, userAgent } = args;
+  const { name, phone, phoneClean, city, service, notes, page, audience, ts, ip, userAgent } = args;
   const rowAlt = "background:#f8f9fa;";
   const rowBase = "padding:10px 14px;border-bottom:1px solid #e5e7eb;vertical-align:top;";
   const labelStyle = `${rowBase}font-weight:700;color:#0A1628;width:130px;`;
@@ -81,11 +95,13 @@ function buildEmailHtml(args: {
     <div style="background:#0A1628;padding:20px 24px;">
       <div style="color:#C8A97E;font-size:12px;font-weight:700;letter-spacing:1px;">LEAD · HITHADSHUT.CO.IL</div>
       <h1 style="margin:6px 0 0;color:#ffffff;font-size:22px;line-height:1.3;">ליד חדש מהאתר: ${escapeHtml(name)}</h1>
-      <div style="color:#C8A97E;font-size:13px;margin-top:6px;">${escapeHtml(service || "לא צוין שירות")}${city ? ` · ${escapeHtml(city)}` : ""}</div>
+      <div style="color:#C8A97E;font-size:13px;margin-top:6px;">${escapeHtml(audience || service || "לא צוין במה מדובר")}${city ? ` · ${escapeHtml(city)}` : ""}</div>
     </div>
     <table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px;" dir="rtl">
       <tr><td style="${labelStyle}">שם מלא</td><td style="${valueStyle}">${escapeHtml(name)}</td></tr>
       <tr style="${rowAlt}"><td style="${labelStyle}">טלפון</td><td style="${valueStyle}"><a href="tel:${escapeHtml(phoneClean)}" style="color:#0A1628;font-weight:700;text-decoration:none;">${escapeHtml(phone)}</a> &nbsp;·&nbsp; <a href="https://wa.me/972${phoneClean.replace(/^0/, "").replace(/^\+972/, "")}" style="color:#25D366;font-weight:700;text-decoration:none;">WhatsApp</a></td></tr>
+      <tr><td style="${labelStyle}">מי פונה</td><td style="${valueStyle}">${escapeHtml(audience || "לא צוין")}</td></tr>
+      <tr style="${rowAlt}"><td style="${labelStyle}">עמוד</td><td style="${valueStyle}" dir="ltr">${escapeHtml(page || "לא ידוע")}</td></tr>
       <tr><td style="${labelStyle}">עיר</td><td style="${valueStyle}">${escapeHtml(city || "לא צוין")}</td></tr>
       <tr style="${rowAlt}"><td style="${labelStyle}">סוג שירות</td><td style="${valueStyle}">${escapeHtml(service || "לא צוין")}</td></tr>
       <tr><td style="${labelStyle}">הערות</td><td style="${valueStyle}">${notes ? escapeHtml(notes).replace(/\n/g, "<br>") : "-"}</td></tr>
@@ -129,6 +145,8 @@ export async function POST(req: Request) {
   const city = sanitize(body.city, 120);
   const service = sanitize(body.service, 120);
   const notes = sanitize(body.notes, 2000);
+  const page = sanitize(body.page, 200);
+  const audience = sanitize(body.audience, 80);
 
   if (!name || !phone || !isValidPhone(phone)) {
     return NextResponse.json(
@@ -139,17 +157,14 @@ export async function POST(req: Request) {
 
   const ts = new Date().toISOString();
   const phoneClean = phone.replace(/[\s-]/g, "");
-  const record = { ts, name, phone, city, service, notes, userAgent, ip };
-
-  // 1) Log to stdout - visible in Vercel function logs
-  console.log("[LEAD]", JSON.stringify(record));
+  const record = { ts, name, phone, city, service, notes, page, audience, userAgent, ip };
 
   // Delivery tracking - we want to know if at least one channel succeeded
   let emailDelivered = false;
   let webhookDelivered = false;
   const deliveryErrors: string[] = [];
 
-  // 2) Optional webhook forwarder (Zapier / Make / Slack etc.)
+  // 1) Optional webhook forwarder (Zapier / Make / Slack etc.)
   const webhook = process.env.LEAD_WEBHOOK_URL;
   if (webhook) {
     try {
@@ -171,7 +186,7 @@ export async function POST(req: Request) {
     }
   }
 
-  // 3) Email via Resend (primary delivery channel)
+  // 2) Email via Resend (primary delivery channel)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
     try {
@@ -183,14 +198,16 @@ export async function POST(req: Request) {
         },
         body: JSON.stringify({
           from: process.env.LEAD_FROM_EMAIL || "Hithadshut <onboarding@resend.dev>",
-          to: [site.email],
+          to: [process.env.LEAD_TO_EMAIL || leadsEmail],
           reply_to: undefined,
-          subject: `ליד חדש מהאתר: ${name}${service ? ` · ${service}` : ""}`,
-          html: buildEmailHtml({ name, phone, phoneClean, city, service, notes, ts, ip, userAgent }),
+          subject: `ליד חדש: ${name} · ${audience || service || "לא צוין"} · ${page || "עמוד לא ידוע"}`,
+          html: buildEmailHtml({ name, phone, phoneClean, city, service, notes, page, audience, ts, ip, userAgent }),
           text:
             `ליד חדש מאתר התחדשות\n\n` +
             `שם: ${name}\n` +
             `טלפון: ${phone}\n` +
+            `מי פונה: ${audience || "לא צוין"}\n` +
+            `עמוד: ${page || "לא ידוע"}\n` +
             `עיר: ${city || "לא צוין"}\n` +
             `שירות: ${service || "לא צוין"}\n\n` +
             `הערות:\n${notes || "-"}\n\n` +
@@ -219,6 +236,18 @@ export async function POST(req: Request) {
   // so the client sees the fallback UI and can offer phone/WhatsApp.
   const anyConfigured = Boolean(webhook) || Boolean(resendKey);
   const anyDelivered = webhookDelivered || emailDelivered;
+
+  // 3) Log to stdout, visible in Vercel function logs. Once a channel has the
+  // lead, the log keeps only a masked copy. When nothing was delivered the log
+  // is the only copy, so it stays complete.
+  console.log(
+    "[LEAD]",
+    JSON.stringify(
+      anyDelivered
+        ? { ...record, name: maskName(name), phone: maskPhone(phone), notes: notes ? "[masked]" : "", ip: "" }
+        : record,
+    ),
+  );
 
   if (anyConfigured && !anyDelivered) {
     console.error("[LEAD] all delivery channels failed", { deliveryErrors });

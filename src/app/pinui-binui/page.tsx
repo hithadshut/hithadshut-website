@@ -818,7 +818,6 @@ export default function Page() {
             title="פינוי בינוי: בואו נדבר על הבניין שלכם"
             subtitle="השאירו שם וטלפון. נחזור אליכם תוך שעות עם ייעוץ ראשוני ממוקד למתחם שלכם."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>
@@ -848,7 +847,6 @@ export default function Page() {
         title="רוצים לבדוק פינוי בינוי במתחם שלכם? בואו נדבר."
         subtitle="השאירו פרטים ונחזור אליכם תוך שעות עם ייעוץ ראשוני ממוקד למתחם שלכם."
         defaultService="urban-renewal"
-        prioritizeUrbanRenewal
       />
     </>
   );

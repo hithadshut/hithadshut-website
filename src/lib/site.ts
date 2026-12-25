@@ -30,6 +30,13 @@ export const site = {
   },
 };
 
+/**
+ * Inbox for site leads. Read only by src/app/api/lead/route.ts, and can be
+ * overridden with LEAD_TO_EMAIL. Kept outside `site` on purpose: `site` is
+ * imported by client components, so anything in it ships to the browser.
+ */
+export const leadsEmail = "hithadshutyazmut@gmail.com";
+
 export const services = [
   {
     slug: "building-mamad",

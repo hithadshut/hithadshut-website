@@ -394,7 +394,6 @@ export default function Page() {
             title="הסכם פינוי בינוי: בדיקה ראשונית"
             subtitle="השאירו שם וטלפון. נחזור אליכם תוך שעות עם תובנות ראשוניות."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

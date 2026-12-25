@@ -497,7 +497,6 @@ export default function Page() {
             title="פינוי בינוי: בדקו אם ההצעה שלכם הוגנת"
             subtitle="השאירו שם וטלפון. נחזור אליכם תוך שעות עם ניתוח מקצועי של ההצעה."
             defaultService="urban-renewal"
-            prioritizeUrbanRenewal
           />
         </Reveal>
       </Section>

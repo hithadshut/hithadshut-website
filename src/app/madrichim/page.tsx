@@ -220,7 +220,6 @@ export default function MadrichimHub() {
       <InlineLeadForm
         title="רוצים ליווי אישי בתהליך?"
         subtitle="השאירו פרטים ונחזור אליכם תוך שעות."
-        prioritizeUrbanRenewal
       />
 
       {/* Related links */}
