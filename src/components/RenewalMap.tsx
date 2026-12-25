@@ -13,7 +13,7 @@ const INK = "#0A1628";
 const LABELLED = 20;
 /** Where the name sits when it does not fit inside the circle. Default: under it. */
 const SIDE: Record<string, "left" | "right"> = {
-  "חיפה": "left", "נתניה": "left", "חדרה": "left", "באר שבע": "right",
+  "חיפה": "left", "נתניה": "left", "חדרה": "left", "באר שבע": "right", "פתח תקוה": "right",
   "תל אביב יפו": "left", "בת ים": "left", "הרצליה": "left",
 };
 
@@ -82,10 +82,10 @@ function Panels({ interactive }: { interactive: boolean }) {
     <>
       <div>
         <p className="mb-2 text-base font-bold text-[var(--color-primary)]">כל הארץ</p>
-        <svg viewBox={`0 0 ${PANEL_WIDTH} ${countryPanel.height}`} direction="ltr" className={svg} role={interactive ? "group" : undefined} aria-label={interactive ? "כל הארץ, בלי אזור תל אביב" : undefined} aria-hidden={interactive ? undefined : true}>
+        <svg viewBox={`0 0 ${PANEL_WIDTH} ${countryPanel.height}`} direction="ltr" className={svg} role={interactive ? "group" : undefined} aria-label={interactive ? "כל הארץ, בלי אזור המרכז" : undefined} aria-hidden={interactive ? undefined : true}>
           <g aria-hidden>
             <rect x={metroFrame.x} y={metroFrame.y} width={metroFrame.w} height={metroFrame.h} rx="6" fill="#FFFFFF" stroke="#7A5E2E" strokeWidth="1.5" strokeDasharray="5 4" />
-            {["אזור", "תל אביב"].map((line, i) => (
+            {["אזור", "המרכז"].map((line, i) => (
               <text
                 key={line}
                 x={interactive ? metroFrame.x + metroFrame.w / 2 : metroFrame.x - 6}
@@ -102,8 +102,8 @@ function Panels({ interactive }: { interactive: boolean }) {
         </svg>
       </div>
       <div className={interactive ? undefined : "hidden sm:block"}>
-        <p className="mb-2 text-base font-bold text-[var(--color-primary)]">אזור תל אביב, בהגדלה</p>
-        <svg viewBox={`0 0 ${PANEL_WIDTH} ${metroPanel.height}`} direction="ltr" className={svg} role={interactive ? "group" : undefined} aria-label={interactive ? "אזור תל אביב, בהגדלה" : undefined} aria-hidden={interactive ? undefined : true}>
+        <p className="mb-2 text-base font-bold text-[var(--color-primary)]">אזור המרכז, בהגדלה</p>
+        <svg viewBox={`0 0 ${PANEL_WIDTH} ${metroPanel.height}`} direction="ltr" className={svg} role={interactive ? "group" : undefined} aria-label={interactive ? "אזור המרכז, בהגדלה" : undefined} aria-hidden={interactive ? undefined : true}>
           <Dots dots={metroPanel.dots} interactive={interactive} />
         </svg>
         {interactive && <Legend />}

@@ -22,8 +22,9 @@ export default function ClickTracker() {
     function handler(e: MouseEvent) {
       const target = e.target as Element | null;
       if (!target) return;
-      const a = target.closest("a") as HTMLAnchorElement | null;
-      if (!a || !a.href) return;
+      const a = target.closest("a");
+      // A circle on the compound map is an SVG link, and its href is not a string.
+      if (!(a instanceof HTMLAnchorElement) || !a.href) return;
       const href = a.href;
       if (href.startsWith("tel:")) {
         track("phone_click", {

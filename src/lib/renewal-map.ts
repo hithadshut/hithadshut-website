@@ -18,7 +18,7 @@ const HIT = 12.5;
 const points = coords.points as Record<string, { lat: number; lon: number }>;
 export const coordinatesSource = { name: coords.sourceName, href: coords.source };
 
-const METRO = { north: 32.2, south: 31.9, west: 34.72, east: 34.93 };
+const METRO = { north: 32.33, south: 31.84, west: 34.72, east: 34.98 };
 const isMetro = (p: { lat: number; lon: number }) =>
   p.lat <= METRO.north && p.lat >= METRO.south && p.lon >= METRO.west && p.lon <= METRO.east;
 
@@ -87,7 +87,7 @@ function settle(list: CitySummary[], view: View, height: number, keepOut?: Box):
 
 const EILAT = "אילת";
 const countryView: View = { north: 33.26, west: 34.42, scale: 2.85, left: 8, top: 8 };
-const metroView: View = { north: METRO.north, west: METRO.west, scale: 14.6, left: 32, top: 26 };
+const metroView: View = { north: METRO.north, west: METRO.west, scale: 12.2, left: 22, top: 18 };
 
 const metroCorner = project(countryView, { lat: METRO.north, lon: METRO.west });
 const metroEnd = project(countryView, { lat: METRO.south, lon: METRO.east });
@@ -100,7 +100,7 @@ export const metroFrame: Box = {
 export const eilatBox: Box = { x: 236, y: 650, w: 96, h: 62 };
 
 const COUNTRY_HEIGHT = 720;
-const METRO_HEIGHT = 540;
+const METRO_HEIGHT = 700;
 const country = settle(cities.filter((c) => c.city !== EILAT && !isMetro(points[c.city])), countryView, COUNTRY_HEIGHT, metroFrame);
 const eilat = cities.filter((c) => c.city === EILAT).map((c) => ({
   ...c, x: eilatBox.x + 24, y: eilatBox.y + 31, r: Math.round(radius(c.compounds) * 10) / 10, share: shareStep(c),
