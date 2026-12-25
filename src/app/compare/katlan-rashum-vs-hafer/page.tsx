@@ -329,7 +329,7 @@ export default function Page() {
           {redFlags.map((rf, i) => (
             <Reveal key={rf.title} delay={i * 50}>
               <div className="card-premium p-6 flex gap-4 h-full">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-red-500/10 text-red-600 flex items-center justify-center text-lg font-black">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-red-500/10 text-red-700 flex items-center justify-center text-lg font-black">
                   {i + 1}
                 </div>
                 <div>

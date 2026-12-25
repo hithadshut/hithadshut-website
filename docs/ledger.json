@@ -11,11 +11,24 @@
       "verdict_window_days": 28,
       "verdict_date": "2026-10-20",
       "baseline": "new page, 0 impressions",
-      "kpi": ["impressions for the cluster", "average position for the cluster"],
-      "not_kpi": ["referral visibility of the iform.co.il link"],
+      "kpi": [
+        "impressions for the cluster",
+        "average position for the cluster"
+      ],
+      "not_kpi": [
+        "referral visibility of the iform.co.il link"
+      ],
       "changes": [
-        { "commit": "43f8462", "desc": "new article page + Article/BreadcrumbList JSON-LD + sitemap entry", "risk": "medium" },
-        { "commit": "e2580f0", "desc": "inbound internal link from /guides/mamad-permit-exemption-2026", "risk": "low" }
+        {
+          "commit": "43f8462",
+          "desc": "new article page + Article/BreadcrumbList JSON-LD + sitemap entry",
+          "risk": "medium"
+        },
+        {
+          "commit": "e2580f0",
+          "desc": "inbound internal link from /guides/mamad-permit-exemption-2026",
+          "risk": "low"
+        }
       ],
       "outbound_links": [
         "https://iform.co.il/mamad/tosefet-binyan/",
@@ -23,6 +36,120 @@
       ],
       "deployment": "hithadshut-website-g99aml432-hithadshuts-projects.vercel.app (GitHub deployment 6597052849)",
       "rollback": "git revert e2580f0 43f8462; Vercel: promote hithadshut-website-6wkyfcheo-hithadshuts-projects.vercel.app (tag pre-article-tosefet-2026-09-22 = 34ee93f)",
+      "verdict": null
+    },
+    {
+      "id": "EXP-002",
+      "type": "site_repositioning",
+      "url": "https://hithadshut.co.il/",
+      "target_query_cluster": "פינוי בינוי, התחדשות עירונית, מפת התחדשות עירונית, חברת התחדשות עירונית",
+      "start_date": "2026-12-25",
+      "verdict_window_days": 28,
+      "verdict_date": "2027-01-22",
+      "baseline": {
+        "source": "Search Console, 2026-09-24 to 2026-12-23",
+        "queries": [
+          {
+            "query": "פינוי בינוי",
+            "monthly_searches": 14267,
+            "position": 39.2,
+            "clicks": 1,
+            "target": "/pinui-binui"
+          },
+          {
+            "query": "התחדשות עירונית",
+            "monthly_searches": 8033,
+            "position": null,
+            "target": "/hithadshut-ironit"
+          },
+          {
+            "query": "מפת התחדשות עירונית, מתחמי פינוי בינוי",
+            "monthly_searches": 263,
+            "position": null,
+            "target": "/hithadshut-ironit/mapa"
+          },
+          {
+            "query": "חברת התחדשות עירונית",
+            "monthly_searches": 107,
+            "position": null,
+            "target": "/"
+          },
+          {
+            "query": "פרויקט פינוי בינוי / מה זה פינוי בינוי",
+            "monthly_searches": 160,
+            "position": [
+              41.6,
+              38.7
+            ],
+            "target": "/pinui-binui"
+          }
+        ],
+        "pages": [
+          {
+            "url": "/pinui-binui",
+            "impressions": 4409,
+            "position": 34.5
+          },
+          {
+            "url": "/pinui-binui/temurot",
+            "position": 21.1
+          },
+          {
+            "url": "/chalufat-shaked",
+            "impressions": 7,
+            "note": "down from 2048"
+          }
+        ],
+        "gate": "8 of 10 checks failed on 2026-12-25"
+      },
+      "kpi": [
+        "position and impressions for the target queries",
+        "clicks to /pinui-binui and /hithadshut-ironit",
+        "lead form submissions with delivered.email true"
+      ],
+      "guardrail": [
+        "indexed mamad pages keep their impressions",
+        "adrk_click events in GA4"
+      ],
+      "changes": [
+        {
+          "commit": "acf307b",
+          "desc": "lead delivery and audience field"
+        },
+        {
+          "commit": "487faa2",
+          "desc": "false and outdated claims removed"
+        },
+        {
+          "commit": "5477bcc",
+          "desc": "73 templated city pages back to noindex"
+        },
+        {
+          "commit": "e8d82e0",
+          "desc": "lead fallback inbox"
+        },
+        {
+          "commit": "38b904d",
+          "desc": "visual system"
+        },
+        {
+          "commit": "d25d8d2",
+          "desc": "/hithadshut-ironit, /hithadshut-ironit/mapa, /yazamim"
+        },
+        {
+          "commit": "ac6ec5c",
+          "desc": "homepage and navigation"
+        },
+        {
+          "commit": "ffe4d61",
+          "desc": "/memad and ADRK calls to action"
+        },
+        {
+          "commit": "e37d49f",
+          "desc": "temurot and yazam rewritten, prices aligned"
+        }
+      ],
+      "rollback": "git revert the commits above, or in Vercel promote the deployment of tag pre-urban-2026-12-25",
       "verdict": null
     }
   ]

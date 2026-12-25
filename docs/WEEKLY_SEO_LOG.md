@@ -4,6 +4,38 @@ Append-only. Each cycle gets one section, newest first.
 
 ---
 
+## 2026-12-25 - urban renewal first, mamad leads to ADRK (EXP-002)
+
+Baseline, Search Console 2026-09-24 to 2026-12-23:
+
+| Query | Searches per month | Position | Target |
+|---|---|---|---|
+| פינוי בינוי | 14,267 | 39.2, 1 click | `/pinui-binui` |
+| התחדשות עירונית | 8,033 | not in export | `/hithadshut-ironit` (new) |
+| מפת התחדשות עירונית, מתחמי פינוי בינוי | 263 | not in export | `/hithadshut-ironit/mapa` (new) |
+| חברת התחדשות עירונית | 107 | not in export | `/` |
+| פרויקט פינוי בינוי, מה זה פינוי בינוי | 160 | 41.6, 38.7 | `/pinui-binui` |
+
+| # | Change | Commit | Risk |
+|---|---|---|---|
+| 1 | Release 1: lead delivery, false claims removed, 73 templated city pages noindex | `acf307b` `487faa2` `5477bcc` | High |
+| 2 | Lead falls back to the public inbox when Resend refuses the leads inbox | `e8d82e0` | Low |
+| 3 | Release 2: visual system, homepage and navigation | `38b904d` `ac6ec5c` | High |
+| 4 | New pages `/hithadshut-ironit`, `/hithadshut-ironit/mapa`, `/yazamim`, `/memad` | `d25d8d2` `ffe4d61` | Medium |
+| 5 | Mamad calls to action go to ADRK, event `adrk_click` | `ffe4d61` | Medium |
+| 6 | `/pinui-binui/temurot` and `/pinui-binui/yazam` rewritten answer first | `e37d49f` | Medium |
+
+Gates: typecheck, lint, content-lint, build (196 pages), noindex-audit (120
+URLs), `scripts/urban-gate.mjs` 10 of 10. Playwright on all pages at 360 and
+1440, forms against a mocked `/api/lead`, zero console errors.
+
+Known at release: Resend refuses the leads inbox until the sending domain is
+verified and `LEAD_FROM_EMAIL` is set. Until then leads reach the public inbox.
+
+Verdict date: 2027-01-22.
+
+---
+
 ## 2026-09-22 - owner article: /madrichim/tosefet-mamad-binyan-kayam (EXP-001)
 
 Precondition: `.vercel/project.json` = `prj_1rOa8XSuwPLI47jovGS11kfICq8V`;
