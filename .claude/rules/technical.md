@@ -136,7 +136,7 @@ The FAQPage schema must mirror the visible FAQ exactly. Do not include questions
   "logo": "https://hithadshut.co.il/logo.png",
   "areaServed": "IL",
   "telephone": "+97283006068",
-  "email": "info@hithadshut.co.il",
+  "email": "hithadshutyazmut@gmail.com",
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+97283006068",
@@ -240,7 +240,7 @@ The lead form is the highest-value asset on the site. Build with care.
 
 - Two fields only on primary form: name + phone. Email optional.
 - No "service type" required dropdown — that's friction.
-- The form posts to `/api/lead`, which sends through Resend to `LEAD_TO_EMAIL` or the default in `src/lib/site.ts`. The inbox address never renders in public HTML.
+- The form posts to `/api/lead`, which sends through Resend to `LEAD_TO_EMAIL` or the default in `src/lib/site.ts`. The public address on the site is `site.email`. `info@hithadshut.co.il` is not active and never renders.
 - Urban-renewal pages show the four optional audience buttons (apartment, selling, building or land, developer or contractor). Mamad options do not appear there.
 - Success state: thank-you message + WhatsApp deep link as fallback CTA.
 - Failure state: explicit error + WhatsApp link + phone number.

@@ -26,7 +26,7 @@ We are not optimizing for vanity rankings. We optimize for: **citable answers in
 - Tailwind CSS
 - Heebo font (Hebrew UI, body ≥17px)
 - Full RTL layout
-- Resend for contact-form email. Leads go to `LEAD_TO_EMAIL`, default in `src/lib/site.ts`. That inbox never appears in public HTML or schema. The public address is `info@hithadshut.co.il`.
+- Resend for contact-form email. Leads go to `LEAD_TO_EMAIL`, default in `src/lib/site.ts`. The public address is `site.email` in the same file, the same Gmail since 2026-12-25 by the owner's decision. `info@hithadshut.co.il` is not active and must not appear on the site.
 - Deployed via GitHub → Vercel CI
 
 Build commands (always run before declaring a page complete):

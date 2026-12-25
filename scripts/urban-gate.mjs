@@ -26,7 +26,7 @@ const FORBIDDEN = [
   [/פוקעת|תפקע/, "TAMA 38 expiry in present or future tense"],
   [/שקד[^.<]{0,160}80%|80%[^.<]{0,160}שקד/, "80% consent next to Shaked"],
   [/אופק מזור|3246290|054-?671|546712130/, "personal name, licence or private phone"],
-  [/hithadshutyazmut@gmail\.com/, "lead inbox exposed in public HTML"],
+  [/info@hithadshut\.co\.il/, "inactive address info@ shown in public HTML"],
 ];
 
 if (!existsSync(APP)) { console.error("No build output. Run npm run build first."); process.exit(2); }
