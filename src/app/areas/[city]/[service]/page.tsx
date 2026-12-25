@@ -138,7 +138,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
 
   const localBusiness = {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "GeneralContractor"],
+    "@type": "LocalBusiness",
     "@id": `${site.url}${pagePath}#localbusiness`,
     name: `${site.name} - ${svc.name} ${area.name}`,
     url: `${site.url}${pagePath}`,
@@ -146,7 +146,6 @@ export default async function GeoServicePage({ params }: { params: Params }) {
     email: site.email,
     image: `${site.url}${site.ogImage}`,
     description: `${svc.name} ב${area.name}: חברת בינוי ויזמות עם ליווי מלא ואישורי פקע״ר.`,
-    priceRange: "₪₪₪",
     areaServed: { "@type": "City", name: area.name },
     address: {
       "@type": "PostalAddress",

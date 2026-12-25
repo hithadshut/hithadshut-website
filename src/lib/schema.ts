@@ -18,7 +18,7 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": ["Organization", "GeneralContractor"],
+    "@type": "Organization",
     "@id": `${site.url}/#organization`,
     name: site.legalName,
     // Disambiguates from the generic "התחדשות עירונית" market term that
@@ -44,20 +44,12 @@ export function organizationJsonLd() {
     telephone: site.phoneE164,
     email: site.email,
     slogan: site.tagline,
-    priceRange: "₪₪₪",
-    foundingDate: "2024",
     serviceType: [
       "פינוי בינוי",
       "התחדשות עירונית",
       "חלופת שקד",
       "תיווך בין נציגויות דיירים ליזמים",
       "תיווך במכירת דירות ונכסים",
-      "בניית ממ״ד",
-      "מיגון חדר קיים",
-      "ממ״ד מוכן",
-      "בנייה פרטית",
-      "שיפוצים",
-      "הרחבות ותוספות בנייה",
       "רכישת דירות, בניינים ומגרשים במסלול ישיר",
       "רכישת דירות תפוסות (המוכר ממשיך לגור בדירה)",
       "רכישת נחלות במסלול ישיר",
@@ -72,7 +64,6 @@ export function organizationJsonLd() {
       "מיגון חדר קיים",
       "ממ״ד מוכן",
       "אישורי פיקוד העורף",
-      "תקן פיקוד העורף 4422",
       "בדיקות אטימות",
       "בנייה פרטית",
       "שיפוצים",
@@ -100,7 +91,7 @@ export function websiteJsonLd() {
 export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "GeneralContractor"],
+    "@type": "LocalBusiness",
     "@id": `${site.url}/#localbusiness`,
     name: site.name,
     url: site.url,
@@ -108,7 +99,6 @@ export function localBusinessJsonLd() {
     email: site.email,
     image: `${site.url}${site.ogImage}`,
     description: site.description,
-    priceRange: "₪₪₪",
     areaServed: { "@type": "Country", name: "Israel" },
     address: { "@type": "PostalAddress", addressCountry: "IL" },
     openingHoursSpecification: [

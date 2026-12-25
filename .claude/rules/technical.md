@@ -130,7 +130,7 @@ The FAQPage schema must mirror the visible FAQ exactly. Do not include questions
 ```json
 {
   "@context": "https://schema.org",
-  "@type": ["Organization", "GeneralContractor"],
+  "@type": "Organization",
   "name": "התחדשות בינוי ויזמות",
   "url": "https://hithadshut.co.il",
   "logo": "https://hithadshut.co.il/logo.png",
