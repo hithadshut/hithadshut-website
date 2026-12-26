@@ -17,7 +17,7 @@ export type Offer = { region: RegionId; meters: number; parking: YesNo; storage:
 export type OfferResult = { score: number; level: 1 | 2 | 3 | 4; region: Region; good: string[]; ask: string[] };
 
 export const LEVELS: Record<OfferResult["level"], { title: string; next: string }> = {
-  1: { title: "ההצעה בטווח המקובל באזור או מעליו", next: "עכשיו בודקים את מה שהמחשבון לא רואה: ערבויות, מועדים ופיצוי על איחור." },
+  1: { title: "ההצעה טובה ברוב הסעיפים", next: "עכשיו בודקים את מה שהמחשבון לא רואה: ערבויות, מועדים ופיצוי על איחור." },
   2: { title: "ההצעה סבירה, ויש בה סעיפים לבירור", next: "בקשו מהיזם תשובה בכתב על כל סעיף שמופיע ברשימה." },
   3: { title: "ההצעה מתחת למקובל בכמה סעיפים", next: "לפני שעונים ליזם, עברו על הרשימה עם עורך הדין והשמאי שלכם." },
   4: { title: "ההצעה נמוכה בהרבה מהמקובל", next: "לא חותמים בלי עורך דין ושמאי מטעם הדיירים." },
@@ -33,9 +33,9 @@ export function checkOffer(o: Offer): OfferResult {
   else if (o.meters >= region.min - 5) { score += 20; ask.push("תוספת השטח מעט מתחת לטווח באזור"); }
   else { score += 5; ask.push("תוספת השטח נמוכה בהרבה מהטווח באזור"); }
 
-  if (o.parking === "yes") { score += 25; good.push("יש חניה בהצעה"); }
-  else if (o.parking === "no") ask.push("אין חניה בהצעה");
-  else { score += 10; ask.push("לא כתוב אם יש חניה"); }
+  if (o.parking === "yes") { score += 25; good.push("יש חניה תת-קרקעית בהצעה"); }
+  else if (o.parking === "no") ask.push("אין חניה תת-קרקעית בהצעה");
+  else { score += 10; ask.push("לא כתוב אם יש חניה תת-קרקעית"); }
 
   if (o.storage === "yes") { score += 20; good.push("יש מחסן בהצעה"); }
   else if (o.storage === "no") ask.push("אין מחסן בהצעה");

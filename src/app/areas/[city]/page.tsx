@@ -74,6 +74,9 @@ const baseFaqs = (cityName: string, isFrontLine = false) => [
   },
 ];
 
+/** Pages that earn clicks keep their full text. */
+const FULL_TEXT = ["nahariya", "rishon-lezion"];
+
 export default async function AreaPage({ params }: { params: Params }) {
   const { city } = await params;
   const area = getArea(city);
@@ -248,6 +251,51 @@ export default async function AreaPage({ params }: { params: Params }) {
             ))}
           </div>
         </Section>
+
+        {FULL_TEXT.includes(area.slug) && (
+          <Section tone="white">
+            <Reveal>
+              <div className="max-w-3xl mb-10">
+                <div className="h-1 w-16 gold-line mb-5" />
+                <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
+                  התהליך {inArea(area.name)}: ארבעה שלבים
+                </h2>
+              </div>
+            </Reveal>
+            <ol className="grid md:grid-cols-2 gap-5">
+              {[
+                {
+                  t: "בדיקת היתכנות",
+                  d: `מהנדס בודק איפה אפשר לבנות בבית שלכם ${inArea(area.name)} ומה המבנה נושא.`,
+                },
+                {
+                  t: "תכנון ואישורים",
+                  d: "אדריכל וקונסטרוקטור מכינים תוכניות ומגישים לפיקוד העורף ולוועדה המקומית.",
+                },
+                {
+                  t: "חוזה וביצוע",
+                  d: "חוזה עם מפרט ולוח זמנים, ואחריו יסוד, יציקה, דלת, חלון, סינון וגמר.",
+                },
+                {
+                  t: "בדיקות ומסירה",
+                  d: "בדיקת אטימות, הודעה על סיום העבודה ותיק עם כל האישורים.",
+                },
+              ].map((s, i) => (
+                <Reveal key={s.t} delay={i * 60}>
+                  <li className="card-premium p-6 h-full flex gap-5">
+                    <div className="w-12 h-12 shrink-0 rounded-xl bg-[var(--color-primary)] text-[var(--color-accent)] flex items-center justify-center text-xl font-black">
+                      {i + 1}
+                    </div>
+                    <div>
+                      <h3 className="font-black text-lg text-[var(--color-primary)] mb-1">{s.t}</h3>
+                      <p className="text-sm text-[var(--color-muted)] leading-relaxed">{s.d}</p>
+                    </div>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+          </Section>
+        )}
 
         <Section tone="white">
           <Reveal>

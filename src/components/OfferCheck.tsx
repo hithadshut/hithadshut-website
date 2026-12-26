@@ -10,8 +10,8 @@ const YES_NO = [{ value: "yes", label: "כן" }, { value: "no", label: "לא" },
 const AGES = [{ value: "under-70", label: "עד 69" }, { value: "70-74", label: "70 עד 74" }, { value: "75+", label: "75 ומעלה" }] as const;
 const Q = {
   region: "באיזה אזור הדירה?",
-  meters: "כמה מ״ר היזם מוסיף לדירה?",
-  parking: "יש חניה בהצעה?",
+  meters: "כמה מ״ר היזם מוסיף לדירה, מ-0 עד 120?",
+  parking: "יש חניה תת-קרקעית בהצעה?",
   storage: "יש מחסן בהצעה?",
   age: "בן כמה בעל הדירה המבוגר ביותר?",
   options: "ההסכם מציע לו חלופות לדירה החדשה?",
@@ -103,14 +103,15 @@ export default function OfferCheck({ children }: { children: ReactNode }) {
     e.preventDefault();
     const a = read();
     const needed: Key[] = ["region", "meters", "parking", "storage", "age", ...(senior ? ["options" as const] : [])];
-    const empty = needed.filter((k) => !a[k]);
+    const inRange = Number(a.meters) >= 0 && Number(a.meters) <= 120;
+    const empty = needed.filter((k) => !a[k] || (k === "meters" && !inRange));
     if (empty.length) {
       setMissing(empty);
       formRef.current?.querySelector<HTMLElement>(`[name="${empty[0]}"]`)?.focus();
       return;
     }
     const meters = Number(a.meters);
-    const offer = { ...a, meters, cash: Number(a.cash) || 0 } as unknown as Offer;
+    const offer = { ...a, meters, cash: Math.max(0, Number(a.cash) || 0) } as unknown as Offer;
     const result = checkOffer(offer);
     setAnswer({ result, meters });
     track("offer_check_result", { level: result.level, region: result.region.id });
