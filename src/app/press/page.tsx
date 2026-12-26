@@ -6,7 +6,6 @@ import Section, { Prose } from "@/components/Section";
 import FAQ from "@/components/FAQ";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import { organizationJsonLd, type FaqItem } from "@/lib/schema";
 import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -140,7 +139,6 @@ const pressFaqs: FaqItem[] = [
 export default function Page() {
   return (
     <>
-      <SchemaBreadcrumb items={[{ name: "ערכת תקשורת", url: PATH }]} />
       <JsonLd data={organizationJsonLd()} />
 
       <PageHero

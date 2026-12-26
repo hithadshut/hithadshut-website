@@ -120,38 +120,52 @@ body:has([data-cookie-bar]) .float-control {
    GRADIENTS & BACKGROUNDS
    =========================================== */
 
-.bg-hero {
-  background:
-    radial-gradient(1200px 600px at 90% -10%, rgba(200,169,126,0.14), transparent 60%),
-    radial-gradient(900px 600px at -10% 20%, rgba(31,58,95,0.6), transparent 60%),
-    linear-gradient(135deg, #0A1628 0%, #0D2137 45%, #14304F 100%);
+/* Hero: an open sky over the street. The street runs along the bottom, and the
+   band under it carries the pavement and the road to both edges of the window. */
+.hero {
+  --scene-w: 100vw;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #CFE1EE 0%, #E6EFF5 58%, #F5F3EB 100%);
+  color: var(--color-primary);
 }
+.hero-in { position: relative; z-index: 1; }
+.hero-scene { margin-inline: calc(50% - 50vw); }
+.hero-side { padding-block: 0.5rem 2rem; }
+@media (min-width: 1024px) {
+  .hero { --scene-w: 480px; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) var(--scene-w); column-gap: 3rem; align-items: end; }
+  .hero-text { align-self: center; padding-bottom: calc(var(--scene-w) * 0.0647 + 2.5rem); }
+  .hero-scene { margin-inline: 0; }
+  .hero-side { align-self: center; padding-block: 1.5rem 3rem; }
+  .hero-street::after, .hero-house::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: calc(var(--scene-w) * 0.06471); }
+  .hero-street::after { background: linear-gradient(180deg, #CFCAB9 0 31.8%, #5B6470 31.8%); }
+  .hero-house::after { background: linear-gradient(180deg, #8FAE7C 0 54.5%, #CFCAB9 54.5%); }
+}
+@media (min-width: 1280px) { .hero { --scene-w: 620px; } }
 
-.bg-hero-animated {
-  background:
-    radial-gradient(1200px 600px at var(--x, 90%) var(--y, -10%), rgba(200,169,126,0.18), transparent 60%),
-    radial-gradient(900px 600px at -10% 20%, rgba(31,58,95,0.6), transparent 60%),
-    linear-gradient(135deg, #0A1628 0%, #0D2137 45%, #14304F 100%);
-  background-size: 200% 200%, 200% 200%, 100% 100%;
-  animation: heroShift 18s ease-in-out infinite alternate;
-}
-
-@keyframes heroShift {
-  0%   { background-position: 0% 0%, 0% 0%, 0% 0%; }
-  50%  { background-position: 100% 50%, 50% 100%, 0% 0%; }
-  100% { background-position: 50% 100%, 100% 0%, 0% 0%; }
-}
+/* Before and after: one picture over the other, cut at --cut. */
+.before-after { --cut: 50%; position: relative; }
+.ba-after { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+.ba-line { position: absolute; top: 12%; bottom: 0; left: var(--cut); width: 0; border-left: 3px solid #fff; margin-left: -1.5px; pointer-events: none; }
+.ba-line svg { position: absolute; top: 46%; left: -23.5px; max-width: none; }
+.ba-label { position: absolute; top: 1rem; z-index: 1; border-radius: 0.5rem; padding: 0.25rem 0.75rem; font-size: 1rem; line-height: 1.6; font-weight: 800; pointer-events: none; }
+.ba-label-after { left: 1rem; background: var(--color-primary); color: #fff; }
+.ba-label-before { right: 1rem; background: #fff; color: var(--color-primary); }
+.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.before-after:has(.ba-range:focus-visible) .ba-line svg { outline: 3px solid var(--color-accent-text); outline-offset: 3px; border-radius: 50%; }
+@media print { .ba-line, .ba-range { display: none; } }
 
 .bg-dark-section {
-  background: linear-gradient(180deg, #0A1628 0%, #0D2137 100%);
+  background: var(--color-primary);
 }
 
 .bg-soft {
-  background: linear-gradient(180deg, #F7F8FA 0%, #EEF1F5 100%);
+  background: var(--color-soft-2);
 }
 
 .bg-soft-reverse {
-  background: linear-gradient(180deg, #EEF1F5 0%, #F7F8FA 100%);
+  background: var(--color-soft);
 }
 
 .grid-pattern {
@@ -168,7 +182,7 @@ body:has([data-cookie-bar]) .float-control {
 }
 
 .gold-line {
-  background: linear-gradient(90deg, transparent 0%, var(--color-accent) 50%, transparent 100%);
+  background: var(--color-accent);
 }
 
 /* ===========================================
@@ -177,12 +191,6 @@ body:has([data-cookie-bar]) .float-control {
    Hide-state CSS would re-introduce the LCP regression that scored
    /pinui-binui hub at Perf 28 mobile. Keep this section deleted.
    =========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-hero-animated {
-    animation: none;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -210,27 +218,6 @@ body:has([data-cookie-bar]) .float-control {
 }
 .shine:hover::after {
   left: 125%;
-}
-
-/* Hero floating architectural shapes */
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(-14px) rotate(3deg); }
-}
-@keyframes heroFloatSlow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(18px) rotate(-2deg); }
-}
-@keyframes heroFloatFast {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50%      { transform: translate(8px, -10px) rotate(6deg); }
-}
-.hero-float       { animation: heroFloat 9s ease-in-out infinite; }
-.hero-float-slow  { animation: heroFloatSlow 13s ease-in-out infinite; }
-.hero-float-fast  { animation: heroFloatFast 7s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-float, .hero-float-slow, .hero-float-fast { animation: none; }
 }
 
 /* Float animation for play button */
@@ -355,20 +342,17 @@ body.a11y-big-cursor * {
   cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M4 4 L4 36 L14 26 L20 40 L28 36 L22 22 L36 22 Z' fill='black' stroke='white' stroke-width='2'/></svg>") 4 4, auto !important;
 }
 
-/* Compound list of a city page: a table from 768px, cards below it. */
+/* Compound list of a city page: a table from 768px, two short lines for each compound below it. */
 .compound-table { display: block; width: 100%; margin-top: 0.75rem; font-size: 1rem; line-height: 1.75rem; font-variant-numeric: tabular-nums; }
 .compound-table tbody { display: block; }
 .compound-table thead { display: none; }
-.compound-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--color-border); }
+.compound-table tbody tr { display: flex; flex-wrap: wrap; column-gap: 1.25rem; padding: 0.75rem 0 0.25rem; border-top: 1px solid var(--color-border); }
 .compound-table tr[hidden] { display: none; }
-.compound-table tbody th { grid-column: 1 / -1; padding: 0.25rem 0; text-align: start; font-size: 1.125rem; font-weight: 800; color: var(--color-primary); }
-.compound-table td { display: block; padding: 0.25rem 0; }
-.compound-table td:last-child { grid-column: 1 / -1; }
-.compound-table td::before { display: block; font-size: 0.875rem; line-height: 1.5rem; color: var(--color-muted); }
-.compound-table td:nth-child(2)::before { content: "דירות היום"; }
-.compound-table td:nth-child(3)::before { content: "תוספת מתוכננת"; }
-.compound-table td:nth-child(4)::before { content: "המתחם במפה"; }
-.compound-table td:nth-child(5)::before { content: "תוכנית"; }
+.compound-table tbody th { flex: 0 0 100%; text-align: start; font-size: 1.125rem; font-weight: 800; color: var(--color-primary); }
+.compound-table td { display: inline-flex; gap: 0.35rem; align-items: center; }
+.compound-table td:nth-child(3) { flex: 1 0 50%; }
+.compound-table td:nth-child(2)::before { content: "דירות היום:"; color: var(--color-muted); }
+.compound-table td:nth-child(3)::before { content: "תוספת:"; color: var(--color-muted); }
 .compound-table a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 700; color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
 .compound-table a:hover { color: var(--color-accent-text); }
 @media (min-width: 768px) {

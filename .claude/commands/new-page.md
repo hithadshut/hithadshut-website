@@ -22,7 +22,7 @@ Before writing any code, gather:
 4. **Primary keyword.** Single Hebrew phrase, 1–4 words.
 5. **Secondary keywords.** 3–7 long-tail variants.
 6. **The H1** (you may propose, the operator confirms).
-7. **The opening direct-answer paragraph (50–100 words).** This is the AI-extraction chunk. Critical.
+7. **The opening direct-answer paragraph (40 to 60 words).** This is the AI-extraction chunk. Critical.
 8. **The 5–10 FAQ questions** (in natural Hebrew search phrasing).
 9. **3–5 internal links to add** to existing pages on the site.
 10. **1+ outbound link** to an official source (gov.il / oref.org.il / kolzchut / nevo / taxes.gov.il).
@@ -103,7 +103,7 @@ export default function Page() {
       <PageHero
         eyebrow="{{ short label }}"
         title="{{ H1 }}"
-        subtitle="{{ opening direct-answer paragraph (50–100 words) }}"
+        subtitle="{{ opening direct-answer paragraph (40 to 60 words) }}"
         crumbs={[{ name: "{{ this page }}", href: PATH }]}
       />
 
@@ -178,7 +178,7 @@ Confirm the new page is picked up by `app/sitemap.ts`. If sitemap is static, upd
 Run the full self-audit from seo-content.md section 11. Output the result as a checklist:
 
 ```
-✅ First paragraph answers intent in 50–100 words
+✅ First paragraph answers intent in 40 to 60 words
 ✅ Specific numbers in every section
 ✅ 1+ outbound link to official source
 ✅ 3+ internal links

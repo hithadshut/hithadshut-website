@@ -6,7 +6,6 @@ import Section from "@/components/Section";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import JsonLd from "@/components/JsonLd";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
@@ -149,7 +148,6 @@ const collectionSchema = {
 export default function MadrichimHub() {
   return (
     <>
-      <SchemaBreadcrumb items={[{ name: "מדריכים", url: "/madrichim" }]} />
       <JsonLd data={collectionSchema} />
 
       <PageHero

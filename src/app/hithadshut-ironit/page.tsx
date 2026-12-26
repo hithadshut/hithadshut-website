@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import ArticlePage from "@/components/ArticlePage";
 import Bullets from "@/components/Bullets";
+import CityLinks from "@/components/CityLinks";
 import CityPicker from "@/components/CityPicker";
 import ComparisonTable from "@/components/ComparisonTable";
-import CompoundDiagram from "@/components/CompoundDiagram";
+import VisualFigure from "@/components/VisualFigure";
 import RenewalMap from "@/components/RenewalMap";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
@@ -13,7 +14,6 @@ import { SOURCES } from "@/lib/sources";
 import { dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, totals } from "@/lib/urban-renewal-stats";
 import { VISUALS } from "@/lib/visuals";
-import { HomesVisual } from "@/components/WindowGrid";
 import { national } from "@/content/renewal-cities";
 
 const PATH = "/hithadshut-ironit";
@@ -66,7 +66,7 @@ export default function Page() {
       h1="התחדשות עירונית: מה זה, אילו מסלולים יש ומה הזכויות שלכם"
       eyebrow="המדריך לבעלי דירות"
       answer="שלושה מסלולים פתוחים היום. מספר הדירות בבניין הוא מה שקובע איזה מהם מתאים לכם."
-      heroVisual={<HomesVisual title="מתחמי פינוי בינוי בכל הארץ" {...national.homes} />}
+      scene={{ labels: ["היום", `מתוכנן: פי ${national.ratio} דירות`] }}
       facts={[
         { value: "24 דירות", label: "המינימום למתחם של פינוי בינוי" },
         { value: "4 דירות", label: "המינימום לבניין בודד בחלופת שקד" },
@@ -191,7 +191,7 @@ export default function Page() {
               </p>
             </>
           ),
-          wide: <CompoundDiagram />,
+          wide: <VisualFigure visual={VISUALS.rehov} />,
         },
         {
           id: "bdikat-mitcham",
@@ -223,6 +223,17 @@ export default function Page() {
               </div>
             </>
           ),
+        },
+        {
+          id: "lefi-ir",
+          title: "התחדשות עירונית לפי עיר",
+          body: (
+            <p>
+              לכל עיר עם 14 מתחמים או יותר יש עמוד: כל המתחמים שרשומים בה, השלב של כל אחד, כמה דירות יש
+              בו היום וכמה מתוכננות.
+            </p>
+          ),
+          wide: <CityLinks />,
         },
         {
           id: "yazam-pana",

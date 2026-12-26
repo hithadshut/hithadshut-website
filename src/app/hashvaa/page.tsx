@@ -8,7 +8,6 @@ import Byline from "@/components/Byline";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import JsonLd from "@/components/JsonLd";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
 
 const PATH = "/hashvaa";
@@ -65,7 +64,6 @@ const collectionSchema = {
 export default function HashvaaHubPage() {
   return (
     <>
-      <SchemaBreadcrumb items={[{ name: "השוואות", url: "/hashvaa" }]} />
       <JsonLd data={collectionSchema} />
 
       <PageHero

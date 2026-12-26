@@ -38,6 +38,7 @@ const { STATUS_LABEL, fmt, siteCityName } = await lib("lib/urban-renewal.ts");
 const { cities } = await lib("lib/urban-renewal-stats.ts");
 const { PINUI_STAGES } = await lib("lib/pinui-stages.ts");
 const map = await lib("lib/renewal-map.ts");
+const { SCENE_WIDTH, SCENE_HEIGHT, SPOT_VIEW, streetToday, streetAfter, house, spots } = await lib("lib/street-scene.ts");
 
 const NAVY = "#0A1628", NAVY2 = "#14304F", GOLD = "#C8A97E", GOLD_TEXT = "#7A5E2E", LINE = "#D5DAE1";
 
@@ -84,7 +85,12 @@ const topCities = cities.slice(0, 7).map((c) => `<li>${siteCityName(c.city)}<b>$
 const meters = (n, label) => building({ windows: n, lit: n, cols: 5, value: `${n} מ״ר`, label }, 44);
 const homes = homesBuildings(national.homes.today, national.homes.planned);
 
+/** The street of the page heroes, before and after. */
+const twoScenes = (list) => `<div class="scenes">${list.map(([t, svg]) => `<div><svg viewBox="0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}">${svg}</svg><b>${t}</b></div>`).join("")}</div>`;
+
 const drawings = {
+  rehov: ["פינוי בינוי: לפני ואחרי", twoScenes([["לפני", streetToday()], ["אחרי", streetAfter()]])],
+  bayit: ["בית פרטי: לפני ואחרי ממ״ד", twoScenes([["לפני", house(false)], ["אחרי", house(true)]])],
   home: ["דירות במתחמי פינוי בינוי בישראל", buildings(homes.buildings, 270) + legend("דירות קיימות", "דירות שנוספות").replace("</p>", `<span style="margin-inline-start:36px">כל חלון: כ-${fmt(homes.per)} דירות</span></p>`)],
   ironit: ["990 מתחמים בישראל, לפי שלב".replace("990", national.n), stages(national, 10)],
   mapa: ["מתחמי פינוי בינוי, לפי עיר", `<div class="maps">${mapPanel(map.countryPanel, "כל הארץ", { "ירושלים": "under", "חיפה": "left", "באר שבע": "left", "אילת": "right" })}${mapPanel(map.metroPanel, "המרכז, בהגדלה", { "נתניה": "left", "תל אביב יפו": "left", "בת ים": "left", "פתח תקוה": "right" })}<ol>${topCities}</ol></div>`],
@@ -94,6 +100,13 @@ const drawings = {
     { windows: 24, lit: 24, cols: 6, value: "24 ומעלה", label: "פינוי בינוי" },
   ], 260)],
   pinui: ["11 השלבים של פינוי בינוי", `<div class="axis">${[PINUI_STAGES.slice(0, 6), PINUI_STAGES.slice(6)].map((col, c) => `<ol>${col.map((s, i) => `<li><b>${c * 6 + i + 1}</b><span>${s.title}<small>${s.time}</small></span></li>`).join("")}</ol>`).join("")}</div>`],
+  eravut: ["מתי כל ערבות בתוקף", (() => {
+    const bar = (label, from, to) => `<div class="g"><b>${label}</b><div><i style="margin-inline-start:${from * 33.33}%;width:${(to - from) * 33.33}%"></i></div></div>`;
+    return `<div class="gantt"><div class="g head"><b></b><div><span>פינוי</span><span>מסירה</span><span>רישום</span></div></div>${bar("חוק מכר, על שווי הדירה", 0, 3)}${bar("שכר דירה", 0, 2)}${bar("רישום בטאבו", 2, 3)}</div>`;
+  })()],
+  yorshim: ["ירשתם דירה במתחם: מה הסדר", `<ol class="steps wide tall">${["צו ירושה או צו קיום צוואה", "רישום היורשים בטאבו", "ההסכם המלא ושלב הפרויקט", "בדיקת מס, לפני שחותמים"].map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join("")}</ol>`],
+  tama: ["תמ״א 38: מה הוגש לעירייה?", `<table class="two">${[["היתר בתוקף", "ממשיכים", 1], ["בקשה שהוגשה בזמן", "ממשיכים", 1], ["הסכם, בלי בקשה", "מסלול אחר", 0], ["רק שיחות עם יזם", "מסלול אחר", 0]].map(([t, r, on]) => `<tr><th class="t">${t}</th><td><i class="${on ? "on" : ""}"></i>${r}</td></tr>`).join("")}</table>`],
+  mechira: ["מה אפשר למכור", `<div class="scenes three">${[["בניין שלם", SPOT_VIEW, spots.old()], ["קרקע עם היתר", SPOT_VIEW, spots.land()], ["נחלה", "250 118 448 319", house(false)]].map(([t, v, svg]) => `<div><svg viewBox="${v}">${svg}</svg><b>${t}</b></div>`).join("")}</div>`],
   temurot: ["כמה מטרים מוסיפים לדירה", `<div class="row">${meters(15, "הצד הנמוך")}${meters(25, "הממוצע")}${meters(35, "הצד הגבוה")}</div><p class="legend"><i style="background:${GOLD}"></i>כל ריבוע הוא מ״ר אחד. הערכת שוק, מרכז הארץ</p>`],
   chok67: ["צריך 40 מתוך 60 דירות", buildings(SIGNATURES, 250) + `<p class="legend"><i style="background:${GOLD}"></i>בעלים שהסכימו. בכל בניין צריך 12 לפחות</p>`],
   sarvan: ["7 מצבים שבהם החוק מגן על המסרב", `<ol class="steps wide">${["העסקה לא כדאית", "אין דיור חלופי", "אין ערבויות", "נסיבות אישיות", "מוגבלות בלי התאמה", "גיל 70, בלי חלופה", "גיל 75, בלי בחירה"].map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join("")}</ol>`],
@@ -146,6 +159,11 @@ table{border-collapse:collapse;width:100%}th{font-size:38px;font-weight:800;padd
 .axis{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.axis ol{list-style:none;position:relative}.axis ol::before{content:"";position:absolute;inset-block:40px;inset-inline-start:26px;width:6px;background:${GOLD}}
 .axis li{display:flex;align-items:center;gap:20px;height:88px;position:relative}.axis b{flex:none;width:58px;height:58px;border-radius:8px;background:${NAVY2};color:#fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}.axis span{font-size:36px;font-weight:800;line-height:1.1}.axis small{display:block;font-size:29px;font-weight:500;color:${GOLD_TEXT}}
 .maps{display:flex;justify-content:space-between;align-items:center;padding-inline:70px 0}.maps ol{list-style:none;width:300px}.maps li{display:flex;justify-content:space-between;font-size:36px;font-weight:700;line-height:1.2;padding:10px 0;border-top:3px solid ${LINE}}.maps b{font-weight:900}.panel{text-align:center}.panel p{font-size:32px;font-weight:800;line-height:1;margin-bottom:6px}.panel svg{overflow:visible}
+.scenes{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-inline:-28px}.scenes svg{display:block;width:100%;background:#DCE9F2;border-radius:12px}.scenes b{display:block;text-align:center;font-size:52px;font-weight:900;line-height:1;margin-top:26px}
+.scenes.three{grid-template-columns:repeat(3,1fr)}.scenes.three b{font-size:44px}
+.gantt{display:grid;gap:30px}.g{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:center}.g>b{font-size:38px;font-weight:800;line-height:1.1}.g>div{background:${LINE};border-radius:10px;height:72px;overflow:hidden}.g i{display:block;height:72px;background:${GOLD}}.g.head>div{background:none;height:46px;position:relative;font-size:38px;font-weight:900;line-height:1.1}.g.head span{position:absolute;inset-inline-start:0}.g.head span:nth-child(2){inset-inline-start:66.66%;transform:translateX(50%)}.g.head span:nth-child(3){inset-inline:auto 0}
+.steps.tall li{min-height:190px;font-size:44px;padding:20px 28px}
+.two th.t{font-size:46px;font-weight:800;padding:22px 8px}.two td{text-align:start;font-size:46px;font-weight:900}.two td i{margin-inline-end:20px;vertical-align:-10px}
 .plan{display:flex;align-items:center;justify-content:space-between}.plan ol{list-style:none;display:grid;gap:20px;font-size:46px;font-weight:800}.plan li{display:flex;align-items:center;gap:22px}`;
 
 mkdirSync(out, { recursive: true });
@@ -157,7 +175,7 @@ let failed = 0;
 for (const { src, draw: [title, body] } of jobs) {
   await page.evaluate(([t, b]) => { document.body.innerHTML = `<h1><span>${t}</span><small>hithadshut.co.il</small></h1><main>${b}</main>`; return document.fonts.ready; }, [title, body]);
   const cut = await page.evaluate(() => {
-    if (!document.fonts.check("700 20px Heebo", "א")) return "Heebo did not load";
+    if (!document.fonts.check("900 20px Heebo", "א")) return "Heebo did not load";
     const m = document.querySelector("main"), h = document.querySelector("h1");
     return m.scrollHeight > m.clientHeight + 1 || m.scrollWidth > m.clientWidth + 1 || h.scrollHeight > 112 ? "does not fit" : "";
   });

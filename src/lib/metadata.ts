@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 
+/** Large previews in results and in AI answers, and no limit on the snippet. */
+export const ROBOTS: Metadata["robots"] = { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 };
+
 type BuildMeta = {
   title: string;
   description: string;
@@ -25,16 +28,12 @@ export function buildMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: {
-        "he-IL": url,
-        "x-default": url,
-      },
     },
     openGraph: {
       type: "website",
       locale: "he_IL",
       url,
-      siteName: site.name,
+      siteName: site.legalName,
       title,
       description,
       images: [
@@ -52,9 +51,6 @@ export function buildMetadata({
       description,
       images: [image],
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: ROBOTS,
   };
 }

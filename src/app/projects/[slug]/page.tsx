@@ -7,7 +7,6 @@ import Section, { Prose } from "@/components/Section";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { ADRK_ORGANIZATION, PHOTO_CREDIT, projects, getProject } from "@/content/projects";
 
@@ -108,11 +107,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
       <JsonLd
         data={[
-          breadcrumbJsonLd([
-            { name: "בית", url: "/" },
-            { name: "פרויקטים", url: "/projects" },
-            { name: p.title, url },
-          ]),
           article,
           ...(imageObject ? [imageObject] : []),
         ]}

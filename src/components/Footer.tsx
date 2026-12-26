@@ -67,7 +67,7 @@ export default function Footer() {
         <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-2">
           <div>
             <Logo variant="light" size="md" />
-            <p className="mt-5 max-w-md text-base leading-7 text-white/85">{site.shortDescription}</p>
+            <p className="mt-5 max-w-md text-base leading-7 text-white/85">{site.entity}</p>
           </div>
           <address className="space-y-1 text-base not-italic text-white/85">
             <a href={`tel:${site.phoneDial}`} className="flex min-h-12 items-center text-2xl font-black text-white hover:underline">
@@ -81,7 +81,7 @@ export default function Footer() {
           </address>
         </div>
 
-        <div className="grid gap-x-8 gap-y-10 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 lg:grid-cols-4">
           <Column title="פינוי בינוי" links={URBAN_LINKS} />
           <Column title="התחדשות עירונית" links={RENEWAL_LINKS} />
           <div className="space-y-8">
@@ -91,7 +91,7 @@ export default function Footer() {
           <Column title="החברה" links={company} />
         </div>
 
-        <div className="grid gap-x-8 gap-y-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 pt-10 lg:grid-cols-4">
           <Column title="ממ״ד" links={MAMAD_LINKS} />
           <Column title="עוד על ממ״ד" links={mamadMore} />
           <div className="space-y-8">

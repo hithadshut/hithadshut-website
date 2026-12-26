@@ -7,7 +7,6 @@ import InlineLeadForm from "@/components/InlineLeadForm";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { ADRK_BUTTON_TEXT, ADRK_BUTTON_URL } from "@/lib/adrk";
 import { ADRK_ORGANIZATION, PHOTO_CREDIT, projects } from "@/content/projects";
@@ -62,10 +61,6 @@ export default function ProjectsPage() {
 
       <JsonLd
         data={[
-          breadcrumbJsonLd([
-            { name: "בית", url: "/" },
-            { name: "פרויקטים", url: PATH },
-          ]),
           itemList,
         ]}
       />

@@ -8,7 +8,6 @@ import FAQ from "@/components/FAQ";
 import SellerLeadForm from "@/components/SellerLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
@@ -99,12 +98,6 @@ export default function Page() {
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
       />
-      <SchemaBreadcrumb
-        items={[
-          { name: "פינוי בינוי", url: "/pinui-binui" },
-          { name: "מכירת דירת ירושה בפינוי בינוי", url: PATH },
-        ]}
-      />
 
       <PageHero
         eyebrow="פינוי בינוי · יורשים ומכירה"
@@ -143,7 +136,7 @@ export default function Page() {
                 המדריך הזה מיועד ליורשים ששוקלים למכור דירה{" "}
                 <TextLink href="/pinui-binui">בפרויקט פינוי בינוי</TextLink> פעיל או צפוי. מי שירש
                 ורוצה להישאר בפרויקט ימצא מידע בעמוד{" "}
-                <TextLink href="/pinui-binui/yorshim">ירושה דירה בפינוי בינוי</TextLink>. מי שהדירה
+                <TextLink href="/pinui-binui/yorshim">ירושת דירה בפינוי בינוי</TextLink>. מי שהדירה
                 שלו ולא הגיעה בירושה יכול לקרוא על{" "}
                 <TextLink href="/pinui-binui/mechirat-dira">מכירת דירה לפני פינוי בינוי</TextLink>. ואם
                 ירשתם דירה בבניין רגיל, בלי פרויקט, מתאים לכם המדריך הכללי שלנו על מכירת דירה בירושה.

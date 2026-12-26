@@ -43,6 +43,7 @@ If `build` fails, fix it before opening a PR. Never commit a broken build.
 ## Authoritative rule files (read on demand)
 
 @.claude/rules/seo-content.md — All SEO, copywriting, accuracy, and Hebrew content rules. Load when creating/editing any user-facing page or copy.
+`docs/standards/SEARCH-STANDARD.md` — Search rules with IDs (T, P, Q, S, D, A, L, V). Read before any work on titles, structure, links, structured data or new pages.
 @.claude/rules/technical.md — Component patterns, schema templates, internal linking rules, build conventions. Load when creating components, schema, or layout work.
 
 ---
@@ -64,7 +65,7 @@ If `build` fails, fix it before opening a PR. Never commit a broken build.
 ## Workflow rules
 
 <important if="planning or executing any non-trivial change">
-1. **Always start in Plan Mode** for any change that touches >1 file. Show the plan, get explicit approval, then execute.
+1. **Always start in Plan Mode** for any change that touches >1 file. Show the plan, get explicit approval, then execute. A prompt in `prompts/` that the owner asked to run without stopping is an approved plan.
 2. **Read before write.** Before editing any page, view the current file. Before adding components, view existing patterns in `/app/components/` and reuse.
 3. **Pages are produced via the `/new-page` command.** Do not invent ad-hoc page structures. The command enforces the canonical 9-section blueprint defined in seo-content.md.
 4. **Schema is non-optional.** Every page ships with valid JSON-LD per technical.md. Validate via the Schema validator URL noted in technical.md before merging.
@@ -82,11 +83,11 @@ If `build` fails, fix it before opening a PR. Never commit a broken build.
 │   ├── /hithadshut-ironit/mapa  Compounds by city, computed from data.gov.il
 │   └── /hithadshut-ironit/bdikat-binyan  Building check: 4 questions, answer, then the form
 ├── /pinui-binui                 Hub: pinui-binui
-│   ├── /pinui-binui/[city]      12 city pages, only for a city with 14+ compounds in the dataset
+│   ├── /pinui-binui/[city]      18 city pages, only for a city with 14+ compounds in the dataset
 │   └── temurot, chok-67, kshishim, eravut, sarvan, yazam, yorshim,
-│       yorshim-mechira, mechirat-dira, diur-mugan, machshvon-temurot
+│       mechirat-dira, diur-mugan, machshvon-temurot (offer check, answer first)
 ├── /chalufat-shaked             Single-building track
-├── /tama-38                     What happened to TAMA 38 (pkia-2026, sug-1, sug-2)
+├── /tama-38                     What happened to TAMA 38 (sug-1, sug-2)
 ├── /mechira                     Selling: binyan-shalem, karka-im-heter, nachla, yerusha
 ├── /yazamim                     For developers and contractors
 ├── /hashvaa, /madrichim         Comparisons and long guides
@@ -98,7 +99,7 @@ If `build` fails, fix it before opening a PR. Never commit a broken build.
 └── /about, /contact, /press, /projects
 ```
 
-Routes have no trailing slash. Existing URLs are not renamed or removed.
+Routes have no trailing slash. Existing URLs are not renamed or removed, except a merge that the owner approved, with a permanent redirect. The approved merges are `MERGED` in `scripts/site-gate.mjs`.
 
 ---
 
@@ -136,9 +137,9 @@ For any new or edited page, run this self-check and report results in your final
 - [ ] `npm run lint` passes
 - [ ] `npm run typecheck` passes
 - [ ] `npm run build` passes
-- [ ] `node scripts/urban-gate.mjs` and `node scripts/growth-gate.mjs` pass (they read the build output)
+- [ ] `node scripts/urban-gate.mjs` and `node scripts/site-gate.mjs` pass (they read the build output)
 - [ ] Page H1 contains primary keyword (per seo-content.md)
-- [ ] First paragraph answers the search intent in 50–100 words
+- [ ] First paragraph answers the search intent in 40 to 60 words
 - [ ] At least one outbound link to an official source (gov.il / oref.org.il / kolzchut / nevo / Tax Authority)
 - [ ] 3+ internal links to existing site pages
 - [ ] FAQPage schema present and matches visible FAQ

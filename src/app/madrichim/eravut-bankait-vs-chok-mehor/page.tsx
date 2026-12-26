@@ -8,7 +8,6 @@ import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
@@ -107,12 +106,6 @@ export default function Page() {
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "מדריכים", url: "/madrichim" },
-          { name: "ערבות בנקאית מול חוק מכר", url: PATH },
-        ]}
       />
 
       <PageHero

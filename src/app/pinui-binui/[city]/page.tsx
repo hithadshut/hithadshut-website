@@ -13,7 +13,6 @@ import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { STATUS_LABEL, dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, sourceUrl } from "@/lib/urban-renewal-stats";
-import { HomesVisual } from "@/components/WindowGrid";
 import { cityVisual } from "@/lib/visuals";
 
 type Params = Promise<{ city: string }>;
@@ -27,7 +26,20 @@ const date = dateHe(asOf);
 
 /** Cities of this list that share a border, for people who live near it. */
 const NEAR: Record<string, string[]> = {
-  "tel-aviv": ["ramat-gan", "holon"], "ramat-gan": ["tel-aviv"], "bat-yam": ["holon", "tel-aviv"], holon: ["bat-yam", "tel-aviv"], herzliya: ["tel-aviv"],
+  "tel-aviv": ["ramat-gan", "givatayim", "holon"], "ramat-gan": ["givatayim", "tel-aviv", "kiryat-ono"], givatayim: ["ramat-gan", "tel-aviv"],
+  "bat-yam": ["holon", "rishon-lezion"], holon: ["bat-yam", "rishon-lezion"], "rishon-lezion": ["holon", "rehovot", "ramla"],
+  "kiryat-ono": ["ramat-gan", "petah-tikva"], "petah-tikva": ["ramat-gan", "kiryat-ono"], herzliya: ["tel-aviv", "netanya"],
+  netanya: ["hadera", "herzliya"], hadera: ["netanya"], ramla: ["rishon-lezion", "rehovot"], rehovot: ["yavne", "rishon-lezion", "ramla"],
+  yavne: ["rehovot", "ashdod"], ashdod: ["yavne", "rehovot"], "beer-sheva": ["ashdod"],
+};
+
+/**
+ * Cities with a state framework agreement for 2026 and 2027 (true: renewed, false: joined now).
+ * Source: nadlancenter.co.il/article/16212, 24.12.2026. Read it again when the agreements end.
+ */
+const FRAMEWORK: Record<string, boolean> = {
+  jerusalem: true, "ramat-gan": true, haifa: true, netanya: true, "bat-yam": true, givatayim: true, hadera: true, ashdod: true,
+  "beer-sheva": false, "rishon-lezion": false, rehovot: false, yavne: false,
 };
 
 const titleOf = (name: string, n: number) => `פינוי בינוי ב${name}: ${n} מתחמים, שלב ומפה`;
@@ -103,7 +115,7 @@ export default async function Page({ params }: { params: Params }) {
         h1={`פינוי בינוי ב${name}: כל ${f.n} המתחמים, ובאיזה שלב כל אחד`}
         eyebrow={`נתונים מיום ${date}`}
         answer={`ל-${f.ok} מתוך ${f.n} המתחמים יש תוכנית מאושרת. חפשו את הרחוב שלכם ברשימה.`}
-        heroVisual={<HomesVisual title={`הדירות במתחמים ב${name}`} {...f.homes} />}
+        scene={{ ratio: Number(f.ratio), labels: ["היום", `מתוכנן: פי ${f.ratio} דירות`] }}
         facts={[
           { value: fmt(f.n), label: "מתחמים רשומים" },
           { value: fmt(f.ok), label: "מהם עם תוכנית מאושרת" },
@@ -125,7 +137,20 @@ export default async function Page({ params }: { params: Params }) {
           {
             id: "ba-ir",
             title: c.localTitle,
-            body: c.localText.map((t) => <p key={t}>{t}</p>),
+            body: (
+              <>
+                {c.localText.map((t) => <p key={t}>{t}</p>)}
+                {c.slug in FRAMEWORK && (
+                  <>
+                    <p>
+                      {name} {FRAMEWORK[c.slug] ? "חידשה את הסכם המסגרת" : "הצטרפה להסכם מסגרת"} עם הרשות הממשלתית להתחדשות עירונית, לשנים 2026 ו-2027.
+                      העירייה מקבלת 15,000 עד 38,000 ₪ על כל דירה נוספת שמקבלת היתר, מעל יעד שנתי. לבעלי הדירות זה לא מוסיף כסף, אבל זו סיבה לעירייה לקדם היתרים.
+                    </p>
+                    <SourceNote sources={[{ name: "מרכז הנדל״ן", href: "https://www.nadlancenter.co.il/article/16212", date: "24.12.2026" }]} />
+                  </>
+                )}
+              </>
+            ),
           },
           {
             id: "mitchamim",

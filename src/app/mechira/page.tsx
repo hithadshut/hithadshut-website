@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import VisualFigure from "@/components/VisualFigure";
+import { VISUALS } from "@/lib/visuals";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
@@ -7,7 +9,6 @@ import FAQ from "@/components/FAQ";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
@@ -18,7 +19,7 @@ import { serviceJsonLd } from "@/lib/schema";
 import WithRail from "@/components/WithRail";
 
 const PATH = "/mechira";
-const TITLE = "מכירת בניין, נחלה או קרקע: מי קונה ואיך מתחילים 2026";
+const TITLE = "מכירת בניין, נחלה או קרקע: מי קונה ואיך מתחילים";
 const DESCRIPTION =
   "מוכרים בניין שלם, נחלה או קרקע עם היתר בנייה? שלושה מסלולים נפרדים, מה ההבדל ביניהם, ומי קונה כל סוג נכס בישראל. נקודת פתיחה לבעלים וליורשים.";
 const PUBLISHED_DATE = "2026-07-21";
@@ -28,6 +29,7 @@ export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.mechira.src,
 });
 
 const faqs = [
@@ -64,7 +66,6 @@ export default function Page() {
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
       />
-      <SchemaBreadcrumb items={[{ name: "מכירת בניין, נחלה או קרקע", url: PATH }]} />
       <JsonLd
         data={serviceJsonLd({
           name: "רכישה ומכירה של בניינים שלמים, נחלות וקרקעות עם היתר בנייה",
@@ -131,6 +132,7 @@ export default function Page() {
                 שלושת המסלולים בקצרה
               </h2>
             </div>
+            <VisualFigure visual={VISUALS.mechira} className="mb-8" />
 
             <div className="grid gap-6 md:grid-cols-3">
               <ContentSection level={3} id="sq-binyan" title="בניין שלם">

@@ -9,7 +9,6 @@ import RelatedLinks from "@/components/RelatedLinks";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
 import { PRICING } from "@/lib/data/pricing";
 import TextLink from "@/components/TextLink";
@@ -72,12 +71,6 @@ export default function Page() {
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "השוואות", url: "/hashvaa" },
-          { name: "ממ״ד מול חמ״ד", url: PATH },
-        ]}
       />
       {/* FAQPage schema emitted by the <FAQ /> component below (single source). */}
 
@@ -181,8 +174,8 @@ export default function Page() {
                   </tr>
                   <tr className="border-t-2 border-[var(--color-accent)] bg-[var(--color-accent)]/10">
                     <td className="px-4 py-3 font-extrabold text-[var(--color-primary)]">טווח מחיר (₪, ללא מע״מ)</td>
-                    <td className="px-4 py-3 font-extrabold text-[var(--color-primary)]">{PRICING.mamadYavilUnitOnly.min.toLocaleString("en-US")}–{PRICING.mamadYavilUnitOnly.max.toLocaleString("en-US")}</td>
-                    <td className="px-4 py-3 font-extrabold text-[var(--color-primary)]">{PRICING.mamadYavilAllIn.min.toLocaleString("en-US")}–{PRICING.mamadYavilAllIn.max.toLocaleString("en-US")}</td>
+                    <td className="px-4 py-3 font-extrabold text-[var(--color-primary)]">{PRICING.mamadYavilUnitOnly.min.toLocaleString("en-US")} עד {PRICING.mamadYavilUnitOnly.max.toLocaleString("en-US")}</td>
+                    <td className="px-4 py-3 font-extrabold text-[var(--color-primary)]">{PRICING.mamadYavilAllIn.min.toLocaleString("en-US")} עד {PRICING.mamadYavilAllIn.max.toLocaleString("en-US")}</td>
                   </tr>
                 </tbody>
               </table>
@@ -265,7 +258,7 @@ export default function Page() {
                   <tr className="border-t border-[var(--color-border)]">
                     <td className="px-4 py-3 font-bold text-[var(--color-ink)]">רמת הגנה</td>
                     <td className="px-4 py-3">מקסימלית</td>
-                    <td className="px-4 py-3">בינונית–גבוהה</td>
+                    <td className="px-4 py-3">בינונית עד גבוהה</td>
                     <td className="px-4 py-3">מקסימלית</td>
                   </tr>
                   <tr className="border-t border-[var(--color-border)] bg-[var(--color-soft)]/40">

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import VisualFigure from "@/components/VisualFigure";
+import { VISUALS } from "@/lib/visuals";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
@@ -8,7 +10,6 @@ import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import TrustBlock from "@/components/TrustBlock";
@@ -51,6 +52,7 @@ export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.yorshim.src,
 });
 
 const faqs = [
@@ -92,23 +94,17 @@ export default function Page() {
   return (
     <>
       <SchemaArticle
-        headline="ירושה דירה בפינוי בינוי 2026: זכויות יורשים, מס שבח, ומלכוד היורשים"
+        headline="ירושת דירה בפינוי בינוי 2026: זכויות יורשים, מס שבח, ומלכוד היורשים"
         description={DESCRIPTION}
         canonical={PATH}
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
       />
-      <SchemaBreadcrumb
-        items={[
-          { name: "פינוי בינוי", url: "/pinui-binui" },
-          { name: "ירושת דירה בפינוי בינוי", url: PATH },
-        ]}
-      />
 
       <PageHero
         eyebrow="פינוי בינוי · ירושה ויורשים"
-        title="ירושה דירה בפינוי בינוי 2026: זכויות יורשים, מס שבח, ומלכוד היורשים"
+        title="ירושת דירה בפינוי בינוי 2026: זכויות יורשים, מס שבח, ומלכוד היורשים"
         subtitle="מה עובר ליורשים, מה אומרים שני ניירות העמדה של רשות המסים מ-2026, ואילו סעיפים לבדוק בהסכם הפינוי."
         crumbs={[
           { name: "פינוי בינוי", href: "/pinui-binui" },
@@ -358,6 +354,7 @@ export default function Page() {
         <Section tone="white">
           <Reveal>
             <ContentSection id="hitnahalut" title="התנהלות פרקטית ליורשים שכבר ירשו דירה במתחם">
+              <VisualFigure visual={VISUALS.yorshim} className="my-6" />
               <p>
                 שישה צעדים, לפי הסדר. את הראשון אפשר להתחיל עוד לפני שיש צו.
               </p>

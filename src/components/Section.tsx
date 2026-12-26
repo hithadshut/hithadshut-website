@@ -17,7 +17,7 @@ const tones: Record<NonNullable<Props["tone"]>, string> = {
 export default function Section({ id, children, className = "", tone = "white" }: Props) {
   return (
     <section id={id} className={`${tones[tone]} ${className}`}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-11 md:py-20">
         {children}
       </div>
     </section>

@@ -4,11 +4,11 @@ import PageHero from "@/components/PageHero";
 import Section, { Prose } from "@/components/Section";
 import ContactCTA from "@/components/ContactCTA";
 import FAQ from "@/components/FAQ";
+import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import {
   organizationJsonLd,
-  breadcrumbJsonLd,
   type FaqItem,
 } from "@/lib/schema";
 import TextLink from "@/components/TextLink";
@@ -56,10 +56,6 @@ export default function Page() {
       <JsonLd
         data={[
           organizationJsonLd(),
-          breadcrumbJsonLd([
-            { name: "בית", url: "/" },
-            { name: "אודות", url: PATH },
-          ]),
         ]}
       />
 
@@ -67,7 +63,7 @@ export default function Page() {
         <Prose>
           <h2>מי אנחנו</h2>
           <p>
-            התחדשות בינוי ויזמות עוסקת ב<Link href="/pinui-binui">פינוי בינוי</Link> ובמסלולים האחרים
+            {site.entity} אנחנו עובדים ב<Link href="/pinui-binui">פינוי בינוי</Link> ובמסלולים האחרים
             של התחדשות עירונית. פונים אלינו בעלי דירות ונציגויות בבניינים ישנים, מוכרים של דירות
             ובניינים, בעלי קרקעות, יזמים וקבלנים.
           </p>

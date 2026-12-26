@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import VisualFigure from "@/components/VisualFigure";
+import { VISUALS } from "@/lib/visuals";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import ContentSection from "@/components/ContentSection";
@@ -9,7 +11,6 @@ import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import AnswerBlock from "@/components/AnswerBlock";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import JsonLd from "@/components/JsonLd";
 import TrustBlock from "@/components/TrustBlock";
 import SourceNote from "@/components/SourceNote";
@@ -67,6 +68,7 @@ export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.eravut.src,
 });
 
 const faqs = [
@@ -130,12 +132,6 @@ export default function Page() {
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "פינוי בינוי", url: "/pinui-binui" },
-          { name: "ערבויות בפינוי בינוי", url: PATH },
-        ]}
       />
 
       <PageHero
@@ -285,6 +281,7 @@ export default function Page() {
         <Section tone="white">
           <Reveal>
             <ContentSection id="sugei-eravut" title="סוגי ערבויות שיש לדרוש">
+              <VisualFigure visual={VISUALS.eravut} className="my-6" />
               <p>
                 הטבלה מרכזת את ארבע הערבויות. אפשר להדפיס אותה, לשים אותה ליד ההסכם ולסמן מה קיים ומה חסר. ליד כל ערבות הוסיפו גם את הסכום ואת שם המנפיק.
               </p>

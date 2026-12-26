@@ -62,7 +62,7 @@ const faqs = [
   },
   {
     q: "מה זול יותר, ממ״ד יביל או ממ״ד בנייה רטובה?",
-    a: `כשמשווים all-in מול all-in, ממ״ד בנייה רטובה (${PRICING.mamadStandard.min.toLocaleString("en-US")}–${PRICING.mamadStandard.max.toLocaleString("en-US")} ש״ח + מע״מ) זול יותר מממ״ד יביל all-in (${PRICING.mamadYavilAllIn.min.toLocaleString("en-US")}–${PRICING.mamadYavilAllIn.max.toLocaleString("en-US")} ש״ח + מע״מ). היביל מהיר יותר ב-2-3 חודשים, אבל לא תמיד מתאים מבחינה הנדסית או רגולטורית לכל אתר.`,
+    a: `כשמשווים all-in מול all-in, ממ״ד בנייה רטובה (${PRICING.mamadStandard.min.toLocaleString("en-US")} עד ${PRICING.mamadStandard.max.toLocaleString("en-US")} ש״ח + מע״מ) זול יותר מממ״ד יביל all-in (${PRICING.mamadYavilAllIn.min.toLocaleString("en-US")} עד ${PRICING.mamadYavilAllIn.max.toLocaleString("en-US")} ש״ח + מע״מ). היביל מהיר יותר ב-2-3 חודשים, אבל לא תמיד מתאים מבחינה הנדסית או רגולטורית לכל אתר.`,
   },
   {
     q: "האם יש פטור מהיתר בנייה לממ״ד יביל?",

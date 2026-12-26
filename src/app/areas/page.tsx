@@ -5,9 +5,7 @@ import Section from "@/components/Section";
 import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import FAQ from "@/components/FAQ";
 import Reveal from "@/components/Reveal";
-import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
-import { localBusinessJsonLd } from "@/lib/schema";
 import { areas } from "@/content/areas";
 
 const PATH = "/areas";
@@ -143,7 +141,6 @@ export default function AreasIndexPage() {
         crumbs={[{ name: "אזורי שירות", href: PATH }]}
       />
 
-      <JsonLd data={localBusinessJsonLd()} />
 
       {/* Quick Answer band: regulatory differences across regions */}
       <Section tone="soft">

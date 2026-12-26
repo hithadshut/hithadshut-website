@@ -8,7 +8,6 @@ import FAQ from "@/components/FAQ";
 import SellerLeadForm from "@/components/SellerLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
@@ -90,12 +89,6 @@ export default function Page() {
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
       />
-      <SchemaBreadcrumb
-        items={[
-          { name: "מדריכים", url: "/madrichim" },
-          { name: "מכירת דירה בירושה", url: PATH },
-        ]}
-      />
 
       <PageHero
         eyebrow="מדריכים · ירושה ומכירת דירה"
@@ -139,7 +132,7 @@ export default function Page() {
                 מסתיים, קראו את{" "}
                 <TextLink href="/pinui-binui/mechirat-dira">מכירת דירה לפני פינוי בינוי</TextLink>. אם
                 כבר יש הסכם חתום עם יזם ואתם רוצים להבין מה עבר אליכם, קראו את{" "}
-                <TextLink href="/pinui-binui/yorshim">ירושה דירה בפינוי בינוי</TextLink>.
+                <TextLink href="/pinui-binui/yorshim">ירושת דירה בפינוי בינוי</TextLink>.
               </p>
 
               <p className="mt-4 text-base text-[var(--color-ink)] leading-8">
@@ -331,7 +324,7 @@ export default function Page() {
               <p>
                 אם המוריש כבר חתם עם יזם, בקשו עותק של ההסכם ושל כל הנספחים. בדקו מה כתוב בו על
                 פטירה, על יורשים ועל מכירה של הדירה. ההסבר נמצא בעמוד{" "}
-                <TextLink href="/pinui-binui/yorshim">ירושה דירה בפינוי בינוי</TextLink>.
+                <TextLink href="/pinui-binui/yorshim">ירושת דירה בפינוי בינוי</TextLink>.
               </p>
             </ContentSection>
           </Reveal>

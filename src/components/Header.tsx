@@ -98,7 +98,7 @@ export default function Header() {
             >
               {site.phone}
             </a>
-            <CTAButton href={action.href} className="whitespace-nowrap max-md:hidden">
+            <CTAButton href={action.href} variant="secondary" className="whitespace-nowrap max-md:hidden">
               {action.label}
             </CTAButton>
             <button

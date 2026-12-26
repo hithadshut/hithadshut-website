@@ -7,8 +7,9 @@ export const site = {
   homeTitle: "חברת התחדשות עירונית ופינוי בינוי | התחדשות בינוי ויזמות",
   description:
     "בודקים אם הבניין שלכם מתאים לפינוי בינוי, מחברים נציגויות ליזמים, וקונים או מוכרים דירות ובניינים במתחמים. שיחה ראשונה ללא עלות, וגילוי מלא על מי משלם לנו.",
-  shortDescription:
-    "מחברים נציגויות דיירים ליזמים, קונים ומתווכים דירות, בניינים וקרקעות. אומרים מראש ובכתב מי משלם לנו.",
+  /** The one sentence that says who the company is. Same words on the homepage, on /about, in the footer, in llms.txt and in the Organization markup. */
+  entity:
+    "התחדשות בינוי ויזמות היא חברת התחדשות עירונית ופינוי בינוי. היא מחברת נציגויות דיירים ליזמים, קונה ומתווכת דירות, בניינים וקרקעות, ואומרת מראש ובכתב מי משלם לה.",
   domain: "hithadshut.co.il",
   url: "https://hithadshut.co.il",
   phone: "08-300-6068",

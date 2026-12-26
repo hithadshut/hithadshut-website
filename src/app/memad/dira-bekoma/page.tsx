@@ -8,7 +8,6 @@ import FAQ from "@/components/FAQ";
 import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import TrustBlock from "@/components/TrustBlock";
@@ -97,12 +96,6 @@ export default function Page() {
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "ממ״ד", url: "/services/building-mamad" },
-          { name: "ממ״ד בדירה בקומה", url: PATH },
-        ]}
       />
 
       <PageHero

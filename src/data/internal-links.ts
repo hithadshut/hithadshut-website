@@ -377,7 +377,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/pinui-binui/machshvon-temurot",
     toUrl: "/pinui-binui/yorshim",
-    anchorText: "ירושה דירה בפינוי בינוי",
+    anchorText: "ירושת דירה בפינוי בינוי",
     context: "inline",
     note: "Inline link in ma-lo-bodek limitations section.",
   },
@@ -553,7 +553,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/madrichim/zechut-baalut-vs-zechut-yorshim",
     toUrl: "/pinui-binui/yorshim",
-    anchorText: "ירושה דירה בפינוי בינוי",
+    anchorText: "ירושת דירה בפינוי בינוי",
     context: "inline",
     note: "Inline link in opening section.",
   },
@@ -1099,7 +1099,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/madrichim/luach-zmanim-pinui-binui-2026",
     toUrl: "/pinui-binui/yorshim",
-    anchorText: "ירושה דירה בפינוי בינוי",
+    anchorText: "ירושת דירה בפינוי בינוי",
     context: "inline",
     note: "Inline link in goramim-mearichim (delay factors) section.",
   },
@@ -1185,7 +1185,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/madrichim/heskem-pinui-binui-shel-2-amudim",
     toUrl: "/pinui-binui/yorshim",
-    anchorText: "ירושה דירה בפינוי בינוי",
+    anchorText: "ירושת דירה בפינוי בינוי",
     context: "inline",
     note: "Inline link in prek-9 (special provisions) section.",
   },
@@ -1571,7 +1571,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/madrichim/mechirat-dira-beyerusha",
     toUrl: "/pinui-binui/yorshim",
-    anchorText: "ירושה דירה בפינוי בינוי",
+    anchorText: "ירושת דירה בפינוי בינוי",
     context: "inline",
     note: "Inline link in intent-separation opening paragraph + binyan-yashan section, cycle #3. Target page is locked but inbound links TO it from new pages are permitted.",
   },
@@ -1625,7 +1625,7 @@ export const internalLinks: InternalLink[] = [
   {
     fromUrl: "/pinui-binui/yorshim-mechira",
     toUrl: "/pinui-binui/yorshim",
-    anchorText: "ירושה דירה בפינוי בינוי",
+    anchorText: "ירושת דירה בפינוי בינוי",
     context: "inline",
     note: "Intent-separation opening paragraph, cycle 2026-07-17. Also referenced by name (no link) in zechuyot-gil-mechira and misui sections to stay within the 7-link body cap.",
   },

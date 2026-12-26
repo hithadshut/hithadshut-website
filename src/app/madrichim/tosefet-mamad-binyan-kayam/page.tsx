@@ -6,7 +6,6 @@ import ContentSection from "@/components/ContentSection";
 import TldrBlock from "@/components/TldrBlock";
 import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
@@ -77,12 +76,6 @@ export default function Page() {
   return (
     <>
       <JsonLd data={articleSchema} />
-      <SchemaBreadcrumb
-        items={[
-          { name: "מדריכים", url: "/madrichim" },
-          { name: "תוספת ממ״ד לבניין קיים", url: PATH },
-        ]}
-      />
 
       <PageHero
         eyebrow="מדריך · מיגון"

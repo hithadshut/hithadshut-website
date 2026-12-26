@@ -303,7 +303,7 @@ export const ANCHOR_VARIANTS: Record<LinkTarget, string[]> = {
     "הגנות קשישים בהסכם",
   ],
   "pinui-binui-yorshim": [
-    "ירושה דירה בפינוי בינוי",
+    "ירושת דירה בפינוי בינוי",
     "מדריך ירושה ויורשים בפינוי בינוי",
     "מלכוד היורשים בפינוי בינוי",
     "פטור מס שבח ליורשים",
@@ -849,7 +849,7 @@ export const TARGET_LABEL: Record<LinkTarget, string> = {
   "pinui-binui-temurot": "תמורות בפינוי בינוי",
   "pinui-binui-chok-67": "חוק 67% בפינוי בינוי",
   "pinui-binui-kshishim": "זכויות קשישים בפינוי בינוי",
-  "pinui-binui-yorshim": "ירושה דירה בפינוי בינוי",
+  "pinui-binui-yorshim": "ירושת דירה בפינוי בינוי",
   "pinui-binui-eravut": "ערבויות בפינוי בינוי",
   "pinui-binui-yazam": "בחירת יזם פינוי בינוי",
   "pinui-binui-sarvan": "דייר סרבן בפינוי בינוי",

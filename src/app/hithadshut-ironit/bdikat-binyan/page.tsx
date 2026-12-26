@@ -13,10 +13,9 @@ import { SOURCES } from "@/lib/sources";
 import { dateHe, fmt } from "@/lib/urban-renewal";
 import { asOf, cities, cityNames, sourceUrl, totals } from "@/lib/urban-renewal-stats";
 import { VISUALS } from "@/lib/visuals";
-import { CheckVisual } from "@/components/WindowGrid";
 
 const TITLE = "בדיקת זכאות לפינוי בינוי: 4 שאלות על הבניין";
-const H1 = "הבניין שלכם מתאים לפינוי בינוי? 4 שאלות ותשובה";
+const H1 = "בדיקת זכאות לפינוי בינוי: 4 שאלות על הבניין";
 const DESCRIPTION =
   "עונים על 4 שאלות ורואים איזה מסלול פתוח לבניין: פינוי בינוי, חלופת שקד או תוכנית עירונית. לפי מספר הדירות, שנת ההיתר ורשימת המתחמים הממשלתית.";
 const DAY = "2026-12-25";
@@ -59,13 +58,19 @@ export default function Page() {
       path={CHECK_PATH}
       description={DESCRIPTION}
       h1={H1}
-      answer="עיר, מספר דירות, בניינים סמוכים ושנת ההיתר. התשובה מופיעה כאן, בלי להשאיר פרטים."
-      heroVisual={<CheckVisual />}
+      answer="עיר, מספר דירות, בניינים סמוכים ושנת ההיתר. התשובה מופיעה כאן, בלי להשאיר פרטים. לא בטוחים? סמנו ״לא יודעים״."
+      heroVisual={
+        <div id="bdika" className="scroll-mt-28">
+          <BuildingCheck cities={checkCities}>
+            <RevenueNote lead="אפשר לעבור איתנו על התשובה ועל מה שכדאי לברר בעירייה." />
+          </BuildingCheck>
+        </div>
+      }
       crumbs={[
         { name: "התחדשות עירונית", href: "/hithadshut-ironit" },
         { name: "בדיקת בניין", href: CHECK_PATH },
       ]}
-      heroAction={{ href: "#lead", label: "דברו איתנו על הבניין" }}
+      heroAction={false}
       published={DAY}
       modified={DAY}
       intro={
@@ -76,16 +81,6 @@ export default function Page() {
         </p>
       }
       sections={[
-        {
-          id: "bdika",
-          title: "4 שאלות על הבניין",
-          body: <p>אם אתם לא בטוחים בתשובה, סמנו ״לא יודעים״. גם אז תקבלו תשובה.</p>,
-          wide: (
-            <BuildingCheck cities={checkCities}>
-              <RevenueNote lead="אפשר לעבור איתנו על התשובה ועל מה שכדאי לברר בעירייה." />
-            </BuildingCheck>
-          ),
-        },
         {
           id: "dabru",
           title: "רוצים שנעבור איתכם על התשובה?",

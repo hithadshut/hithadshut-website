@@ -5,7 +5,6 @@ import InlineLeadForm from "./InlineLeadForm";
 import MamadPartnerCTA from "./MamadPartnerCTA";
 import JsonLd from "./JsonLd";
 import SchemaArticle from "./schema/article";
-import SchemaBreadcrumb from "./schema/breadcrumb";
 import Reveal from "./Reveal";
 import ServiceIcon from "./ServiceIcon";
 import ServiceProjectShowcase from "./ServiceProjectShowcase";
@@ -102,7 +101,6 @@ export default function ServicePageLayout({
         datePublished={finalDatePublished}
         dateModified={finalDateModified}
       />
-      <SchemaBreadcrumb items={crumbs.map(c => ({ name: c.name, url: c.href }))} />
 
       {quickAnswer && (
         <Section tone="soft">

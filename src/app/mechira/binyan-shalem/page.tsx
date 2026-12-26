@@ -8,7 +8,6 @@ import FAQ from "@/components/FAQ";
 import SellerLeadForm from "@/components/SellerLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
@@ -17,7 +16,7 @@ import { buildMetadata } from "@/lib/metadata";
 import WithRail from "@/components/WithRail";
 
 const PATH = "/mechira/binyan-shalem";
-const TITLE = "איך למכור בניין שלם: מי קונה ומה קובע את השווי 2026";
+const TITLE = "איך למכור בניין שלם: מי קונה ומה קובע את השווי";
 const DESCRIPTION =
   "מוכרים בניין שלם בבעלות אחת? מה צריך להכין (נסח, זכויות בנייה, היתרים), מה משפיע על השווי, ומי קונה בניינים שלמים בישראל במסלול ישיר. מדריך 2026.";
 const PUBLISHED_DATE = "2026-07-21";
@@ -74,12 +73,6 @@ export default function Page() {
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "מכירת בניין, נחלה או קרקע", url: "/mechira" },
-          { name: "מכירת בניין שלם", url: PATH },
-        ]}
       />
 
       <PageHero

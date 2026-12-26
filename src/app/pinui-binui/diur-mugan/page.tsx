@@ -7,7 +7,6 @@ import FAQ from "@/components/FAQ";
 import SellerLeadForm from "@/components/SellerLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import Reveal from "@/components/Reveal";
@@ -18,7 +17,7 @@ import { SOURCES } from "@/lib/sources";
 import WithRail from "@/components/WithRail";
 
 const PATH = "/pinui-binui/diur-mugan";
-const TITLE = "מכירת דירה ומעבר לדיור מוגן: מדריך פינוי בינוי 2026";
+const TITLE = "מכירת דירה ומעבר לדיור מוגן במקום פינוי בינוי";
 const DESCRIPTION =
   "ההורים רוצים למכור דירה במתחם פינוי בינוי כדי לממן מעבר לדיור מוגן? מה משפיע על השווי, מה קורה לזכויות הגיל, ואיך מתאמים את התזמון. מדריך משפחתי 2026.";
 const PUBLISHED_DATE = "2026-07-19";
@@ -86,12 +85,6 @@ export default function Page() {
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "פינוי בינוי", url: "/pinui-binui" },
-          { name: "מכירת דירה ומעבר לדיור מוגן", url: PATH },
-        ]}
       />
 
       <PageHero
@@ -275,7 +268,7 @@ export default function Page() {
               <p>
                 אין עדיין מועד? יש שתי דרכים. אפשר לחכות עם המכירה עד שהמקום ברור. אפשר גם למכור עכשיו
                 ולסכם על שכירות חוזרת. בדרך הראשונה ההורה עובר פעם אחת ובלי לחץ, אבל המחיר והקונים
-                יכולים להשתנות. בדרך השנייה הכסף מובטח מוקדם יותר, אבל ההורה גר לתקופה בדירה שכבר
+                יכולים להשתנות. בדרך השנייה הכסף מגיע מוקדם יותר, אבל ההורה גר לתקופה בדירה שכבר
                 אינה שלו. שאלו אותו מה קל לו יותר.
               </p>
             </ContentSection>

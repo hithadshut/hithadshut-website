@@ -9,7 +9,6 @@ import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import TrustBlock from "@/components/TrustBlock";
@@ -87,12 +86,6 @@ export default function Page() {
         datePublished={`${PUBLISHED_DATE}T00:00:00+03:00`}
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
-      />
-      <SchemaBreadcrumb
-        items={[
-          { name: "השוואות", url: "/hashvaa" },
-          { name: "שיפור מיגון מול פינוי בינוי", url: PATH },
-        ]}
       />
 
       <PageHero

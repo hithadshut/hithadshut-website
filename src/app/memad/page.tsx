@@ -11,7 +11,7 @@ import TextLink from "@/components/TextLink";
 import { ADRK_URL } from "@/lib/adrk";
 import { PRICING } from "@/lib/data/pricing";
 import { buildMetadata } from "@/lib/metadata";
-import MamadPhotos, { MamadPhoto } from "@/components/MamadPhotos";
+import MamadPhotos from "@/components/MamadPhotos";
 import { VISUALS } from "@/lib/visuals";
 import JumpMenu from "@/components/JumpMenu";
 
@@ -102,7 +102,6 @@ export default function Page() {
       h1="ממ״ד: סוגים, מחירים, אישורים ומי בונה"
       eyebrow="מדריך הממ״ד"
       answer="שלושה פתרונות לבית קיים. לפני שמשווים מחירים בודקים מה אפשר לבנות אצלכם."
-      heroVisual={<MamadPhoto slug="mamad-walls-cast" dark hero />}
       facts={[
         { value: "9 מ״ר", label: "השטח המינימלי של ממ״ד דירתי" },
         { value: "14 ימי עבודה", label: "תשובה של פיקוד העורף, בדרך כלל, לתיק מלא" },
@@ -233,6 +232,7 @@ export default function Page() {
         {
           id: "eize-bayit",
           title: "איפה אתם גרים",
+          image: VISUALS.bayit,
           body: (
             <p>
               סוג הבית קובע את הקושי יותר מהגודל. בבית פרטי עם חצר הביצוע לוקח 6 עד 10 שבועות.

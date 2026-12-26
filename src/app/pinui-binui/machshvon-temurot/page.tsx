@@ -9,19 +9,18 @@ import RevenueNote from "@/components/RevenueNote";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import SchemaArticle from "@/components/schema/article";
-import SchemaBreadcrumb from "@/components/schema/breadcrumb";
 import TrustBlock from "@/components/TrustBlock";
 import Byline from "@/components/Byline";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { buildMetadata } from "@/lib/metadata";
-import PinuiBinuiCalculator from "@/components/calculators/PinuiBinuiCalculator";
+import OfferCheck from "@/components/OfferCheck";
 import WithRail from "@/components/WithRail";
 
 const PATH = "/pinui-binui/machshvon-temurot";
 const TITLE = "מחשבון פינוי בינוי 2026: בדקו אם ההצעה הוגנת";
 const DESCRIPTION =
-  "מחשבון פינוי בינוי 2026: הזינו את פרטי הדירה הישנה ואת ההצעה של היזם, וקבלו ציון ראשוני מול הערכת השוק באזור שלכם. ייעוץ ראשוני ללא עלות.";
+  "מחשבון פינוי בינוי 2026: הזינו את ההצעה של היזם וקבלו מיד ציון מול הערכת השוק באזור שלכם, ורשימה של מה לשאול. ללא עלות ובלי להשאיר פרטים.";
 const PUBLISHED_DATE = "2026-05-04";
 const MODIFIED_DATE = "2026-12-25";
 
@@ -47,53 +46,14 @@ const softwareApplicationJsonLd = {
   url: "https://hithadshut.co.il/pinui-binui/machshvon-temurot",
 };
 
-const howToJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "איך לבדוק אם הצעה לפינוי בינוי הוגנת",
-  description:
-    "מדריך 4 שלבים לבדיקת הצעת יזם בפרויקט פינוי בינוי באמצעות מחשבון שמשווה אותה להערכת השוק לפי אזור.",
-  tool: [{ "@type": "HowToTool", name: "מחשבון פינוי בינוי" }],
-  step: [
-    {
-      "@type": "HowToStep",
-      position: 1,
-      name: "הזינו את פרטי הדירה הישנה",
-      text: "בחרו את האזור הגיאוגרפי, הזינו את גודל הדירה במ״ר, גיל הבניין, ומספר היחידות במתחם.",
-      url: "https://hithadshut.co.il/pinui-binui/machshvon-temurot#step-1",
-    },
-    {
-      "@type": "HowToStep",
-      position: 2,
-      name: "הזינו את פרטי ההצעה של היזם",
-      text: "ציינו את תוספת המ״ר שהיזם מציע, האם יש חניה תת-קרקעית, האם יש מחסן, האם יש פיצוי כספי ומה גיל הדייר הראשי.",
-      url: "https://hithadshut.co.il/pinui-binui/machshvon-temurot#step-2",
-    },
-    {
-      "@type": "HowToStep",
-      position: 3,
-      name: "הזינו את פרטיכם האישיים",
-      text: "השאירו שם, טלפון ואימייל כדי לראות את התוצאה ולקבל מאיתנו שיחה על ההצעה.",
-      url: "https://hithadshut.co.il/pinui-binui/machshvon-temurot#step-3",
-    },
-    {
-      "@type": "HowToStep",
-      position: 4,
-      name: "קבלו את התוצאה",
-      text: "המחשבון מציג ציון מ-0 עד 100, רשימת נקודות חיוביות, ורשימת נקודות שדורשות שיפור במו״מ עם היזם.",
-      url: "https://hithadshut.co.il/pinui-binui/machshvon-temurot#step-4",
-    },
-  ],
-};
-
 const faqs = [
   {
     q: "כמה מדויק המחשבון?",
     a: "המחשבון מספק הערכה ראשונית לפי טווחים שהם הערכת שוק ל-2026, ולא נתון רשמי. הוא בוחן 5 פרמטרים מרכזיים, אך בהצעה לפינוי בינוי יש סעיפים רבים נוספים. המחשבון לא יכול להחליף בדיקה מקצועית של עורך דין דיירים ושמאי בלתי תלוי. הוא כלי שיעזור לכם להבין אם ההצעה בכיוון הכללי, ועל מה כדאי להתמקד בבדיקה המקצועית.",
   },
   {
-    q: "למה צריך להשאיר פרטים כדי לראות את התוצאה?",
-    a: "הציון עצמו מחושב רק לפי מה שהזנתם בשני השלבים הראשונים. את הפרטים אנחנו מבקשים כדי לחזור אליכם, לעבור איתכם על ההצעה ולענות על שאלות. אנחנו לא מוכרים מידע אישי, ולא שולחים דברי פרסומת בלי הסכמה מפורשת שלכם. ליזם נעביר פרטים רק אם ביקשתם שנחבר ביניכם. מי שלא רוצה להשאיר פרטים יכול לפנות אלינו ישירות, בלי המחשבון.",
+    q: "צריך להשאיר פרטים כדי לראות את התוצאה?",
+    a: "לא. הציון ורשימת הסעיפים מופיעים מיד, בלי שם ובלי טלפון. מי שרוצה לעבור על ההצעה איתנו משאיר שם וטלפון בטופס שמתחת, ואנחנו חוזרים אליו. אנחנו לא מוכרים מידע אישי, ולא שולחים דברי פרסומת בלי הסכמה מפורשת שלכם. ליזם נעביר פרטים רק אם ביקשתם שנחבר ביניכם.",
   },
   {
     q: "האם המחשבון מתאים לכל אזור בארץ?",
@@ -113,7 +73,7 @@ const faqs = [
   },
   {
     q: "מה אם אין לי את כל הנתונים שהמחשבון דורש?",
-    a: "רוב הנתונים אפשר למצוא בהצעה הראשונית של היזם או בטיוטת ההסכם. אם משהו לא ברור, אפשר לבחור 'לא צוין' באפשרויות הרלוונטיות, והמחשבון יסמן זאת כסעיף שדורש בירור. אם אין לכם הצעה רשמית עדיין, המחשבון פחות שימושי. חזרו אליו אחרי שתקבלו הצעה ראשונית מהיזם.",
+    a: "רוב הנתונים אפשר למצוא בהצעה הראשונית של היזם או בטיוטת ההסכם. אם משהו לא ברור, אפשר לסמן 'לא כתוב', והמחשבון יסמן זאת כסעיף שדורש בירור. אם אין לכם הצעה רשמית עדיין, המחשבון פחות שימושי. חזרו אליו אחרי שתקבלו הצעה ראשונית מהיזם.",
   },
   {
     q: "האם אתם משתמשים בפרטים שלי לפרסום?",
@@ -132,23 +92,22 @@ export default function Page() {
         dateModified={`${MODIFIED_DATE}T00:00:00+03:00`}
         lastReviewedDate={`${MODIFIED_DATE}T00:00:00+03:00`}
       />
-      <SchemaBreadcrumb
-        items={[
-          { name: "פינוי בינוי", url: "/pinui-binui" },
-          { name: "מחשבון פינוי בינוי", url: PATH },
-        ]}
-      />
       <JsonLd data={softwareApplicationJsonLd} />
-      <JsonLd data={howToJsonLd} />
 
       <PageHero
         eyebrow="פינוי בינוי · מחשבון"
         title="מחשבון פינוי בינוי 2026: בדקו אם ההצעה של היזם הוגנת"
-        subtitle="כלי הערכה ראשוני להשוואת ההצעה שקיבלתם לסטנדרט השוק במרכז הארץ. הטווחים הם הערכת שוק ל-2026."
+        subtitle="חמש שאלות על ההצעה, וציון מיד. בלי להשאיר פרטים. הטווחים הם הערכת שוק ל-2026, לפי חמישה אזורים בארץ."
         crumbs={[
           { name: "פינוי בינוי", href: "/pinui-binui" },
           { name: "מחשבון", href: PATH },
         ]}
+        action={false}
+        visual={
+          <div id="calculator" className="scroll-mt-28">
+            <OfferCheck><RevenueNote /></OfferCheck>
+          </div>
+        }
       />
 
       <WithRail path="/pinui-binui/machshvon-temurot">
@@ -166,19 +125,8 @@ export default function Page() {
                 >
                   פינוי בינוי
                 </Link>{" "}
-                הוא כלי הערכה ראשוני שעוזר לכם לדעת אם ההצעה של היזם תואמת את סטנדרט השוק במרכז הארץ ב-2026. הזינו את גודל הדירה הישנה, האזור הגיאוגרפי, ואת תנאי ההצעה: תוספת מ״ר, חניה, מחסן, פיצוי כספי. המחשבון משווה את הנתונים לטווחים שהם הערכת שוק ולא נתון רשמי, ומספק הערכה ראשונית של ההצעה. שימו לב: זהו כלי הערכה ראשוני בלבד. החלטה סופית דורשת בדיקה מקצועית של עורך דין דיירים ושמאי בלתי תלויים.
+                הוא כלי הערכה ראשוני שעוזר לכם לדעת אם ההצעה של היזם תואמת את המקובל באזור שלכם ב-2026. בוחרים אזור ומזינים את תנאי ההצעה: תוספת מ״ר, חניה, מחסן, פיצוי כספי וגיל בעל הדירה. המחשבון משווה את הנתונים לטווחים שהם הערכת שוק ולא נתון רשמי, ומספק הערכה ראשונית של ההצעה. שימו לב: זהו כלי הערכה ראשוני בלבד. החלטה סופית דורשת בדיקה מקצועית של עורך דין דיירים ושמאי בלתי תלויים.
               </p>
-              <div className="mt-8 flex flex-col items-start gap-2">
-                <a
-                  href="#calculator"
-                  className="inline-flex items-center justify-center bg-[var(--color-primary)] text-white font-extrabold px-7 py-3.5 rounded-xl hover:brightness-110 transition text-lg"
-                >
-                  התחילו את הבדיקה: 3 שלבים קצרים ←
-                </a>
-                <p className="text-sm text-[var(--color-muted)]">
-                  ייעוץ ראשוני ללא עלות. ללא התחייבות.
-                </p>
-              </div>
             </div>
           </Reveal>
         </Section>
@@ -458,14 +406,6 @@ export default function Page() {
                   התחילו את הבדיקה שלכם ←
                 </a>
               </div>
-            </div>
-          </Reveal>
-        </Section>
-
-        <Section tone="soft">
-          <Reveal>
-            <div id="calculator" className="max-w-3xl mx-auto scroll-mt-20">
-              <PinuiBinuiCalculator />
             </div>
           </Reveal>
         </Section>

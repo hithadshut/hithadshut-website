@@ -9,14 +9,12 @@ import Reveal from "@/components/Reveal";
 import RelatedLinks from "@/components/RelatedLinks";
 import {
   faqJsonLd,
-  breadcrumbJsonLd,
   articleJsonLd,
 } from "@/lib/schema";
 
 const DATE_PUBLISHED = "2026-04-15";
 const DATE_MODIFIED = "2026-12-25";
 import { buildMetadata } from "@/lib/metadata";
-import { site } from "@/lib/site";
 import TextLink from "@/components/TextLink";
 
 const PATH = "/compare/katlan-rashum-vs-hafer";
@@ -224,13 +222,6 @@ export default function Page() {
         ]}
       />
 
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "בית", url: "/" },
-          { name: "השוואות", url: "/hashvaa" },
-          { name: "קבלן רשום מול חאפר", url: PATH },
-        ])}
-      />
       <JsonLd data={faqJsonLd(faqs)} />
       <JsonLd
         data={[

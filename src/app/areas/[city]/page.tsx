@@ -10,11 +10,9 @@ import JsonLd from "@/components/JsonLd";
 import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
 import {
-  breadcrumbJsonLd,
   faqJsonLd,
   serviceJsonLd,
 } from "@/lib/schema";
-import { site } from "@/lib/site";
 import { areas, getArea, inArea } from "@/content/areas";
 import { renewalCity } from "@/content/renewal-cities";
 import { AREA_NEIGHBOURS } from "@/content/area-neighbours";
@@ -89,12 +87,6 @@ export default async function AreaPage({ params }: { params: Params }) {
   }));
   const faqs = baseFaqs(area.name, area.isFrontLine);
 
-  const breadcrumb = breadcrumbJsonLd([
-    { name: "בית", url: "/" },
-    { name: "אזורי שירות", url: "/areas" },
-    { name: area.name, url: areaUrl },
-  ]);
-
   const service = serviceJsonLd({
     name: `בניית ממ״ד ${inArea(area.name)}`,
     description: `שירותי בניית ממ״ד, שיפור מיגון וממ״ד יביל ${inArea(area.name)}: מחירים, אישורים וזמנים.`,
@@ -114,7 +106,7 @@ export default async function AreaPage({ params }: { params: Params }) {
         ]}
       />
 
-      <JsonLd data={[breadcrumb, service, faqJsonLd(faqs)]} />
+      <JsonLd data={[service, faqJsonLd(faqs)]} />
 
       <WithRail path={`/areas/${area.slug}`}>
         <Section tone="white">
@@ -239,7 +231,7 @@ export default async function AreaPage({ params }: { params: Params }) {
             {serviceMatrix.map((s) => (
               <Link
                 key={s.slug}
-                href={`/areas/${area.slug}/${s.slug}`}
+                href={isGeoPairIndexable(area.slug, s.slug) ? `/areas/${area.slug}/${s.slug}` : `/services/${s.slug}`}
                 className="card-premium p-6 h-full block hover:shadow-[var(--shadow-deep)] transition"
               >
                 <div className="text-[var(--color-accent-text)] font-extrabold text-xs mb-2">
@@ -258,49 +250,6 @@ export default async function AreaPage({ params }: { params: Params }) {
         </Section>
 
         <Section tone="white">
-          <Reveal>
-            <div className="max-w-3xl mb-10">
-              <div className="h-1 w-16 gold-line mb-5" />
-              <h2 className="text-2xl md:text-4xl font-black text-[var(--color-primary)] leading-tight">
-                התהליך {inArea(area.name)}: ארבעה שלבים
-              </h2>
-            </div>
-          </Reveal>
-          <ol className="grid md:grid-cols-2 gap-5">
-            {[
-              {
-                t: "בדיקת היתכנות",
-                d: `מהנדס בודק איפה אפשר לבנות בבית שלכם ${inArea(area.name)} ומה המבנה נושא.`,
-              },
-              {
-                t: "תכנון ואישורים",
-                d: "אדריכל וקונסטרוקטור מכינים תוכניות ומגישים לפיקוד העורף ולוועדה המקומית.",
-              },
-              {
-                t: "חוזה וביצוע",
-                d: "חוזה עם מפרט ולוח זמנים, ואחריו יסוד, יציקה, דלת, חלון, סינון וגמר.",
-              },
-              {
-                t: "בדיקות ומסירה",
-                d: "בדיקת אטימות, הודעה על סיום העבודה ותיק עם כל האישורים.",
-              },
-            ].map((s, i) => (
-              <Reveal key={s.t} delay={i * 60}>
-                <li className="card-premium p-6 h-full flex gap-5">
-                  <div className="w-12 h-12 shrink-0 rounded-xl bg-[var(--color-primary)] text-[var(--color-accent)] flex items-center justify-center text-xl font-black">
-                    {i + 1}
-                  </div>
-                  <div>
-                    <h3 className="font-black text-lg text-[var(--color-primary)] mb-1">{s.t}</h3>
-                    <p className="text-sm text-[var(--color-muted)] leading-relaxed">{s.d}</p>
-                  </div>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </Section>
-
-        <Section tone="soft-reverse">
           <Reveal>
             <div className="max-w-3xl">
               <div className="h-1 w-16 gold-line mb-5" />

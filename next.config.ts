@@ -60,6 +60,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    // The IndexNow key file, when the key comes from the environment. The
+    // file in /public is served first.
+    return [{ source: "/:key([a-zA-Z0-9-]{8,128}).txt", destination: "/api/indexnow-key/:key" }];
+  },
   async headers() {
     return [
       {

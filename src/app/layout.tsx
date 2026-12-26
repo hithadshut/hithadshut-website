@@ -11,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
 import CookieConsent from "@/components/CookieConsent";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/schema";
+import { ROBOTS } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 const heebo = Heebo({
@@ -36,15 +37,11 @@ export const metadata: Metadata = {
   applicationName: site.name,
   alternates: {
     canonical: "/",
-    languages: {
-      "he-IL": "/",
-      "x-default": "/",
-    },
   },
   openGraph: {
     type: "website",
     locale: "he_IL",
-    siteName: site.name,
+    siteName: site.legalName,
     url: site.url,
     title: site.homeTitle,
     description: site.description,
@@ -69,7 +66,7 @@ export const metadata: Metadata = {
   other: {
     image_src: `${site.url}${site.ogImage}`,
   },
-  robots: { index: true, follow: true },
+  robots: ROBOTS,
   manifest: "/manifest.webmanifest",
   // Explicit icon set sourced from the operator-supplied PNG pack in
   // /public. We deliberately do NOT keep `src/app/icon.{tsx,svg}` files

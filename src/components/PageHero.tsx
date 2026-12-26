@@ -1,10 +1,8 @@
 import type { ReactNode } from "react";
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
 import CTAButton from "./CTAButton";
-import { MamadPlan } from "./MamadDiagram";
-import { HomesVisual } from "./WindowGrid";
-import { national } from "@/content/renewal-cities";
-import { pageKind } from "@/lib/page-kind";
+import StreetScene, { type SceneOptions } from "./StreetScene";
+import { sceneFor, type SceneName } from "@/lib/page-scene";
 import { primaryAction, type PageAction } from "@/lib/primary-action";
 import { site } from "@/lib/site";
 
@@ -12,6 +10,7 @@ import { site } from "@/lib/site";
 export type HeroFact = { value: string; label: string };
 
 type Props = {
+  /** Not shown any more: the breadcrumbs already say it. Kept so that callers compile. */
   eyebrow?: string;
   title: string;
   /** One sentence that answers the page's main question. */
@@ -25,88 +24,68 @@ type Props = {
    */
   action?: PageAction | false;
   /**
-   * What stands on the left from 1024px, and after the facts on a phone. Use
-   * inline SVG, so that the H1 stays the largest paint. Without it the facts
-   * stand there. `false` leaves the text alone.
+   * What stands beside the text from 1024px, and under it on a phone. By default
+   * the illustration of `sceneFor(path)`. Pass a node for a drawing that carries
+   * information of its own. `false` leaves the text alone.
    */
   visual?: ReactNode | false;
+  /** Height of the new buildings and the two labels of the default illustration. */
+  scene?: SceneOptions;
 };
 
-/** Pages without facts of their own show the main fact of their subject. */
-function defaultVisual(path: string): ReactNode {
-  switch (pageKind(path)) {
-    case "urban":
-      return <HomesVisual title="מתחמי פינוי בינוי בכל הארץ" {...national.homes} />;
-    case "mamad":
-      return (
-        <figure className="mx-auto max-w-sm">
-          <MamadPlan />
-          <figcaption className="mt-3 text-base leading-7 text-white/90">
-            חמשת החלקים של ממ״ד: 1 קירות בטון, 2 חלון הדף, 3 דלת הדף, 4 סינון אוויר, 5 שטח של 9 מ״ר לפחות.
-          </figcaption>
-        </figure>
-      );
-    default:
-      return null;
-  }
-}
-
-export default function PageHero({ eyebrow, title, subtitle, crumbs, facts, action, visual }: Props) {
+export default function PageHero({ title, subtitle, crumbs, facts, action, visual, scene: options }: Props) {
   const path = crumbs[crumbs.length - 1]?.href ?? "/";
   const primary = action === undefined ? primaryAction(path) : action;
-  const side = visual === false ? null : (visual ?? (facts ? null : defaultVisual(path)));
-  const factsBeside = !side && facts;
+  const scene = visual === undefined ? sceneFor(path) : null;
   return (
-    <section className="bg-hero relative overflow-hidden text-white" data-ga-section="hero">
-      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-3 sm:px-6 md:pb-14 md:pt-6 lg:px-8">
-        <Breadcrumbs items={crumbs} />
-        <div className={side || factsBeside ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:gap-14" : undefined}>
-          <div>
-            {eyebrow && (
-              <p className="mt-4 hidden text-base font-bold text-[var(--color-accent)] md:block">{eyebrow}</p>
-            )}
-            <h1 className="mt-2 max-w-4xl text-[1.75rem] font-black leading-tight md:text-5xl md:leading-[1.15]">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="mt-3 max-w-[720px] text-base leading-7 text-white/90 md:mt-5 md:text-xl md:leading-9">
-                {subtitle}
-              </p>
-            )}
-            {primary && (
-              <div className="mt-5 flex flex-wrap gap-3 md:mt-8">
-                <CTAButton href={primary.href} size="lg" className="w-full sm:w-auto">
-                  {primary.label}
-                </CTAButton>
-                <CTAButton href={`tel:${site.phoneDial}`} size="lg" variant="outline-light" className="w-full sm:w-auto">
-                  חייגו {site.phone}
-                </CTAButton>
-              </div>
-            )}
-            {facts && side && <Facts facts={facts} />}
-          </div>
-          {side && <div className="mt-8 lg:mt-0">{side}</div>}
-          {factsBeside && <Facts facts={facts} beside />}
+    <HeroShell scene={scene} options={options} side={visual || undefined}>
+      <Breadcrumbs items={crumbs} />
+      <HeroText title={title} subtitle={subtitle} />
+      {primary && (
+        <div className="mt-5 flex flex-wrap gap-3 md:mt-7">
+          <CTAButton href={primary.href} size="lg" className="w-full sm:w-auto">
+            {primary.label}
+          </CTAButton>
+          <CTAButton href={`tel:${site.phoneDial}`} size="lg" variant="outline" className="w-full sm:w-auto">
+            חייגו {site.phone}
+          </CTAButton>
         </div>
+      )}
+      {facts && <Facts facts={facts} />}
+    </HeroShell>
+  );
+}
+
+/** The sky, the text and the street. Shared with the homepage and the city pages. */
+export function HeroShell({ scene, options, side, children }: { scene: SceneName | null; options?: SceneOptions; side?: ReactNode; children: ReactNode }) {
+  const ground = scene === "house" ? "hero-house" : scene ? "hero-street" : "";
+  return (
+    <section className={`hero ${ground}`} data-ga-section="hero">
+      <div className={`${scene || side ? "hero-in" : "relative"} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}>
+        <div className={`hero-text pt-3 md:pt-6 ${scene || side ? "pb-6" : "pb-10 md:pb-14"}`}>{children}</div>
+        {scene && <div className="hero-scene"><StreetScene name={scene} {...options} /></div>}
+        {!scene && side && <div className="hero-side">{side}</div>}
       </div>
     </section>
   );
 }
 
-function Facts({ facts, beside = false }: { facts: HeroFact[]; beside?: boolean }) {
+export function HeroText({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <dl
-      className={`mt-7 grid gap-4 border-t border-white/20 pt-6 sm:grid-cols-3 ${
-        beside ? "lg:mt-0 lg:grid-cols-1 lg:gap-0 lg:rounded-2xl lg:border lg:bg-white/5 lg:px-7 lg:py-2" : "md:mt-9"
-      }`}
-    >
+    <>
+      <h1 className="mt-2 max-w-4xl text-[1.75rem] font-black leading-tight md:mt-4 md:text-[2.75rem] md:leading-[1.14]">{title}</h1>
+      {subtitle && <p className="mt-3 max-w-[640px] text-base leading-7 text-[var(--color-ink)] md:mt-5 md:text-xl md:leading-9">{subtitle}</p>}
+    </>
+  );
+}
+
+function Facts({ facts }: { facts: HeroFact[] }) {
+  return (
+    <dl className="mt-7 grid gap-x-6 gap-y-3 border-t border-[var(--color-primary)]/25 pt-5 sm:grid-cols-3">
       {facts.map((f) => (
-        <div
-          key={f.label}
-          className={`flex flex-col-reverse justify-end ${beside ? "lg:border-t lg:border-white/20 lg:py-5 lg:first:border-t-0" : ""}`}
-        >
-          <dt className="text-base leading-6 text-white/85">{f.label}</dt>
-          <dd className={`text-xl font-black text-[var(--color-accent)] ${beside ? "md:text-2xl lg:text-3xl" : "md:text-2xl"}`}>{f.value}</dd>
+        <div key={f.label} className="flex flex-col-reverse justify-end max-sm:flex-row-reverse max-sm:items-baseline max-sm:justify-end max-sm:gap-3">
+          <dt className="text-base leading-6 text-[var(--color-ink)]">{f.label}</dt>
+          <dd className="text-xl font-black text-[var(--color-primary)] max-sm:shrink-0 md:text-2xl">{f.value}</dd>
         </div>
       ))}
     </dl>

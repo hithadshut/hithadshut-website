@@ -10,8 +10,7 @@ import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import RelatedLinks from "@/components/RelatedLinks";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { areas, getArea, inArea } from "@/content/areas";
 import { serviceMatrix, getServiceMeta, type GeoServiceSlug } from "@/content/services";
 import { isGeoPairIndexable } from "@/content/indexable-geo";
@@ -129,32 +128,6 @@ export default async function GeoServicePage({ params }: { params: Params }) {
     },
   ];
 
-  const breadcrumb = breadcrumbJsonLd([
-    { name: "בית", url: "/" },
-    { name: "אזורי שירות", url: "/areas" },
-    { name: area.name, url: `/areas/${area.slug}` },
-    { name: svc.name, url: pagePath },
-  ]);
-
-  const localBusiness = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${site.url}${pagePath}#localbusiness`,
-    name: `${site.name} - ${svc.name} ${area.name}`,
-    url: `${site.url}${pagePath}`,
-    telephone: site.phoneE164,
-    email: site.email,
-    image: `${site.url}${site.ogImage}`,
-    description: `${svc.name} ${inArea(area.name)}: חברת בינוי ויזמות עם ליווי מלא ואישורי פקע״ר.`,
-    areaServed: { "@type": "City", name: area.name },
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "IL",
-      addressLocality: area.name,
-      addressRegion: area.district,
-    },
-  };
-
   const service2 = serviceJsonLd({
     name: `${svc.name} ${inArea(area.name)}`,
     description: `${svc.blurb} שירות ${inArea(area.name)} וסביבתה.`,
@@ -167,7 +140,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
       <PageHero
         eyebrow={`${svc.shortName} · ${area.name}`}
         title={`${svc.name} ${inArea(area.name)}`}
-        subtitle={`חברת התחדשות בינוי ויזמות מבצעת ${svc.shortName} ${inArea(area.name)} עם ליווי הנדסי מלא, אישורי פיקוד העורף ואחריות קבלן.`}
+        subtitle={`מה בודקים, אילו אישורים צריך וכמה זמן זה לוקח ${inArea(area.name)}. את הבדיקה ואת העבודה מבצעת ע.ד.ר.כ בנייה, עסק אחות של התחדשות.`}
         crumbs={[
           { name: "אזורי שירות", href: "/areas" },
           { name: area.name, href: `/areas/${area.slug}` },
@@ -175,7 +148,7 @@ export default async function GeoServicePage({ params }: { params: Params }) {
         ]}
       />
 
-      <JsonLd data={[breadcrumb, localBusiness, service2, faqJsonLd(faqs)]} />
+      <JsonLd data={[service2, faqJsonLd(faqs)]} />
 
       <Section tone="white">
         <Reveal>

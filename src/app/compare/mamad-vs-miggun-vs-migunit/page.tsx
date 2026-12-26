@@ -12,7 +12,7 @@ import { PRICING, formatPriceRange } from "@/lib/data/pricing";
 import TextLink from "@/components/TextLink";
 
 const PATH = "/compare/mamad-vs-miggun-vs-migunit";
-const TITLE = "ממ״ד, שיפור מיגון או מיגונית: מה מותר באמת לבית פרטי";
+const TITLE = "ממ״ד, שיפור מיגון או מיגונית: מה מותר לבית פרטי";
 const DESCRIPTION =
   "מדריך מתקן: מהם 4 פתרונות המיגון של פיקוד העורף, מה מותר באמת לבית פרטי במרכז ומה רק לאזורי גבול ולמרחב הציבורי. הסבר שמתחיל איפה הרבה אחרים מטעים.";
 

@@ -6,6 +6,7 @@ import FAQ from "@/components/FAQ";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import RevenueNote from "@/components/RevenueNote";
+import type { SceneOptions } from "@/components/StreetScene";
 import SchemaArticle from "@/components/schema/article";
 import TrustBlock from "@/components/TrustBlock";
 import VisualFigure from "@/components/VisualFigure";
@@ -44,9 +45,11 @@ type Props = {
   cta?: { title: string; formTitle: string; formSubtitle: string; note?: ReactNode; audience?: string };
   /** Full-width call to action in place of the form. */
   closing?: ReactNode;
-  heroAction?: { href: string; label: string };
+  heroAction?: { href: string; label: string } | false;
   /** Side of the hero, see PageHero. */
-  heroVisual?: ReactNode;
+  heroVisual?: ReactNode | false;
+  /** Height of the new buildings and the labels of the default illustration. */
+  scene?: SceneOptions;
   related: LinkTarget[];
   faqs: FaqItem[];
   faqTitle: string;
@@ -76,6 +79,7 @@ export default function ArticlePage(p: Props) {
         facts={p.facts}
         action={p.heroAction}
         visual={p.heroVisual}
+        scene={p.scene}
       />
 
       <WithRail path={p.path} items={p.sections.map((s) => ({ id: s.id, label: s.title }))}>

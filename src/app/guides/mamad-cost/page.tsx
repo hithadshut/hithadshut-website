@@ -17,7 +17,6 @@ import { PRICING } from "@/lib/data/pricing";
 import { buildMetadata } from "@/lib/metadata";
 import {
   articleJsonLd,
-  breadcrumbJsonLd,
   faqJsonLd,
 } from "@/lib/schema";
 import { RailActions } from "@/components/WithRail";
@@ -134,13 +133,6 @@ export default function Page() {
         })}
       />
       <JsonLd data={faqJsonLd(faqs)} />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "בית", url: "/" },
-          { name: "מדריכים", url: "/madrichim" },
-          { name: "מחיר ממ״ד", url: PATH },
-        ])}
-      />
 
       {/* TL;DR callout */}
       <Section tone="soft">

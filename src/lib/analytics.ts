@@ -34,6 +34,9 @@ export type AnalyticsEvent =
   | "building_check_start"
   /** `result` (one of six ids) and `city`. */
   | "building_check_result"
+  /** First answer in the offer check, and its result: `level` 1 to 4 and `region`. */
+  | "offer_check_start"
+  | "offer_check_result"
   /** "Ask about this compound", with `city`. */
   | "compound_ask";
 

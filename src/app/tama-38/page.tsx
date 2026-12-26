@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VISUALS } from "@/lib/visuals";
 import ArticlePage from "@/components/ArticlePage";
 import Bullets from "@/components/Bullets";
 import ComparisonTable from "@/components/ComparisonTable";
@@ -15,6 +16,7 @@ export const metadata: Metadata = buildMetadata({
   title: "תמ״א 38 אחרי הפקיעה: מה עושים עם הבניין היום",
   description: DESCRIPTION,
   path: PATH,
+  ogImage: VISUALS.tama.src,
 });
 
 const faqs = [
@@ -80,6 +82,7 @@ export default function Page() {
         {
           id: "matzav",
           title: "באיזה מצב הבניין שלכם",
+          image: VISUALS.tama,
           body: (
             <>
               <p>

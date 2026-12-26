@@ -26,7 +26,7 @@ Every money or guide page on the site follows this structure. The `/new-page` co
 
 2. **Above the fold**
    - H1 — clear, contains primary keyword, ≤70 chars.
-   - First paragraph (50–100 words) — direct answer to user intent. This is the chunk Google AI Overviews and Perplexity will quote.
+   - First paragraph (40 to 60 words) — direct answer to user intent. This is the chunk Google AI Overviews and Perplexity will quote.
    - Primary CTA button: "בדקו את הבניין שלכם" on urban-renewal pages, "לבדיקת היתכנות באתר ע.ד.ר.כ בנייה" on memad pages.
 
 3. **Content body**

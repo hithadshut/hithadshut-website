@@ -7,6 +7,7 @@ import CTAButton from "@/components/CTAButton";
 import FAQ from "@/components/FAQ";
 import InlineLeadForm from "@/components/InlineLeadForm";
 import JsonLd from "@/components/JsonLd";
+import { HeroShell, HeroText } from "@/components/PageHero";
 import { DISCLOSURE_HREF } from "@/components/RevenueNote";
 import Section from "@/components/Section";
 import SourceNote from "@/components/SourceNote";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: { absolute: site.homeTitle },
   description: site.description,
   openGraph: {
-    type: "website", locale: "he_IL", siteName: site.name, url: site.url, title: site.homeTitle, description: site.description,
+    type: "website", locale: "he_IL", siteName: site.legalName, url: site.url, title: site.homeTitle, description: site.description,
     images: [{ url: VISUALS.home.src, width: 1200, height: 675, alt: VISUALS.home.alt }],
   },
   twitter: { card: "summary_large_image", title: site.homeTitle, description: site.description, images: [VISUALS.home.src] },
@@ -84,39 +85,21 @@ export default function Home() {
           layout.tsx; area pages emit their own LocalBusiness per city. */}
       <JsonLd data={localBusinessJsonLd()} />
 
-      <section className="bg-hero text-white" data-ga-section="hero">
-        {/* On mobile the check comes right after the opening text. From lg it fills the left side. */}
-        <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-6 px-4 pb-10 pt-8 sm:px-6 md:pb-20 md:pt-16 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_1fr] lg:px-8">
-          <div>
-            <h1 className="text-[1.75rem] font-black leading-tight md:text-5xl md:leading-[1.15]">
-              {site.headline}
-            </h1>
-            <p className="mt-4 max-w-[640px] text-base leading-7 text-white/90 md:mt-6 md:text-xl md:leading-9">
-              הבניין ישן, יזם כבר דפק בדלת, או שאתם שוקלים למכור? נבדוק באיזה מסלול הבניין יכול
-              להתקדם, מה מקובל לקבל, ומה כדאי לברר לפני שחותמים.
-            </p>
-          </div>
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <BuildingCheckStart />
-          </div>
-          <div className="lg:col-start-1 lg:row-start-2">
-            <div className="flex flex-wrap gap-3 md:mt-3">
-              <CTAButton href="#lead" size="lg" variant="outline-light" className="w-full sm:w-auto">
-                השאירו פרטים
-              </CTAButton>
-              <CTAButton href={`tel:${site.phoneDial}`} size="lg" variant="outline-light" className="w-full sm:w-auto">
-                חייגו {site.phone}
-              </CTAButton>
-            </div>
-            <p className="mt-6 max-w-[640px] text-base leading-7 text-white/85">
-              אם תבחרו יזם שהגיע דרכנו, הוא משלם לנו עמלה.{" "}
-              <Link href={DISCLOSURE_HREF} className="font-bold text-[var(--color-accent)] underline underline-offset-4">
-                איך אנחנו מרוויחים
-              </Link>
-            </p>
-          </div>
+      <HeroShell scene="street">
+        <HeroText
+          title={site.headline}
+          subtitle="הבניין ישן, יזם כבר דפק בדלת, או שאתם שוקלים למכור? נבדוק באיזה מסלול הבניין יכול להתקדם, מה מקובל לקבל, ומה כדאי לברר לפני שחותמים."
+        />
+        <div className="mt-5 md:mt-6">
+          <BuildingCheckStart />
         </div>
-      </section>
+        <p className="mt-5 max-w-[640px] text-base leading-7">
+          <a href={`tel:${site.phoneDial}`} className="font-extrabold underline underline-offset-4">חייגו {site.phone}</a>
+          {" "}או <a href="#lead" className="font-extrabold underline underline-offset-4">השאירו פרטים</a>.
+          {" "}אם תבחרו יזם שהגיע דרכנו, הוא משלם לנו עמלה.{" "}
+          <Link href={DISCLOSURE_HREF} className="font-bold underline underline-offset-4">איך אנחנו מרוויחים</Link>
+        </p>
+      </HeroShell>
 
       <Section tone="soft">
         <h2 className={`${h2} mb-6 md:mb-8`}>במה מדובר אצלכם?</h2>
@@ -215,7 +198,7 @@ export default function Home() {
       <Section tone="dark">
         <h2 className="text-2xl font-black leading-tight md:text-4xl">איך אנחנו מרוויחים</h2>
         <p className="mt-3 max-w-[720px] text-base leading-8 text-white/90 md:text-lg">
-          בארבע דרכים. בכל פנייה נגיד לכם מראש, ובכתב, איזו מהן חלה עליכם.
+          {site.entity} אנחנו מרוויחים בארבע דרכים, ובכל פנייה נגיד איזו מהן חלה עליכם.
         </p>
         <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[

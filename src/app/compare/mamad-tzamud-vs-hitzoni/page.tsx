@@ -7,9 +7,8 @@ import MamadPartnerCTA from "@/components/MamadPartnerCTA";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import RelatedLinks from "@/components/RelatedLinks";
-import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
+import { faqJsonLd } from "@/lib/schema";
 import { buildMetadata } from "@/lib/metadata";
-import { site } from "@/lib/site";
 import TextLink from "@/components/TextLink";
 
 const PATH = "/compare/mamad-tzamud-vs-hitzoni";
@@ -189,13 +188,6 @@ export default function Page() {
         ]}
       />
 
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "בית", url: "/" },
-          { name: "השוואות", url: "/hashvaa" },
-          { name: "ממ״ד צמוד מול חיצוני", url: PATH },
-        ])}
-      />
       <JsonLd data={faqJsonLd(faqs)} />
 
       <Section>

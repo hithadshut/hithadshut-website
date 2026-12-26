@@ -5,7 +5,7 @@ import { cityNames } from "@/lib/urban-renewal-stats";
 /** First two questions of the building check. A plain GET form, so it works without JavaScript. */
 export default function BuildingCheckStart() {
   return (
-    <form action={CHECK_PATH} method="get" className="space-y-5 rounded-2xl bg-white p-5 text-[var(--color-ink)] shadow-[var(--shadow-deep)] md:p-7">
+    <form action={CHECK_PATH} method="get" className="max-w-[560px] space-y-4 rounded-2xl bg-white p-5 text-[var(--color-ink)] shadow-[var(--shadow-deep)] md:p-6">
       <h2 className="text-2xl font-black text-[var(--color-primary)]">בדקו את הבניין עכשיו</h2>
       <CityField id="home-check-city" cities={cityNames} />
       <ChoiceField name="dirot" />

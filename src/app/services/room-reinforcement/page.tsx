@@ -200,7 +200,7 @@ export default function Page() {
                   </tr>
                   <tr className="border-t border-[var(--color-border)]">
                     <td className="px-4 py-3 font-bold text-[var(--color-ink)]">רמת הגנה</td>
-                    <td className="px-4 py-3">בינונית–גבוהה</td>
+                    <td className="px-4 py-3">בינונית עד גבוהה</td>
                     <td className="px-4 py-3">מקסימלית</td>
                   </tr>
                   <tr className="border-t border-[var(--color-border)] bg-[var(--color-soft)]/40">

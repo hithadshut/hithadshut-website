@@ -5,14 +5,14 @@ import CityLinks from "@/components/CityLinks";
 import ComparisonTable from "@/components/ComparisonTable";
 import JsonLd from "@/components/JsonLd";
 import ProcessTimeline from "@/components/ProcessTimeline";
+import ThreeMoments from "@/components/ThreeMoments";
 import SourceNote from "@/components/SourceNote";
 import TextLink from "@/components/TextLink";
 import { buildMetadata } from "@/lib/metadata";
 import { PINUI_STAGES } from "@/lib/pinui-stages";
 import { SOURCES } from "@/lib/sources";
 import { VISUALS } from "@/lib/visuals";
-import { StagesVisual } from "@/components/WindowGrid";
-import { unitRatio } from "@/lib/urban-renewal-stats";
+import { renewalCities } from "@/content/renewal-cities";
 
 const PATH = "/pinui-binui";
 const DESCRIPTION =
@@ -22,7 +22,7 @@ export const metadata: Metadata = buildMetadata({
   title: "פינוי בינוי 2026: התהליך, הסיכונים וכמה זמן לוקח",
   description: DESCRIPTION,
   path: PATH,
-  ogImage: VISUALS.pinui.src,
+  ogImage: VISUALS.rehov.src,
 });
 
 const faqs = [
@@ -75,7 +75,6 @@ export default function Page() {
       description={DESCRIPTION}
       h1="פינוי בינוי 2026: התהליך המלא, הסיכונים וכמה זמן זה באמת לוקח"
       answer="הורסים מתחם ישן, בונים חדש, וכל בעל דירה מקבל דירה חדשה. זה לוקח שנים, ולכן ההסכם חשוב יותר מההבטחה."
-      heroVisual={<StagesVisual ratio={unitRatio.median} />}
       facts={[
         { value: "24 דירות", label: "קיימות במתחם, לפחות" },
         { value: "7 עד 12 שנים", label: "מהתארגנות עד מפתח, הערכת שוק" },
@@ -100,6 +99,7 @@ export default function Page() {
         {
           id: "ma-ze",
           title: "מה זה פינוי בינוי",
+          image: VISUALS.rehov,
           body: (
             <>
               <p>
@@ -127,7 +127,6 @@ export default function Page() {
         {
           id: "tahalich",
           title: "תהליך פינוי בינוי: 11 השלבים",
-          image: VISUALS.pinui,
           body: (
             <p>
               תהליך פינוי בינוי עובר ב-11 שלבים: התארגנות, נציגות ועורך דין, שמאי, הצעות מיזמים,
@@ -139,6 +138,7 @@ export default function Page() {
           wide: (
             <>
               <JsonLd data={howTo} />
+              <div className="mb-12"><ThreeMoments /></div>
               <ProcessTimeline steps={PINUI_STAGES} />
             </>
           ),
@@ -148,7 +148,7 @@ export default function Page() {
           title: "פינוי בינוי לפי עיר",
           body: (
             <p>
-              באיזה שלב נמצא הרחוב שלכם? ב-12 הערים האלה ריכזנו את כל המתחמים שרשומים במאגר
+              באיזה שלב נמצא הרחוב שלכם? ב-{renewalCities.length} הערים האלה ריכזנו את כל המתחמים שרשומים במאגר
               הממשלתי, עם מספר הדירות, המפה והתוכנית של כל אחד. עיר אחרת מחפשים ב
               <TextLink href="/hithadshut-ironit/mapa">מפה הארצית של המתחמים</TextLink>.
             </p>
@@ -170,6 +170,13 @@ export default function Page() {
                 תוכניות באותה עיר. מה מאריך: מחלוקת בין בניינים, התנגדויות של שכנים ותביעה נגד בעל
                 דירה.
               </p>
+              <p>
+                גם אחרי שהתוכנית מאושרת מחכים. בסוף 2025 המתינו להיתר כ-267,000 דירות בתוכניות
+                מאושרות, לעומת כ-66,000 בסוף 2019. מתוך 58 תוכניות פינוי בינוי של תשע חברות ציבוריות,
+                34 עוד לא התחילו לבנות באמצע 2026, והאיחור הממוצע מול היעד המקורי היה 2.8 שנים.
+                לכן כותבים בהסכם שני מועדים, להגשת התוכנית ולהיתר, וזכות לבטל אם הם עברו.
+              </p>
+              <SourceNote sources={[{ name: "ניתוח של רובי אקוויטי, אייס", href: "https://www.ice.co.il/realestate/news/article/1140327", date: "6.12.2026" }]} />
               <p>
                 הפירוט של כל שלב נמצא בעמוד{" "}
                 <TextLink href="/madrichim/luach-zmanim-pinui-binui-2026">לוח זמנים של פינוי בינוי</TextLink>.
